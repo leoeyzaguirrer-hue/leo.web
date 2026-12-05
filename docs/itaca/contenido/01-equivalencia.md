@@ -33,7 +33,7 @@ Esta es la lista de tipos que aparecen en el laboratorio. Claude Design necesita
 | `red` | Descripción de la red de estímulos que se dibuja y crece (nodos, líneas entrenadas y derivadas) | Páginas 1 y 2 |
 | `cifra` | Número destacado con su explicación (por ejemplo, "6 entrenadas → 27 derivadas") | Páginas 1, 2 y 3 |
 | `nota-desarrollo` | Notas para la sesión de código. **No se publican** | Página 1 |
-| `resultado` | Texto que cambia según cómo le fue al alumno en el experimento | Página 2 |
+| `resultado` | Texto que cambia según cómo le fue a la clase en el experimento (Leo elige cuál mostrar) | Página 2 |
 | `teoria` | Explicación de fondo, en párrafos | Páginas 2 y 3 |
 | `definicion` | Término y su definición técnica | Páginas 2 y 3 |
 | `ejemplo` | Ejemplo cotidiano o de laboratorio que aterriza un concepto | Páginas 2 y 3 |
@@ -96,8 +96,9 @@ Simetría · Transitividad · Equivalencia · Clase de equivalencia · Marco de 
 ## 1 · El experimento (en clase)
 
 :::teoria Antes de empezar
-Vas a participar en un experimento de aprendizaje. Primero te mostraremos qué figuras van juntas. Después practicarás
-con ellas: verás una arriba y tres abajo, y elegirás la que es igual a la de arriba.
+Leo proyecta el experimento y lo conduce. La clase participa en voz alta: primero ve qué figuras van juntas, después
+practica con ellas (una figura arriba, tres abajo, y la clase dice cuál es igual a la de arriba) y Leo marca la
+respuesta que dice la mayoría.
 
 Las combinaciones son arbitrarias: las decidimos nosotros.
 :::
@@ -125,111 +126,168 @@ En el texto de abajo, "A → B" significa: **arriba una figura del grupo A, eleg
 El experimento sigue la estructura del laboratorio original de Leo, que es la más clara para clase. Cada grupo nuevo
 pasa por el mismo ciclo:
 
-1. **Mostrar:** se ven las tres combinaciones del grupo nuevo, "esto es igual a esto".
+1. **Mostrar:** se ven las tres combinaciones del grupo nuevo, "esto es igual a esto", una por clic.
 2. **Practicar:** se responde en esa misma dirección, con retroalimentación, hasta acertar una ronda completa.
-3. **Al revés:** se pregunta en la dirección contraria, que nunca se mostró ni se practicó.
-4. **Equivalencia:** se combinan grupos que nunca estuvieron juntos.
+3. **Pregunta a la clase:** un cartel con un diagrama de lo enseñado (flechas sólidas) y de lo que se va a preguntar
+   (flecha punteada con "?"). Leo hace la pregunta en voz alta; no hay botones de predicción.
+4. **Al revés o equivalencia:** se pregunta algo que nunca se mostró ni se practicó. No se dice si la respuesta es
+   correcta hasta terminar la ronda.
+5. **Revelación paso a paso:** cada clic de Leo enciende una parte de la red, sube el contador y al final aparece el
+   nombre del concepto.
 
-En las rondas 3 y 4 **no se dice si la respuesta es correcta hasta terminar la ronda**. Al final de cada una se ven
-todas las respuestas, cuántas salieron bien y la red con las líneas nuevas encendidas.
+### Modo presentación
 
-El prototipo está en `/itaca/prototipo-01` (añade `?demo` a la dirección para que las rondas de práctica sean más
-cortas).
+El prototipo está en `/itaca/prototipo-01`. Está pensado para proyectarlo en clase, como una diapositiva 16:9, y
+conducirlo con el teclado o con un control remoto de presentaciones:
+
+| Tecla | Qué hace |
+|---|---|
+| → · espacio · Av Pág · Enter | Avanzar (siguiente combinación, siguiente flecha, siguiente paso) |
+| ← · Re Pág | Volver al paso anterior (se olvidan sus respuestas) |
+| 1 · 2 · 3 | Elegir la opción que dice la clase |
+| F | Pantalla completa |
+| I | Índice: saltar a cualquiera de los 18 pasos |
+| N | Notas para Leo del paso actual (no las ve la clase si se abren solo un momento) |
+| R | Empezar de nuevo |
+| Esc | Cerrar el índice o las notas |
+
+- Por defecto las prácticas son cortas (cada combinación una vez: 3 ensayos). Con `?largo` en la dirección, cada
+  combinación sale dos veces (6 ensayos).
+- Al saltar hacia adelante con el índice, las rondas que nadie respondió cuentan como acertadas, para que la red se vea
+  completa si se retoma la clase a mitad de camino.
+
+### Los 18 pasos
+
+| # | Parte | Paso |
+|---|---|---|
+| 1 | Inicio | Portada |
+| 2 | Tres grupos | Mostrar A = B |
+| 3 | Tres grupos | Practicar A → B |
+| 4 | Tres grupos | Pregunta: ¿y al revés? |
+| 5 | Tres grupos | Ronda al revés B → A |
+| 6 | Tres grupos | Mostrar B = C |
+| 7 | Tres grupos | Practicar B → C |
+| 8 | Tres grupos | Pregunta: ¿al revés otra vez? |
+| 9 | Tres grupos | Ronda al revés C → B |
+| 10 | Tres grupos | Pregunta: ¿A con C? |
+| 11 | Tres grupos | Ronda de la equivalencia |
+| 12 | La red crece | ¿Un grupo más? |
+| 13 | La red crece | Mostrar C = D |
+| 14 | La red crece | Practicar C → D |
+| 15 | La red crece | Pregunta: ¿D con todos? |
+| 16 | La red crece | Ronda final |
+| 17 | Cierre | Enseñamos poco, apareció mucho |
+| 18 | Cierre | Adelanto: la función viaja |
 
 ### Parte 1 · Tres grupos
 
-:::fase Paso 1 · Mostrar A = B
-**Qué se ve:** una tabla con las tres combinaciones: espiral = VEK, onda = ZOF, reloj de arena = DAJ.
-**Botón:** "Ya las vi, a practicar".
+:::fase Paso 1 · Portada
+**Qué se ve:** el título y cuatro estímulos de muestra.
+**Nota para Leo:** presentar el experimento y pedir a la clase que no tome notas: que lo vivan.
 :::
 
 :::consigna
-**Mira estas combinaciones**
+**Equivalencia de estímulos**
 
-Cada figura del grupo A es igual a una sílaba del grupo B. Míralas bien: después te preguntaremos.
+Vamos a aprender algunas combinaciones entre figuras y sílabas. Después veremos qué pasa con combinaciones que
+**nadie enseñó**.
 :::
 
-:::fase Paso 2 · Practicar A → B
-**Qué se hace:** arriba una figura del grupo A; abajo, las tres sílabas del grupo B. Se elige la que es igual.
-**Ensayos:** una ronda de 6 (cada combinación dos veces, en orden aleatorio). La posición de la respuesta correcta cambia en cada ensayo.
-**Retroalimentación:** "Correcto." o "No. Era esta.", y se marca la correcta. No se reintenta: se pasa al siguiente ensayo.
-**Para avanzar:** acertar una ronda completa. Si hay errores, se vuelve a mostrar la tabla de combinaciones y se hace otra ronda.
-:::
-
-:::consigna
-**Paso 2 · Practica A → B**
-
-¿Cuál es igual a este?
-
-*Si se falla la ronda:* **Acertaste 4 de 6.** Repasemos las combinaciones y hagamos otra ronda. Para seguir hay que acertarlas todas.
-:::
-
-:::fase Paso 3 · Al revés: B → A (simetría)
-**Antes de empezar, la apuesta:** el alumno predice qué pasará. Se guarda y vuelve en los resultados.
-**Qué se hace:** arriba una sílaba del grupo B; abajo, las tres figuras del grupo A. Esta dirección nunca se mostró ni se practicó.
-**Ensayos:** 3, sin retroalimentación durante la ronda.
-**Al terminar:** se ven las tres respuestas con ✓ o ✗, el total de aciertos y la red con las flechas nuevas.
+:::fase Paso 2 · Mostrar A = B
+**Qué se ve:** las tres combinaciones aparecen una por clic: espiral = VEK, onda = ZOF, reloj de arena = DAJ.
+**Nota para Leo:** nombrarlas en voz alta ("la espiral es igual a VEK") e insistir en que son arbitrarias.
 :::
 
 :::consigna
-**Ahora, al revés**
+**Grupo A = grupo B**
 
-Aprendiste que cada figura del grupo A es igual a una sílaba del grupo B. Ahora te mostraremos **la sílaba arriba** y
-tendrás que elegir la figura.
-
-Esto **nunca** te lo enseñamos, y esta vez no te diremos si aciertas hasta el final. Antes, una apuesta: ¿qué crees que
-pasará?
-
-- Responderé al azar: no tengo forma de saberlo.
-- Acertaré algunos.
-- Acertaré casi todos.
-
-*Al terminar la ronda:* **Nunca te enseñamos esta dirección.** Te enseñamos de A a B, y respondiste de B a A. Esto se
-llama simetría.
+Cada figura del grupo A es igual a una sílaba del grupo B. Mírenlas bien.
 :::
 
-:::fase Paso 4 · Mostrar B = C
-**Qué se ve:** VEK = asterisco, ZOF = rombo con línea, DAJ = arco.
+:::fase Paso 3 · Practicar A → B
+**Qué se hace:** arriba una figura del grupo A; abajo, las tres sílabas del grupo B. La clase dice el número y Leo
+presiona 1, 2 o 3.
+**Ensayos:** una ronda de 3 (6 con `?largo`), en orden aleatorio, sin repetir la misma muestra dos veces seguidas. La
+posición de la respuesta correcta cambia.
+**Retroalimentación:** "¡Correcto!" con una línea verde de la muestra a la opción elegida, o "No. Era esta.": la opción
+elegida se sacude, la correcta late y una línea la une con la muestra. No se reintenta. Arriba, unos puntos marcan el
+avance de la ronda.
+**Para avanzar:** acertar una ronda completa. Si hay errores, se repite la ronda.
+**Al terminar:** "Ronda completa": la red con las flechas recién enseñadas dibujándose.
 :::
 
-:::consigna
-**Mira estas combinaciones**
-
-Un grupo nuevo: cada sílaba del grupo B es igual a una figura del grupo C.
-:::
-
-:::fase Paso 5 · Practicar B → C
-**Igual que el paso 2**, con el grupo B arriba y el grupo C abajo.
-:::
-
-:::fase Paso 6 · Al revés: C → B (simetría)
-**Igual que el paso 3**, sin la apuesta: arriba una figura del grupo C, elegir la sílaba del grupo B. 3 ensayos.
+:::fase Paso 4 · Pregunta a la clase: ¿y al revés?
+**Qué se ve:** un cartel con el diagrama A → B (enseñada) y B → A (punteada, con "?").
+**Nota para Leo:** preguntar qué creen que pasará y pedir que levanten la mano quienes creen que responderán al azar.
 :::
 
 :::consigna
-**Otra ronda al revés**
+**¿Y si lo preguntamos al revés?**
 
-Ahora verás una figura del grupo C arriba. Elige la sílaba que es igual a ella. Tampoco te diremos si aciertas hasta el
-final.
-
-*Al terminar la ronda:* **Otra vez al revés, sin enseñarlo.** Te enseñamos de B a C, y respondiste de C a B.
+Enseñamos **A → B**. Ahora mostraremos la sílaba y pediremos la figura: **B → A**. Esto nunca lo enseñamos. ¿Qué creen
+que pasará?
 :::
 
-:::fase Paso 7 · La ronda de la equivalencia: A → C y C → A
+:::fase Paso 5 · Ronda al revés B → A (simetría)
+**Qué se hace:** arriba una sílaba del grupo B; abajo, las tres figuras del grupo A. Esta dirección nunca se mostró ni
+se practicó.
+**Ensayos:** 3, sin retroalimentación: la opción elegida solo se marca un momento.
+**Revelación:** la lista de respuestas con ✓ o ✗ y la red. Cada clic enciende una flecha nueva; después el contador
+sube y aparece el concepto.
+:::
+
+:::consigna
+**Nunca enseñamos esta dirección**
+
+Esto se llama **simetría**: si A = B, entonces B = A. Nadie lo enseñó.
+:::
+
+:::fase Pasos 6 y 7 · Mostrar y practicar B = C
+**Qué se ve:** VEK = asterisco, ZOF = rombo con línea, DAJ = arco. Luego, igual que el paso 3, con el grupo B arriba y el
+grupo C abajo.
+**Nota para Leo:** solo se conecta B con C. A y C nunca aparecerán juntos.
+:::
+
+:::fase Paso 8 · Pregunta a la clase: ¿al revés otra vez?
+**Qué se ve:** el diagrama A → B → C y, punteada, C → B.
+**Nota para Leo:** preguntar si alguien cambió de idea respecto a la primera vez.
+:::
+
+:::fase Paso 9 · Ronda al revés C → B (simetría)
+**Igual que el paso 5:** arriba una figura del grupo C, elegir la sílaba del grupo B. 3 ensayos.
+:::
+
+:::consigna
+**Otra vez al revés, sin enseñarlo**
+
+Otra vez **simetría**: si B = C, entonces C = B.
+:::
+
+:::fase Paso 10 · Pregunta a la clase: ¿A con C?
+**Qué se ve:** el diagrama A → B → C y, punteada en las dos direcciones, A ↔ C.
+**Nota para Leo:** el momento clave. A y C nunca estuvieron en la misma pantalla: "¿cómo podrían saber cuál va con
+cuál?".
+:::
+
+:::consigna
+**A y C nunca estuvieron juntos**
+
+Enseñamos **A → B** y **B → C**. ¿Podremos responder **A → C**, y también **C → A**?
+:::
+
+:::fase Paso 11 · La ronda de la equivalencia: A → C y C → A
 **Qué se hace:** se combinan los grupos A y C, que nunca estuvieron juntos, en las dos direcciones.
-**Ensayos:** 6 (3 de A → C, transitividad; 3 de C → A, equivalencia), mezclados y sin retroalimentación durante la ronda.
-**Al terminar:** las respuestas, los aciertos y la red. Las cifras: **6 combinaciones enseñadas → 12 que salen sin enseñarlas.**
+**Ensayos:** 6 (3 de A → C, transitividad; 3 de C → A, equivalencia), mezclados y sin retroalimentación.
+**Revelación, un clic por clase:** se resalta el camino A → B → C y aparece el atajo A ↔ C ("lo sacaron pasando por
+B"). Después el contador sube a 12 y aparecen los nombres **transitividad** y **equivalencia**. Con un último clic, cada
+fila se rodea de una banda de color: cada clase es una **clase de equivalencia**.
 :::
 
 :::consigna
-**La ronda de la equivalencia**
+**A y C nunca estuvieron juntos**
 
-Nunca pusimos juntos el grupo A y el grupo C. Ahora verás una figura de uno de esos grupos y tendrás que elegir la del
-otro. **Nadie te enseñó estas combinaciones.**
-
-*Al terminar la ronda:* **Estas no las necesitaste aprender.** A y C nunca estuvieron juntos. Pero como A es igual a B,
-y B es igual a C, respondiste que A es igual a C (transitividad), y también al revés, que C es igual a A
-(equivalencia). Los tres grupos ya funcionan como uno solo.
+Como A es igual a B, y B es igual a C, respondieron que A es igual a C (**transitividad**), y también al revés, que C es
+igual a A (**equivalencia**). Los tres grupos ya funcionan como uno solo.
 :::
 
 :::cifra
@@ -241,38 +299,42 @@ C → A.
 
 ### Parte 2 · La red crece
 
-:::fase Pasos 8 y 9 · Mostrar y practicar C = D
-**Antes:** una pantalla "¿Y si agregamos un grupo más?" con la red tal como va.
-**Qué se hace:** igual que los pasos 1 y 2, con el grupo D: asterisco = PIM, rombo con línea = TUK, arco = NOF.
+:::fase Paso 12 · ¿Un grupo más?
+**Qué se ve:** la red tal como va.
+**Nota para Leo:** pedir que adivinen cuántas combinaciones aparecerán sin enseñarlas.
 :::
 
 :::consigna
 **¿Y si agregamos un grupo más?**
 
-Te enseñaremos solo tres combinaciones nuevas. Fíjate en lo que pasa con tu red.
+Enseñaremos solo **tres combinaciones nuevas**. ¿Cuántas creen que aparecerán sin enseñarlas?
 :::
 
-:::fase Paso 10 · La ronda final
-**Qué se hace:** todo lo que une al grupo D con los demás, en todas las direcciones, mezclado y sin retroalimentación
-durante la ronda.
-**Ensayos (15):** D → C (simetría), B → D y A → D (transitividad), D → B y D → A (equivalencia), 3 de cada uno.
-**Al terminar:** las respuestas, la red completa y la tabla de cómo crece.
+:::fase Pasos 13 y 14 · Mostrar y practicar C = D
+**Qué se hace:** igual que los pasos 2 y 3, con el grupo D: asterisco = PIM, rombo con línea = TUK, arco = NOF.
+:::
+
+:::fase Paso 15 · Pregunta a la clase: ¿D con todos?
+**Qué se ve:** el diagrama con una sola flecha enseñada hacia D y las preguntas punteadas de D con todos los grupos.
 :::
 
 :::consigna
-**La ronda final**
+**¿D con todos los demás?**
 
-Ahora se mezcla todo con el grupo D, en todas las direcciones. Nada de esto te lo enseñamos. Tampoco te diremos si
-aciertas hasta el final.
-
-*Al terminar la ronda:* **Tres combinaciones nuevas. Mira cuánto creció la red.** Con solo tres combinaciones más, el
-grupo D quedó unido a todos los demás, en todas las direcciones.
+Solo enseñamos **C → D**. Ahora preguntaremos D con todos los grupos, en las dos direcciones.
 :::
 
-:::cifra
-**9 combinaciones enseñadas → 27 que salen sin enseñarlas**
+:::fase Paso 16 · La ronda final
+**Qué se hace:** todo lo que une al grupo D con los demás, en todas las direcciones, mezclado y sin retroalimentación.
+**Ensayos (15):** D → C (simetría), B → D y A → D (transitividad), D → B y D → A (equivalencia), 3 de cada uno.
+**Revelación:** un clic enciende toda la red en cascada y el contador sube de 12 a 27. Otro clic junta las clases, ahora
+con cuatro miembros cada una.
+:::
 
-Con el cuarto grupo se enseñaron 3 combinaciones nuevas y aparecieron 15 nuevas sin enseñarlas.
+:::consigna
+**Solo enseñamos C → D**
+
+Con **3 combinaciones nuevas** aparecieron **15** que nadie enseñó. Cada clase ahora tiene 4 miembros.
 :::
 
 :::red Cómo crece la red (por cada clase)
@@ -286,30 +348,44 @@ Con el cuarto grupo se enseñaron 3 combinaciones nuevas y aparecieron 15 nuevas
 Lo que se enseña crece de uno en uno. Lo que sale sin enseñar crece al cuadrado: con *n* grupos, (*n* − 1)².
 :::
 
-:::red Tu red
-Se muestra al final de cada ronda nueva. Un nodo por estímulo: una fila por clase y una columna por grupo.
+:::red La red en pantalla
+Se muestra al final de cada práctica y de cada ronda nueva, nunca durante las rondas, para que no dé pistas. Un nodo
+por estímulo: una fila por clase y una columna por grupo.
 
 - Flecha sólida azul: combinación que se enseñó (A → B, B → C, C → D).
-- Flecha naranja: combinación que nunca se enseñó y el alumno acertó.
+- Flecha naranja: combinación que nunca se enseñó y la clase acertó.
 - Flecha gris punteada: combinación que nunca se enseñó y no salió.
 - Las combinaciones que saltan un grupo se dibujan como curvas.
+- Bandas de color: cada fila es una clase de equivalencia.
 :::
 
-### Resultados y cierre
+### Cierre
 
-:::fase Tus resultados
-**Qué se muestra:**
-- "Te enseñamos 9 combinaciones. Respondiste a 27 que nunca te enseñamos y acertaste [N]."
-- La apuesta del paso 3 al lado de lo que pasó.
-- Aciertos por tipo: al revés (simetría), saltando un grupo (transitividad), saltando y al revés (equivalencia).
-- Tiempo medio de respuesta en lo enseñado (última ronda de práctica) y en lo nuevo acertado.
-- Cuántas rondas de práctica necesitó cada grupo.
+:::fase Paso 17 · Enseñamos poco, apareció mucho
+**Qué se ve:** "9 enseñadas → 27 salen sin enseñar", con los números contando hacia arriba, la red completa con sus
+bandas y un gráfico de barras de cómo crece la red con 3, 4, 5 y 10 grupos.
+**Nota para Leo:** lo enseñado crece de uno en uno; lo que aparece sin enseñar, al cuadrado. Conectar con el lenguaje.
+Desde aquí se puede volver a las diapositivas.
 :::
 
-:::fase Opcional · Adelanto: la función viaja por la red
-**Qué se hace:** se informa que PIM "hace perder 10 puntos". Luego se pide elegir entre las tres figuras del grupo A cuál
-preferirías no tocar. La mayoría evita la espiral, que nunca se asoció con perder puntos.
+:::cifra
+**9 combinaciones enseñadas → 27 que salen sin enseñarlas**
+
+Con el cuarto grupo se enseñaron 3 combinaciones nuevas y aparecieron 15 nuevas sin enseñarlas.
+:::
+
+:::fase Paso 18 · Adelanto: la función viaja por la red
+**Qué se hace:** se informa que PIM "hace perder 10 puntos". Luego la clase elige cuál de las tres figuras del grupo A
+evitaría, y Leo marca la que diga la mayoría. Suele ser la espiral, que nunca se asoció con perder puntos: solo está en
+la misma clase que PIM.
 **Para qué:** un gancho breve hacia el laboratorio 04 (transformación de funciones). No se explica aquí.
+:::
+
+:::consigna
+**La función viaja por la red**
+
+Mucha gente evita esta figura, aunque nunca se relacionó con perder puntos: solo está en la misma clase que PIM.
+Esto se llama transformación de funciones, y lo veremos en el laboratorio 04.
 :::
 
 :::nota-desarrollo Fallos del experimento original (para la sesión de código)
@@ -326,36 +402,36 @@ estructura (mostrar, practicar, al revés, equivalencia) y se corrigen estos fal
    - "Fase 8 · Derivación D–A y A–D" y "Fase 9 · D–B y B–D": solo hay ensayos en una dirección.
    En el rediseño, la práctica y las rondas al revés son pasos separados, y cada ronda prueba exactamente lo que dice.
 4. **Los resultados finales están fijos en el código.** `mostrarResultadosFinales()` siempre escribe 12 simetrías y 6 transitividades. "Combinaciones aprendidas" muestra el total de clics, errores incluidos.
-5. **La predicción del alumno se pierde.** `iniciarEnsayosF5()` solo la escribe en la consola.
+5. **La predicción del alumno se pierde.** `iniciarEnsayosF5()` solo la escribe en la consola. En el rediseño ya no hay botones de predicción: Leo hace la pregunta en voz alta con un cartel.
 6. **Estímulos con relaciones previas.** UNO, DOS y TRES tienen orden; ⭐, ❤️ y 🌙 tienen significado; 🔴 y 🟧 se parecen en color. Todo eso compite con la red arbitraria. Usar figuras abstractas y sílabas sin sentido (TAREAS.md ya pide "sin emojis").
 7. **Código duplicado y transiciones confusas.** Hay seis copias casi idénticas de `cargarEnsayo`/`verificar`. `pasarAFase3()` carga los ensayos de la fase 4 mientras la fase 3 sigue en pantalla, y `irAFase4()` y `pasarAFase4()` hacen lo mismo. Usa `onclick`, que la CSP de la web no permite.
 8. **Textos con errores.** "Transitivididades"; el mensaje final de la fase 2 dice "esto es SIMETRÍA" después de ensayos que en su mayoría no lo son.
 :::
 
 :::nota-desarrollo Especificaciones (ya aplicadas en el prototipo)
-- **Lógica en `public/js/itaca-lab01-prototipo.js`**, configurada por datos: cada paso declara qué grupos combina, en qué dirección y si da retroalimentación. Es la base del "motor común de experimentos" de la Fase 2 de TAREAS.md.
+- **Lógica en `public/js/itaca-lab01-prototipo.js`**, configurada por datos: cada paso declara qué grupos se ven, qué combinaciones se enseñaron, sus notas para Leo y qué hace. Es la base del "motor común de experimentos" de la Fase 2 de TAREAS.md.
+- **Modo presentación:** escena 16:9 que escala con la pantalla completa; teclado y control remoto; índice de pasos; notas para el presentador; revelación paso a paso. Al volver atrás se olvidan las respuestas de ese paso y los siguientes; al saltar hacia adelante, las rondas no respondidas cuentan como acertadas.
 - **Orden aleatorio** de los ensayos dentro de cada ronda, sin repetir la misma muestra dos veces seguidas. **Posición de la respuesta correcta** repartida entre las tres posiciones.
-- **Práctica:** retroalimentación tras cada respuesta, sin reintento; si hay un error se marca la correcta. Para avanzar hay que acertar una ronda completa; si no, se vuelve a mostrar la tabla y se repite.
-- **Rondas nuevas (al revés, equivalencia, final):** sin retroalimentación ni reintento durante la ronda, con un intervalo breve entre ensayos. Al terminar, lista de respuestas con ✓ o ✗, cifras y red.
-- **Registro por ensayo:** paso, tipo (enseñada, simetría, transitividad, equivalencia), muestra, elección, acierto y tiempo de respuesta en milisegundos. Los resultados se calculan con estos datos, nunca con valores fijos.
-- **Red:** 12 nodos (3 clases × 4 grupos); se muestra al final de cada ronda nueva y nunca durante las rondas, para que no dé pistas.
-- **Guarda** la predicción y el registro en el navegador (`localStorage`). Más adelante, la página 2 podrá usarlos para mostrar el texto según el resultado.
-- **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase.
+- **Práctica:** retroalimentación tras cada respuesta, sin reintento; si hay un error se marca la correcta. Para avanzar hay que acertar una ronda completa; si no, se repite.
+- **Rondas nuevas (al revés, equivalencia, final):** sin retroalimentación ni reintento durante la ronda. Al terminar, lista de respuestas con ✓ o ✗, cifras que cuentan hacia arriba y red.
+- **Registro por ensayo:** paso, tipo (enseñada, simetría, transitividad, equivalencia), muestra, elección, acierto y tiempo de respuesta en milisegundos. Las listas de respuestas y los colores de la red salen de estos datos; las cifras (6, 12, 9, 27) son las de la estructura del experimento.
+- **Red:** 12 nodos (3 clases × 4 grupos); se muestra al final de cada práctica y de cada ronda nueva, nunca durante las rondas, para que no dé pistas.
+- **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase. Las animaciones se apagan con `prefers-reduced-motion`.
 - **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
-- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones el alumno podría acertar por descarte.
-- **Modo clase (por decidir con Leo):** un modo para proyectar en el que Leo controla el avance y la clase vota a mano alzada, además del modo individual en el teléfono.
+- **No se guarda nada** en el navegador: en modo presentación las respuestas son de la clase, no de un alumno.
+- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. Un modo individual (cada alumno en su teléfono, con sus propios resultados) queda para después del diseño.
 :::
 
 ---
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si acertaste la mayoría de las relaciones nuevas
-Respondiste bien a relaciones que nadie te enseñó. Te mostramos que la onda es igual a ZOF, y que ZOF es igual al rombo. Nunca te dijimos nada del rombo y la onda juntos. Y sin embargo, cuando apareció el rombo, elegiste la onda. Eso que acabas de hacer tiene nombre: **equivalencia de estímulos**.
+:::resultado Si la clase acertó la mayoría de las relaciones nuevas
+Respondieron bien a relaciones que nadie les enseñó. Les mostramos que la onda es igual a ZOF, y que ZOF es igual al rombo. Nunca dijimos nada del rombo y la onda juntos. Y sin embargo, cuando apareció el rombo, eligieron la onda. Eso que acaban de hacer tiene nombre: **equivalencia de estímulos**.
 :::
 
-:::resultado Si fallaste varias
-Que fallaras algunas no significa que "no tengas la capacidad". Las relaciones derivadas dependen de que las entrenadas estén bien establecidas: si un par entrenado era inestable, todo lo que se derivaba de él también lo fue. En los estudios de equivalencia esto pasa, y lo primero que se revisa es la historia de entrenamiento. Mira tus resultados: ¿necesitaste muchas rondas de práctica en algún grupo?
+:::resultado Si la clase falló varias
+Que fallaran algunas no significa que "no tengan la capacidad". Las relaciones derivadas dependen de que las entrenadas estén bien establecidas: si un par entrenado era inestable, todo lo que se derivaba de él también lo fue. En los estudios de equivalencia esto pasa, y lo primero que se revisa es la historia de entrenamiento. Piensen en la práctica: ¿necesitaron muchas rondas en algún grupo?
 :::
 
 ### Lo que hiciste: igualación a la muestra
@@ -394,7 +470,7 @@ La transitividad en dirección inversa: "si C, entonces A". Para responderla hac
 La red de la clase 1 al final del experimento:
 
 - Flechas que te enseñamos (azules): espiral → VEK, VEK → asterisco, asterisco → PIM.
-- Flechas que nunca te enseñamos (naranjas, si acertaste): VEK → espiral, asterisco → VEK, PIM → asterisco (simetría) · espiral → asterisco, VEK → PIM, espiral → PIM (transitividad) · asterisco → espiral, PIM → VEK, PIM → espiral (equivalencia).
+- Flechas que nunca te enseñamos (naranjas, si se acertaron): VEK → espiral, asterisco → VEK, PIM → asterisco (simetría) · espiral → asterisco, VEK → PIM, espiral → PIM (transitividad) · asterisco → espiral, PIM → VEK, PIM → espiral (equivalencia).
 - Cada nodo, además, consigo mismo (reflexividad), aunque eso no se probó.
 
 Cuando se cumplen las cuatro propiedades, los cuatro estímulos forman una **clase de equivalencia**: cualquiera puede ocupar el lugar de cualquier otro en el procedimiento.
@@ -423,7 +499,7 @@ Si en el experimento hubiéramos omitido una combinación (por ejemplo, ZOF = ro
 :::
 
 :::reflexion
-Antes de la primera ronda al revés hiciste una apuesta. ¿Coincidió con lo que pasó? Si apostaste "responderé al azar", ¿qué te hizo pensar eso? ¿Qué tendría que pasar en una persona para que realmente respondiera al azar?
+Antes de la primera ronda al revés, Leo preguntó qué creían que pasaría. ¿Qué pensaste tú? ¿Coincidió con lo que pasó? Si pensaste "responderemos al azar", ¿qué te hizo pensarlo? ¿Qué tendría que pasar en una persona para que realmente respondiera al azar?
 :::
 
 :::idea-clave
