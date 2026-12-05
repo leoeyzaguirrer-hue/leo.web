@@ -1,0 +1,95 @@
+/* Prototipo funcional del lab 01 (ITACA). Estilos mínimos y provisionales:
+   el diseño definitivo sale de Claude Design (docs/itaca/TAREAS.md, Fase 1). */
+
+.proto { min-height: 520px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.proto-aviso { font-size: 14px; color: var(--muted); background: var(--cream); border-radius: var(--radius-sm); padding: 10px 16px; }
+
+.proto-tarjeta,
+.proto-ensayo { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow); }
+.proto-tarjeta > * + * { margin-top: 14px; }
+.proto-etiqueta { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+.proto-titulo { font-size: clamp(22px, 3.2vw, 30px); line-height: 1.2; color: var(--navy); }
+.proto-titulo:focus { outline: none; }
+.proto-tarjeta h3 { font-size: 18px; color: var(--navy); margin-top: 24px; }
+.proto-nota { font-size: 14px; color: var(--muted); }
+.proto-resumen { font-size: 18px; }
+.proto-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Ensayo */
+.proto-ensayo { text-align: center; }
+.proto-progreso { font-size: 13px; color: var(--muted); }
+.proto-muestra { display: flex; justify-content: center; margin: 28px 0 8px; }
+.proto-instruccion { font-size: 14px; color: var(--muted); }
+.proto-comparaciones { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(12px, 3vw, 28px); margin-top: 18px; }
+.proto-comparacion {
+  position: relative; display: grid; place-items: center; width: 112px; height: 112px;
+  background: var(--tint); border: 3px solid var(--line); border-radius: var(--radius-sm); cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+.proto-comparacion:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-2px); }
+.proto-comparacion:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.proto-comparacion:disabled { cursor: default; }
+.proto-comparacion--elegida { border-color: var(--navy); }
+.proto-comparacion--bien { border-color: #1d8a4e; background: #e6f6ec; }
+.proto-comparacion--mal { border-color: #c0392b; background: #fdecea; }
+.proto-tecla { position: absolute; top: 6px; left: 9px; font-size: 11px; color: var(--muted); }
+.proto-feedback { min-height: 32px; margin-top: 20px; font-size: 20px; font-weight: 600; }
+.proto-feedback--bien { color: #1d8a4e; }
+.proto-feedback--mal { color: #c0392b; }
+
+.proto-ayuda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; padding: 10px; background: var(--cream); border-radius: var(--radius-sm); }
+.proto-ayuda__titulo { width: 100%; font-size: 13px; font-weight: 600; }
+.proto-ayuda__par { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Estímulos */
+.estimulo { display: inline-grid; place-items: center; width: 64px; height: 64px; color: var(--navy); }
+.estimulo--silaba { width: auto; min-width: 64px; font-family: var(--font-body); font-size: 26px; font-weight: 700; letter-spacing: 0.08em; }
+.estimulo--grande { width: 120px; height: 120px; }
+.estimulo--grande.estimulo--silaba { width: auto; font-size: 44px; }
+.estimulo--chico { width: 30px; height: 30px; }
+.estimulo--chico.estimulo--silaba { min-width: 0; font-size: 15px; }
+.estimulo__trazo { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.proto-muestra .estimulo { background: var(--white); border: 3px solid var(--navy); border-radius: var(--radius-sm); padding: 10px 18px; }
+
+/* Red */
+.proto-red { margin-top: 18px; }
+.red { display: block; width: 100%; height: auto; background: var(--tint); border-radius: var(--radius-sm); }
+.red-nodo circle { fill: var(--white); stroke: var(--navy); stroke-width: 2.5; }
+.red-nodo__figura { fill: none; stroke: var(--navy); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.red-nodo__silaba { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: var(--navy); }
+.red-linea { fill: none; stroke-width: 2.5; transition: opacity 0.6s; }
+.red-linea--entrenada { stroke: var(--navy); }
+.red-linea--derivada { stroke: #d9800b; stroke-width: 3; }
+.red-linea--fallo { stroke: #9aa7b8; stroke-dasharray: 5 5; }
+.red-punta--entrenada { fill: var(--navy); }
+.red-punta--derivada { fill: #d9800b; }
+.red-punta--fallo { fill: #9aa7b8; }
+.red-oculta { opacity: 0; }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; padding: 0; list-style: none; font-size: 13px; }
+.leyenda li { display: inline-flex; align-items: center; gap: 8px; }
+.leyenda__muestra { display: inline-block; width: 28px; border-top: 3px solid; }
+.leyenda__muestra--entrenada { border-color: var(--navy); }
+.leyenda__muestra--derivada { border-color: #d9800b; }
+.leyenda__muestra--fallo { border-color: #9aa7b8; border-top-style: dashed; }
+
+.proto-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.proto-cifra { padding: 12px 14px; background: var(--tint); border-radius: var(--radius-sm); }
+.proto-cifra strong { display: block; font-size: 28px; color: var(--navy); }
+.proto-cifra span { font-size: 13px; }
+.proto-cifra--destacada { background: var(--cream); }
+
+.proto-tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.proto-tabla th,
+.proto-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.proto-tabla th { color: var(--navy); }
+
+.proto-funcion { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 20px; font-weight: 600; }
+
+@media (max-width: 520px) {
+  .proto-comparacion { width: 92px; height: 92px; }
+  .estimulo { width: 52px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .red-linea, .proto-comparacion { transition: none; }
+}

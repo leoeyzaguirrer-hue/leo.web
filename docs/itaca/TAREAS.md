@@ -83,6 +83,9 @@ Avance del lab 01 (piloto) · contenido en [`contenido/01-equivalencia.md`](cont
 - [x] 💻 Lecturas y referencias (APA), con marcas [verificar]
 - [x] 💻 Borrador del guion del video (4 min aprox.)
 - [x] 💻 Lista de bloques de contenido para diseñar los componentes en Claude Design
+- [x] 💻 Prototipo funcional sin diseño del experimento rediseñado en `/itaca/prototipo-01` (añade `?demo` para bloques
+      cortos). Lógica en `public/js/itaca-lab01-prototipo.js`; base para el motor común de experimentos
+- [ ] 🎥 Leo prueba el prototipo (idealmente con alumnos) y dice qué cambiar
 - [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
 - [ ] 💻 Migrar el experimento rediseñado a la plantilla
 - [ ] 🎥 Grabar el video

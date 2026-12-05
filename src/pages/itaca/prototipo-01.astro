@@ -1,0 +1,23 @@
+---
+// Prototipo funcional del Laboratorio 01 · Equivalencia de estímulos. Protegido con clave por middleware.js.
+// Sin diseño definitivo: sirve para probar la lógica del experimento rediseñado antes de Claude Design.
+// Lógica en public/js/itaca-lab01-prototipo.js · Especificación en docs/itaca/contenido/01-equivalencia.md
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import '../../styles/itaca-prototipo.css';
+---
+
+<Base title="Prototipo · Lab 01 · Máster ITACA" description="Prototipo del experimento de equivalencia de estímulos." noindex>
+  <PageHero eyebrow="Máster ITACA · Prototipo" title="Lab 01 · Equivalencia de estímulos" crumb="Máster ITACA" bg="navy" />
+
+  <section class="sec bg-dots">
+    <div class="wrap wrap--narrow stack">
+      <p class="proto-aviso">Prototipo sin diseño: sirve para probar cómo funciona el experimento. El aspecto definitivo se hará en Claude Design.</p>
+      <div class="proto" data-lab01>
+        <noscript><p class="proto-tarjeta">Este experimento necesita JavaScript activado.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>
+</Base>
