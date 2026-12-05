@@ -16,7 +16,14 @@ import Icon from '../../components/Icon.astro';
         <h2>Clave de acceso</h2>
         <p class="itaca-acceso__error" role="alert" data-itaca-error hidden>La clave no es correcta. Inténtalo de nuevo.</p>
         <label class="itaca-acceso__label" for="clave">Clave</label>
-        <input class="itaca-acceso__input" id="clave" name="clave" type="password" autocomplete="current-password" required autofocus />
+        <div class="itaca-acceso__campo">
+          <input class="itaca-acceso__input" id="clave" name="clave" type="password" autocomplete="current-password" required autofocus data-itaca-clave />
+          <!-- Sin JavaScript el botón queda oculto y el campo funciona igual. -->
+          <button class="itaca-acceso__ojo" type="button" aria-controls="clave" aria-pressed="false" aria-label="Mostrar la clave" data-itaca-ojo hidden>
+            <span class="itaca-acceso__ojo-ver"><Icon name="eye" size={22} /></span>
+            <span class="itaca-acceso__ojo-ocultar"><Icon name="eye-off" size={22} /></span>
+          </button>
+        </div>
         <input type="hidden" name="volver" value="/itaca" data-itaca-volver />
         <p>
           <button class="btn btn--blue" type="submit">Entrar <Icon name="arrow" size={18} /></button>
