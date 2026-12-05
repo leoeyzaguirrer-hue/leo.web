@@ -1,37 +1,39 @@
 ---
 // Página pública de acceso al espacio ITACA. El formulario lo procesa middleware.js (en Vercel).
-// Diseño provisional: el definitivo sale de Claude Design (docs/itaca/TAREAS.md, Fase 1).
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
+// Diseño: sistema "Ítaca · Laboratorios RFT".
+import Itaca from '../../layouts/Itaca.astro';
+import Ico from '../../components/itaca/Ico.astro';
+import LabNetwork from '../../components/itaca/LabNetwork.astro';
 ---
 
-<Base title="Acceso · Máster ITACA" description="Acceso para alumnos del Máster de ITACA Formación." noindex>
-  <PageHero eyebrow="Máster ITACA Formación" title="Espacio de alumnos" crumb="Máster ITACA" bg="navy" lead="Escribe la clave que te dieron en clase para entrar a los laboratorios." />
-
-  <section class="sec bg-dots">
-    <div class="wrap wrap--narrow">
-      <form class="box bg-white itaca-acceso" method="post" action="/itaca/entrar" data-itaca-acceso>
-        <span class="hxb hx-blue" aria-hidden="true"><Icon name="lock" size={24} /></span>
-        <h2>Clave de acceso</h2>
-        <p class="itaca-acceso__error" role="alert" data-itaca-error hidden>La clave no es correcta. Inténtalo de nuevo.</p>
-        <label class="itaca-acceso__label" for="clave">Clave</label>
-        <div class="itaca-acceso__campo">
-          <input class="itaca-acceso__input" id="clave" name="clave" type="password" autocomplete="current-password" required autofocus data-itaca-clave />
+<Itaca title="Acceso" description="Acceso para alumnos del Máster de ITACA Formación." bare>
+  <div class="il-acceso">
+    <div class="il-acceso__art" aria-hidden="true" inert><LabNetwork /></div>
+    <form class="il-acceso__box" method="post" action="/itaca/entrar" data-itaca-acceso>
+      <div class="il-acceso__brand">
+        <img src="/img/itaca-formacion.png" alt="Ítaca Formación" width="52" height="52" />
+        <span><strong>Laboratorios RFT</strong><span>Máster Ítaca Formación · con Leo Eyzaguirre</span></span>
+      </div>
+      <div class="il-stack">
+        <h1 class="il-acceso__title">Entra a los laboratorios</h1>
+        <p class="il-acceso__text">Escribe la clave que te dieron en clase. Tu navegador la recordará durante el curso.</p>
+      </div>
+      <p class="il-feedback il-feedback--error il-acceso__error" role="alert" data-itaca-error hidden><Ico name="alert" />La clave no es correcta. Inténtalo de nuevo.</p>
+      <div>
+        <label class="il-acceso__label" for="clave">Clave</label>
+        <div class="il-acceso__campo">
+          <input class="il-acceso__input" id="clave" name="clave" type="password" autocomplete="current-password" required autofocus data-itaca-clave />
           <!-- Sin JavaScript el botón queda oculto y el campo funciona igual. -->
-          <button class="itaca-acceso__ojo" type="button" aria-controls="clave" aria-pressed="false" aria-label="Mostrar la clave" data-itaca-ojo hidden>
-            <span class="itaca-acceso__ojo-ver"><Icon name="eye" size={22} /></span>
-            <span class="itaca-acceso__ojo-ocultar"><Icon name="eye-off" size={22} /></span>
+          <button class="il-acceso__ojo" type="button" aria-controls="clave" aria-pressed="false" aria-label="Mostrar la clave" data-itaca-ojo hidden>
+            <span class="il-acceso__ojo-ver"><Ico name="eye" /></span>
+            <span class="il-acceso__ojo-ocultar"><Ico name="eye-off" /></span>
           </button>
         </div>
-        <input type="hidden" name="volver" value="/itaca" data-itaca-volver />
-        <p>
-          <button class="btn btn--blue" type="submit">Entrar <Icon name="arrow" size={18} /></button>
-        </p>
-        <p class="txt itaca-acceso__ayuda">¿No tienes la clave? Pídela en clase o al equipo de ITACA Formación.</p>
-      </form>
-    </div>
-  </section>
-
-  <script is:inline src="/js/itaca-acceso.js" defer></script>
-</Base>
+      </div>
+      <input type="hidden" name="volver" value="/itaca" data-itaca-volver />
+      <button class="il-btn il-btn--primary" type="submit">Entrar <Ico name="arrow" /></button>
+      <p class="il-acceso__ayuda">¿No tienes la clave? Pídela en clase o al equipo de Ítaca Formación.</p>
+    </form>
+  </div>
+  <script is:inline src="/js/itaca-acceso.js" defer slot="after"></script>
+</Itaca>

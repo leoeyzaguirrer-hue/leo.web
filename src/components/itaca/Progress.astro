@@ -1,0 +1,12 @@
+---
+// Progreso del alumno en los 9 labs. Sin datos muestra 0 de 9; /js/itaca.js lo completa desde el navegador.
+import { labsItaca } from '../../data/itaca';
+---
+
+<div class="il-progress" data-progreso>
+  <div class="il-progress__head"><span>Tu recorrido</span><strong data-prog-count>0 de 9</strong></div>
+  <div class="il-progress__bar" role="img" aria-label="0 laboratorios completados de 9" data-prog-bar>
+    {labsItaca.map((l) => <i data-seg={l.slug}></i>)}
+  </div>
+  <p class="il-progress__meta" data-prog-meta>Empieza por el 01 · {labsItaca[0].titulo}</p>
+</div>
