@@ -74,6 +74,19 @@ Estado por laboratorio:
 
 - [ ] 01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08 · [ ] 09
 
+Avance del lab 01 (piloto) · contenido en [`contenido/01-equivalencia.md`](contenido/01-equivalencia.md):
+
+- [x] 💻 Revisar la lógica del experimento: fallos del original y rediseño en fases (notas para la sesión de código)
+- [x] 💻 Escribir la teoría: qué acaba de pasar, de Sidman a la RFT, glosario
+- [x] 💻 Preguntas de repaso con su respuesta comentada (8) y ejercicios aplicados (2)
+- [x] 💻 Sección "En sesión clínica" (3 viñetas)
+- [x] 💻 Lecturas y referencias (APA), con marcas [verificar]
+- [x] 💻 Borrador del guion del video (4 min aprox.)
+- [x] 💻 Lista de bloques de contenido para diseñar los componentes en Claude Design
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Migrar el experimento rediseñado a la plantilla
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
