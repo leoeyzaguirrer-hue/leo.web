@@ -1,0 +1,53 @@
+---
+// Índice de las 5 páginas de un laboratorio (sistema de diseño → LabMenu).
+// flat: sin marco ni pie, como mapa de páginas en la portada del lab.
+import { paginasLab, type LabItaca } from '../../data/itaca';
+import Emblem from './Emblem.astro';
+import Ico from './Ico.astro';
+interface Props { lab: LabItaca; actual?: number; flat?: boolean }
+const { lab, actual = -1, flat = false } = Astro.props;
+const grupos = [
+  { titulo: 'En clase', paginas: paginasLab.map((p, i) => ({ ...p, i })).filter((p) => p.momento === 'clase') },
+  { titulo: 'Después de clase', paginas: paginasLab.map((p, i) => ({ ...p, i })).filter((p) => p.momento === 'despues') },
+];
+---
+
+<nav class="il-menu" data-flat={flat ? '' : undefined} aria-label={`Páginas del laboratorio ${lab.numero}`}>
+  {
+    !flat && (
+      <div class="il-menu__lab">
+        <Emblem numero={lab.numero} size="sm" />
+        <div><small>Laboratorio {lab.numero}</small><strong>{lab.titulo}</strong></div>
+      </div>
+    )
+  }
+  {
+    grupos.map((g) => (
+      <>
+        <p class="il-menu__group">{g.titulo}</p>
+        <ul class="il-menu__list">
+          {g.paginas.map((p) => (
+            <li>
+              <a class="il-menu__item" href={`/itaca/${lab.slug}/${p.slug}`} data-pag={p.i + 1} aria-current={p.i === actual ? 'page' : undefined}>
+                <span class="il-menu__dot"><span class="il-menu__n">{p.i + 1}</span><Ico name="check" small /></span>
+                {p.titulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  {
+    !flat && (
+      <div class="il-menu__foot">
+        <button class="il-switch" type="button" aria-pressed="false" data-modo-clase hidden>
+          <span>Modo clase<small>Fondo oscuro y letra grande para proyectar</small></span>
+          <span class="il-switch__track" aria-hidden="true" />
+        </button>
+        <a class="il-menu__back" href={`/itaca/${lab.slug}`}><Ico name="arrow" small />Portada del laboratorio</a>
+        <a class="il-menu__back" href="/itaca"><Ico name="arrow" small />Todos los laboratorios</a>
+      </div>
+    )
+  }
+</nav>

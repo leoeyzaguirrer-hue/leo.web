@@ -29,19 +29,24 @@ Leyenda: 🎨 Claude Design · 💻 código (sesión de Claude Code) · 🎥 Leo
 
 ## Fase 1 · Diseño (Claude Design) 🎨
 
-- [ ] 🎨 Portada del espacio ITACA: bienvenida, mapa de los 9 labs y progreso del alumno
-- [ ] 🎨 Página de acceso con clave
-- [ ] 🎨 Plantilla de laboratorio: portada del lab y navegación entre sus páginas (ver estructura abajo)
+Sistema de diseño en Claude Design: "Ítaca · Laboratorios RFT" (tokens, componentes y vistas de ejemplo).
+
+- [x] 🎨 Portada del espacio ITACA: bienvenida, mapa de los 9 labs y progreso del alumno
+- [x] 🎨 Página de acceso con clave
+- [x] 🎨 Plantilla de laboratorio: portada del lab y navegación entre sus páginas (ver estructura abajo)
+- [x] 🎨 Emblema de cada laboratorio y Modo clase (tema oscuro para proyectar)
 - [ ] 🎨 Componentes: bloque de teoría, video, glosario, pregunta de repaso o quiz, "en sesión clínica", referencias
 - [ ] 🎨 Lenguaje visual de los experimentos: estímulos A/B/C, claves relacionales, redes y flechas (sin emojis)
 - [ ] 🎨 Versión móvil de todo lo anterior
 
 ## Fase 2 · Plantilla en código 💻 (después de la Fase 1)
 
-- [ ] 💻 Layout `ItacaLab` con navegación entre páginas (anterior/siguiente e índice del lab)
-- [ ] 💻 Componentes Astro a partir de los diseños de la Fase 1
+- [x] 💻 Layout `Itaca` (src/layouts/Itaca.astro) con navegación entre páginas (anterior/siguiente e índice del lab)
+- [x] 💻 Componentes Astro a partir de los diseños de la Fase 1 (src/components/itaca/, estilos en src/styles/itaca.css)
+- [x] 💻 Portada de cada lab (/itaca/<lab>) y sus 5 páginas (/itaca/<lab>/<pagina>), con el contenido interno pendiente
+- [ ] 🎥 Revisar los textos de borrador de cada lab en src/data/itaca.ts (metas, conceptos, pregunta de apertura, "Se conecta con")
 - [ ] 💻 Motor común de experimentos: fases, avance, retroalimentación y reinicio, en un solo JS compartido
-- [ ] 💻 Progreso del alumno guardado en el navegador (qué páginas vio y qué labs completó)
+- [x] 💻 Progreso del alumno guardado en el navegador (qué páginas vio y qué labs completó): public/js/itaca.js
 - [ ] 💻 Videos: elegir plataforma y abrirla en la CSP solo para `/itaca` (ver decisiones pendientes)
 - [ ] 💻 Laboratorio piloto completo (el 01) para validar la plantilla antes de hacer los demás
 

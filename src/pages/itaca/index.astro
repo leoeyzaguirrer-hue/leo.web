@@ -1,44 +1,67 @@
 ---
 // Portada del espacio de alumnos del Máster ITACA. Protegida con clave por middleware.js.
-// Diseño provisional: el definitivo sale de Claude Design (docs/itaca/TAREAS.md, Fase 1).
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
+// Diseño: sistema "Ítaca · Laboratorios RFT" (Claude Design) → EntradaLabs.
+import Itaca from '../../layouts/Itaca.astro';
+import Ico from '../../components/itaca/Ico.astro';
+import Progress from '../../components/itaca/Progress.astro';
+import LabNetwork from '../../components/itaca/LabNetwork.astro';
+import LabCard from '../../components/itaca/LabCard.astro';
+import Steps from '../../components/itaca/Steps.astro';
 import { labsItaca } from '../../data/itaca';
+const primero = labsItaca[0];
 ---
 
-<Base title="Máster ITACA" description="Laboratorios RFT para alumnos del Máster de ITACA Formación." noindex>
-  <PageHero
-    eyebrow="Máster ITACA Formación"
-    title="Laboratorios RFT"
-    crumb="Máster ITACA"
-    bg="navy"
-    lead="Nueve laboratorios para vivir la Teoría de los Marcos Relacionales: el experimento en clase, y la teoría, los videos y la práctica para después."
-  />
-
-  <section class="sec bg-dots">
-    <div class="wrap stack stack--lg">
-      <div class="cards" data-reveal-group>
-        {
-          labsItaca.map((lab) => (
-            <section class="box bg-white">
-              <p class="label">Laboratorio {lab.numero}</p>
-              <h2>{lab.titulo}</h2>
-              <p class="txt">{lab.resumen}</p>
-              <p>
-                {lab.publicado ? (
-                  <a class="link-arrow" href={`/itaca/${lab.slug}`}>Entrar <Icon name="arrow" size={18} /></a>
-                ) : (
-                  <span class="chip">Próximamente</span>
-                )}
-              </p>
-            </section>
-          ))
-        }
+<Itaca title="Inicio" bodyClass="il-body--hub">
+  <section class="il-night il-hero">
+    <div class="il-hero__grid">
+      <div class="il-hero__text">
+        <p class="il-eyebrow">Máster Ítaca Formación · Teoría de los Marcos Relacionales</p>
+        <h1 class="il-hero__title">Vive la RFT <em>antes</em> de explicarla.</h1>
+        <p class="il-hero__lead">
+          Nueve laboratorios para experimentar cómo el lenguaje relaciona, transforma y organiza la conducta. El experimento se hace en
+          clase; la teoría, los videos y la práctica te esperan después.
+        </p>
+        <Progress />
+        <div class="il-row">
+          <a class="il-btn il-btn--primary" href={`/itaca/${primero.slug}`} data-continuar><span data-continuar-texto>Empezar por el 01</span> <Ico name="arrow" /></a>
+          <a class="il-btn il-btn--secondary" href="#labs">Ver los 9 laboratorios</a>
+        </div>
       </div>
-      <p class="center">
-        <a class="link-arrow" href="/itaca/salir">Cerrar sesión <Icon name="arrow" size={18} /></a>
-      </p>
+      <div class="il-hero__art"><LabNetwork /></div>
     </div>
   </section>
-</Base>
+
+  <section class="il-section il-section--alt" id="labs">
+    <div class="il-section__inner">
+      <div class="il-section__head">
+        <div>
+          <p class="il-eyebrow">Tus laboratorios</p>
+          <h2 class="il-h2">Nueve experimentos, una red</h2>
+          <p class="il-lead">Cada laboratorio se abre en clase. Después queda abierto para que vuelvas las veces que quieras.</p>
+        </div>
+        <div class="il-legend" aria-hidden="true">
+          <span class="il-chip il-chip--done">Completado</span>
+          <span class="il-chip il-chip--current">En curso</span>
+          <span class="il-chip il-chip--open">Disponible</span>
+          <span class="il-chip il-chip--soon">En preparación</span>
+        </div>
+      </div>
+      <div class="il-labs">
+        {labsItaca.map((lab) => <LabCard lab={lab} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="il-section">
+    <div class="il-section__inner">
+      <div class="il-section__head">
+        <div>
+          <p class="il-eyebrow">Cómo está hecho cada laboratorio</p>
+          <h2 class="il-h2">Primero la experiencia, después la teoría</h2>
+          <p class="il-lead">Cinco páginas. Las dos primeras las hacemos juntos en clase; las otras tres son para tu estudio.</p>
+        </div>
+      </div>
+      <Steps />
+    </div>
+  </section>
+</Itaca>

@@ -1,0 +1,14 @@
+---
+import Ico from './Ico.astro';
+---
+
+<header class="il-topbar">
+  <a class="il-topbar__brand" href="/itaca">
+    <img src="/img/itaca-formacion.png" alt="Ítaca Formación" width="44" height="44" />
+    <span class="il-topbar__name"><strong>Laboratorios RFT</strong><span>con Leo Eyzaguirre</span></span>
+  </a>
+  <nav class="il-topbar__nav" aria-label="Espacio de alumnos">
+    <a class="il-topbar__link" href="/itaca#labs" aria-label="Laboratorios"><Ico name="book" small /><span class="il-topbar__txt">Laboratorios</span></a>
+    <a class="il-topbar__link" href="/itaca/salir" aria-label="Cerrar sesión"><Ico name="logout" small /><span class="il-topbar__txt">Cerrar sesión</span></a>
+  </nav>
+</header>

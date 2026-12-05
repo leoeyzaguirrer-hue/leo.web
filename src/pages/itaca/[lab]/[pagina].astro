@@ -1,0 +1,59 @@
+---
+// Página interior de un laboratorio (/itaca/<lab>/<pagina>): menú + contenido.
+// El contenido de cada página se está preparando (docs/itaca/TAREAS.md, Fase 3).
+// Diseño: sistema "Ítaca · Laboratorios RFT" → PaginaLab y LabMenu.
+import Itaca from '../../../layouts/Itaca.astro';
+import Ico from '../../../components/itaca/Ico.astro';
+import Emblem from '../../../components/itaca/Emblem.astro';
+import LabMenu from '../../../components/itaca/LabMenu.astro';
+import { labsItaca, paginasLab, type LabItaca, type PaginaLab } from '../../../data/itaca';
+
+export function getStaticPaths() {
+  return labsItaca.flatMap((lab, li) =>
+    paginasLab.map((pagina, i) => ({
+      params: { lab: lab.slug, pagina: pagina.slug },
+      props: { lab, pagina, i, siguienteLab: labsItaca[li + 1] },
+    })),
+  );
+}
+interface Props { lab: LabItaca; pagina: PaginaLab; i: number; siguienteLab?: LabItaca }
+const { lab, pagina, i, siguienteLab } = Astro.props;
+const anterior = paginasLab[i - 1];
+const siguiente = paginasLab[i + 1];
+const base = `/itaca/${lab.slug}`;
+const hrefAnterior = anterior ? `${base}/${anterior.slug}` : base;
+const hrefSiguiente = siguiente ? `${base}/${siguiente.slug}` : siguienteLab ? `/itaca/${siguienteLab.slug}` : '/itaca';
+const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratorio ${siguienteLab.numero}` : 'Volver al mapa';
+---
+
+<Itaca title={`${pagina.titulo} · Lab ${lab.numero}`} lab={lab.slug} pagina={i + 1} bodyClass="il-body--interior">
+  <section class="il-section il-section--alt">
+    <div class="il-labpage">
+      <LabMenu lab={lab} actual={i} />
+      <div class="il-content">
+        <div class="il-content__head">
+          <p class="il-eyebrow">Página {i + 1} de {paginasLab.length} · {pagina.momento === 'clase' ? 'En clase' : 'Después de clase'}</p>
+          <h1 class="il-h2">{pagina.titulo}</h1>
+          <p class="il-lead">{pagina.texto}</p>
+        </div>
+        <div class="il-wip">
+          <Emblem numero={lab.numero} size="lg" />
+          <p>Esta página del Laboratorio {lab.numero} todavía se está preparando. Vuelve pronto: aquí va a estar el contenido de «{pagina.titulo}».</p>
+        </div>
+        <nav class="il-pagenav" aria-label="Páginas del laboratorio">
+          <a class="il-btn il-btn--secondary" href={hrefAnterior}><Ico name="arrow" back />{anterior ? anterior.titulo : 'Portada del laboratorio'}</a>
+          <a class="il-btn il-btn--primary" href={hrefSiguiente}>{textoSiguiente} <Ico name="arrow" /></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <nav class="il-mbar" slot="after" aria-label={`Páginas del laboratorio ${lab.numero}`}>
+    <a class="il-mbar__btn il-mbar__btn--prev" href={hrefAnterior} aria-label={anterior ? `Página anterior: ${anterior.titulo}` : 'Portada del laboratorio'}><Ico name="arrow" /></a>
+    <a class="il-mbar__mid" href={`${base}#paginas`}>
+      <strong>{i + 1} de {paginasLab.length} · {pagina.titulo}</strong>
+      <span class="il-mbar__dots" aria-hidden="true">{paginasLab.map((_, k) => <i class:list={[k === i && 'is-current']} data-pag={k + 1}></i>)}</span>
+    </a>
+    <a class="il-mbar__btn" href={hrefSiguiente} aria-label={`Siguiente: ${textoSiguiente}`}><Ico name="arrow" /></a>
+  </nav>
+</Itaca>
