@@ -37,6 +37,27 @@
 .proto-feedback--bien { color: #1d8a4e; }
 .proto-feedback--mal { color: #c0392b; }
 
+.proto-comparacion--correcta { border-color: #1d8a4e; border-style: dashed; }
+
+/* Tabla de pares "A1 = B1" */
+.proto-pares { display: grid; gap: 10px; justify-content: center; margin-top: 18px; }
+.proto-pares__fila { display: grid; grid-template-columns: 96px 40px 96px; align-items: center; justify-items: center; }
+.proto-pares__fila .estimulo { background: var(--tint); border-radius: var(--radius-sm); width: 80px; height: 72px; padding: 6px; }
+.proto-pares__fila .estimulo--silaba { width: 96px; font-size: 22px; }
+.proto-pares__cabecera { font-size: 13px; font-weight: 600; color: var(--muted); }
+.proto-pares__igual { font-size: 28px; font-weight: 700; color: var(--navy); }
+
+/* Lista de respuestas de una ronda nueva */
+.proto-respuestas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.proto-respuestas li { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 14px; }
+.proto-respuestas .proto-pares__igual { font-size: 18px; }
+.proto-respuestas__bien { background: #e6f6ec; }
+.proto-respuestas__mal { background: #fdecea; }
+.proto-respuestas__marca { font-weight: 700; margin-left: auto; }
+.proto-respuestas__bien .proto-respuestas__marca { color: #1d8a4e; }
+.proto-respuestas__mal .proto-respuestas__marca { color: #c0392b; }
+.proto-respuestas__era { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+
 .proto-ayuda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; padding: 10px; background: var(--cream); border-radius: var(--radius-sm); }
 .proto-ayuda__titulo { width: 100%; font-size: 13px; font-weight: 600; }
 .proto-ayuda__par { display: inline-flex; align-items: center; gap: 6px; }

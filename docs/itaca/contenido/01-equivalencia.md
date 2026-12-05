@@ -96,222 +96,253 @@ Simetría · Transitividad · Equivalencia · Clase de equivalencia · Marco de 
 ## 1 · El experimento (en clase)
 
 :::teoria Antes de empezar
-Vas a participar en un experimento de aprendizaje. Verás un símbolo arriba y tres opciones abajo. Tu tarea es elegir
-la opción que va con el símbolo de arriba. Al principio no sabrás cuál es: aprenderás con la retroalimentación.
+Vas a participar en un experimento de aprendizaje. Primero te mostraremos qué figuras van juntas. Después practicarás
+con ellas: verás una arriba y tres abajo, y elegirás la que es igual a la de arriba.
 
-No hay trucos ni respuestas "lógicas". Las combinaciones son arbitrarias: las decidimos nosotros.
+Las combinaciones son arbitrarias: las decidimos nosotros.
 :::
 
 ### Estímulos
 
-El experimento usa **tres clases** de cuatro miembros cada una. Los estímulos son arbitrarios a propósito: figuras
-abstractas y sílabas sin significado, para que no tengan relaciones previas entre sí (ni forma, ni color, ni orden, ni
-significado).
+El experimento usa **tres clases** de cuatro miembros cada una, repartidos en cuatro grupos (A, B, C y D). Los
+estímulos son arbitrarios a propósito: figuras abstractas y sílabas sin significado, para que no tengan relaciones
+previas entre sí (ni forma, ni color, ni orden, ni significado).
 
-| Clase | A (figura) | B (sílaba) | C (figura) | D (sílaba) |
+| Clase | Grupo A (figura) | Grupo B (sílaba) | Grupo C (figura) | Grupo D (sílaba) |
 |---|---|---|---|---|
-| 1 | A1 | VEK | C1 | PIM |
-| 2 | A2 | ZOF | C2 | TUK |
-| 3 | A3 | DAJ | C3 | NOF |
+| 1 | A1 (espiral) | VEK | C1 (asterisco) | PIM |
+| 2 | A2 (onda) | ZOF | C2 (rombo con línea) | TUK |
+| 3 | A3 (reloj de arena) | DAJ | C3 (arco) | NOF |
 
-`A1`, `A2`, `A3`, `C1`, `C2` y `C3` son figuras abstractas que se definen en Claude Design (ver "Lenguaje visual de
+Las figuras del prototipo son provisionales: las definitivas se definen en Claude Design (ver "Lenguaje visual de
 los experimentos" en TAREAS.md). No deben parecerse entre sí ni a letras, números o emojis conocidos. Las sílabas
 pueden cambiarse, pero no deben ser palabras del español.
 
-En el texto de abajo, "A1–B1" significa: **muestra A1, elegir B1** entre las tres comparaciones B.
+En el texto de abajo, "A → B" significa: **arriba una figura del grupo A, elegir la sílaba del grupo B**.
 
-### Fases
+### Cómo funciona: mostrar, practicar, al revés y equivalencia
 
-:::fase Fase 0 · Tu predicción
-**Qué se hace:** antes de empezar, el alumno responde una pregunta. La respuesta se guarda y vuelve en la fase 6.
-**Ensayos:** ninguno.
+El experimento sigue la estructura del laboratorio original de Leo, que es la más clara para clase. Cada grupo nuevo
+pasa por el mismo ciclo:
+
+1. **Mostrar:** se ven las tres combinaciones del grupo nuevo, "esto es igual a esto".
+2. **Practicar:** se responde en esa misma dirección, con retroalimentación, hasta acertar una ronda completa.
+3. **Al revés:** se pregunta en la dirección contraria, que nunca se mostró ni se practicó.
+4. **Equivalencia:** se combinan grupos que nunca estuvieron juntos.
+
+En las rondas 3 y 4 **no se dice si la respuesta es correcta hasta terminar la ronda**. Al final de cada una se ven
+todas las respuestas, cuántas salieron bien y la red con las líneas nuevas encendidas.
+
+El prototipo está en `/itaca/prototipo-01` (añade `?demo` a la dirección para que las rondas de práctica sean más
+cortas).
+
+### Parte 1 · Tres grupos
+
+:::fase Paso 1 · Mostrar A = B
+**Qué se ve:** una tabla con las tres combinaciones: espiral = VEK, onda = ZOF, reloj de arena = DAJ.
+**Botón:** "Ya las vi, a practicar".
 :::
 
 :::consigna
-**Antes de empezar, una apuesta.**
+**Mira estas combinaciones**
 
-Vas a aprender a emparejar algunos símbolos. Después te pediremos emparejamientos que **nunca** te enseñamos.
-
-¿Qué crees que pasará en esos emparejamientos nuevos?
-
-- ( ) Responderé al azar: no tengo forma de saberlo.
-- ( ) Acertaré algunos.
-- ( ) Acertaré casi todos.
-
-**[Empezar]**
+Cada figura del grupo A es igual a una sílaba del grupo B. Míralas bien: después te preguntaremos.
 :::
 
-:::fase Fase 1 · Entrenamiento A–B
-**Qué se hace:** igualación a la muestra con retroalimentación. Muestra: una figura A. Comparaciones: las tres sílabas B.
-Se entrenan A1–VEK, A2–ZOF y A3–DAJ.
-**Ensayos:** bloques de 6 (cada muestra dos veces, en orden aleatorio). La posición de la respuesta correcta cambia en cada ensayo.
-**Criterio para avanzar:** un bloque completo sin errores (6 de 6).
-**Red:** al cumplir el criterio, se dibujan tres líneas sólidas A–B.
+:::fase Paso 2 · Practicar A → B
+**Qué se hace:** arriba una figura del grupo A; abajo, las tres sílabas del grupo B. Se elige la que es igual.
+**Ensayos:** una ronda de 6 (cada combinación dos veces, en orden aleatorio). La posición de la respuesta correcta cambia en cada ensayo.
+**Retroalimentación:** "Correcto." o "No. Era esta.", y se marca la correcta. No se reintenta: se pasa al siguiente ensayo.
+**Para avanzar:** acertar una ronda completa. Si hay errores, se vuelve a mostrar la tabla de combinaciones y se hace otra ronda.
 :::
 
 :::consigna
-**Fase 1 · Aprende a emparejar**
+**Paso 2 · Practica A → B**
 
-Elige la opción que va con el símbolo de arriba. Al principio tendrás que adivinar. Te diremos si acertaste.
+¿Cuál es igual a este?
 
-*Retroalimentación al acertar:* **Correcto.**
-*Retroalimentación al fallar:* **No es esa.** (el ensayo termina y se pasa al siguiente; no se reintenta)
-*Al cumplir el criterio:* **Aprendiste las primeras tres combinaciones.**
+*Si se falla la ronda:* **Acertaste 4 de 6.** Repasemos las combinaciones y hagamos otra ronda. Para seguir hay que acertarlas todas.
 :::
 
-:::fase Fase 2 · Entrenamiento B–C
-**Qué se hace:** igual que la fase 1. Muestra: una sílaba B. Comparaciones: las tres figuras C. Se entrenan VEK–C1, ZOF–C2 y DAJ–C3.
-**Ensayos:** primero bloques de 6 solo con B–C hasta el criterio. Después, un bloque mixto de 12 (6 de A–B y 6 de B–C), también con retroalimentación, para comprobar que las dos cosas se mantienen.
-**Criterio para avanzar:** 6 de 6 en B–C y luego 12 de 12 en el bloque mixto.
-**Red:** se suman tres líneas sólidas B–C. Contador: "Relaciones entrenadas: 6".
-:::
-
-:::consigna
-**Fase 2 · Tres combinaciones más**
-
-Ahora vienen símbolos nuevos. Mismo juego: elige la opción que va con el de arriba.
-
-*Antes del bloque mixto:* **Ahora se mezclan las combinaciones de las dos fases.**
-*Al cumplir el criterio:* **Ya conoces seis combinaciones. Ninguna más.**
-:::
-
-:::fase Fase 3 · Prueba (sin retroalimentación)
-**Qué se hace:** se presentan relaciones que **nunca** se entrenaron, mezcladas y en orden aleatorio. **No hay retroalimentación**: el alumno elige y pasa al siguiente.
-**Ensayos (15):**
-- Reflexividad A–A: 3 (muestra A1, comparaciones A1, A2, A3)
-- Simetría B–A: 3 · Simetría C–B: 3
-- Transitividad A–C: 3
-- Equivalencia C–A: 3 (combina simetría y transitividad)
-
-**Red:** durante la prueba no cambia. Al terminar, se encienden una a una las líneas derivadas que el alumno respondió bien (por ejemplo, con trazo discontinuo o en otro color), y quedan apagadas las que falló.
+:::fase Paso 3 · Al revés: B → A (simetría)
+**Antes de empezar, la apuesta:** el alumno predice qué pasará. Se guarda y vuelve en los resultados.
+**Qué se hace:** arriba una sílaba del grupo B; abajo, las tres figuras del grupo A. Esta dirección nunca se mostró ni se practicó.
+**Ensayos:** 3, sin retroalimentación durante la ronda.
+**Al terminar:** se ven las tres respuestas con ✓ o ✗, el total de aciertos y la red con las flechas nuevas.
 :::
 
 :::consigna
-**Fase 3 · La prueba**
+**Ahora, al revés**
 
-Ahora verás emparejamientos que **nunca** te enseñamos. Esta vez **no te diremos si aciertas**. Responde lo que te parezca.
+Aprendiste que cada figura del grupo A es igual a una sílaba del grupo B. Ahora te mostraremos **la sílaba arriba** y
+tendrás que elegir la figura.
 
-*Entre ensayos:* (sin mensaje; solo un breve espacio en blanco)
-*Al terminar:* **Mira tu red.** (se revela la red con las líneas derivadas)
+Esto **nunca** te lo enseñamos, y esta vez no te diremos si aciertas hasta el final. Antes, una apuesta: ¿qué crees que
+pasará?
+
+- Responderé al azar: no tengo forma de saberlo.
+- Acertaré algunos.
+- Acertaré casi todos.
+
+*Al terminar la ronda:* **Nunca te enseñamos esta dirección.** Te enseñamos de A a B, y respondiste de B a A. Esto se
+llama simetría.
+:::
+
+:::fase Paso 4 · Mostrar B = C
+**Qué se ve:** VEK = asterisco, ZOF = rombo con línea, DAJ = arco.
+:::
+
+:::consigna
+**Mira estas combinaciones**
+
+Un grupo nuevo: cada sílaba del grupo B es igual a una figura del grupo C.
+:::
+
+:::fase Paso 5 · Practicar B → C
+**Igual que el paso 2**, con el grupo B arriba y el grupo C abajo.
+:::
+
+:::fase Paso 6 · Al revés: C → B (simetría)
+**Igual que el paso 3**, sin la apuesta: arriba una figura del grupo C, elegir la sílaba del grupo B. 3 ensayos.
+:::
+
+:::consigna
+**Otra ronda al revés**
+
+Ahora verás una figura del grupo C arriba. Elige la sílaba que es igual a ella. Tampoco te diremos si aciertas hasta el
+final.
+
+*Al terminar la ronda:* **Otra vez al revés, sin enseñarlo.** Te enseñamos de B a C, y respondiste de C a B.
+:::
+
+:::fase Paso 7 · La ronda de la equivalencia: A → C y C → A
+**Qué se hace:** se combinan los grupos A y C, que nunca estuvieron juntos, en las dos direcciones.
+**Ensayos:** 6 (3 de A → C, transitividad; 3 de C → A, equivalencia), mezclados y sin retroalimentación durante la ronda.
+**Al terminar:** las respuestas, los aciertos y la red. Las cifras: **6 combinaciones enseñadas → 12 que salen sin enseñarlas.**
+:::
+
+:::consigna
+**La ronda de la equivalencia**
+
+Nunca pusimos juntos el grupo A y el grupo C. Ahora verás una figura de uno de esos grupos y tendrás que elegir la del
+otro. **Nadie te enseñó estas combinaciones.**
+
+*Al terminar la ronda:* **Estas no las necesitaste aprender.** A y C nunca estuvieron juntos. Pero como A es igual a B,
+y B es igual a C, respondiste que A es igual a C (transitividad), y también al revés, que C es igual a A
+(equivalencia). Los tres grupos ya funcionan como uno solo.
 :::
 
 :::cifra
-**6 relaciones entrenadas → 12 relaciones derivadas** (más 9 de reflexividad)
+**6 combinaciones enseñadas → 12 que salen sin enseñarlas**
 
-Por cada clase de tres miembros entrenaste 2 relaciones y aparecieron 4 que nadie te enseñó: B–A, C–B, A–C y C–A.
+Por cada clase de tres miembros se enseñaron 2 combinaciones y aparecieron 4 que nadie enseñó: B → A, C → B, A → C y
+C → A.
 :::
 
-:::fase Fase 4 · Expansión C–D
-**Qué se hace:** se entrena **un solo eslabón nuevo** por clase: C1–PIM, C2–TUK y C3–NOF, con retroalimentación y el mismo criterio (6 de 6).
-**Red:** aparece el conjunto D y tres líneas sólidas C–D. Contador: "Relaciones entrenadas: 9".
+### Parte 2 · La red crece
+
+:::fase Pasos 8 y 9 · Mostrar y practicar C = D
+**Antes:** una pantalla "¿Y si agregamos un grupo más?" con la red tal como va.
+**Qué se hace:** igual que los pasos 1 y 2, con el grupo D: asterisco = PIM, rombo con línea = TUK, arco = NOF.
 :::
 
 :::consigna
-**Fase 4 · Un eslabón más**
+**¿Y si agregamos un grupo más?**
 
 Te enseñaremos solo tres combinaciones nuevas. Fíjate en lo que pasa con tu red.
 :::
 
-:::fase Fase 5 · Prueba de la red ampliada (sin retroalimentación)
-**Qué se hace:** prueba sin retroalimentación de las relaciones nuevas que involucran a D.
-**Ensayos (15):** Simetría D–C: 3 · Transitividad B–D: 3 · Equivalencia D–B: 3 · Transitividad A–D: 3 · Equivalencia D–A: 3.
-**Red:** al terminar se encienden las nuevas líneas derivadas. El contador salta de golpe.
+:::fase Paso 10 · La ronda final
+**Qué se hace:** todo lo que une al grupo D con los demás, en todas las direcciones, mezclado y sin retroalimentación
+durante la ronda.
+**Ensayos (15):** D → C (simetría), B → D y A → D (transitividad), D → B y D → A (equivalencia), 3 de cada uno.
+**Al terminar:** las respuestas, la red completa y la tabla de cómo crece.
 :::
 
 :::consigna
-**Fase 5 · ¿Hasta dónde llega?**
+**La ronda final**
 
-Otra vez emparejamientos que nunca te enseñamos, y otra vez sin retroalimentación.
+Ahora se mezcla todo con el grupo D, en todas las direcciones. Nada de esto te lo enseñamos. Tampoco te diremos si
+aciertas hasta el final.
 
-*Al terminar:* **Tres combinaciones nuevas. Mira cuántas relaciones aparecieron.**
+*Al terminar la ronda:* **Tres combinaciones nuevas. Mira cuánto creció la red.** Con solo tres combinaciones más, el
+grupo D quedó unido a todos los demás, en todas las direcciones.
 :::
 
 :::cifra
-**9 relaciones entrenadas → 27 relaciones derivadas** (más 12 de reflexividad)
+**9 combinaciones enseñadas → 27 que salen sin enseñarlas**
 
-Con el cuarto miembro entrenaste 3 relaciones nuevas y aparecieron 15 derivadas nuevas.
+Con el cuarto grupo se enseñaron 3 combinaciones nuevas y aparecieron 15 nuevas sin enseñarlas.
 :::
 
-:::red Cómo crece una clase
-Una tabla o gráfico que proyecta el crecimiento para una sola clase entrenada en serie (A–B, B–C, C–D…):
-
-| Miembros por clase | Entrenadas | Derivadas (sin contar reflexividad) |
+:::red Cómo crece la red (por cada clase)
+| Grupos | Te enseñamos | Salen sin enseñar |
 |---|---|---|
 | 3 | 2 | 4 |
 | 4 | 3 | 9 |
 | 5 | 4 | 16 |
 | 10 | 9 | 81 |
 
-Las entrenadas crecen de una en una. Las derivadas crecen al cuadrado: con *n* miembros, (*n* − 1)².
+Lo que se enseña crece de uno en uno. Lo que sale sin enseñar crece al cuadrado: con *n* grupos, (*n* − 1)².
 :::
 
-:::fase Fase 6 · Tus resultados
+:::red Tu red
+Se muestra al final de cada ronda nueva. Un nodo por estímulo: una fila por clase y una columna por grupo.
+
+- Flecha sólida azul: combinación que se enseñó (A → B, B → C, C → D).
+- Flecha naranja: combinación que nunca se enseñó y el alumno acertó.
+- Flecha gris punteada: combinación que nunca se enseñó y no salió.
+- Las combinaciones que saltan un grupo se dibujan como curvas.
+:::
+
+### Resultados y cierre
+
+:::fase Tus resultados
 **Qué se muestra:**
-- Porcentaje de aciertos en las relaciones entrenadas (último bloque de cada entrenamiento).
-- Porcentaje de aciertos en las derivadas, separado por tipo: reflexividad, simetría, transitividad y equivalencia.
-- Tiempo medio de respuesta en las relaciones entrenadas y en las derivadas.
-- La predicción de la fase 0 al lado de lo que pasó.
-- Cuántos bloques necesitó para cada entrenamiento.
+- "Te enseñamos 9 combinaciones. Respondiste a 27 que nunca te enseñamos y acertaste [N]."
+- La apuesta del paso 3 al lado de lo que pasó.
+- Aciertos por tipo: al revés (simetría), saltando un grupo (transitividad), saltando y al revés (equivalencia).
+- Tiempo medio de respuesta en lo enseñado (última ronda de práctica) y en lo nuevo acertado.
+- Cuántas rondas de práctica necesitó cada grupo.
 :::
 
-:::consigna
-**Tus resultados**
-
-Te enseñamos **9** combinaciones. Respondiste a **30** que nunca te enseñamos y acertaste **[N]**.
-
-Antes de empezar apostaste: *"[predicción]"*.
-
-**[Ir a "Qué acaba de pasar"]**
-:::
-
-:::fase Fase opcional · Cuando no emerge
-**Qué se hace:** una variante corta que Leo puede lanzar en clase. Se repite el procedimiento con una clase nueva (A4, B4, C4), pero **sin entrenar B4–C4**. En la prueba A4–C4, el alumno no tiene base para elegir y responde al azar.
-**Para qué:** mostrar que la derivación depende de la historia de entrenamiento, no de una capacidad abstracta.
-:::
-
-:::consigna
-**¿Y si falta un eslabón?**
-
-Esta vez no te enseñamos una de las combinaciones. Responde igual.
-
-*Al terminar:* **Sin el eslabón que faltaba, no hubo nada que derivar. La red no aparece de la nada: necesita una historia.**
-:::
-
-:::fase Fase opcional · Adelanto: la función viaja por la red
-**Qué se hace:** se informa que PIM "hace perder puntos". Luego se pide elegir entre A1, A2 y A3 cuál evitarías. La mayoría evita A1, que nunca se asoció con perder puntos.
+:::fase Opcional · Adelanto: la función viaja por la red
+**Qué se hace:** se informa que PIM "hace perder 10 puntos". Luego se pide elegir entre las tres figuras del grupo A cuál
+preferirías no tocar. La mayoría evita la espiral, que nunca se asoció con perder puntos.
 **Para qué:** un gancho breve hacia el laboratorio 04 (transformación de funciones). No se explica aquí.
 :::
 
 :::nota-desarrollo Fallos del experimento original (para la sesión de código)
-Revisión de `pantalla-1-equivalencia.html` y `js/pantalla-1-equivalencia.js` en el repo `RFT-Web-Leo`:
+Revisión de `pantalla-1-equivalencia.html` y `js/pantalla-1-equivalencia.js` en el repo `RFT-Web-Leo`. Se conserva su
+estructura (mostrar, practicar, al revés, equivalencia) y se corrigen estos fallos:
 
 1. **Fase 8: estímulos que no existen en la red.** Las muestras `🟥` y `🟩` no pertenecen al conjunto D (que es 🔺 🟧 🟪). El alumno acierta 🟥→🔴 y 🟩→🟢 por **semejanza de color**, no por equivalencia. Justo lo contrario de lo que se quiere demostrar. Según el entrenamiento, deberían ser 🟧→🔴 y 🟪→🟢.
-2. **Las pruebas dan retroalimentación y permiten reintentar.** Todas las fases muestran "✅ Correcto / ❌ Incorrecto" y el ensayo no avanza hasta acertar. Así una relación derivada se puede aprender por descarte, y no hay forma de medir el acierto al primer intento. En las pruebas no debe haber retroalimentación ni reintento.
+2. **Las rondas nuevas dan retroalimentación y permiten reintentar.** Todas las fases muestran "✅ Correcto / ❌ Incorrecto" y el ensayo no avanza hasta acertar. Así una relación que nunca se enseñó se puede aprender por descarte, y no se puede medir el acierto al primer intento. En el rediseño, las rondas nuevas se responden una sola vez y los resultados se ven al final de la ronda.
 3. **Las fases no prueban lo que dicen sus títulos.**
-   - "Fase 2 · Simetría A–B y B–A": la mitad de los ensayos son A→B, la relación ya entrenada (es línea de base, no simetría).
-   - "Fase 4 · Simetría B–C y C–B": igual, los tres primeros ensayos son B→C, la relación entrenada.
+   - "Fase 2 · Simetría A–B y B–A": la mitad de los ensayos son A→B, la relación ya enseñada (es práctica, no simetría).
+   - "Fase 4 · Simetría B–C y C–B": igual, los tres primeros ensayos son B→C, la relación enseñada.
    - "Fase 5 · Transitividad A–C y C–A": 3 ensayos A→C y uno solo C→A (que en rigor es una prueba de equivalencia).
-   - "Fase 7 · Simetría C–D y D–C": solo hay ensayos C→D, que es la relación entrenada. No hay ninguno D→C.
+   - "Fase 7 · Simetría C–D y D–C": solo hay ensayos C→D, que es la relación enseñada. No hay ninguno D→C.
    - "Fase 8 · Derivación D–A y A–D" y "Fase 9 · D–B y B–D": solo hay ensayos en una dirección.
-   - Nunca se prueba la reflexividad.
+   En el rediseño, la práctica y las rondas al revés son pasos separados, y cada ronda prueba exactamente lo que dice.
 4. **Los resultados finales están fijos en el código.** `mostrarResultadosFinales()` siempre escribe 12 simetrías y 6 transitividades. "Combinaciones aprendidas" muestra el total de clics, errores incluidos.
 5. **La predicción del alumno se pierde.** `iniciarEnsayosF5()` solo la escribe en la consola.
-6. **Entrenamiento sin aprendizaje.** La fase 1 muestra la lista de pares en pantalla antes de los ensayos. El alumno no aprende por discriminación condicional: copia de la memoria inmediata. Es aceptable como "modo rápido", pero no como procedimiento principal.
-7. **Estímulos con relaciones previas.** UNO, DOS y TRES tienen orden; ⭐, ❤️ y 🌙 tienen significado; 🔴 y 🟧 se parecen en color. Todo eso compite con la red arbitraria. Usar figuras abstractas y sílabas sin sentido (TAREAS.md ya pide "sin emojis").
-8. **Código duplicado y transiciones confusas.** Hay seis copias casi idénticas de `cargarEnsayo`/`verificar`. `pasarAFase3()` carga los ensayos de la fase 4 mientras la fase 3 sigue en pantalla, y `irAFase4()` y `pasarAFase4()` hacen lo mismo. Usa `onclick`, que la CSP de la web no permite.
-9. **Textos con errores.** "Transitivididades"; el mensaje final de la fase 2 dice "esto es SIMETRÍA" después de ensayos que en su mayoría no lo son.
+6. **Estímulos con relaciones previas.** UNO, DOS y TRES tienen orden; ⭐, ❤️ y 🌙 tienen significado; 🔴 y 🟧 se parecen en color. Todo eso compite con la red arbitraria. Usar figuras abstractas y sílabas sin sentido (TAREAS.md ya pide "sin emojis").
+7. **Código duplicado y transiciones confusas.** Hay seis copias casi idénticas de `cargarEnsayo`/`verificar`. `pasarAFase3()` carga los ensayos de la fase 4 mientras la fase 3 sigue en pantalla, y `irAFase4()` y `pasarAFase4()` hacen lo mismo. Usa `onclick`, que la CSP de la web no permite.
+8. **Textos con errores.** "Transitivididades"; el mensaje final de la fase 2 dice "esto es SIMETRÍA" después de ensayos que en su mayoría no lo son.
 :::
 
-:::nota-desarrollo Especificaciones del rediseño
-- **Motor único de ensayos**, configurado por datos: cada fase declara su tipo (`entrenamiento` o `prueba`), sus ensayos, si hay retroalimentación y su criterio. Debería servir como base del "motor común de experimentos" de la Fase 2 de TAREAS.md.
-- **Orden aleatorio** de los ensayos dentro de cada bloque, sin repetir la misma muestra dos veces seguidas. **Posición aleatoria** de la comparación correcta, equilibrada entre las tres posiciones.
-- **Entrenamiento:** retroalimentación tras cada respuesta, sin reintento. Criterio por bloque. Si tras 5 bloques no se alcanza el criterio, ofrecer ver los pares en pantalla ("modo con ayuda") y registrar que se usó.
-- **Prueba:** sin retroalimentación ni reintento, con un intervalo breve y fijo entre ensayos (por ejemplo, 500 ms).
-- **Registro por ensayo:** fase, tipo de relación (entrenada, reflexividad, simetría, transitividad, equivalencia), muestra, elección, acierto y latencia en milisegundos. Los resultados de la fase 6 se calculan con estos datos, nunca con valores fijos.
-- **Red viva:** grafo con 12 nodos (3 clases × 4 conjuntos) que se actualiza en cada fase. Líneas entrenadas sólidas; derivadas de otro estilo, que se encienden al revelar los resultados. Contadores de entradas y derivadas.
-- **Guardar** la predicción y los resultados en el navegador (`localStorage`), junto con el progreso del alumno. La página 2 los usa para mostrar el texto según el resultado.
-- **Accesibilidad:** las comparaciones son botones accesibles con teclado (teclas 1, 2 y 3 como atajo); las figuras tienen un nombre accesible neutro ("figura 1 del conjunto A"), sin revelar la clase.
+:::nota-desarrollo Especificaciones (ya aplicadas en el prototipo)
+- **Lógica en `public/js/itaca-lab01-prototipo.js`**, configurada por datos: cada paso declara qué grupos combina, en qué dirección y si da retroalimentación. Es la base del "motor común de experimentos" de la Fase 2 de TAREAS.md.
+- **Orden aleatorio** de los ensayos dentro de cada ronda, sin repetir la misma muestra dos veces seguidas. **Posición de la respuesta correcta** repartida entre las tres posiciones.
+- **Práctica:** retroalimentación tras cada respuesta, sin reintento; si hay un error se marca la correcta. Para avanzar hay que acertar una ronda completa; si no, se vuelve a mostrar la tabla y se repite.
+- **Rondas nuevas (al revés, equivalencia, final):** sin retroalimentación ni reintento durante la ronda, con un intervalo breve entre ensayos. Al terminar, lista de respuestas con ✓ o ✗, cifras y red.
+- **Registro por ensayo:** paso, tipo (enseñada, simetría, transitividad, equivalencia), muestra, elección, acierto y tiempo de respuesta en milisegundos. Los resultados se calculan con estos datos, nunca con valores fijos.
+- **Red:** 12 nodos (3 clases × 4 grupos); se muestra al final de cada ronda nueva y nunca durante las rondas, para que no dé pistas.
+- **Guarda** la predicción y el registro en el navegador (`localStorage`). Más adelante, la página 2 podrá usarlos para mostrar el texto según el resultado.
+- **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase.
 - **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
+- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones el alumno podría acertar por descarte.
 - **Modo clase (por decidir con Leo):** un modo para proyectar en el que Leo controla el avance y la clase vota a mano alzada, además del modo individual en el teléfono.
 :::
 
@@ -320,11 +351,11 @@ Revisión de `pantalla-1-equivalencia.html` y `js/pantalla-1-equivalencia.js` en
 ## 2 · Qué acaba de pasar (en clase)
 
 :::resultado Si acertaste la mayoría de las relaciones nuevas
-Respondiste bien a relaciones que nadie te enseñó. Nadie te dijo que ZOF va con C2, ni que C2 va con A2. Y sin embargo, cuando apareció C2, elegiste A2. Eso que acabas de hacer tiene nombre: **equivalencia de estímulos**.
+Respondiste bien a relaciones que nadie te enseñó. Te mostramos que la onda es igual a ZOF, y que ZOF es igual al rombo. Nunca te dijimos nada del rombo y la onda juntos. Y sin embargo, cuando apareció el rombo, elegiste la onda. Eso que acabas de hacer tiene nombre: **equivalencia de estímulos**.
 :::
 
 :::resultado Si fallaste varias
-Que fallaras algunas no significa que "no tengas la capacidad". Las relaciones derivadas dependen de que las entrenadas estén bien establecidas: si un par entrenado era inestable, todo lo que se derivaba de él también lo fue. En los estudios de equivalencia esto pasa, y lo primero que se revisa es la historia de entrenamiento. Mira tus resultados de entrenamiento: ¿necesitaste muchos bloques en alguna fase?
+Que fallaras algunas no significa que "no tengas la capacidad". Las relaciones derivadas dependen de que las entrenadas estén bien establecidas: si un par entrenado era inestable, todo lo que se derivaba de él también lo fue. En los estudios de equivalencia esto pasa, y lo primero que se revisa es la historia de entrenamiento. Mira tus resultados: ¿necesitaste muchas rondas de práctica en algún grupo?
 :::
 
 ### Lo que hiciste: igualación a la muestra
@@ -337,34 +368,34 @@ Procedimiento en el que se presenta un estímulo **muestra** y varios estímulos
 Responder a un estímulo dependiendo de otro. Elegir VEK no era correcto en sí mismo: era correcto **solo si** la muestra era A1. Cada par que entrenaste es una discriminación condicional del tipo "si A1, entonces VEK".
 :::
 
-Durante las fases 1, 2 y 4 aprendiste nueve discriminaciones condicionales por ensayo y error, con retroalimentación. Ese es el único aprendizaje directo que hubo en todo el experimento.
+En los pasos de "mostrar" y "practicar" aprendiste nueve discriminaciones condicionales: primero las viste y después las practicaste con retroalimentación hasta acertarlas todas. Ese es el único aprendizaje directo que hubo en todo el experimento.
 
 ### Lo que apareció sin entrenamiento
 
-En las fases 3 y 5 respondiste a relaciones que nunca recibieron retroalimentación. A esas las llamamos **relaciones derivadas** (o emergentes). Murray Sidman describió cuatro tipos, tomando prestadas las propiedades de las relaciones de equivalencia en matemáticas:
+En las rondas al revés, en la ronda de la equivalencia y en la ronda final respondiste a relaciones que nunca se mostraron ni se practicaron, y sin saber si acertabas hasta el final de la ronda. A esas las llamamos **relaciones derivadas** (o emergentes). Murray Sidman describió cuatro tipos, tomando prestadas las propiedades de las relaciones de equivalencia en matemáticas:
 
 :::definicion Reflexividad
-Cada estímulo se relaciona consigo mismo: si la muestra es A1, eliges A1. En el experimento: los ensayos A–A.
+Cada estímulo se relaciona consigo mismo: si la muestra es A1, eliges A1. Es la propiedad más básica; en este experimento no se probó para mantenerlo simple.
 :::
 
 :::definicion Simetría
-Si aprendiste "si A, entonces B", respondes también "si B, entonces A". En el experimento: B–A, C–B y D–C.
+Si aprendiste "si A, entonces B", respondes también "si B, entonces A". En el experimento: las rondas al revés (B → A, C → B) y D → C en la ronda final.
 :::
 
 :::definicion Transitividad
-Si aprendiste "si A, entonces B" y "si B, entonces C", respondes "si A, entonces C". En el experimento: A–C, B–D y A–D.
+Si aprendiste "si A, entonces B" y "si B, entonces C", respondes "si A, entonces C". En el experimento: A → C en la ronda de la equivalencia, y B → D y A → D en la ronda final.
 :::
 
 :::definicion Equivalencia (prueba combinada)
-La transitividad en dirección inversa: "si C, entonces A". Para responderla hacen falta a la vez la simetría y la transitividad. Por eso se considera la prueba más exigente. En el experimento: C–A, D–B y D–A.
+La transitividad en dirección inversa: "si C, entonces A". Para responderla hacen falta a la vez la simetría y la transitividad. Por eso se considera la prueba más exigente. En el experimento: C → A en la ronda de la equivalencia, y D → B y D → A en la ronda final.
 :::
 
 :::red Tu red, explicada
 La red de la clase 1 al final del experimento:
 
-- Líneas entrenadas (sólidas): A1–VEK, VEK–C1, C1–PIM.
-- Líneas derivadas (encendidas): VEK–A1, C1–VEK, PIM–C1 (simetría) · A1–C1, VEK–PIM, A1–PIM (transitividad) · C1–A1, PIM–VEK, PIM–A1 (equivalencia).
-- Cada nodo, además, consigo mismo (reflexividad).
+- Flechas que te enseñamos (azules): espiral → VEK, VEK → asterisco, asterisco → PIM.
+- Flechas que nunca te enseñamos (naranjas, si acertaste): VEK → espiral, asterisco → VEK, PIM → asterisco (simetría) · espiral → asterisco, VEK → PIM, espiral → PIM (transitividad) · asterisco → espiral, PIM → VEK, PIM → espiral (equivalencia).
+- Cada nodo, además, consigo mismo (reflexividad), aunque eso no se probó.
 
 Cuando se cumplen las cuatro propiedades, los cuatro estímulos forman una **clase de equivalencia**: cualquiera puede ocupar el lugar de cualquier otro en el procedimiento.
 :::
@@ -374,7 +405,7 @@ Cuando se cumplen las cuatro propiedades, los cuatro estímulos forman una **cla
 :::teoria
 Desde un análisis de conducta clásico, esperaríamos que una persona responda bien solo a lo que fue reforzado. Si nunca se reforzó elegir A1 ante C1, no hay una historia directa que explique esa respuesta. Pero los seres humanos con lenguaje la dan de forma consistente.
 
-Lo segundo sorprendente es la proporción. Entrenaste 9 relaciones y aparecieron 27 derivadas, más 12 de reflexividad. Si agregáramos un quinto miembro a cada clase, con 3 entrenamientos más aparecerían 21 derivadas nuevas. La red no crece sumando: **crece multiplicando**.
+Lo segundo sorprendente es la proporción. Te enseñamos 9 combinaciones y aparecieron 27 que nadie enseñó (más 12 de reflexividad, que no probamos). Si agregáramos un quinto miembro a cada clase, con 3 entrenamientos más aparecerían 21 derivadas nuevas. La red no crece sumando: **crece multiplicando**.
 :::
 
 :::cifra
@@ -388,15 +419,15 @@ Un niño aprende que el perro de la casa se llama "Toby" (objeto → palabra). L
 ### Y si la red no se forma
 
 :::teoria
-En la fase opcional "Cuando no emerge" viste que si falta un eslabón de entrenamiento no hay nada que derivar. Esto es importante: la equivalencia no es un "poder mental" que funciona en el vacío. Depende de una historia concreta de entrenamiento y de que las discriminaciones condicionales estén bien establecidas. Si alguien no deriva una relación, lo primero que se analiza es esa historia, no un supuesto déficit interno.
+Si en el experimento hubiéramos omitido una combinación (por ejemplo, ZOF = rombo), no habría nada que derivar entre la onda y el rombo: la respuesta sería al azar. Esto es importante: la equivalencia no es un "poder mental" que funciona en el vacío. Depende de una historia concreta de entrenamiento y de que las discriminaciones condicionales estén bien establecidas. Si alguien no deriva una relación, lo primero que se analiza es esa historia, no un supuesto déficit interno.
 :::
 
 :::reflexion
-Antes del experimento hiciste una apuesta. ¿Coincidió con lo que pasó? Si apostaste "responderé al azar", ¿qué te hizo pensar eso? ¿Qué tendría que pasar en una persona para que realmente respondiera al azar?
+Antes de la primera ronda al revés hiciste una apuesta. ¿Coincidió con lo que pasó? Si apostaste "responderé al azar", ¿qué te hizo pensar eso? ¿Qué tendría que pasar en una persona para que realmente respondiera al azar?
 :::
 
 :::idea-clave
-Nadie te enseñó C1–A1. Lo derivaste. La mayor parte de lo que sabemos a través del lenguaje funciona así: no lo aprendimos directamente, lo derivamos de unas pocas relaciones aprendidas.
+Nadie te enseñó que el asterisco es igual a la espiral. Lo derivaste. La mayor parte de lo que sabemos a través del lenguaje funciona así: no lo aprendimos directamente, lo derivamos de unas pocas relaciones aprendidas.
 :::
 
 :::puente
@@ -535,7 +566,7 @@ Se entrenó "si A1, entonces B1" y se evalúa la dirección inversa: "si B1, ent
 :::
 
 :::pregunta 2
-¿Por qué en las fases de prueba del experimento no se dice si la respuesta fue correcta?
+¿Por qué en las rondas al revés y en la ronda de la equivalencia no se dice si la respuesta es correcta hasta terminar la ronda?
 
 - a) Para que el experimento sea más corto.
 - b) Porque la retroalimentación pondría nervioso al alumno.
@@ -543,7 +574,7 @@ Se entrenó "si A1, entonces B1" y se evalúa la dirección inversa: "si B1, ent
 - d) Porque en las pruebas no hay respuestas correctas.
 
 **Respuesta: c).**
-Lo que define a una relación derivada es que aparece **sin** reforzamiento directo. Si se diera retroalimentación en la prueba, la persona podría aprender la relación por ensayo y error y no sabríamos si la derivó. Por eso en los estudios de equivalencia las pruebas se hacen sin consecuencias. La opción d) es falsa: sí hay respuestas consistentes con la red, aunque no se refuercen.
+Lo que define a una relación derivada es que aparece **sin** reforzamiento directo. Si se diera retroalimentación en la prueba, la persona podría aprender la relación por ensayo y error y no sabríamos si la derivó. Por eso en los estudios de equivalencia las pruebas se hacen sin consecuencias, y en el experimento los resultados se muestran recién al final de cada ronda. La opción d) es falsa: sí hay respuestas consistentes con la red, aunque no se refuercen.
 :::
 
 :::pregunta 3
@@ -585,7 +616,7 @@ Para Sidman, la equivalencia es un resultado básico de las contingencias de ref
 :::
 
 :::pregunta 7
-En el experimento, el contador pasó de "6 entrenadas, 12 derivadas" a "9 entrenadas, 27 derivadas" al agregar solo C–D. ¿Qué idea sobre el lenguaje ilustra este salto?
+En el experimento, las cifras pasaron de "6 enseñadas, 12 sin enseñar" a "9 enseñadas, 27 sin enseñar" al agregar solo el grupo D. ¿Qué idea sobre el lenguaje ilustra este salto?
 
 **Respuesta comentada:**
 Que el lenguaje es **generativo**: un aprendizaje pequeño produce una cantidad desproporcionada de relaciones nuevas, porque cada relación nueva se combina con todas las que ya existían. Por eso los niños aprenden a una velocidad que no se explicaría si cada relación se tuviera que enseñar de forma directa. La misma propiedad tiene un costo clínico: una sola experiencia dolorosa puede conectarse con una red amplia ya existente.
