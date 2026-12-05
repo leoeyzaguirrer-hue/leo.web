@@ -4,6 +4,12 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
+import middleware, { config as middlewareConfig } from '../middleware.js';
+
+// La puerta del espacio ITACA (middleware.js) también corre aquí, como en Vercel.
+process.env.ITACA_CLAVE ||= 'prueba-local';
+const protegido = (url) => middlewareConfig.matcher.some((m) => url === m || (m.endsWith('/:path*') && url.startsWith(m.slice(0, -7) + '/')));
 
 const root = path.resolve('dist');
 const port = Number(process.env.PORT) || 4322;
@@ -19,8 +25,18 @@ const types = {
 };
 
 http
-  .createServer((req, res) => {
+  .createServer(async (req, res) => {
     const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (protegido(url)) {
+      const body = req.method === 'POST' ? Readable.toWeb(req) : undefined;
+      const peticion = new Request(new URL(req.url, `http://localhost:${port}`), { method: req.method, headers: req.headers, body, duplex: 'half' });
+      const respuesta = await middleware(peticion);
+      if (respuesta) {
+        res.writeHead(respuesta.status, Object.fromEntries(respuesta.headers));
+        res.end(Buffer.from(await respuesta.arrayBuffer()));
+        return;
+      }
+    }
     const candidates = [url, url + '.html', path.join(url, 'index.html')];
     let file = candidates.map((c) => path.join(root, c)).find((f) => f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile());
     let status = 200;
@@ -31,4 +47,4 @@ http
     res.writeHead(status, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   })
-  .listen(port, () => console.log(`Vista previa segura en http://localhost:${port}`));
+  .listen(port, () => console.log(`Vista previa segura en http://localhost:${port} · clave ITACA: ${process.env.ITACA_CLAVE}`));

@@ -1,0 +1,44 @@
+---
+// Portada del espacio de alumnos del Máster ITACA. Protegida con clave por middleware.js.
+// Diseño provisional: el definitivo sale de Claude Design (docs/itaca/TAREAS.md, Fase 1).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { labsItaca } from '../../data/itaca';
+---
+
+<Base title="Máster ITACA" description="Laboratorios RFT para alumnos del Máster de ITACA Formación." noindex>
+  <PageHero
+    eyebrow="Máster ITACA Formación"
+    title="Laboratorios RFT"
+    crumb="Máster ITACA"
+    bg="navy"
+    lead="Nueve laboratorios para vivir la Teoría de los Marcos Relacionales: el experimento en clase, y la teoría, los videos y la práctica para después."
+  />
+
+  <section class="sec bg-dots">
+    <div class="wrap stack stack--lg">
+      <div class="cards" data-reveal-group>
+        {
+          labsItaca.map((lab) => (
+            <section class="box bg-white">
+              <p class="label">Laboratorio {lab.numero}</p>
+              <h2>{lab.titulo}</h2>
+              <p class="txt">{lab.resumen}</p>
+              <p>
+                {lab.publicado ? (
+                  <a class="link-arrow" href={`/itaca/${lab.slug}`}>Entrar <Icon name="arrow" size={18} /></a>
+                ) : (
+                  <span class="chip">Próximamente</span>
+                )}
+              </p>
+            </section>
+          ))
+        }
+      </div>
+      <p class="center">
+        <a class="link-arrow" href="/itaca/salir">Cerrar sesión <Icon name="arrow" size={18} /></a>
+      </p>
+    </div>
+  </section>
+</Base>

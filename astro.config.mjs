@@ -9,7 +9,8 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // El espacio de alumnos ITACA es privado: fuera del sitemap.
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/itaca') })],
   build: {
     format: 'file',
     // Nada de CSS en línea: permite una política de seguridad (CSP) estricta.

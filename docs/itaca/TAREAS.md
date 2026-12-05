@@ -1,0 +1,122 @@
+# Proyecto Máster ITACA · Lista de tareas
+
+Espacio privado de la web para los alumnos del Máster de ITACA Formación: 9 laboratorios RFT
+con experimentos, teoría, videos y material para después de clase. Se entra con una clave compartida,
+sin registro.
+
+**Reglas del proyecto**
+
+- **Diseño:** todo lo visual se diseña en **Claude Design**. Las sesiones de código solo implementan esos diseños.
+- **Una sesión por tarea grande.** Cada sesión lee este archivo, hace su parte y marca su casilla.
+- **Fuente de los laboratorios:** repo `leoeyzaguirrer-hue/RFT-Web-Leo`, carpeta `Laboratorio/`.
+- **Seguridad:** la web tiene una política CSP estricta. No se permiten `onclick`, scripts en línea ni estilos en línea.
+  Por eso los laboratorios se reescriben al migrarlos; no basta con copiarlos.
+
+Leyenda: 🎨 Claude Design · 💻 código (sesión de Claude Code) · 🎥 Leo (grabar, decidir, revisar)
+
+---
+
+## Fase 0 · Bases (sesión actual)
+
+- [x] 💻 Puerta con clave en el servidor (`middleware.js`, con Routing Middleware de Vercel)
+- [x] 💻 Página de acceso `/itaca/acceso` y portada provisional `/itaca`, con la lista de los 9 labs
+- [x] 💻 Tarjeta "Máster ITACA" en `/recursos`
+- [x] 💻 Excluir `/itaca` de Google: `noindex` y fuera del sitemap
+- [x] 💻 Probar la clave en local con `npm run seguro`
+- [x] 💻 Crear en Vercel la variable de entorno `ITACA_CLAVE` (producción y vistas previas, tipo protegido)
+- [x] 💻 Comprobar en la vista previa de Vercel que `/itaca` sin clave lleva a la página de acceso
+- [ ] 🎥 Entrar con la clave en la vista previa y, después de fusionar, en la web publicada
+
+## Fase 1 · Diseño (Claude Design) 🎨
+
+- [ ] 🎨 Portada del espacio ITACA: bienvenida, mapa de los 9 labs y progreso del alumno
+- [ ] 🎨 Página de acceso con clave
+- [ ] 🎨 Plantilla de laboratorio: portada del lab y navegación entre sus páginas (ver estructura abajo)
+- [ ] 🎨 Componentes: bloque de teoría, video, glosario, pregunta de repaso o quiz, "en sesión clínica", referencias
+- [ ] 🎨 Lenguaje visual de los experimentos: estímulos A/B/C, claves relacionales, redes y flechas (sin emojis)
+- [ ] 🎨 Versión móvil de todo lo anterior
+
+## Fase 2 · Plantilla en código 💻 (después de la Fase 1)
+
+- [ ] 💻 Layout `ItacaLab` con navegación entre páginas (anterior/siguiente e índice del lab)
+- [ ] 💻 Componentes Astro a partir de los diseños de la Fase 1
+- [ ] 💻 Motor común de experimentos: fases, avance, retroalimentación y reinicio, en un solo JS compartido
+- [ ] 💻 Progreso del alumno guardado en el navegador (qué páginas vio y qué labs completó)
+- [ ] 💻 Videos: elegir plataforma y abrirla en la CSP solo para `/itaca` (ver decisiones pendientes)
+- [ ] 💻 Laboratorio piloto completo (el 01) para validar la plantilla antes de hacer los demás
+
+## Fase 3 · Los 9 laboratorios (una sesión por lab, en paralelo) 💻🎥
+
+| # | Laboratorio | Archivos de origen |
+|---|---|---|
+| 01 | Equivalencia de estímulos | `pantalla-1-equivalencia` |
+| 02 | La clave relacional "es" | `laboratorio-crel-es` |
+| 03 | Formación de clases relacionales | `laboratorio-rft` |
+| 04 | Transformación de funciones | `laboratorio-transformacion` + `transformacion-experimento` (unir) |
+| 05 | Contexto relacional y funcional | `laboratorio-contextos` |
+| 06 | Coherencia | `laboratorio-coherencia` |
+| 07 | Reglas: pliance, tracking, augmenting | `laboratorio-reglas` + `nivel2-clinico` |
+| 08 | Valores y jerarquía | `valores` |
+| 09 | La fábrica del yo | `fabrica-yo` + `fabrica-yo-fases2-6` |
+
+Para cada laboratorio:
+
+- [ ] 💻 Migrar el experimento a la plantilla y reescribir su JS (sin `onclick` ni scripts en línea)
+- [ ] 💻 Revisar la lógica del experimento: fases, errores y retroalimentación
+- [ ] 💻 Escribir la teoría: qué proceso se demuestra, qué acaba de vivir el alumno y términos clave
+- [ ] 💻 Preguntas de repaso con su respuesta comentada
+- [ ] 💻 Sección "En sesión clínica": cómo se ve este proceso con un consultante
+- [ ] 💻 Lecturas y referencias (APA)
+- [ ] 🎥 Guion del video (se puede pedir con la skill de guiones) y grabación
+- [ ] 🎥 Revisión final de Leo
+
+Estado por laboratorio:
+
+- [ ] 01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08 · [ ] 09
+
+## Fase 4 · Cierre
+
+- [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
+- [ ] 🎥 Prueba piloto con uno o dos alumnos
+- [ ] 🎥 Enviar la clave a los alumnos
+- [ ] 🎥 Cambiar la clave en cada nueva promoción del máster (solo cambia la variable en Vercel)
+
+---
+
+## Estructura propuesta de cada laboratorio (por páginas)
+
+La idea: en clase se ve una parte y el alumno vuelve después a ver el resto.
+
+| Página | Cuándo | Qué tiene |
+|---|---|---|
+| Portada del lab | — | Qué vas a aprender, cuánto dura y el mapa de páginas |
+| 1 · El experimento | En clase | El laboratorio interactivo |
+| 2 · Qué acaba de pasar | En clase | Explicación de lo que vivió el alumno en el experimento |
+| 3 · Teoría y video | Después de clase | Teoría ampliada, video de Leo y glosario |
+| 4 · Practica | Después de clase | Preguntas de repaso y ejercicios |
+| 5 · En sesión clínica | Después de clase | Ejemplos clínicos, lecturas y referencias |
+
+Esta estructura se confirma al diseñar la plantilla en Claude Design.
+
+## Decisiones pendientes
+
+- [ ] 🎥 ¿Dónde se suben los videos? YouTube "no listado" (gratis, pero con enlace público) o Vimeo (permite restringirlos a tu dominio)
+- [ ] 🎥 ¿Qué partes se ven en clase y cuáles quedan para después? (la estructura de arriba es una propuesta)
+- [ ] 🎥 ¿Se agregan más adelante otros módulos del repo (`contextualismo/`, `lenguaje-conducta/`, `conducta-privada/`)?
+
+---
+
+## Cómo funciona la clave
+
+- Todo lo que está bajo `/itaca` pasa primero por `middleware.js`, que corre en Vercel antes de entregar la página.
+- Sin la cookie de acceso, el visitante va a `/itaca/acceso`. Al escribir la clave correcta, el servidor guarda una
+  cookie firmada por 120 días y lo deja pasar.
+- La clave **no está en el código**: vive en la variable de entorno `ITACA_CLAVE` de Vercel. No distingue mayúsculas
+  ni espacios al inicio o al final.
+- Al cambiar la clave en Vercel (y volver a publicar), todas las sesiones anteriores dejan de valer.
+- Sin la variable configurada, el espacio queda cerrado: no se abre con ninguna clave.
+- Para salir: `/itaca/salir`.
+- En `npm run dev` la puerta **no** funciona (Astro no ejecuta el middleware de Vercel). Para probarla en local:
+  `npm run build` y después `npm run seguro`. En local, la clave es `prueba-local`, salvo que definas `ITACA_CLAVE`.
+- Nota: los archivos CSS y JS compilados (`/_astro/...`) no quedan protegidos. Los textos y la teoría van en el
+  HTML, que sí lo está.
