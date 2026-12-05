@@ -23,8 +23,9 @@ Leyenda: 🎨 Claude Design · 💻 código (sesión de Claude Code) · 🎥 Leo
 - [x] 💻 Tarjeta "Máster ITACA" en `/recursos`
 - [x] 💻 Excluir `/itaca` de Google: `noindex` y fuera del sitemap
 - [x] 💻 Probar la clave en local con `npm run seguro`
-- [ ] 🎥 Crear en Vercel la variable de entorno `ITACA_CLAVE` con la clave (ver "Cómo funciona la clave")
-- [ ] 🎥 Probar la clave en la web publicada
+- [x] 💻 Crear en Vercel la variable de entorno `ITACA_CLAVE` (producción y vistas previas, tipo protegido)
+- [x] 💻 Comprobar en la vista previa de Vercel que `/itaca` sin clave lleva a la página de acceso
+- [ ] 🎥 Entrar con la clave en la vista previa y, después de fusionar, en la web publicada
 
 ## Fase 1 · Diseño (Claude Design) 🎨
 
