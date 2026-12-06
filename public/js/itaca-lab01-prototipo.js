@@ -892,7 +892,7 @@
 
   async function bienvenida() {
     const guardado = leerGuardado();
-    const chips = ['Unos 15 a 20 minutos', 'Sin ayuda y sin tomar notas', 'Tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
+    const chips = ['Sin ayuda y sin tomar notas', 'Tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
     const pasos = [
       ['Aprendes', 'Te mostramos algunas combinaciones entre figuras y sílabas, y las practicas.'],
       ['Pruebas', 'Después te preguntamos por combinaciones que nadie te enseñó. Hasta terminar cada ronda no sabrás si acertaste.'],
