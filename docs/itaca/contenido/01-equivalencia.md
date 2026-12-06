@@ -438,7 +438,7 @@ estructura (mostrar, practicar, al revés, equivalencia) y se corrigen estos fal
 - **Red:** 12 nodos (3 clases × 4 grupos); se muestra al final de cada práctica y de cada ronda nueva, nunca durante las rondas, para que no dé pistas.
 - **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase. Las animaciones se apagan con `prefers-reduced-motion`.
 - **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
-- **No se guarda nada** en el navegador: en modo presentación las respuestas son de la clase, no de un alumno.
+- **Docente: no se guarda nada** en el navegador (las respuestas son de la clase). **Alumno: se guarda el paso y las respuestas** solo en su navegador (localStorage), para poder pausar y retomar.
 - **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. La versión del alumno todavía no guarda sus resultados ni muestra un resumen personal (aciertos por tipo, tiempos): queda para después del diseño.
 :::
 

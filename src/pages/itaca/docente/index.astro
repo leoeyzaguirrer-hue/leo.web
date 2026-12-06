@@ -1,29 +1,43 @@
 ---
 // Portada de la zona docente del Máster ITACA. Solo se abre con la clave docente (middleware.js).
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Icon from '../../../components/Icon.astro';
+// Diseño: sistema "Ítaca · Laboratorios RFT", tema oscuro «lab» (el mismo de la presentación).
+import Itaca from '../../../layouts/Itaca.astro';
+import Emblem from '../../../components/itaca/Emblem.astro';
+import Ico from '../../../components/itaca/Ico.astro';
+import '../../../styles/itaca-lab01.css';
 ---
 
-<Base title="Zona docente · Máster ITACA" description="Materiales del docente del Máster ITACA." noindex>
-  <PageHero eyebrow="Máster ITACA Formación" title="Zona docente" crumb="Zona docente" bg="navy" lead="Solo para ti: los experimentos en modo presentación para proyectar en clase." />
-
-  <section class="sec bg-dots">
-    <div class="wrap stack stack--lg">
-      <div class="cards">
-        <section class="box bg-white">
-          <p class="label">Laboratorio 01</p>
-          <h2>Equivalencia de estímulos</h2>
-          <p class="txt">Modo presentación: lo conduces tú con el teclado o el control remoto. Pulsa N para ver tus notas de cada paso.</p>
-          <p><a class="link-arrow" href="/itaca/docente/lab-01">Abrir la presentación <Icon name="arrow" size={18} /></a></p>
-          <p class="txt">Versión del alumno, con otros estímulos: <a href="/itaca/prototipo-01">/itaca/prototipo-01</a></p>
-        </section>
+<Itaca title="Zona docente" description="Materiales del docente del Máster ITACA." theme="lab">
+  <section class="il-section il-section--alt">
+    <div class="il-section__inner">
+      <div class="il-section__head">
+        <div>
+          <p class="il-eyebrow">Máster Ítaca Formación</p>
+          <h1 class="il-h2">Zona docente</h1>
+          <p class="il-lead">Solo para ti: los experimentos en modo presentación para proyectar en clase.</p>
+        </div>
       </div>
-      <p class="center">
-        <a class="link-arrow" href="/itaca">Ir al espacio de alumnos <Icon name="arrow" size={18} /></a>
-        ·
-        <a class="link-arrow" href="/itaca/salir">Cerrar sesión <Icon name="arrow" size={18} /></a>
-      </p>
+      <div class="il-labs">
+        <article class="il-lab">
+          <div class="il-lab__top">
+            <div>
+              <span class="il-lab__num">01</span>
+              <h2 class="il-lab__title">Equivalencia de estímulos</h2>
+            </div>
+            <Emblem numero="01" size="md" />
+          </div>
+          <p class="il-lab__sum">Modo presentación: lo conduces tú con el teclado o el control remoto. La barra de pasos te deja saltar a cualquiera, y las notas de cada paso quedan al costado.</p>
+          <div class="il-lab__foot">
+            <span class="il-chip il-chip--class">En clase</span>
+            <a class="il-lab__go" href="/itaca/docente/lab-01">Abrir la presentación <Ico name="arrow" small /></a>
+          </div>
+        </article>
+      </div>
+      <p class="il-exp__atajos">Versión del alumno, con otros estímulos: <a href="/itaca/prototipo-01">/itaca/prototipo-01</a></p>
+      <div class="il-row">
+        <a class="il-btn il-btn--secondary il-btn--sm" href="/itaca">Ir al espacio de alumnos <Ico name="arrow" small /></a>
+        <a class="il-btn il-btn--secondary il-btn--sm" href="/itaca/salir">Cerrar sesión <Ico name="logout" small /></a>
+      </div>
     </div>
   </section>
-</Base>
+</Itaca>
