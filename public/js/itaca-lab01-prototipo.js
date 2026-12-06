@@ -8,6 +8,10 @@
 // Especificación: docs/itaca/contenido/01-equivalencia.md, página "1 · El experimento".
 // Respeta la CSP de la web: sin onclick, sin scripts ni estilos en línea.
 //
+// Diseño: sistema "Ítaca · Laboratorios RFT" (estilos en src/styles/itaca-lab01.css). Docente en tema oscuro «lab»,
+// alumno en tema claro. Los estímulos son neutros (tinta sobre tarjeta): el color de clase solo aparece al final, en la red.
+// Solo el alumno guarda algo en su navegador (su paso y sus respuestas, para pausar y seguir); el docente no guarda nada.
+//
 // Teclas: → / espacio / AvPág avanzar · ← / RePág paso anterior · 1 2 3 elegir · F pantalla completa
 //         I índice · N notas · R reiniciar · Esc cerrar paneles.
 // Rondas de práctica largas (cada combinación dos veces): añade ?largo a la dirección.
@@ -57,6 +61,19 @@
 
   const estado = { registro: [], conjuntos: ['A', 'B'], entrenadas: [] };
 
+  // ---------- Íconos (mismo trazo de línea que el resto del espacio) ----------
+  const ICONOS = {
+    check: ['m5 12.5 4.5 4.5L19 7.5'],
+    x: ['M6 6l12 12', 'M18 6 6 18'],
+    arrow: ['M5 12h14', 'm13 6 6 6-6 6'],
+    pause: ['M8 5v14', 'M16 5v14'],
+    play: ['M7 4.5v15l12-7.5z'],
+    expand: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'],
+    list: ['M9 6h11', 'M9 12h11', 'M9 18h11', 'M4.5 6h.01', 'M4.5 12h.01', 'M4.5 18h.01'],
+    note: ['M5 4h14v16H5z', 'M9 9h6', 'M9 13h6'],
+  };
+  const cap = (txt) => txt.charAt(0).toUpperCase() + txt.slice(1);
+
   // ---------- Utilidades DOM ----------
   function el(tag, attrs = {}, ...hijos) {
     const n = document.createElement(tag);
@@ -92,6 +109,12 @@
     return a;
   }
 
+  function ico(nombre, clase = '') {
+    const s = svg('svg', { viewBox: '0 0 24 24', class: `il-ico ${clase}`.trim(), 'aria-hidden': 'true', focusable: 'false' });
+    for (const d of ICONOS[nombre]) s.append(svg('path', { d }));
+    return s;
+  }
+
   function crearEstimulo(id, extraClase = '') {
     if (FIGURAS[id]) {
       const s = svg('svg', { viewBox: '0 0 40 40', width: '100%', height: '100%', 'aria-hidden': 'true', focusable: 'false' });
@@ -102,49 +125,111 @@
   }
 
   // ---------- Esqueleto de la escena ----------
-  const boton = (texto, tecla, accion) => {
-    const b = el('button', { type: 'button', class: 'esc-btn', 'aria-keyshortcuts': tecla, text: texto });
-    b.addEventListener('click', accion);
+  const emblema = escena.querySelector('[data-emblema] svg')?.cloneNode(true) || null;
+  const URL_SIGUIENTE = escena.dataset.siguiente || '/itaca';
+  const raiz = document.documentElement;
+  const PREF_NOTAS = 'itaca-lab01-notas';
+
+  // Tras un clic de ratón se suelta el foco: si no, la barra espaciadora (que avanza) volvería a activar ese botón.
+  // Con teclado (e.detail === 0) el foco se conserva.
+  const soltarFoco = (e) => {
+    if (e.detail > 0) e.currentTarget.blur();
+  };
+  const boton = (texto, tecla, accion, icono) => {
+    const b = el('button', { type: 'button', class: 'esc-btn', 'aria-keyshortcuts': tecla }, icono ? ico(icono) : null, texto);
+    b.addEventListener('click', (e) => {
+      soltarFoco(e);
+      accion();
+    });
     return b;
   };
-  const pasoTexto = el('span', { class: 'esc-paso' });
-  const btnPantalla = boton('Pantalla completa (F)', 'F', () => pantallaCompleta());
+
+  const contadorPasos = el('span', { class: 'esc-contador' });
+  const barraPasos = el('div', { class: 'esc-pasos' });
+  const btnPantalla = boton('Pantalla completa', 'F', () => pantallaCompleta(), 'expand');
+  const btnIndice = ALUMNO ? null : boton('Índice', 'I', () => alternarIndice(), 'list');
+  const btnNotas = ALUMNO ? null : boton('Notas', 'N', () => alternarNotas(), 'note');
+  const btnPausa = ALUMNO ? boton('Pausa', 'P', () => pausar(), 'pause') : null;
+  let btnTema = null;
+  if (ALUMNO) {
+    btnTema = el('button', { type: 'button', class: 'esc-btn', 'aria-pressed': String(raiz.getAttribute('data-theme') === 'lab'), text: 'Fondo oscuro' });
+    btnTema.addEventListener('click', (e) => {
+      soltarFoco(e);
+      const oscuro = raiz.getAttribute('data-theme') !== 'lab';
+      raiz.setAttribute('data-theme', oscuro ? 'lab' : 'light');
+      btnTema.setAttribute('aria-pressed', String(oscuro));
+      try {
+        localStorage.setItem('itaca-modo-clase', oscuro ? '1' : '0');
+      } catch (e) {
+        /* sin almacenamiento: el cambio vale solo para esta visita */
+      }
+    });
+  }
+
   const barra = el(
     'div',
     { class: 'esc-barra' },
-    el('p', { class: 'esc-titulo' }, el('span', { class: 'esc-lab', text: 'Lab 01 · Equivalencia' }), pasoTexto),
     el(
-      'div',
-      { class: 'esc-acciones' },
-      // El alumno no necesita índice ni notas; la pantalla completa solo si el navegador la permite.
-      ALUMNO ? null : [boton('Índice (I)', 'I', () => alternar(indice)), boton('Notas (N)', 'N', () => alternar(notas))],
-      escena.requestFullscreen ? btnPantalla : null,
+      'p',
+      { class: 'esc-titulo' },
+      emblema,
+      el('span', { class: 'esc-titulo__texto' }, el('span', { class: 'esc-lab', text: 'Laboratorio 01 de 09' }), el('span', { class: 'esc-nombre', text: 'Equivalencia de estímulos' })),
     ),
+    el('div', { class: 'esc-acciones' }, btnIndice, btnNotas, btnTema, btnPausa, escena.requestFullscreen ? btnPantalla : null),
   );
   const lienzo = el('div', { class: 'esc-lienzo', 'aria-live': 'polite' });
-  const pista = el('span', { class: 'esc-pista' });
-  const contadorPasos = el('span', { class: 'esc-contador' });
-  const btnSiguiente = el('button', { type: 'button', class: 'esc-siguiente', hidden: true, text: 'Siguiente →' });
-  btnSiguiente.addEventListener('click', () => avanzar());
-  const pie = el('div', { class: 'esc-pie' }, contadorPasos, pista, btnSiguiente);
-  const notas = el('aside', { class: 'esc-notas', hidden: true, 'aria-label': 'Notas para quien presenta' });
+  const notas = el('aside', { class: 'esc-notas', 'aria-label': 'Notas para quien presenta' });
   const indice = el('nav', { class: 'esc-indice', hidden: true, 'aria-label': 'Índice de pasos' });
-  escena.replaceChildren(barra, lienzo, pie, notas, indice);
+  const cuerpo = el('div', { class: 'esc-cuerpo' }, lienzo, ALUMNO ? null : notas);
+  const pista = el('span', { class: 'esc-pista' });
+  const btnAtras = el('button', { type: 'button', class: 'esc-icono esc-icono--atras', 'aria-label': 'Paso anterior', 'aria-keyshortcuts': 'ArrowLeft', title: 'Paso anterior (←)' }, ico('arrow'));
+  btnAtras.addEventListener('click', (e) => {
+    soltarFoco(e);
+    irA(Math.max(0, actual - 1));
+  });
+  const textoSiguiente = el('span', { text: 'Siguiente' });
+  const btnSiguiente = el('button', { type: 'button', class: 'esc-siguiente', hidden: true }, textoSiguiente, ico('arrow'));
+  btnSiguiente.addEventListener('click', () => avanzar());
+  const pie = el('div', { class: 'esc-pie' }, el('div', { class: 'esc-pie__izq' }, btnAtras, contadorPasos), pista, btnSiguiente);
+  escena.replaceChildren(barra, barraPasos, cuerpo, pie, indice);
 
-  function alternar(panel) {
-    const abrir = panel.hidden;
-    notas.hidden = true;
-    indice.hidden = true;
-    panel.hidden = !abrir;
-    if (abrir && panel === indice) indice.querySelector('.esc-indice__actual')?.focus();
+  // Notas del docente: panel fijo al costado (se oculta con N si se proyecta esta misma pantalla).
+  let notasVisibles = true;
+  if (!ALUMNO) {
+    try {
+      notasVisibles = localStorage.getItem(PREF_NOTAS) !== '0';
+    } catch (e) {
+      /* sin almacenamiento: visibles */
+    }
   }
+  function aplicarNotas() {
+    if (ALUMNO) return;
+    notas.hidden = !notasVisibles;
+    cuerpo.classList.toggle('esc-cuerpo--con-notas', notasVisibles);
+    btnNotas.setAttribute('aria-pressed', String(notasVisibles));
+  }
+  function alternarNotas() {
+    notasVisibles = !notasVisibles;
+    try {
+      localStorage.setItem(PREF_NOTAS, notasVisibles ? '1' : '0');
+    } catch (e) {
+      /* sin almacenamiento */
+    }
+    aplicarNotas();
+  }
+  function alternarIndice() {
+    const abrir = indice.hidden;
+    indice.hidden = !abrir;
+    if (abrir) indice.querySelector('.esc-indice__actual')?.focus();
+  }
+  aplicarNotas();
 
   function pantallaCompleta() {
     if (document.fullscreenElement) document.exitFullscreen();
     else escena.requestFullscreen?.();
   }
   document.addEventListener('fullscreenchange', () => {
-    btnPantalla.textContent = document.fullscreenElement ? 'Salir de pantalla completa (F)' : 'Pantalla completa (F)';
+    btnPantalla.lastChild.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
   });
 
   function mostrar(...nodos) {
@@ -206,10 +291,11 @@
     btnSiguiente.hidden = true;
   }
 
-  function esperarAvance(texto = '→ o espacio para seguir') {
+  function esperarAvance(texto = '→ o espacio para seguir', etiqueta = 'Siguiente') {
     return cancelable((listo) => {
       avance = listo;
       pista.textContent = texto;
+      textoSiguiente.textContent = etiqueta;
       btnSiguiente.hidden = false;
     });
   }
@@ -228,7 +314,6 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
     if (k === 'Escape') {
-      notas.hidden = true;
       indice.hidden = true;
       return;
     }
@@ -248,8 +333,9 @@
     }
     const l = k.toLowerCase();
     if (l === 'f') pantallaCompleta();
-    else if (l === 'i' && !ALUMNO) alternar(indice);
-    else if (l === 'n' && !ALUMNO) alternar(notas);
+    else if (l === 'i' && !ALUMNO) alternarIndice();
+    else if (l === 'n' && !ALUMNO) alternarNotas();
+    else if (l === 'p' && ALUMNO) pausar();
     else if (l === 'r') reiniciar();
   });
 
@@ -288,7 +374,9 @@
   function presentarEnsayo(t, opts) {
     return cancelable((listo) => {
       const muestra = crearEstimulo(t.muestra, 'estimulo--muestra');
-      const feedback = el('p', { class: 'ensayo-feedback', 'aria-live': 'polite' });
+      const feedback = el('div', { class: 'ensayo-feedback', 'aria-live': 'polite' });
+      const rachaSlot = el('span', { class: 'racha-slot' });
+      if (opts.racha >= 2) rachaSlot.append(chipRacha(opts.racha));
       const botones = t.comparaciones.map((id, i) => {
         const b = el('button', { type: 'button', class: 'opcion', 'aria-keyshortcuts': String(i + 1) }, crearEstimulo(id), el('span', { class: 'opcion-tecla', text: String(i + 1) }));
         b.addEventListener('click', () => elegir(i));
@@ -297,7 +385,7 @@
       const caja = el(
         'div',
         { class: 'ensayo' },
-        el('div', { class: 'ensayo-cabecera' }, el('p', { class: 'diapo-etiqueta', text: opts.etiqueta }), puntos(opts.total, opts.hechos, opts.feedback)),
+        el('div', { class: 'ensayo-cabecera' }, el('p', { class: 'diapo-etiqueta', text: opts.etiqueta }), el('div', { class: 'ensayo-cabecera__fila' }, puntos(opts.total, opts.hechos, opts.feedback), rachaSlot)),
         el('div', { class: 'ensayo-muestra' }, muestra),
         el('p', { class: 'ensayo-pregunta', text: '¿Cuál es igual a este?' }),
         el('div', { class: 'opciones' }, botones),
@@ -318,6 +406,7 @@
           caja,
           muestra,
           feedback,
+          rachaSlot,
           boton: botones[i],
           correcto: botones[t.comparaciones.indexOf(t.correcta)],
         });
@@ -332,6 +421,17 @@
         return false;
       };
     });
+  }
+
+  // Retroalimentación: ícono + frase que explica la clave (no solo «correcto» o «incorrecto»).
+  function chipRacha(n) {
+    return el('span', { class: 'racha' }, ico('check'), `${n} seguidas`);
+  }
+  function mostrarMensaje(nodo, ok, texto) {
+    nodo.replaceChildren(el('div', { class: `il-feedback il-feedback--${ok ? 'ok' : 'error'}` }, ico(ok ? 'check' : 'x'), el('span', { text: texto })));
+  }
+  function marcar(btn, ok) {
+    btn.append(el('span', { class: 'opcion-marca', 'aria-hidden': 'true' }, ico(ok ? 'check' : 'x')));
   }
 
   // Dibuja una línea animada de la muestra a una opción, dentro de la caja del ensayo.
@@ -353,27 +453,35 @@
 
   async function ejecutarRonda(ensayos, opts) {
     const resultados = [];
+    let racha = 0;
     for (let i = 0; i < ensayos.length; i++) {
       const t = ensayos[i];
-      const r = await presentarEnsayo(t, { ...opts, total: ensayos.length, hechos: resultados.map((x) => x.acierto) });
+      const r = await presentarEnsayo(t, { ...opts, total: ensayos.length, hechos: resultados.map((x) => x.acierto), racha: ALUMNO ? racha : 0 });
       const acierto = r.eleccion === t.correcta;
       const reg = { fase: opts.fase, tipo: t.tipo, muestra: t.muestra, correcta: t.correcta, eleccion: r.eleccion, acierto, latencia: Math.round(r.latencia) };
       estado.registro.push(reg);
       resultados.push(reg);
       if (opts.feedback) {
+        r.caja.classList.add('ensayo--respondido');
+        const frase = `${cap(nombre(t.muestra))} es igual a ${nombre(t.correcta)}.`;
         if (acierto) {
+          racha++;
           r.boton.classList.add('opcion--bien');
+          marcar(r.boton, true);
           trazar(r.caja, r.muestra, r.boton, 'bien');
-          r.feedback.textContent = '¡Correcto!';
-          r.feedback.classList.add('ensayo-feedback--bien');
+          mostrarMensaje(r.feedback, true, `Correcto. ${frase}`);
+          if (ALUMNO && racha >= 2) r.rachaSlot.replaceChildren(chipRacha(racha));
         } else {
+          racha = 0;
           r.boton.classList.add('opcion--mal');
+          marcar(r.boton, false);
           r.correcto.classList.add('opcion--correcta');
+          marcar(r.correcto, true);
           trazar(r.caja, r.muestra, r.correcto, 'correcta');
-          r.feedback.textContent = 'No. Era esta.';
-          r.feedback.classList.add('ensayo-feedback--mal');
+          mostrarMensaje(r.feedback, false, `No. ${frase}`);
+          r.rachaSlot.replaceChildren();
         }
-        await esperar(acierto ? 1200 : 2300);
+        await esperar(acierto ? 1400 : 2600);
       } else {
         r.boton.classList.add('opcion--elegida');
         await esperar(500);
@@ -427,13 +535,29 @@
       capaLineas.append(nodo);
     };
 
+    // Cabecera de cada columna: el grupo (A, B, C, D).
+    for (const c of visibles) {
+      const g = svg('text', { x: POS_X[c], y: 20, class: 'red-grupo' });
+      g.textContent = c;
+      capaNodos.append(g);
+    }
+
     for (const k of CLASES) {
       const y = POS_Y[k];
-      const banda = svg('rect', { x: 26, y: y - 50, width: ancho - 52, height: 100, rx: 50, class: `red-banda red-banda--${k}${bandasVisibles ? '' : ' red-oculta'}` });
-      const etiqueta = svg('text', { x: ancho - 40, y: y + 44, 'text-anchor': 'end', class: `red-banda__texto${bandasVisibles ? '' : ' red-oculta'}` });
+      const oculta = bandasVisibles ? '' : ' red-oculta';
+      const banda = svg('rect', { x: 26, y: y - 50, width: ancho - 52, height: 100, rx: 50, class: `red-banda red-banda--${k}${oculta}` });
+      const etiqueta = svg('text', { x: 64, y: y + 44, 'text-anchor': 'start', class: `red-banda__texto${oculta}` });
       etiqueta.textContent = `Clase ${k}`;
-      capaBandas.append(banda, etiqueta);
-      bandas.push(banda, etiqueta);
+      // Cada clase lleva color, forma y número: círculo, cuadrado redondeado y hexágono.
+      const cy = y + 40;
+      const forma =
+        k === 1
+          ? svg('circle', { cx: 50, cy, r: 6.5, class: `red-marca red-marca--1${oculta}` })
+          : k === 2
+            ? svg('rect', { x: 43.5, y: cy - 6.5, width: 13, height: 13, rx: 3, class: `red-marca red-marca--2${oculta}` })
+            : svg('polygon', { points: `50,${cy - 7.5} 56.5,${cy - 3.75} 56.5,${cy + 3.75} 50,${cy + 7.5} 43.5,${cy + 3.75} 43.5,${cy - 3.75}`, class: `red-marca red-marca--3${oculta}` });
+      capaBandas.append(banda, forma, etiqueta);
+      bandas.push(banda, forma, etiqueta);
 
       for (let i = 0; i < visibles.length; i++)
         for (let j = i + 1; j < visibles.length; j++) {
@@ -648,7 +772,9 @@
 
   async function pasoPracticar(m, c) {
     const etiqueta = `Practicar ${m} → ${c}`;
+    let vueltas = 0;
     for (;;) {
+      vueltas++;
       const res = await ejecutarRonda(crearRonda([{ m, c, tipo: 'entrenada' }], REPS), { etiqueta, feedback: true, fase: `practica-${m}${c}` });
       const ok = res.filter((r) => r.acierto).length;
       if (ok === res.length) break;
@@ -658,7 +784,8 @@
     estado.entrenadas.push([m, c]);
     const claves = CLASES.map((k) => `${m}${k}>${c}${k}`);
     const red = dibujarRed({ ocultar: new Set(claves) });
-    diapo({ etiqueta, titulo: 'Ronda completa', cuerpo: [`${t('Aprendimos', 'Aprendiste')} **${m} → ${c}**. Así va la red:`], extra: el('div', { class: 'red-marco' }, red.svg, leyenda()), clase: 'diapo--red' });
+    const perfecta = ALUMNO && vueltas === 1 ? el('p', {}, el('span', { class: 'racha' }, ico('check'), 'Sin errores a la primera')) : null;
+    diapo({ etiqueta, titulo: 'Ronda completa', cuerpo: [`${t('Aprendimos', 'Aprendiste')} **${m} → ${c}**. Así va la red:`, perfecta], extra: el('div', { class: 'red-marco' }, red.svg, leyenda()), clase: 'diapo--red' });
     claves.forEach((cl, i) => despues(300 + i * 350, () => red.mostrarLinea(cl)));
     await esperarAvance();
   }
@@ -748,6 +875,129 @@
     await revelar(res);
   }
 
+  // ---------- Versión del alumno: guardado, bienvenida, pausa y resumen ----------
+  // Solo el alumno guarda algo, y solo en su navegador: el paso en que va y sus respuestas, para poder pausar y seguir.
+  const CLAVE_GUARDADO = 'itaca-lab01-alumno-v1';
+  const CAMPOS = ['fase', 'tipo', 'muestra', 'correcta', 'eleccion', 'acierto', 'latencia'];
+
+  function guardar(paso) {
+    if (!ALUMNO) return;
+    const registro = estado.registro.filter((r) => !r.supuesto).map((r) => Object.fromEntries(CAMPOS.map((c) => [c, r[c]])));
+    try {
+      localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ paso, registro }));
+    } catch (e) {
+      /* sin almacenamiento: el experimento sigue, solo que no se podrá retomar */
+    }
+  }
+  function borrarGuardado() {
+    try {
+      localStorage.removeItem(CLAVE_GUARDADO);
+    } catch (e) {
+      /* sin almacenamiento */
+    }
+  }
+  function leerGuardado() {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_GUARDADO));
+      if (!g || !Number.isInteger(g.paso) || g.paso < 1 || g.paso >= PASOS.length || !Array.isArray(g.registro)) return null;
+      const valido = g.registro.every((r) => r && typeof r.fase === 'string' && typeof r.tipo === 'string' && typeof r.muestra === 'string' && typeof r.correcta === 'string' && typeof r.eleccion === 'string' && typeof r.acierto === 'boolean' && Number.isFinite(r.latencia));
+      return valido ? g : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function bienvenida() {
+    const guardado = leerGuardado();
+    const chips = ['Unos 15 a 20 minutos', 'Sin ayuda y sin tomar notas', 'Tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
+    const pasos = [
+      ['Aprendes', 'Te mostramos algunas combinaciones entre figuras y sílabas, y las practicas.'],
+      ['Pruebas', 'Después te preguntamos por combinaciones que nadie te enseñó. Hasta terminar cada ronda no sabrás si acertaste.'],
+      ['Ves la red', 'Al final ves cuánto apareció sin enseñarlo y un resumen de tus respuestas.'],
+    ].map(([titulo, texto]) => el('li', {}, el('strong', { text: titulo }), texto));
+    const acciones = [];
+    if (guardado) {
+      const seguir = el('button', { type: 'button', class: 'il-btn il-btn--primary' }, `Seguir en el paso ${guardado.paso + 1} de ${PASOS.length}`, ico('arrow'));
+      seguir.addEventListener('click', () => {
+        estado.registro = guardado.registro.map((r) => ({ ...r }));
+        irA(guardado.paso);
+      });
+      acciones.push(seguir);
+    }
+    diapo({
+      etiqueta: 'Laboratorio 01 de 09',
+      titulo: 'Equivalencia de estímulos',
+      cuerpo: ['Ya lo viste en clase. Ahora lo haces tú, a tu ritmo y con **figuras y sílabas nuevas**.'],
+      extra: el('div', { class: 'bienvenida' }, el('div', { class: 'bienvenida__chips' }, chips), el('ol', { class: 'bienvenida__pasos' }, pasos), acciones.length ? el('div', { class: 'bienvenida__acciones' }, acciones) : null),
+    });
+    await esperarAvance(guardado ? '→ o espacio para empezar de nuevo' : '→ o espacio para empezar', guardado ? 'Empezar de nuevo' : 'Empezar');
+    borrarGuardado();
+  }
+
+  function pausar() {
+    if (!ALUMNO || actual === 0 || !btnPausa || btnPausa.disabled) return;
+    abortarTodo();
+    guardar(actual);
+    pista.textContent = 'Tu avance quedó guardado en este navegador.';
+    const seguir = el('button', { type: 'button', class: 'il-btn il-btn--primary' }, 'Continuar', ico('arrow'));
+    seguir.addEventListener('click', () => irA(actual));
+    diapo({
+      etiqueta: 'En pausa',
+      titulo: 'Tómate un respiro',
+      cuerpo: [`Vas en el paso ${actual + 1} de ${PASOS.length}. Al continuar, este paso empieza desde su inicio y se conservan tus respuestas anteriores.`],
+      extra: el('div', { class: 'pausa' }, el('span', { class: 'pausa__icono' }, ico('pause')), el('p', {}, seguir)),
+    });
+    seguir.focus();
+  }
+
+  const mediana = (xs) => {
+    if (!xs.length) return null;
+    const o = xs.slice().sort((a, b) => a - b);
+    const m = Math.floor(o.length / 2);
+    return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
+  };
+  const segundos = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
+
+  function resumenAlumno() {
+    const reales = estado.registro.filter((r) => !r.supuesto);
+    const tipos = [
+      ['simetria', 'Simetría', 'B → A, C → B y D → C'],
+      ['transitividad', 'Transitividad', 'A → C, B → D y A → D'],
+      ['equivalencia', 'Equivalencia', 'C → A, D → B y D → A'],
+    ];
+    const items = tipos.map(([clave, nombreTipo, donde]) => {
+      const rs = reales.filter((r) => r.tipo === clave);
+      const ok = rs.filter((r) => r.acierto).length;
+      const med = mediana(rs.map((r) => r.latencia));
+      return el(
+        'div',
+        { class: 'resumen__item' },
+        el('p', { class: 'resumen__rotulo', text: nombreTipo }),
+        el('p', { class: 'resumen__cifra' }, `${ok} de ${rs.length}`),
+        el('ul', { class: 'resumen__puntos', 'aria-label': `${ok} aciertos de ${rs.length}` }, rs.map((r) => el('li', { class: r.acierto ? null : 'is-mal' }))),
+        el('p', { class: 'resumen__detalle', text: `${donde}.${med == null ? '' : ` Tiempo habitual: ${segundos(med)}.`}` }),
+      );
+    });
+    // Combinaciones enseñadas que acertaste en la primera vuelta de cada práctica.
+    const primeras = [];
+    for (const fase of [...new Set(reales.filter((r) => r.tipo === 'entrenada').map((r) => r.fase))]) primeras.push(...reales.filter((r) => r.fase === fase).slice(0, 3 * REPS));
+    const okPrimera = primeras.filter((r) => r.acierto).length;
+    const otraVez = el('button', { type: 'button', class: 'il-btn il-btn--secondary', text: 'Repetir el experimento' });
+    otraVez.addEventListener('click', () => reiniciar());
+    const seguir = el('a', { class: 'il-btn il-btn--primary', href: URL_SIGUIENTE }, 'Seguir con el laboratorio', ico('arrow'));
+    diapo({
+      etiqueta: 'Fin',
+      titulo: 'Así te fue',
+      cuerpo: [`En las prácticas acertaste **${okPrimera} de ${primeras.length}** combinaciones enseñadas a la primera. Estas son tus respuestas a las que nadie te enseñó:`],
+      extra: [
+        el('div', { class: 'resumen' }, items),
+        el('p', { class: 'resumen-nota', text: 'Si algún tipo salió bajo, no dice nada sobre tu capacidad: las relaciones derivadas dependen de que las enseñadas estuvieran bien establecidas. En la página «Qué acaba de pasar» lo vemos con calma.' }),
+        el('p', { class: 'fin-acciones' }, seguir, otraVez),
+      ],
+      clase: 'diapo--red',
+    });
+  }
+
   // ---------- Los pasos ----------
   const AB = ['A', 'B'];
   const BC = ['B', 'C'];
@@ -778,19 +1028,15 @@
       entrenadas: [],
       notas: 'Presenta el experimento: van a aprender algunas combinaciones arbitrarias entre figuras y sílabas, y después veremos qué pasa con combinaciones que nadie enseñó. Pide a la clase que no tome notas: que lo vivan.',
       async ejecutar() {
+        if (ALUMNO) return bienvenida();
         diapo({
           etiqueta: 'Laboratorio 01',
           titulo: 'Equivalencia de estímulos',
-          cuerpo: [
-            t(
-              'Vamos a aprender algunas combinaciones entre figuras y sílabas. Después veremos qué pasa con combinaciones que **nadie enseñó**.',
-              'Ya lo viste en clase. Ahora hazlo tú, a tu ritmo y con **figuras y sílabas nuevas**. Primero aprenderás algunas combinaciones; después verás qué pasa con las que **nadie te enseñó**.',
-            ),
-          ],
+          cuerpo: ['Vamos a aprender algunas combinaciones entre figuras y sílabas. Después veremos qué pasa con combinaciones que **nadie enseñó**.'],
           extra: el('div', { class: 'portada-estimulos' }, ['A1', 'B2', 'C3', 'D1'].map((id) => crearEstimulo(id, 'estimulo--grande'))),
           clase: 'diapo--portada',
         });
-        await esperarAvance('→ empezar');
+        await esperarAvance('→ empezar', 'Empezar');
       },
     },
     {
@@ -1065,13 +1311,13 @@
           ],
           extra: el('p', { class: 'diapo-funcion' }, crearEstimulo('D1', 'estimulo--grande'), el('span', { class: 'igual', text: '=' }), crearEstimulo('A1', 'estimulo--grande')),
         });
-        await esperarAvance('→ terminar');
+        await esperarAvance('→ terminar', 'Terminar');
         if (ALUMNO) {
-          const otraVez = el('button', { type: 'button', class: 'esc-siguiente', text: 'Empezar de nuevo' });
-          otraVez.addEventListener('click', () => reiniciar());
-          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['Puedes repetirlo cuando quieras: el orden de los ensayos cambia cada vez.'], extra: el('p', {}, otraVez) });
+          borrarGuardado();
+          resumenAlumno();
         } else {
-          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['R para empezar de nuevo · I para ir a cualquier paso · ← para volver'] });
+          const volver = el('a', { class: 'il-btn il-btn--secondary', href: '/itaca/docente' }, 'Volver a la zona docente');
+          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['R para empezar de nuevo · I para ir a cualquier paso · ← para volver'], extra: el('p', { class: 'fin-acciones' }, volver) });
         }
         pista.textContent = '';
       },
@@ -1080,6 +1326,55 @@
 
   // ---------- Recorrido ----------
   let actual = 0;
+
+  // Barra de pasos: una pastilla por paso, agrupadas por parte. El docente puede saltar con un clic;
+  // al alumno solo le muestra en qué parte va (sin nombres de pasos, para no dar pistas).
+  const nombreParte = (p) => p.parte.replace(/^Parte \d · /, '');
+  const pastillas = [];
+  function dibujarBarraPasos() {
+    const grupos = [];
+    PASOS.forEach((p, i) => {
+      let g = grupos.find((x) => x.parte === nombreParte(p));
+      if (!g) grupos.push((g = { parte: nombreParte(p), pasos: [] }));
+      g.pasos.push(i);
+    });
+    barraPasos.replaceChildren(
+      ...grupos.map((g) => {
+        const fila = el('div', { class: 'esc-parte__fila' });
+        const nodo = el('div', { class: 'esc-parte' }, el('span', { class: 'esc-parte__nombre', text: g.parte }), fila);
+        nodo.style.flexGrow = String(g.pasos.length);
+        nodo.dataset.parte = g.parte;
+        for (const i of g.pasos) {
+          let pastilla;
+          if (ALUMNO) pastilla = el('span', { class: 'esc-paso-pastilla' });
+          else {
+            pastilla = el('button', { type: 'button', class: 'esc-paso-pastilla', 'aria-label': `Ir al paso ${i + 1}: ${PASOS[i].nombre}`, title: `${i + 1}. ${PASOS[i].nombre}` });
+            pastilla.addEventListener('click', (e) => {
+              soltarFoco(e);
+              irA(i);
+            });
+          }
+          pastillas[i] = pastilla;
+          fila.append(pastilla);
+        }
+        return nodo;
+      }),
+    );
+    if (ALUMNO) barraPasos.setAttribute('role', 'img');
+  }
+  function marcarPasos() {
+    pastillas.forEach((n, i) => {
+      n.classList.toggle('is-hecho', i < actual);
+      n.classList.toggle('is-actual', i === actual);
+      if (!ALUMNO) {
+        if (i === actual) n.setAttribute('aria-current', 'step');
+        else n.removeAttribute('aria-current');
+      }
+    });
+    const parteActual = nombreParte(PASOS[actual]);
+    barraPasos.querySelectorAll('.esc-parte').forEach((n) => n.classList.toggle('esc-parte--actual', n.dataset.parte === parteActual));
+    if (ALUMNO) barraPasos.setAttribute('aria-label', `Paso ${actual + 1} de ${PASOS.length}. ${parteActual}.`);
+  }
 
   function dibujarIndice() {
     const grupos = [];
@@ -1119,10 +1414,21 @@
       const p = PASOS[i];
       estado.conjuntos = [...p.conjuntos];
       estado.entrenadas = p.entrenadas.map((x) => [...x]);
-      pasoTexto.textContent = `${p.parte} · ${p.nombre}`;
-      contadorPasos.textContent = `${i + 1} / ${PASOS.length}`;
-      notas.replaceChildren(el('p', { class: 'esc-notas__titulo', text: `Notas · ${p.nombre}` }), el('p', { text: p.notas }));
-      dibujarIndice();
+      contadorPasos.textContent = `Paso ${i + 1} de ${PASOS.length}`;
+      btnAtras.disabled = i === 0;
+      if (btnPausa) btnPausa.disabled = i === 0;
+      marcarPasos();
+      if (!ALUMNO) {
+        const despuesDe = PASOS[i + 1];
+        notas.replaceChildren(
+          el('p', { class: 'esc-notas__rotulo', text: `Notas para ti · ${nombreParte(p)}` }),
+          el('p', { class: 'esc-notas__titulo', text: `${i + 1}. ${p.nombre}` }),
+          el('p', { text: p.notas }),
+          despuesDe ? el('p', { class: 'esc-notas__siguiente' }, 'Después: ', el('strong', { text: despuesDe.nombre })) : null,
+        );
+        dibujarIndice();
+      }
+      if (i > 0) guardar(i);
       try {
         await p.ejecutar();
       } catch (e) {
@@ -1150,8 +1456,10 @@
 
   function reiniciar() {
     estado.registro = [];
+    borrarGuardado();
     irA(0);
   }
 
+  dibujarBarraPasos();
   correr(0);
 })();

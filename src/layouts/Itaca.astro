@@ -14,12 +14,16 @@ interface Props {
   lab?: string;
   pagina?: number;
   bodyClass?: string;
+  /** Tema de partida: "light" (alumnos) o "lab" (sala oscura, para proyectar). El alumno puede cambiarlo con Modo clase. */
+  theme?: 'light' | 'lab';
+  /** Sin pie de página (pantallas de experimento que ocupan todo el alto). */
+  sinPie?: boolean;
 }
-const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass } = Astro.props;
+const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass, theme = 'light', sinPie = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -39,7 +43,7 @@ const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA
     <main id="contenido">
       <slot />
     </main>
-    {!bare && <Foot />}
+    {!bare && !sinPie && <Foot />}
     <slot name="after" />
   </body>
 </html>
