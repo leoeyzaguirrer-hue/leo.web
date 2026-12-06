@@ -26,6 +26,9 @@ Leyenda: 🎨 Claude Design · 💻 código (sesión de Claude Code) · 🎥 Leo
 - [x] 💻 Crear en Vercel la variable de entorno `ITACA_CLAVE` (producción y vistas previas, tipo protegido)
 - [x] 💻 Comprobar en la vista previa de Vercel que `/itaca` sin clave lleva a la página de acceso
 - [ ] 🎥 Entrar con la clave en la vista previa y, después de fusionar, en la web publicada
+- [x] 💻 Zona docente `/itaca/docente` con su propia clave (`ITACA_CLAVE_DOCENTE`): solo la ve Leo
+- [ ] 🎥 Crear en Vercel la variable `ITACA_CLAVE_DOCENTE` (producción y vistas previas, tipo protegido), con una clave
+      distinta de la de alumnos, y volver a publicar. Sin ella, la zona docente queda cerrada
 
 ## Fase 1 · Diseño (Claude Design) 🎨
 
@@ -85,6 +88,9 @@ Avance del lab 01 (piloto) · contenido en [`contenido/01-equivalencia.md`](cont
 - [x] 💻 Lista de bloques de contenido para diseñar los componentes en Claude Design
 - [x] 💻 Prototipo funcional sin diseño del experimento rediseñado en `/itaca/prototipo-01` (añade `?largo` para prácticas
       de 6 ensayos). Lógica en `public/js/itaca-lab01-prototipo.js`; base para el motor común de experimentos
+- [x] 💻 Dos versiones con el mismo motor: el modo presentación de Leo en `/itaca/docente/lab-01` y la versión del
+      alumno en `/itaca/prototipo-01`, para repetirlo después de clase a su ritmo, con otros estímulos (A y C sílabas,
+      B y D figuras, todos distintos de los de la demostración)
 - [x] 💻 Modo presentación del prototipo: 18 pasos para proyectar y conducir con teclado o control remoto (F pantalla
       completa, I índice, N notas, R reiniciar), carteles "Pregunta a la clase", revelación paso a paso, red con camino y
       clases, cierre "9 enseñadas → 27 sin enseñar"
@@ -134,8 +140,13 @@ Esta estructura se confirma al diseñar la plantilla en Claude Design.
   ni espacios al inicio o al final.
 - Al cambiar la clave en Vercel (y volver a publicar), todas las sesiones anteriores dejan de valer.
 - Sin la variable configurada, el espacio queda cerrado: no se abre con ninguna clave.
-- Para salir: `/itaca/salir`.
+- **Zona docente:** todo lo que está bajo `/itaca/docente` pide otra clave, la de la variable `ITACA_CLAVE_DOCENTE`.
+  La clave de alumnos no la abre (la página de acceso lo avisa). La clave docente abre la zona docente y también todo lo
+  de los alumnos. Usa otra cookie (`itaca_docente`), también de 120 días. Sin la variable, la zona docente queda
+  cerrada aunque el resto de `/itaca` funcione.
+- Para salir: `/itaca/salir` (borra las dos cookies).
 - En `npm run dev` la puerta **no** funciona (Astro no ejecuta el middleware de Vercel). Para probarla en local:
-  `npm run build` y después `npm run seguro`. En local, la clave es `prueba-local`, salvo que definas `ITACA_CLAVE`.
+  `npm run build` y después `npm run seguro`. En local, la clave es `prueba-local` y la docente `prueba-docente`, salvo que definas `ITACA_CLAVE` o
+  `ITACA_CLAVE_DOCENTE`.
 - Nota: los archivos CSS y JS compilados (`/_astro/...`) no quedan protegidos. Los textos y la teoría van en el
   HTML, que sí lo está.

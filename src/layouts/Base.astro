@@ -12,6 +12,8 @@ interface Props {
   waMessage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Oculta el botón flotante de WhatsApp (por ejemplo, en los experimentos, donde tapa el botón "Siguiente"). */
+  sinWhatsApp?: boolean;
   /** Datos estructurados adicionales (schema.org). */
   schema?: Record<string, unknown>[];
 }
@@ -22,6 +24,7 @@ const {
   waMessage = waMessages.general,
   ogType = 'website',
   noindex = false,
+  sinWhatsApp = false,
   schema = [],
 } = Astro.props;
 
@@ -110,9 +113,13 @@ const jsonLd = [person, consultorio, ...schema];
       <slot />
     </main>
     <Footer />
-    <a class="wa-fab" href={whatsappUrl(waMessage)} target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp">
-      <WhatsAppIcon size={28} />
-      <span>Escríbeme</span>
-    </a>
+    {
+      !sinWhatsApp && (
+        <a class="wa-fab" href={whatsappUrl(waMessage)} target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp">
+          <WhatsAppIcon size={28} />
+          <span>Escríbeme</span>
+        </a>
+      )
+    }
   </body>
 </html>

@@ -817,6 +817,7 @@ a.ccard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0, 54,
 .itaca-acceso__label { font-weight: 600; color: var(--navy); }
 .itaca-acceso__input { width: 100%; min-height: 50px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); font: inherit; color: var(--ink); background: var(--white); }
 .itaca-acceso__input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-color: var(--blue); }
+.itaca-acceso__docente { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--tint); color: var(--navy); }
 .itaca-acceso__error { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--cream); color: var(--navy); font-weight: 500; }
 .itaca-acceso__ayuda { font-size: 15px; }
 .itaca-acceso__campo { position: relative; }

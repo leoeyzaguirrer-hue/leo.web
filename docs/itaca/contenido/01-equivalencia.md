@@ -135,10 +135,30 @@ pasa por el mismo ciclo:
 5. **Revelación paso a paso:** cada clic de Leo enciende una parte de la red, sube el contador y al final aparece el
    nombre del concepto.
 
+### Dos versiones: la de clase y la del alumno
+
+El mismo experimento, con el mismo motor, tiene dos versiones:
+
+- **Modo presentación** (`/itaca/docente/lab-01`, zona docente con su propia clave): Leo lo proyecta y lo conduce.
+  Es lo que se describe en esta página.
+- **Versión del alumno** (`/itaca/prototipo-01`, con la clave de alumnos): después de la demostración, cada alumno
+  vuelve a entrar y lo repite a su ritmo. Los pasos son los mismos, pero con **otros estímulos**, para que no repita
+  de memoria lo que vio en clase: los grupos A y C son sílabas y los grupos B y D son figuras.
+
+| Clase | Grupo A (sílaba) | Grupo B (figura) | Grupo C (sílaba) | Grupo D (figura) |
+|---|---|---|---|---|
+| 1 | TAV | B1 (tres círculos) | NUZ | D1 (hexágono) |
+| 2 | MUB | B2 (escalera) | BEX | D2 (lazo) |
+| 3 | KEF | B3 (cuadrado abierto) | YAF | D3 (cúpula) |
+
+Cambios de la versión del alumno: los textos están en segunda persona del singular ("¿Qué crees que pasará?"), el cartel de pregunta se
+llama "Antes de seguir, piénsalo", no tiene índice ni notas, se avanza con el botón **Siguiente** (o el teclado), y al
+final tiene un botón para empezar de nuevo. Está pensada también para el teléfono.
+
 ### Modo presentación
 
-El prototipo está en `/itaca/prototipo-01`. Está pensado para proyectarlo en clase, como una diapositiva 16:9, y
-conducirlo con el teclado o con un control remoto de presentaciones:
+Está pensado para proyectarlo en clase, como una diapositiva 16:9, y conducirlo con el teclado o con un control remoto
+de presentaciones:
 
 | Tecla | Qué hace |
 |---|---|
@@ -419,7 +439,7 @@ estructura (mostrar, practicar, al revés, equivalencia) y se corrigen estos fal
 - **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase. Las animaciones se apagan con `prefers-reduced-motion`.
 - **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
 - **No se guarda nada** en el navegador: en modo presentación las respuestas son de la clase, no de un alumno.
-- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. Un modo individual (cada alumno en su teléfono, con sus propios resultados) queda para después del diseño.
+- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. La versión del alumno todavía no guarda sus resultados ni muestra un resumen personal (aciertos por tipo, tiempos): queda para después del diseño.
 :::
 
 ---

@@ -1,5 +1,8 @@
-// Prototipo del Laboratorio 01 · Equivalencia de estímulos (espacio ITACA), en modo presentación.
-// Leo lo proyecta en clase y lo conduce: nada avanza solo, todo se controla con el teclado o el control remoto.
+// Prototipo del Laboratorio 01 · Equivalencia de estímulos (espacio ITACA). Un solo motor con dos modos,
+// según data-modo en la página:
+//   · "clase" (zona docente): Leo lo proyecta y lo conduce con el teclado o el control remoto.
+//   · "alumno": cada alumno lo repite a su ritmo después de la demostración, con otros estímulos.
+// Nada avanza solo: se avanza con el botón "Siguiente", el teclado o el control remoto.
 // Estructura (la del experimento original de Leo): mostrar → practicar → pregunta a la clase → ronda nueva y
 // revelación paso a paso, y después la red crece con un grupo más.
 // Especificación: docs/itaca/contenido/01-equivalencia.md, página "1 · El experimento".
@@ -15,13 +18,17 @@
   if (!escena) return;
 
   const REPS = new URLSearchParams(location.search).has('largo') ? 2 : 1;
+  const ALUMNO = escena.dataset.modo === 'alumno';
+  // Texto según el modo: a la clase (plural) o al alumno (tú).
+  const t = (clase, alumno) => (ALUMNO ? alumno : clase);
   const SVGNS = 'http://www.w3.org/2000/svg';
   const ABORT = Symbol('abort');
 
   // ---------- Estímulos ----------
-  // Grupos A y C: figuras abstractas (provisionales, se reemplazan por las de Claude Design).
-  // Grupos B y D: sílabas sin significado. El número indica la clase: A1, B1, C1 y D1 terminan siendo "lo mismo".
-  const FIGURAS = {
+  // Figuras abstractas (provisionales, se reemplazan por las de Claude Design) y sílabas sin significado.
+  // El número indica la clase: A1, B1, C1 y D1 terminan siendo "lo mismo".
+  // Clase: A y C son figuras, B y D sílabas. Alumno: al revés, y con estímulos que no se vieron en clase.
+  const ESTIMULOS_CLASE = {
     A1: { nombre: 'figura espiral', d: 'M20 20 m-3 0 a3 3 0 1 1 6 0 a6 6 0 1 1 -12 0 a9 9 0 1 1 18 0 a12 12 0 1 1 -24 0' },
     A2: { nombre: 'figura ondulada', d: 'M5 24 Q12 6 20 20 T35 16' },
     A3: { nombre: 'figura de reloj de arena', d: 'M10 8 H30 L10 32 H30 Z' },
@@ -29,7 +36,23 @@
     C2: { nombre: 'figura de rombo con línea', d: 'M20 5 L35 20 L20 35 L5 20 Z M20 13 V27' },
     C3: { nombre: 'figura de arco', d: 'M8 33 V16 A12 12 0 0 1 32 16 V33' },
   };
-  const SILABAS = { B1: 'VEK', B2: 'ZOF', B3: 'DAJ', D1: 'PIM', D2: 'TUK', D3: 'NOF' };
+  const SILABAS_CLASE = { B1: 'VEK', B2: 'ZOF', B3: 'DAJ', D1: 'PIM', D2: 'TUK', D3: 'NOF' };
+  const ESTIMULOS_ALUMNO = {
+    B1: { nombre: 'figura de tres círculos', d: 'M8 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M22 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M15 27 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0' },
+    B2: { nombre: 'figura de escalera', d: 'M6 33 V25 H14 V17 H22 V9 H32' },
+    B3: { nombre: 'figura de cuadrado abierto', d: 'M28 11 H9 V31 H31 V19' },
+    D1: { nombre: 'figura de hexágono', d: 'M13 7 H27 L34 20 L27 33 H13 L6 20 Z' },
+    D2: { nombre: 'figura de lazo', d: 'M8 31 C8 6 32 6 32 18 C32 30 14 30 14 20 C14 12 26 12 26 34' },
+    D3: { nombre: 'figura de cúpula', d: 'M6 28 A14 14 0 0 1 34 28 Z' },
+  };
+  const SILABAS_ALUMNO = { A1: 'TAV', A2: 'MUB', A3: 'KEF', C1: 'NUZ', C2: 'BEX', C3: 'YAF' };
+  const FIGURAS = ALUMNO ? ESTIMULOS_ALUMNO : ESTIMULOS_CLASE;
+  const SILABAS = ALUMNO ? SILABAS_ALUMNO : SILABAS_CLASE;
+  // Qué hay en cada grupo, para los textos: "figura" o "sílaba".
+  const tipo = (g) => (FIGURAS[`${g}1`] ? 'figura' : 'sílaba');
+  const tipos = (g) => `${tipo(g)}s`;
+  const nombre = (id) => SILABAS[id] || `la ${FIGURAS[id].nombre}`;
+  const PISTA_ELEGIR = t('La clase elige: 1, 2 o 3', 'Elige tu respuesta');
   const CLASES = [1, 2, 3];
 
   const estado = { registro: [], conjuntos: ['A', 'B'], entrenadas: [] };
@@ -90,7 +113,13 @@
     'div',
     { class: 'esc-barra' },
     el('p', { class: 'esc-titulo' }, el('span', { class: 'esc-lab', text: 'Lab 01 · Equivalencia' }), pasoTexto),
-    el('div', { class: 'esc-acciones' }, boton('Índice (I)', 'I', () => alternar(indice)), boton('Notas (N)', 'N', () => alternar(notas)), btnPantalla),
+    el(
+      'div',
+      { class: 'esc-acciones' },
+      // El alumno no necesita índice ni notas; la pantalla completa solo si el navegador la permite.
+      ALUMNO ? null : [boton('Índice (I)', 'I', () => alternar(indice)), boton('Notas (N)', 'N', () => alternar(notas))],
+      escena.requestFullscreen ? btnPantalla : null,
+    ),
   );
   const lienzo = el('div', { class: 'esc-lienzo', 'aria-live': 'polite' });
   const pista = el('span', { class: 'esc-pista' });
@@ -219,8 +248,8 @@
     }
     const l = k.toLowerCase();
     if (l === 'f') pantallaCompleta();
-    else if (l === 'i') alternar(indice);
-    else if (l === 'n') alternar(notas);
+    else if (l === 'i' && !ALUMNO) alternar(indice);
+    else if (l === 'n' && !ALUMNO) alternar(notas);
     else if (l === 'r') reiniciar();
   });
 
@@ -275,7 +304,7 @@
         feedback,
       );
       mostrar(caja);
-      pista.textContent = 'La clase elige: 1, 2 o 3';
+      pista.textContent = PISTA_ELEGIR;
       const inicio = performance.now();
       let respondido = false;
       function elegir(i) {
@@ -629,13 +658,13 @@
     estado.entrenadas.push([m, c]);
     const claves = CLASES.map((k) => `${m}${k}>${c}${k}`);
     const red = dibujarRed({ ocultar: new Set(claves) });
-    diapo({ etiqueta, titulo: 'Ronda completa', cuerpo: [`Aprendimos **${m} → ${c}**. Así va la red:`], extra: el('div', { class: 'red-marco' }, red.svg, leyenda()), clase: 'diapo--red' });
+    diapo({ etiqueta, titulo: 'Ronda completa', cuerpo: [`${t('Aprendimos', 'Aprendiste')} **${m} → ${c}**. Así va la red:`], extra: el('div', { class: 'red-marco' }, red.svg, leyenda()), clase: 'diapo--red' });
     claves.forEach((cl, i) => despues(300 + i * 350, () => red.mostrarLinea(cl)));
     await esperarAvance();
   }
 
   async function pasoPregunta({ titulo, texto, diagramaCfg }) {
-    diapo({ etiqueta: 'Pregunta a la clase', titulo, cuerpo: [texto], extra: diagrama(diagramaCfg), clase: 'diapo--pregunta' });
+    diapo({ etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'), titulo, cuerpo: [texto], extra: diagrama(diagramaCfg), clase: 'diapo--pregunta' });
     await esperarAvance('→ empezar la ronda');
   }
 
@@ -752,7 +781,12 @@
         diapo({
           etiqueta: 'Laboratorio 01',
           titulo: 'Equivalencia de estímulos',
-          cuerpo: ['Vamos a aprender algunas combinaciones entre figuras y sílabas. Después veremos qué pasa con combinaciones que **nadie enseñó**.'],
+          cuerpo: [
+            t(
+              'Vamos a aprender algunas combinaciones entre figuras y sílabas. Después veremos qué pasa con combinaciones que **nadie enseñó**.',
+              'Ya lo viste en clase. Ahora hazlo tú, a tu ritmo y con **figuras y sílabas nuevas**. Primero aprenderás algunas combinaciones; después verás qué pasa con las que **nadie te enseñó**.',
+            ),
+          ],
           extra: el('div', { class: 'portada-estimulos' }, ['A1', 'B2', 'C3', 'D1'].map((id) => crearEstimulo(id, 'estimulo--grande'))),
           clase: 'diapo--portada',
         });
@@ -765,7 +799,7 @@
       conjuntos: ['A', 'B'],
       entrenadas: [],
       notas: 'Muestra las tres combinaciones una a una y nómbralas en voz alta: "la espiral es igual a VEK". Insiste en que son arbitrarias: las decidimos nosotros.',
-      ejecutar: () => pasoMostrar('A', 'B', 'Cada figura del grupo A es igual a una sílaba del grupo B. Mírenlas bien.'),
+      ejecutar: () => pasoMostrar('A', 'B', `Cada ${tipo('A')} del grupo A es igual a una ${tipo('B')} del grupo B. ${t('Mírenlas bien.', 'Míralas bien.')}`),
     },
     {
       parte: 'Parte 1 · Tres grupos',
@@ -784,7 +818,7 @@
       ejecutar: () =>
         pasoPregunta({
           titulo: '¿Y si lo preguntamos al revés?',
-          texto: 'Enseñamos **A → B**. Ahora mostraremos la sílaba y pediremos la figura: **B → A**. Esto nunca lo enseñamos. ¿Qué creen que pasará?',
+          texto: `Enseñamos **A → B**. Ahora mostraremos la ${tipo('B')} y pediremos la ${tipo('A')}: **B → A**. Esto nunca lo enseñamos. ${t('¿Qué creen que pasará?', '¿Qué crees que pasará?')}`,
           diagramaCfg: { grupos: ['A', 'B'], ensenadas: [AB], preguntadas: [{ de: 'B', a: 'A' }] },
         }),
     },
@@ -816,7 +850,7 @@
       conjuntos: ['A', 'B', 'C'],
       entrenadas: [AB],
       notas: 'Un grupo nuevo. Fíjate en que solo conectamos B con C: A y C nunca aparecerán juntos.',
-      ejecutar: () => pasoMostrar('B', 'C', 'Un grupo nuevo: cada sílaba del grupo B es igual a una figura del grupo C.'),
+      ejecutar: () => pasoMostrar('B', 'C', `Un grupo nuevo: cada ${tipo('B')} del grupo B es igual a una ${tipo('C')} del grupo C.`),
     },
     {
       parte: 'Parte 1 · Tres grupos',
@@ -900,7 +934,7 @@
         diapo({
           etiqueta: 'Parte 2',
           titulo: '¿Y si agregamos un grupo más?',
-          cuerpo: ['Enseñaremos solo **tres combinaciones nuevas**. ¿Cuántas creen que aparecerán sin enseñarlas?'],
+          cuerpo: [`Enseñaremos solo **tres combinaciones nuevas**. ${t('¿Cuántas creen', '¿Cuántas crees')} que aparecerán sin enseñarlas?`],
           extra: el('div', { class: 'red-marco' }, red.svg, leyenda()),
           clase: 'diapo--red',
         });
@@ -913,7 +947,7 @@
       conjuntos: ['A', 'B', 'C', 'D'],
       entrenadas: [AB, BC],
       notas: 'El grupo D solo se conecta con C.',
-      ejecutar: () => pasoMostrar('C', 'D', 'El último grupo: cada figura del grupo C es igual a una sílaba del grupo D.'),
+      ejecutar: () => pasoMostrar('C', 'D', `El último grupo: cada ${tipo('C')} del grupo C es igual a una ${tipo('D')} del grupo D.`),
     },
     {
       parte: 'Parte 2 · La red crece',
@@ -1006,8 +1040,8 @@
             b.addEventListener('click', () => listo(id));
             return b;
           });
-          diapo({ etiqueta: 'Adelanto · Laboratorio 04', titulo: '¿Cuál de estas figuras evitarían?', extra: el('div', { class: 'opciones' }, botones) });
-          pista.textContent = 'La clase elige: 1, 2 o 3';
+          diapo({ etiqueta: 'Adelanto · Laboratorio 04', titulo: `¿Cuál de estas ${tipos('A')} ${t('evitarían', 'evitarías')}?`, extra: el('div', { class: 'opciones' }, botones) });
+          pista.textContent = PISTA_ELEGIR;
           manejadorTecla = (e) => {
             const i = Number(e.key) - 1;
             if (i >= 0 && i < 3) {
@@ -1025,14 +1059,20 @@
           titulo: 'La función viaja por la red',
           cuerpo: [
             elegida === 'A1'
-              ? 'Eligieron evitar esta figura. Nunca dijimos nada de ella: solo que PIM hace perder puntos. Pero está en la **misma clase** que PIM.'
-              : 'Mucha gente evita esta figura, aunque nunca se relacionó con perder puntos: solo está en la **misma clase** que PIM.',
+              ? `${t('Eligieron', 'Elegiste')} evitar esta ${tipo('A')}. Nunca ${t('dijimos', 'te dijimos')} nada de ella: solo que ${nombre('D1')} hace perder puntos. Pero está en la **misma clase** que ${nombre('D1')}.`
+              : `Mucha gente evita esta ${tipo('A')}, aunque nunca se relacionó con perder puntos: solo está en la **misma clase** que ${nombre('D1')}.`,
             'Esto se llama **transformación de funciones**, y lo veremos en el laboratorio 04.',
           ],
           extra: el('p', { class: 'diapo-funcion' }, crearEstimulo('D1', 'estimulo--grande'), el('span', { class: 'igual', text: '=' }), crearEstimulo('A1', 'estimulo--grande')),
         });
         await esperarAvance('→ terminar');
-        diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['R para empezar de nuevo · I para ir a cualquier paso · ← para volver'] });
+        if (ALUMNO) {
+          const otraVez = el('button', { type: 'button', class: 'esc-siguiente', text: 'Empezar de nuevo' });
+          otraVez.addEventListener('click', () => reiniciar());
+          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['Puedes repetirlo cuando quieras: el orden de los ensayos cambia cada vez.'], extra: el('p', {}, otraVez) });
+        } else {
+          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['R para empezar de nuevo · I para ir a cualquier paso · ← para volver'] });
+        }
         pista.textContent = '';
       },
     },

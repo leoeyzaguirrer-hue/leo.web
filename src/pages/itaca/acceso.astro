@@ -14,7 +14,9 @@ import Icon from '../../components/Icon.astro';
       <form class="box bg-white itaca-acceso" method="post" action="/itaca/entrar" data-itaca-acceso>
         <span class="hxb hx-blue" aria-hidden="true"><Icon name="lock" size={24} /></span>
         <h2>Clave de acceso</h2>
+        <p class="itaca-acceso__docente" data-itaca-docente hidden>Esta es la <strong>zona docente</strong>: escribe la clave docente.</p>
         <p class="itaca-acceso__error" role="alert" data-itaca-error hidden>La clave no es correcta. Inténtalo de nuevo.</p>
+        <p class="itaca-acceso__error" role="alert" data-itaca-error-docente hidden>Esa es la clave de alumnos. La zona docente necesita la clave docente.</p>
         <label class="itaca-acceso__label" for="clave">Clave</label>
         <div class="itaca-acceso__campo">
           <input class="itaca-acceso__input" id="clave" name="clave" type="password" autocomplete="current-password" required autofocus data-itaca-clave />

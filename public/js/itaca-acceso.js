@@ -5,7 +5,12 @@
   var error = document.querySelector('[data-itaca-error]');
   var volver = document.querySelector('[data-itaca-volver]');
   if (error && params.get('error') === '1') error.hidden = false;
+  var errorDocente = document.querySelector('[data-itaca-error-docente]');
+  if (errorDocente && params.get('error') === 'docente') errorDocente.hidden = false;
   var destino = params.get('volver') || '';
+  // Si se viene de la zona docente, se avisa que hace falta la clave docente.
+  var avisoDocente = document.querySelector('[data-itaca-docente]');
+  if (avisoDocente && /^\/itaca\/docente(\/|$)/.test(destino)) avisoDocente.hidden = false;
   // El servidor vuelve a validar el destino; aquí solo se aceptan rutas de /itaca.
   if (volver && /^\/itaca(\/[\w\-./]*)?$/.test(destino)) volver.value = destino;
 

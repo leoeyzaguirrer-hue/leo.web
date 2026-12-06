@@ -1,0 +1,29 @@
+---
+// Portada de la zona docente del Máster ITACA. Solo se abre con la clave docente (middleware.js).
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+---
+
+<Base title="Zona docente · Máster ITACA" description="Materiales del docente del Máster ITACA." noindex>
+  <PageHero eyebrow="Máster ITACA Formación" title="Zona docente" crumb="Zona docente" bg="navy" lead="Solo para ti: los experimentos en modo presentación para proyectar en clase." />
+
+  <section class="sec bg-dots">
+    <div class="wrap stack stack--lg">
+      <div class="cards">
+        <section class="box bg-white">
+          <p class="label">Laboratorio 01</p>
+          <h2>Equivalencia de estímulos</h2>
+          <p class="txt">Modo presentación: lo conduces tú con el teclado o el control remoto. Pulsa N para ver tus notas de cada paso.</p>
+          <p><a class="link-arrow" href="/itaca/docente/lab-01">Abrir la presentación <Icon name="arrow" size={18} /></a></p>
+          <p class="txt">Versión del alumno, con otros estímulos: <a href="/itaca/prototipo-01">/itaca/prototipo-01</a></p>
+        </section>
+      </div>
+      <p class="center">
+        <a class="link-arrow" href="/itaca">Ir al espacio de alumnos <Icon name="arrow" size={18} /></a>
+        ·
+        <a class="link-arrow" href="/itaca/salir">Cerrar sesión <Icon name="arrow" size={18} /></a>
+      </p>
+    </div>
+  </section>
+</Base>
