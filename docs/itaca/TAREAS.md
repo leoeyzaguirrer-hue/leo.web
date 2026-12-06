@@ -121,6 +121,22 @@ Avance del lab 02 · contenido en [`contenido/02-clave-es.md`](contenido/02-clav
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 03 · contenido en [`contenido/03-clases-relacionales.md`](contenido/03-clases-relacionales.md):
+
+- [x] 💻 Revisar la lógica del experimento original (`laboratorio-rft`): 7 fallos, entre ellos que el alumno no responde
+      nada, que todas las claves dan la misma cadena A–B–C y que faltan la oposición y la distinción
+- [x] 💻 Rediseño en 18 pasos con las mismas tres figuras bajo comparación, oposición y distinción; la pregunta de Leo
+      "¿qué pasa con las relaciones de no equivalencia?" y la tabla de Sidman a la RFT (implicación mutua, implicación
+      combinatoria, transformación de funciones)
+- [x] 💻 Teoría (las tres propiedades, familias de marcos, arbitrario), glosario, guion del video (4 min aprox.)
+- [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas
+      [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-03` y versión del alumno en
+      `/itaca/03-clases-relacionales/experimento` (otros estímulos: JOSK, WIRB, DREL)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
