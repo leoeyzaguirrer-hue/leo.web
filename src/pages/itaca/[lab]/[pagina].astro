@@ -7,6 +7,7 @@ import Ico from '../../../components/itaca/Ico.astro';
 import Emblem from '../../../components/itaca/Emblem.astro';
 import LabMenu from '../../../components/itaca/LabMenu.astro';
 import { labsItaca, paginasLab, type LabItaca, type PaginaLab } from '../../../data/itaca';
+import '../../../styles/itaca-lab01.css';
 
 export function getStaticPaths() {
   return labsItaca.flatMap((lab, li) =>
@@ -23,6 +24,8 @@ const siguiente = paginasLab[i + 1];
 const base = `/itaca/${lab.slug}`;
 const hrefAnterior = anterior ? `${base}/${anterior.slug}` : base;
 const hrefSiguiente = siguiente ? `${base}/${siguiente.slug}` : siguienteLab ? `/itaca/${siguienteLab.slug}` : '/itaca';
+// El experimento del Lab 01 (versión del alumno) vive en la primera página del laboratorio. Motor: public/js/itaca-lab01-prototipo.js
+const esExperimento01 = lab.slug === '01-equivalencia' && pagina.slug === 'experimento';
 const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratorio ${siguienteLab.numero}` : 'Volver al mapa';
 ---
 
@@ -36,10 +39,20 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           <h1 class="il-h2">{pagina.titulo}</h1>
           <p class="il-lead">{pagina.texto}</p>
         </div>
-        <div class="il-wip">
-          <Emblem numero={lab.numero} size="lg" />
-          <p>Esta página del Laboratorio {lab.numero} todavía se está preparando. Vuelve pronto: aquí va a estar el contenido de «{pagina.titulo}».</p>
-        </div>
+        {esExperimento01 ? (
+          <>
+            <div class="escena" data-lab01 data-modo="alumno" data-siguiente={`${base}/${siguiente.slug}`}>
+              <div data-emblema hidden><Emblem numero="01" size="sm" /></div>
+              <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
+            </div>
+            <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · 1, 2, 3 para elegir · P pausa · F pantalla completa · R para empezar de nuevo.</p>
+          </>
+        ) : (
+          <div class="il-wip">
+            <Emblem numero={lab.numero} size="lg" />
+            <p>Esta página del Laboratorio {lab.numero} todavía se está preparando. Vuelve pronto: aquí va a estar el contenido de «{pagina.titulo}».</p>
+          </div>
+        )}
         <nav class="il-pagenav" aria-label="Páginas del laboratorio">
           <a class="il-btn il-btn--secondary" href={hrefAnterior}><Ico name="arrow" back />{anterior ? anterior.titulo : 'Portada del laboratorio'}</a>
           <a class="il-btn il-btn--primary" href={hrefSiguiente}>{textoSiguiente} <Ico name="arrow" /></a>
@@ -47,6 +60,8 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
       </div>
     </div>
   </section>
+
+  {esExperimento01 && <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>}
 
   <nav class="il-mbar" slot="after" aria-label={`Páginas del laboratorio ${lab.numero}`}>
     <a class="il-mbar__btn il-mbar__btn--prev" href={hrefAnterior} aria-label={anterior ? `Página anterior: ${anterior.titulo}` : 'Portada del laboratorio'}><Ico name="arrow" /></a>

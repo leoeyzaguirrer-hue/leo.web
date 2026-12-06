@@ -2,7 +2,7 @@
    Laboratorio 01 · Equivalencia de estímulos (espacio ITACA).
    Una sola hoja para las dos versiones del experimento:
      · Docente (/itaca/docente/lab-01): tema oscuro «lab», para proyectar.
-     · Alumno (/itaca/prototipo-01): tema claro, con interruptor al oscuro.
+     · Alumno (/itaca/01-equivalencia/experimento): tema claro, con interruptor al oscuro.
    Sistema de diseño "Ítaca · Laboratorios RFT": usa los tokens de itaca.css (variables --plum, --ink, --stim-*, etc.).
    Todo se mide en em respecto a la escena, para que en pantalla completa crezca junto.
    Reglas del sistema que se cumplen aquí:

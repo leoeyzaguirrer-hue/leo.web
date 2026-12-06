@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/itaca/prototipo-01",
+      "destination": "/itaca/01-equivalencia/experimento",
+      "permanent": true
+    },
+    {
       "source": "/servicios",
       "destination": "/quien-soy",
       "permanent": true
