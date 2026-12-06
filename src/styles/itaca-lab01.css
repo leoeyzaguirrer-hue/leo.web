@@ -351,3 +351,72 @@ button.esc-paso-pastilla.is-actual:hover::before { background: var(--stim-c); }
   .esc-siguiente:hover, .opcion:hover:not(:disabled) { transform: none; }
   .diag-preg { animation: none; }
 }
+
+/* ==========================================================================
+   Marca Leo Eyzaguirre sobre el tema claro: celeste con hexágonos de fondo, tarjeta blanca, azul de marca,
+   amarillo de acento y Cocogoose. Es el aspecto de las dos versiones (docente y alumno).
+   Solo se aplica con data-theme="light"; el «Fondo oscuro» del alumno conserva el tema lab.
+   Los colores de clase de la red (--stim-a/b/c) y el naranja/azul de la retroalimentación no se tocan.
+   ========================================================================== */
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-600.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+/* Los archivos de Cocogoose no traen números: los dígitos salen en Poppins (igual que en el resto del sitio). */
+
+[data-theme="light"] .il-section--marca,
+[data-theme="light"] .il-exp,
+[data-theme="light"] .il-exp--docente { background: #178fcf url('/img/fondo-celeste.webp') center / cover no-repeat; }
+[data-theme="light"] .il-section--marca .il-eyebrow,
+[data-theme="light"] .il-section--marca .il-content__head h1,
+[data-theme="light"] .il-section--marca .il-lead,
+[data-theme="light"] .il-exp__crumbs,
+[data-theme="light"] .il-exp__crumbs a,
+[data-theme="light"] .il-exp__atajos { color: #ffffff; }
+[data-theme="light"] .il-section--marca .il-eyebrow { color: #fdc114; }
+[data-theme="light"] .il-exp__crumbs a:hover { color: #fdc114; }
+
+[data-theme="light"] .escena {
+  --font-sans: 'Cocogoose', Poppins, system-ui, sans-serif;
+  --plum: #0455a4;
+  --plum-strong: #0a3d75;
+  --plum-soft: #e4f0fa;
+  --on-plum: #ffffff;
+  --line: #cfe1f0;
+  --line-strong: #9fc2e3;
+  --surface-alt: #f2f8fd;
+  --ink: #10263f;
+  --ink-muted: #4a6178;
+  font-family: var(--font-sans);
+  border-color: transparent;
+}
+[data-theme="light"] .escena::backdrop { background: #178fcf; }
+[data-theme="light"] .esc-siguiente { background: #fdc114; color: #0a3d75; }
+[data-theme="light"] .esc-siguiente:hover { background: #ffd23f; }
+[data-theme="light"] .esc-paso-pastilla.is-actual::before { background: #fdc114; box-shadow: 0 0 0 0.16em #fff, 0 0 0 0.3em #0455a4; }
+[data-theme="light"] .esc-paso-pastilla.is-hecho::before { background: #0455a4; }
+[data-theme="light"] .esc-btn[aria-pressed="true"] { background: #71286e; border-color: #71286e; color: #fff; }
+[data-theme="light"] .diapo-etiqueta, [data-theme="light"] .esc-titulo .esc-eyebrow { color: #71286e; }
+[data-theme="light"] .diapo-titulo { color: #0455a4; }
+[data-theme="light"] .diapo-texto strong { color: #0455a4; font-weight: 600; background: linear-gradient(transparent 62%, #fdc114 62%); }
+
+/* Notas del docente: panel azul con rótulos en amarillo */
+[data-theme="light"] .esc-notas { background: #0455a4; border-left-color: transparent; }
+[data-theme="light"] .esc-notas__rotulo, [data-theme="light"] .esc-notas__siguiente strong { color: #fdc114; }
+[data-theme="light"] .esc-notas__titulo, [data-theme="light"] .esc-notas p { color: #fff; }
+[data-theme="light"] .esc-notas__siguiente { color: #e4f0fa; border-top-color: rgba(255, 255, 255, 0.3); }
+
+/* Portada del docente: tarjeta clara con título azul (en el tema oscuro sigue sobre «night») */
+[data-theme="light"] .diapo--portada { background: #ffffff; color: var(--ink); }
+[data-theme="light"] .diapo--portada .diapo-etiqueta { color: #71286e; }
+[data-theme="light"] .diapo--portada .diapo-titulo { color: #0455a4; }
+[data-theme="light"] .diapo--portada .diapo-texto { color: var(--ink); }
+[data-theme="light"] .diapo--portada .diapo-texto strong { color: #0455a4; }
+[data-theme="light"] .diapo--portada .estimulo--grande { color: #0455a4; background: #e4f0fa; }
+[data-theme="light"] .concepto { background: #0455a4; color: #fff; border-color: transparent; }
+[data-theme="light"] .il-section--marca .il-section__head .il-h2,
+[data-theme="light"] .il-section--marca .il-section__head .il-lead { color: #ffffff; }
+[data-theme="light"] .il-section--marca .il-section__head .il-eyebrow { color: #fdc114; }
+[data-theme="light"] .diapo-texto, [data-theme="light"] .esc-notas p { font-weight: 300; }
+[data-theme="light"] .esc-btn { border-color: #0455a4; color: #0455a4; }
+[data-theme="light"] .esc-btn:hover { background: #e4f0fa; }
+[data-theme="light"] .esc-btn[aria-pressed="true"]:hover { background: #71286e; color: #fff; }

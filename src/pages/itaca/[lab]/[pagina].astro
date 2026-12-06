@@ -30,7 +30,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
 ---
 
 <Itaca title={`${pagina.titulo} · Lab ${lab.numero}`} lab={lab.slug} pagina={i + 1} bodyClass="il-body--interior">
-  <section class="il-section il-section--alt">
+  <section class:list={['il-section', 'il-section--alt', esExperimento01 && 'il-section--marca']}>
     <div class="il-labpage">
       <LabMenu lab={lab} actual={i} />
       <div class="il-content">
