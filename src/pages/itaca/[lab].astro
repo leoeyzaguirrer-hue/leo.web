@@ -1,0 +1,123 @@
+---
+// Portada de cada laboratorio (/itaca/<lab>). Diseño: sistema "Ítaca · Laboratorios RFT" → PortadaLab.
+import Itaca from '../../layouts/Itaca.astro';
+import Ico from '../../components/itaca/Ico.astro';
+import Emblem from '../../components/itaca/Emblem.astro';
+import LabMenu from '../../components/itaca/LabMenu.astro';
+import { labsItaca, labPorSlug, paginasLab, type LabItaca } from '../../data/itaca';
+
+export function getStaticPaths() {
+  return labsItaca.map((lab, i) => ({ params: { lab: lab.slug }, props: { lab, siguiente: labsItaca[i + 1], anterior: labsItaca[i - 1] } }));
+}
+interface Props { lab: LabItaca; siguiente?: LabItaca; anterior?: LabItaca }
+const { lab, siguiente, anterior } = Astro.props;
+const enClase = paginasLab.filter((p) => p.momento === 'clase').length;
+const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
+---
+
+<Itaca title={`${lab.numero} · ${lab.titulo}`} description={lab.resumen} lab={lab.slug} pagina={0}>
+  <section class="il-night il-cover">
+    <div class="il-cover__grid">
+      <div class="il-cover__text">
+        <p class="il-crumbs"><a href="/itaca">Laboratorios</a><span aria-hidden="true">/</span><span>Laboratorio {lab.numero}</span></p>
+        <p class="il-eyebrow">Laboratorio {lab.numero} de 09</p>
+        <h1 class="il-cover__title">{lab.titulo}</h1>
+        <p class="il-cover__lead">{lab.resumen} Haz el experimento sin leer la teoría antes: la idea es que lo descubras.</p>
+        <ul class="il-cover__meta">
+          <li>{paginasLab.length} páginas</li>
+          <li>{enClase} en clase · {paginasLab.length - enClase} después</li>
+          <li><Ico name="users" small />Se abre en clase</li>
+        </ul>
+        <div class="il-row">
+          <a class="il-btn il-btn--primary" href={`/itaca/${lab.slug}/${paginasLab[0].slug}`}>Empezar el experimento <Ico name="arrow" /></a>
+          <a class="il-btn il-btn--secondary" href="#paginas">Ver las {paginasLab.length} páginas</a>
+        </div>
+      </div>
+      <div class="il-cover__art" aria-hidden="true">
+        <span class="il-cover__num">{lab.numero}</span>
+        <Emblem numero={lab.numero} size="xl" />
+      </div>
+    </div>
+  </section>
+
+  <section class="il-section">
+    <div class="il-brief">
+      <div class="il-brief__col">
+        <div class="il-stack">
+          <h2 class="il-h3">Qué vas a aprender</h2>
+          <ol class="il-goals">{lab.metas.map((m) => <li>{m}</li>)}</ol>
+        </div>
+        <div class="il-stack">
+          <h2 class="il-h3">Conceptos clave</h2>
+          <ul class="il-terms">{lab.conceptos.map((c) => <li><span>{c}</span></li>)}</ul>
+        </div>
+      </div>
+      <div class="il-brief__col">
+        <aside class="il-prompt">
+          <p class="il-eyebrow">Antes de empezar</p>
+          <p class="il-prompt__q">{lab.pregunta}</p>
+          <p class="il-prompt__note">No hace falta que lo sepas: responde lo primero que pienses y vuelve a esta pregunta al terminar.</p>
+        </aside>
+        <div class="il-stack" id="paginas">
+          <h2 class="il-h3">Las {paginasLab.length} páginas</h2>
+          <LabMenu lab={lab} flat />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="il-section il-section--alt">
+    <div class="il-section__inner">
+      <div class="il-section__head">
+        <div>
+          <p class="il-eyebrow">Se conecta con</p>
+          <h2 class="il-h2">Relaciones derivadas entre laboratorios</h2>
+        </div>
+      </div>
+      <div class="il-related">
+        <a class="il-related__item" href={`/itaca/${conecta[0].lab.slug}`}>
+          <Emblem numero={conecta[0].lab.numero} size="sm" />
+          <span><small>Lab {conecta[0].lab.numero}</small><strong>{conecta[0].lab.titulo}</strong><span>{conecta[0].porque}</span></span>
+        </a>
+        <span class="il-related__link" aria-hidden="true"></span>
+        <div class="il-related__item il-related__item--self">
+          <Emblem numero={lab.numero} size="sm" />
+          <span><small>Este laboratorio</small><strong>{lab.titulo}</strong></span>
+        </div>
+        <span class="il-related__link" aria-hidden="true"></span>
+        <a class="il-related__item" href={`/itaca/${conecta[1].lab.slug}`}>
+          <Emblem numero={conecta[1].lab.numero} size="sm" />
+          <span><small>Lab {conecta[1].lab.numero}</small><strong>{conecta[1].lab.titulo}</strong><span>{conecta[1].porque}</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="il-section">
+    <nav class="il-pager" aria-label="Otros laboratorios">
+      {
+        anterior ? (
+          <a class="il-pager__link il-pager__link--prev" href={`/itaca/${anterior.slug}`}>
+            <small><Ico name="arrow" small />Laboratorio anterior</small>
+            <strong>{anterior.numero} · {anterior.titulo}</strong>
+          </a>
+        ) : (
+          <span class="il-pager__link il-pager__link--empty" />
+        )
+      }
+      {
+        siguiente ? (
+          <a class="il-pager__link il-pager__link--next" href={`/itaca/${siguiente.slug}`}>
+            <small>Siguiente laboratorio <Ico name="arrow" small /></small>
+            <strong>{siguiente.numero} · {siguiente.titulo}</strong>
+          </a>
+        ) : (
+          <a class="il-pager__link il-pager__link--next" href="/itaca">
+            <small>Terminaste el recorrido <Ico name="arrow" small /></small>
+            <strong>Volver al mapa de laboratorios</strong>
+          </a>
+        )
+      }
+    </nav>
+  </section>
+</Itaca>

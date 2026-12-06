@@ -1,0 +1,15 @@
+---
+import { paginasLab } from '../../data/itaca';
+---
+
+<ol class="il-steps">
+  {
+    paginasLab.map((p) => (
+      <li class:list={['il-step', p.momento === 'clase' && 'il-step--class']}>
+        <p class="il-step__title">{p.titulo}</p>
+        <p class="il-step__text">{p.texto}</p>
+        {p.momento === 'clase' ? <span class="il-chip il-chip--class">En clase</span> : <span class="il-chip il-chip--after">Después</span>}
+      </li>
+    ))
+  }
+</ol>
