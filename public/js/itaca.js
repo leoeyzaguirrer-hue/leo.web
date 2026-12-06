@@ -110,19 +110,4 @@
       meta.textContent = 'Completaste los nueve laboratorios.';
     }
   }
-
-  // 4. Modo clase: tema oscuro y letra más grande para proyectar.
-  var interruptor = document.querySelector('[data-modo-clase]');
-  if (interruptor) {
-    var raiz = document.documentElement;
-    var activo = raiz.getAttribute('data-theme') === 'lab';
-    interruptor.hidden = false;
-    interruptor.setAttribute('aria-pressed', String(activo));
-    interruptor.addEventListener('click', function () {
-      activo = !activo;
-      raiz.setAttribute('data-theme', activo ? 'lab' : 'light');
-      interruptor.setAttribute('aria-pressed', String(activo));
-      try { localStorage.setItem('itaca-modo-clase', activo ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
-    });
-  }
 })();

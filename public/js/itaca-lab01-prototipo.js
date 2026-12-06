@@ -127,7 +127,6 @@
   // ---------- Esqueleto de la escena ----------
   const emblema = escena.querySelector('[data-emblema] svg')?.cloneNode(true) || null;
   const URL_SIGUIENTE = escena.dataset.siguiente || '/itaca';
-  const raiz = document.documentElement;
   const PREF_NOTAS = 'itaca-lab01-notas';
 
   // Tras un clic de ratón se suelta el foco: si no, la barra espaciadora (que avanza) volvería a activar ese botón.
@@ -150,22 +149,6 @@
   const btnIndice = ALUMNO ? null : boton('Índice', 'I', () => alternarIndice(), 'list');
   const btnNotas = ALUMNO ? null : boton('Notas', 'N', () => alternarNotas(), 'note');
   const btnPausa = ALUMNO ? boton('Pausa', 'P', () => pausar(), 'pause') : null;
-  let btnTema = null;
-  if (ALUMNO) {
-    btnTema = el('button', { type: 'button', class: 'esc-btn', 'aria-pressed': String(raiz.getAttribute('data-theme') === 'lab'), text: 'Fondo oscuro' });
-    btnTema.addEventListener('click', (e) => {
-      soltarFoco(e);
-      const oscuro = raiz.getAttribute('data-theme') !== 'lab';
-      raiz.setAttribute('data-theme', oscuro ? 'lab' : 'light');
-      btnTema.setAttribute('aria-pressed', String(oscuro));
-      try {
-        localStorage.setItem('itaca-modo-clase', oscuro ? '1' : '0');
-      } catch (e) {
-        /* sin almacenamiento: el cambio vale solo para esta visita */
-      }
-    });
-  }
-
   const barra = el(
     'div',
     { class: 'esc-barra' },
@@ -175,7 +158,7 @@
       emblema,
       el('span', { class: 'esc-titulo__texto' }, el('span', { class: 'esc-lab', text: 'Laboratorio 01 de 09' }), el('span', { class: 'esc-nombre', text: 'Equivalencia de estímulos' })),
     ),
-    el('div', { class: 'esc-acciones' }, btnIndice, btnNotas, btnTema, btnPausa, escena.requestFullscreen ? btnPantalla : null),
+    el('div', { class: 'esc-acciones' }, btnIndice, btnNotas, btnPausa, escena.requestFullscreen ? btnPantalla : null),
   );
   const lienzo = el('div', { class: 'esc-lienzo', 'aria-live': 'polite' });
   const notas = el('aside', { class: 'esc-notas', 'aria-label': 'Notas para quien presenta' });
