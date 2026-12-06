@@ -62,6 +62,7 @@ Esta es la lista de tipos que aparecen en el laboratorio. Claude Design necesita
 :::ficha
 - **Duración en clase:** 35 minutos aprox. (experimento: 15 a 20 min · "Qué acaba de pasar": 15 min)
 - **Duración después de clase:** 60 a 75 minutos aprox. (teoría y video: 25 min · práctica: 20 min · sesión clínica y lecturas: 20 a 30 min)
+- **Regla:** estas duraciones son solo de planificación. No se muestran a los alumnos en ninguna pantalla (pueden resultar aversivas a quien tarda más).
 - **Requisitos:** ninguno. Es el primer laboratorio del máster.
 - **Necesitas:** un computador o un teléfono. Conviene hacer el experimento sin ayuda y sin tomar notas.
 :::

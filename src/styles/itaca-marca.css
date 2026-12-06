@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Marca Leo Eyzaguirre para todo el espacio ITACA: azul de marca con hexágonos en las zonas «night»,
+   celeste y blanco en el resto, amarillo como acento, morado de Ítaca en detalles y Cocogoose en la tipografía.
+   Reemplaza la paleta ciruela/rosa de itaca.css y quita el tema oscuro. Fondos: public/img/fondo-azul.webp y fondo-celeste.webp.
+   ========================================================================== */
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-600.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+/* Los archivos de Cocogoose no traen números: los dígitos salen en Poppins (como en el resto del sitio). */
+
+:root, [data-theme="light"] {
+  --font-sans: 'Cocogoose', Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --surface-alt: #eaf4fb;
+  --line: #cfe1f0;
+  --line-strong: #5b86b5;
+  --ink: #10263f;
+  --ink-muted: #4a6178;
+  --plum: #0455a4;
+  --plum-strong: #0a3d75;
+  --plum-soft: #e4f0fa;
+  --orchid: #71286e;
+  --pink: #fdc114;
+  --night: #0455a4;
+  --night-raised: #0a3d75;
+  --on-night: #ffffff;
+  --on-night-muted: #d6e8f7;
+}
+.il-night, .il-acceso { background: #0455a4 url('/img/fondo-azul.webp') center / cover no-repeat; }
+.il-night .il-btn--primary { color: #0a3d75; }
+.il-night .il-btn--primary:hover { background: #ffffff; color: #0a3d75; }
+.il-night .il-net__node--done, .il-night .il-net__num--done { color: #0a3d75; }
+.il-net__num--done { fill: #0a3d75; }
+.il-cover__num { color: rgba(10, 61, 117, 0.55); }
+.il-eyebrow { color: #71286e; }
+/* La relación derivada (punteada) se ve clara sobre el azul */
+.il-night .il-net__edge--derived, .il-net__edge--derived { stroke: #ffffff; }
+.il-night .il-relation__line--derived { border-top-color: #ffffff; }

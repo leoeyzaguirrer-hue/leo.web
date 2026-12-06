@@ -2,6 +2,7 @@
 // Layout del espacio de alumnos del Máster ITACA (/itaca). Protegido por middleware.js.
 // Usa su propio sistema de diseño (src/styles/itaca.css) en vez de la cabecera y el pie de la web.
 import '../styles/itaca.css';
+import '../styles/itaca-marca.css';
 import TopBar from '../components/itaca/TopBar.astro';
 import Foot from '../components/itaca/Foot.astro';
 
@@ -14,29 +15,25 @@ interface Props {
   lab?: string;
   pagina?: number;
   bodyClass?: string;
-  /** Tema de partida: "light" (alumnos) o "lab" (sala oscura, para proyectar). El alumno puede cambiarlo con Modo clase. */
-  theme?: 'light' | 'lab';
   /** Sin pie de página (pantallas de experimento que ocupan todo el alto). */
   sinPie?: boolean;
-  /** Ignora el «Modo clase» guardado en el navegador: la página siempre usa `theme`. */
-  temaFijo?: boolean;
 }
-const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass, theme = 'light', sinPie = false, temaFijo = false } = Astro.props;
+const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass, sinPie = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" data-theme={theme} data-tema-fijo={temaFijo ? '' : undefined}>
+<html lang="es" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title} · Laboratorios RFT · Máster ITACA</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#3a1037" />
+    <meta name="theme-color" content="#0455a4" />
     <link rel="icon" href="/img/itaca-formacion.png" type="image/png" />
     <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline src="/js/itaca-boot.js"></script>
+    <link rel="preload" href="/fonts/cocogoose-600.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline src="/js/itaca.js" defer></script>
   </head>
   <body class={bodyClass} data-lab={lab} data-pagina={pagina}>
