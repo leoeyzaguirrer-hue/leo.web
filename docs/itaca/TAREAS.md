@@ -27,7 +27,7 @@ Leyenda: 🎨 Claude Design · 💻 código (sesión de Claude Code) · 🎥 Leo
 - [x] 💻 Comprobar en la vista previa de Vercel que `/itaca` sin clave lleva a la página de acceso
 - [ ] 🎥 Entrar con la clave en la vista previa y, después de fusionar, en la web publicada
 - [x] 💻 Zona docente `/itaca/docente` con su propia clave (`ITACA_CLAVE_DOCENTE`): solo la ve Leo
-- [ ] 🎥 Crear en Vercel la variable `ITACA_CLAVE_DOCENTE` (producción y vistas previas, tipo protegido), con una clave
+- [x] 🎥 Crear en Vercel la variable `ITACA_CLAVE_DOCENTE` (producción y vistas previas, tipo protegido), con una clave
       distinta de la de alumnos, y volver a publicar. Sin ella, la zona docente queda cerrada
 
 ## Fase 1 · Diseño (Claude Design) 🎨
