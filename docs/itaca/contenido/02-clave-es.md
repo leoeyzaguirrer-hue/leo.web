@@ -115,7 +115,7 @@ Como en el lab 01, el mismo experimento tiene dos versiones con el mismo motor:
 
 - **Modo presentación** (`/itaca/docente/lab-02`, zona docente): Leo lo proyecta y lo conduce. Es lo que se describe en
   esta página.
-- **Versión del alumno** (`/itaca/prototipo-02`, con la clave de alumnos): después de la clase, cada alumno lo repite a su
+- **Versión del alumno** (`/itaca/02-clave-es/experimento`, dentro de la página 1 del laboratorio, con la clave de alumnos): después de la clase, cada alumno lo repite a su
   ritmo con **otros estímulos** (columna "Versión del alumno" de la tabla de arriba). La animación del niño es la misma,
   pero con subtítulos en lugar de la voz de Leo.
 
@@ -471,8 +471,8 @@ papá y la idea de pasar de la palabra al objeto y del objeto a la palabra. Se c
   3. **Ensayos de prueba con tres opciones fijas**, una de ellas "No se puede saber" (pasos 10, 12 y 16), sin
      retroalimentación.
   4. **Pantalla de comparación** en dos columnas (paso 13).
-- **Rutas:** `/itaca/docente/lab-02` (modo presentación) y `/itaca/prototipo-02` (alumno), igual que el lab 01. Las dos
-  con `sinWhatsApp`.
+- **Rutas:** `/itaca/docente/lab-02` (modo presentación, aparte, solo para Leo) y `/itaca/02-clave-es/experimento` (alumno,
+  dentro del laboratorio), igual que el lab 01. Motor: `public/js/itaca-lab02-experimento.js`.
 - **Estímulos por versión:** según la tabla de "Estímulos". La versión del alumno usa ⟐, ⧈, KORB, NAFI, TEBU y sus objetos.
   La animación del niño es la misma en las dos versiones; la del alumno lleva subtítulos.
 - **Registro por ensayo:** paso, tipo (entrenamiento, mutua, combinatoria, función, contraste), frase, elección, acierto

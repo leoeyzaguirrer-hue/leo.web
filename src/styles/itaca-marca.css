@@ -3,7 +3,7 @@
    celeste y blanco en el resto, amarillo como acento, morado de Ítaca en detalles y Cocogoose en la tipografía.
    Reemplaza la paleta ciruela/rosa de itaca.css y quita el tema oscuro. Fondos: public/img/fondo-azul.webp y fondo-celeste.webp.
    ========================================================================== */
-@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-BE, U+C0-10FFFF; }
 @font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
 @font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-600.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
 /* Los archivos de Cocogoose no traen números: los dígitos salen en Poppins (como en el resto del sitio). */

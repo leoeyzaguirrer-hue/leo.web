@@ -3,7 +3,7 @@
    Los colores, tipografías y medidas de la marca viven en :root.
    ========================================================================== */
 
-@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-300.woff2') format('woff2'); font-weight: 300; font-display: swap; unicode-range: U+0-2F, U+3A-BE, U+C0-10FFFF; }
 @font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
 @font-face { font-family: 'Cocogoose'; src: url('/fonts/cocogoose-600.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
 /* Los archivos de Cocogoose incluidos no traen números (se ven como puntos), así que los dígitos

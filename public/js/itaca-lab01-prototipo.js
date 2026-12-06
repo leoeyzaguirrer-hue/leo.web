@@ -1407,7 +1407,7 @@
           el('p', { class: 'esc-notas__rotulo', text: `Notas para ti · ${nombreParte(p)}` }),
           el('p', { class: 'esc-notas__titulo', text: `${i + 1}. ${p.nombre}` }),
           el('p', { text: p.notas }),
-          despuesDe ? el('p', { class: 'esc-notas__siguiente' }, 'Después: ', el('strong', { text: despuesDe.nombre })) : null,
+          ...(despuesDe ? [el('p', { class: 'esc-notas__siguiente' }, 'Después: ', el('strong', { text: despuesDe.nombre }))] : []),
         );
         dibujarIndice();
       }

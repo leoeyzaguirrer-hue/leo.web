@@ -116,8 +116,8 @@ Avance del lab 02 · contenido en [`contenido/02-clave-es.md`](contenido/02-clav
 - [x] 💻 Sección "En sesión clínica" (3 viñetas ilustrativas) y lecturas (APA), con marcas [verificar]
 - [x] 💻 Guion del video (3,5 min aprox.), grabado sobre la animación de clase en pantalla dividida
 - [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
-- [ ] 💻 Prototipo con el motor del lab 01: modo presentación en `/itaca/docente/lab-02` y versión del alumno en
-      `/itaca/prototipo-02` (otros estímulos: ⟐, ⧈, KORB, NAFI, TEBU)
+- [x] 💻 Prototipo (motor propio `itaca-lab02-experimento.js`): modo presentación en `/itaca/docente/lab-02` y versión del
+      alumno dentro del lab, en `/itaca/02-clave-es/experimento` (otros estímulos: ⟐, ⧈, KORB, NAFI, TEBU)
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
