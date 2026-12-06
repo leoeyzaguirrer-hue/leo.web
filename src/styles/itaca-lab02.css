@@ -1,0 +1,159 @@
+/* Laboratorio 02 · La clave relacional «es». Se suma a itaca-lab01.css (estructura de la escena, barra de pasos, diapositivas,
+   ensayos). Aquí va solo lo propio de este laboratorio: frases con símbolos, la animación del niño, la red de la clave y
+   las pantallas de comparación. Sin estilos en línea (CSP). */
+
+.oculto { opacity: 0; visibility: hidden; }
+.oculto-red { opacity: 0; }
+
+/* ---------- Estímulos: dibujos, palabras y símbolos ---------- */
+.estimulo--medio { width: 3.4em; height: 3.4em; }
+.estimulo--enorme { width: 9em; height: 9em; color: var(--plum); }
+.estimulo--objeto, .estimulo--simbolo { color: var(--ink); }
+.estimulo--simbolo { color: var(--plum); }
+.estimulo__relleno { fill: currentColor; }
+.estimulo--palabra { text-transform: uppercase; }
+.estimulo--palabra.estimulo--comun { text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
+.estimulo--medio.estimulo--silaba { width: auto; height: auto; min-width: 0; font-size: 1.5em; padding: 0 0.15em; }
+
+/* ---------- Frases con un símbolo ---------- */
+.frase { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5em; }
+.frase--grande { font-size: 1.25em; gap: 0.7em; }
+.frase--fija { font-size: 0.9em; padding: 0.35em 0.9em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.frase--chica { font-size: 0.7em; gap: 0.35em; }
+.frase--chica .estimulo--medio { width: 2.4em; height: 2.4em; }
+.frase--chica .estimulo--medio.estimulo--silaba { font-size: 1.3em; }
+.frase-texto { font-weight: 600; }
+.ensayo-marco { display: flex; flex-direction: column; align-items: center; gap: 0.5em; margin-top: 1em; }
+.ensayo-muestra--frase { margin: 1.1em 0 0.2em; }
+.ensayo-texto-pregunta { margin: 0; font-size: 1.6em; font-weight: 700; color: var(--ink); }
+.opciones--texto { gap: 1.2em; margin-top: 1.8em; }
+.opcion--texto { width: auto; min-width: 8.5em; height: 4em; padding: 0 1.4em; font-size: 1.05em; font-weight: 600; }
+
+/* ---------- Portada, símbolo solo, cierre ---------- */
+.portada-es { display: grid; gap: 1.2em; justify-items: center; margin-top: 1em; }
+.portada-es__es { font-size: 5em; line-height: 1; font-weight: 700; color: var(--plum); }
+.simbolo-solo { display: grid; place-items: center; margin: 0.4em 0 0.8em; }
+.cierre-lista { display: grid; gap: 0.9em; justify-items: center; margin-top: 1em; }
+.cierre-linea { margin: 0; font-size: 1.5em; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.cierre-linea strong { color: var(--plum); }
+.cierre-igual { display: flex; align-items: center; gap: 0.7em; }
+.cierre-es { font-size: 1.7em; font-weight: 700; color: var(--plum); }
+.cierre-concepto { padding: 1em 1.6em; background: var(--plum); color: var(--on-plum); border-radius: var(--radius-md); }
+.cierre-concepto > p { margin: 0; }
+.cierre-concepto__rotulo { font-size: 0.7em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); }
+.cierre-concepto__nombre { font-size: 1.7em; }
+.cierre-frase { margin-top: 0.4em !important; font-size: 1.05em; opacity: 0.9; }
+.cifra-grande { margin: 0.6em 0 0; font-size: 2em; font-weight: 700; color: var(--plum); }
+.frases-opuestas { display: grid; gap: 1.1em; justify-items: center; margin-top: 1.2em; }
+.frases-opuestas .frase { font-size: 1.1em; }
+
+/* ---------- Nube de respuestas alrededor de una palabra (paso 2) ---------- */
+.nube { display: grid; justify-items: center; gap: 0.8em; margin-top: 1em; }
+.nube__centro { margin: 0; padding: 0.5em 1.6em; border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); font-size: 1.8em; font-weight: 700; letter-spacing: 0.1em; }
+.nube__lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em; list-style: none; margin: 0; padding: 0; }
+.nube__lista li { padding: 0.45em 1.1em; border-radius: var(--radius-pill); background: var(--plum-soft); color: var(--plum-strong); font-size: 1.1em; font-weight: 600; transition: opacity 0.4s; }
+
+/* ---------- La animación de Nico y su papá ---------- */
+.diapo--nino { max-width: 52em; }
+.nino { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9em 1.6em; }
+.nino-escena { flex: 1 1 20em; max-width: 26em; height: auto; }
+.esc-suelo { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.fig__cabeza, .fig__cuerpo { fill: var(--surface-raised); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.fig--papa .fig__cuerpo { fill: var(--plum-soft); }
+.fig--nico .fig__cuerpo { fill: #fff3c4; }
+.fig__cara { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.esc-libro { fill: var(--surface-alt); stroke: var(--line-strong); stroke-width: 2.5; stroke-linejoin: round; }
+.esc-libro__lomo { fill: none; stroke: var(--line-strong); stroke-width: 2.5; }
+.esc-objeto .estimulo__trazo { stroke-width: 2.4; }
+.esc-anillo { fill: none; stroke: var(--pink); stroke-width: 5; stroke-dasharray: 3 9; stroke-linecap: round; animation: hormigas 1.4s linear infinite; }
+.esc-brazo { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; }
+.dialogo { display: grid; gap: 0.5em; flex: 1 1 18em; max-width: 27em; }
+.dialogo__linea { display: flex; align-items: baseline; gap: 0.7em; margin: 0; padding: 0.55em 1em; max-width: 92%; border-radius: 1.1em; font-size: 1.1em; line-height: 1.35; opacity: 0; animation: entrar 0.4s ease-out forwards; text-align: left; }
+.dialogo__linea--papa { justify-self: start; background: var(--plum-soft); color: var(--plum-strong); border-bottom-left-radius: 0.2em; }
+.dialogo__linea--nico { justify-self: end; flex-direction: row-reverse; background: #fff3c4; color: #5a4300; border-bottom-right-radius: 0.2em; text-align: right; }
+.dialogo__linea--accion { font-style: italic; }
+.dialogo__quien { font-size: 0.65em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+.dialogo__texto strong { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 0.18em; text-underline-offset: 0.15em; }
+.ejemplos { position: absolute; top: 0.2em; right: 0.2em; margin: 0; padding: 0.3em 0.9em; border-radius: var(--radius-pill); background: var(--surface-alt); border: 1px solid var(--line); font-size: 0.85em; font-weight: 600; color: var(--ink-muted); }
+.ejemplos strong { font-variant-numeric: tabular-nums; color: var(--plum); }
+.diapo--nino, .diapo:has(.ejemplos) { position: relative; }
+.subtitulo { flex: 1 1 100%; margin: 0; padding: 0.5em 1em; border-radius: var(--radius-sm); background: var(--surface-alt); font-size: 1em; color: var(--ink-muted); }
+.miniaturas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8em; margin-top: 1.2em; }
+.miniaturas .estimulo { width: 3.2em; height: 3.2em; }
+.franja { display: grid; gap: 0.7em; max-width: 34em; margin: 1em auto 0; text-align: left; }
+.franja p { margin: 0; padding: 0.8em 1.1em; border-radius: var(--radius-md); font-size: 1.25em; }
+.franja__si { background: var(--plum-soft); color: var(--plum-strong); }
+.franja__no { background: var(--surface-alt); border: 2px dashed var(--line-strong); color: var(--ink); }
+
+/* ---------- Diagrama «árbol» → dibujo → «?» ---------- */
+.diag-arbol { width: min(100%, 36em); height: auto; margin-top: 0.6em; }
+.diag-caja { fill: var(--surface-raised); stroke: var(--line-strong); stroke-width: 2.5; }
+.diag-palabra { fill: var(--ink); font-size: 26px; font-weight: 700; }
+.diag-rotulo { fill: var(--ink-muted); font-size: 15px; font-weight: 600; }
+.diag-rotulo--der { fill: var(--orchid); }
+.diag-linea { fill: none; stroke-width: 4; stroke-linecap: round; }
+.diag-linea--ens { stroke: var(--plum); }
+.diag-linea--preg { stroke: var(--ink-muted); stroke-dasharray: 3 9; }
+.diag-linea--der { stroke: var(--orchid); }
+.punta--ens { fill: var(--plum); }
+.punta--der { fill: var(--orchid); }
+.punta--preg { fill: var(--ink-muted); }
+
+/* ---------- Red de la clave (resultados) ---------- */
+.red-marco--crel { position: relative; }
+.red-crel { width: 100%; height: auto; }
+.rel { fill: none; stroke-width: 3.5; stroke-linecap: round; transition: opacity 0.6s; }
+.rel--ens { stroke: var(--plum); }
+.rel--der { stroke: var(--orchid); }
+.rel--no { stroke: var(--error); stroke-dasharray: 3 9; }
+.rel--gris { stroke: var(--line-strong); stroke-dasharray: 3 9; }
+.rel-rotulo { font-size: 14px; font-weight: 700; transition: opacity 0.6s; }
+.rel-rotulo--der { fill: var(--orchid); }
+.rel-rotulo--no { fill: var(--error); }
+.red-crel__circulo { fill: var(--surface-raised); stroke: var(--line-strong); stroke-width: 2.5; }
+.red-crel__pastilla { fill: var(--surface-raised); stroke: var(--line-strong); stroke-width: 2.5; }
+.red-crel__palabra { fill: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: 0.06em; }
+.red-pie { margin: 0.5em 0 0; min-height: 2.6em; font-size: 1.05em; font-weight: 600; color: var(--plum-strong); text-align: center; }
+.funciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4em; list-style: none; margin: 0.5em 0 0; padding: 0; transition: opacity 0.5s; }
+.funciones li { padding: 0.25em 0.8em; border-radius: var(--radius-pill); background: var(--plum-soft); color: var(--plum-strong); font-size: 0.85em; font-weight: 600; }
+.funciones--copia li { background: #fff3c4; color: #5a4300; }
+.funciones--yo li { background: #fff3c4; color: #5a4300; }
+.resultado-lista { display: grid; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
+.resultado-lista li { display: grid; grid-template-columns: 1fr auto; gap: 0.2em 0.8em; align-items: center; padding: 0.55em 0.9em; border-radius: var(--radius-md); background: var(--surface-alt); border: 1px solid var(--line); }
+.resultado-lista strong { color: var(--ink); }
+.resultado__tipo { grid-column: 1 / -1; font-size: 0.75em; letter-spacing: 0.06em; color: var(--ink-muted); }
+.resultado--no { border-style: dashed !important; }
+.consulta { display: grid; gap: 0.8em; }
+.frase-es { display: flex; align-items: center; justify-content: center; gap: 0.5em; margin: 0; font-size: 1.8em; font-weight: 700; color: var(--ink); }
+.frase-es__a, .frase-es__b { color: var(--plum); }
+.soy { color: var(--plum); }
+
+/* ---------- Comparación: dos símbolos lado a lado (paso 13) ---------- */
+.columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em; margin-top: 1em; text-align: left; }
+.columna { display: grid; gap: 0.7em; align-content: start; padding: 1em 1.1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.columna__titulo { display: flex; justify-content: center; }
+.columna__resp { display: grid; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
+.columna__resp li { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; padding: 0.4em 0.8em; border-radius: var(--radius-sm); background: var(--surface-raised); }
+.mini-red { width: 100%; height: auto; }
+
+/* ---------- Resumen del alumno ---------- */
+.resumen-lista { display: grid; gap: 0.5em; list-style: none; margin: 0.6em 0 1.1em; padding: 0; text-align: left; }
+.resumen-fila { display: grid; grid-template-columns: 1fr auto auto; gap: 0.8em; align-items: center; padding: 0.5em 0.9em; border-radius: var(--radius-md); background: var(--surface-alt); border: 1px solid var(--line); }
+.resumen-fila__resp { font-weight: 700; }
+.resumen-fila__tag { min-width: 9em; font-size: 0.8em; font-weight: 600; color: var(--ink-muted); text-align: right; }
+.resumen-fila__tag--si { color: var(--plum); }
+
+.diapo--cierre { max-width: 50em; }
+.diapo--cifra .cifra-grande { font-size: 2.4em; }
+
+@media (max-width: 720px) {
+  .columnas { grid-template-columns: 1fr; }
+  .resumen-fila { grid-template-columns: 1fr; }
+  .resumen-fila__tag { text-align: left; }
+  .ejemplos { position: static; justify-self: end; }
+  .dialogo__linea { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialogo__linea, .esc-anillo, .nube__lista li, .rel, .rel-rotulo, .funciones { animation: none !important; transition: none !important; }
+  .dialogo__linea { opacity: 1; }
+}
