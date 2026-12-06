@@ -9,6 +9,7 @@ import middleware, { config as middlewareConfig } from '../middleware.js';
 
 // La puerta del espacio ITACA (middleware.js) también corre aquí, como en Vercel.
 process.env.ITACA_CLAVE ||= 'prueba-local';
+process.env.ITACA_CLAVE_DOCENTE ||= 'prueba-docente';
 const protegido = (url) => middlewareConfig.matcher.some((m) => url === m || (m.endsWith('/:path*') && url.startsWith(m.slice(0, -7) + '/')));
 
 const root = path.resolve('dist');
@@ -32,7 +33,11 @@ http
       const peticion = new Request(new URL(req.url, `http://localhost:${port}`), { method: req.method, headers: req.headers, body, duplex: 'half' });
       const respuesta = await middleware(peticion);
       if (respuesta) {
-        res.writeHead(respuesta.status, Object.fromEntries(respuesta.headers));
+        // Set-Cookie puede venir repetida (al salir se borran las dos cookies): se envía cada una.
+        const cabeceras = Object.fromEntries([...respuesta.headers].filter(([k]) => k !== 'set-cookie'));
+        const cookies = respuesta.headers.getSetCookie();
+        if (cookies.length) cabeceras['Set-Cookie'] = cookies;
+        res.writeHead(respuesta.status, cabeceras);
         res.end(Buffer.from(await respuesta.arrayBuffer()));
         return;
       }
@@ -47,4 +52,4 @@ http
     res.writeHead(status, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   })
-  .listen(port, () => console.log(`Vista previa segura en http://localhost:${port} · clave ITACA: ${process.env.ITACA_CLAVE}`));
+  .listen(port, () => console.log(`Vista previa segura en http://localhost:${port} · clave ITACA: ${process.env.ITACA_CLAVE} · clave docente: ${process.env.ITACA_CLAVE_DOCENTE}`));

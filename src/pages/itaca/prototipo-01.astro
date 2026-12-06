@@ -1,0 +1,26 @@
+---
+// Lab 01 · Equivalencia de estímulos, versión del alumno. Protegido con la clave de alumnos (middleware.js).
+// Cada alumno lo hace a su ritmo después de la demostración en clase, con otros estímulos.
+// El modo presentación de Leo está en la zona docente: /itaca/docente/lab-01. Mismo motor: public/js/itaca-lab01-prototipo.js
+// Sin diseño definitivo: sirve para probar el experimento antes de Claude Design.
+// Especificación: docs/itaca/contenido/01-equivalencia.md
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import '../../styles/itaca-prototipo.css';
+---
+
+<Base title="Experimento · Lab 01 · Máster ITACA" description="Experimento de equivalencia de estímulos." noindex sinWhatsApp>
+  <PageHero eyebrow="Máster ITACA · Laboratorio 01" title="Equivalencia de estímulos" crumb="Máster ITACA" bg="navy" />
+
+  <section class="sec bg-dots">
+    <div class="wrap stack">
+      <p class="proto-aviso">Ya viste el experimento en clase. Ahora hazlo tú, a tu ritmo y con estímulos nuevos. Avanza con el botón <strong>Siguiente</strong> o con la flecha → del teclado.</p>
+      <div class="escena" data-lab01 data-modo="alumno">
+        <noscript><p>Este experimento necesita JavaScript activado.</p></noscript>
+      </div>
+      <p class="proto-atajos">Con teclado: → o espacio avanzar · ← paso anterior · 1, 2, 3 elegir · F pantalla completa · R empezar de nuevo.</p>
+    </div>
+  </section>
+
+  <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>
+</Base>

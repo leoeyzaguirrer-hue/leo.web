@@ -18,7 +18,9 @@ import LabNetwork from '../../components/itaca/LabNetwork.astro';
         <h1 class="il-acceso__title">Entra a los laboratorios</h1>
         <p class="il-acceso__text">Escribe la clave que te dieron en clase. Tu navegador la recordará durante el curso.</p>
       </div>
+      <p class="il-feedback il-acceso__docente" data-itaca-docente hidden><Ico name="lock" />Esta es la zona docente: escribe la clave docente.</p>
       <p class="il-feedback il-feedback--error il-acceso__error" role="alert" data-itaca-error hidden><Ico name="alert" />La clave no es correcta. Inténtalo de nuevo.</p>
+      <p class="il-feedback il-feedback--error il-acceso__error" role="alert" data-itaca-error-docente hidden><Ico name="alert" />Esa es la clave de alumnos. La zona docente necesita la clave docente.</p>
       <div>
         <label class="il-acceso__label" for="clave">Clave</label>
         <div class="il-acceso__campo">

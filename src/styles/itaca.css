@@ -453,6 +453,8 @@ a.il-related__item:hover { border-color: var(--plum); box-shadow: var(--shadow-l
 .il-acceso__ojo[aria-pressed='true'] .il-acceso__ojo-ocultar { display: contents; }
 .il-acceso__ojo-ver { display: contents; }
 .il-acceso__error[hidden] { display: none; }
+.il-acceso__docente { background: var(--plum-soft); color: var(--plum); }
+.il-acceso__docente[hidden] { display: none; }
 .il-acceso .il-btn { width: 100%; }
 .il-acceso__ayuda { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 .il-acceso__art { position: fixed; inset: auto -80px -80px auto; width: 520px; opacity: .5; pointer-events: none; }
