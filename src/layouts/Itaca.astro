@@ -18,12 +18,14 @@ interface Props {
   theme?: 'light' | 'lab';
   /** Sin pie de página (pantallas de experimento que ocupan todo el alto). */
   sinPie?: boolean;
+  /** Ignora el «Modo clase» guardado en el navegador: la página siempre usa `theme`. */
+  temaFijo?: boolean;
 }
-const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass, theme = 'light', sinPie = false } = Astro.props;
+const { title, description = 'Laboratorios RFT para alumnos del Máster de ITACA Formación.', bare = false, lab, pagina, bodyClass, theme = 'light', sinPie = false, temaFijo = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" data-theme={theme}>
+<html lang="es" data-theme={theme} data-tema-fijo={temaFijo ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
