@@ -1,0 +1,110 @@
+/* Laboratorio 03 · Formación de clases relacionales. Se suma a itaca-lab01.css (estructura de la escena, barra de pasos, diapositivas,
+   ensayos) y a itaca-lab02.css (redes, resumen). Aquí va solo lo propio de este laboratorio: las tres figuras de tres tamaños,
+   las frases con nombres, las pantallas de resultados con su red, la cuadrícula de cuatro redes y la tabla de Sidman a la RFT.
+   Sin estilos en línea (CSP). */
+
+/* ---------- Las tres figuras ---------- */
+.forma { stroke: var(--ink); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.forma--g { fill: #cfe3f7; }
+.forma--m { fill: #f0d7ee; }
+.forma--p { fill: #fff0b8; }
+.fig3 { display: inline-block; flex: none; }
+.fig3--g { width: 10em; height: 10em; }
+.fig3--m { width: 6.8em; height: 6.8em; }
+.fig3--p { width: 4.4em; height: 4.4em; }
+.fig3__nombre { fill: var(--ink); font-size: 7px; font-weight: 700; letter-spacing: 0.04em; }
+.fig3--p .fig3__nombre { font-size: 5.8px; }
+.tira { display: flex; align-items: flex-end; justify-content: center; gap: 1.6em; margin: 0.8em auto 0; }
+.tira--chica { font-size: 0.62em; margin-top: 0.4em; }
+.tira--portada { font-size: 1.15em; margin-top: 1.6em; }
+.diapo--portada .tira--portada .fig3__nombre { fill: var(--ink); }
+.bienvenida .tira { margin-bottom: 0.8em; }
+.red-crel__fig { fill: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+.red-crel__fig--p { font-size: 10.5px; letter-spacing: 0.02em; }
+[data-lab03] .rel-rotulo { font-size: 16px; }
+[data-lab03] .rel-rotulo--ens { fill: var(--plum); }
+[data-lab03] .rel-rotulo--igual { fill: var(--orchid); }
+[data-lab03] .rel-rotulo--gris { font-size: 24px; fill: var(--ink-muted); }
+.red-marco--angosta { max-width: 28em; margin-inline: auto; }
+
+/* ---------- Frases con nombres de figuras ---------- */
+.nom3 { display: inline-block; padding: 0.05em 0.55em; border: 2px solid var(--ink); border-radius: var(--radius-pill); font-weight: 700; letter-spacing: 0.06em; line-height: 1.35; }
+.nom3--g { background: #cfe3f7; }
+.nom3--m { background: #f0d7ee; }
+.nom3--p { background: #fff0b8; }
+.frase3 { display: inline-block; font-size: 1.1em; line-height: 1.9; color: var(--ink); text-wrap: balance; }
+.frase3--grande { font-size: 1.7em; }
+.frase3--chica { font-size: 0.85em; line-height: 1.7; }
+.frase3--fija { font-size: 0.95em; line-height: 1.7; padding: 0.15em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.hueco { display: inline-block; min-width: 3.4em; margin: 0 0.15em; border-bottom: 0.14em solid var(--plum); }
+.relleno { color: var(--plum); }
+.frases-lista { display: grid; gap: 0.5em; justify-items: center; list-style: none; margin: 1em 0 0; padding: 0; }
+.frases-lista li { transition: opacity 0.4s; }
+.claves-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7em; list-style: none; margin: 1em 0 0; padding: 0; }
+.claves-lista li { padding: 0.5em 1.2em; border-radius: var(--radius-pill); background: var(--plum-soft); color: var(--plum-strong); font-size: 1.25em; font-weight: 600; }
+
+/* ---------- Resultados: la red a un lado, lo respondido al otro ---------- */
+.diapo--res3, .diapo--cuadricula { max-width: 70em; }
+.res3 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4em; align-items: start; margin-top: 0.8em; text-align: left; }
+.res3__red { margin-top: 0; }
+.res3__lateral { display: grid; gap: 0.8em; align-content: start; }
+.res3__rotulo { margin: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+.resumen-lista--dos .resumen-fila { grid-template-columns: 1fr; gap: 0.1em; }
+.resumen-lista--dos .resumen-fila__tag { min-width: 0; text-align: left; }
+.resumen-lista--dos .frase3 { text-wrap: pretty; }
+.resumen-titulo { margin: 1em 0 0 !important; text-align: left; font-weight: 700; }
+.funciones--calc { margin-top: 0.8em; }
+.funciones--calc li { background: #fff3c4; color: #5a4300; }
+.cartel3 { display: grid; gap: 0.5em; padding: 1em 1.2em; background: #fff3c4; border: 2px solid var(--pink); border-radius: var(--radius-md); color: #3f2e00; }
+.cartel3 p { margin: 0; }
+.cartel3__texto { font-size: 1.05em; line-height: 1.45; }
+.cartel3__texto strong { color: var(--plum-strong); }
+.cartel3__pregunta { font-size: 1.35em; font-weight: 700; color: var(--plum-strong); }
+
+/* ---------- Pantalla 3: las dos redes que ya conocemos ---------- */
+.columnas--redes { margin-top: 0.6em; }
+.columnas--redes .columna__titulo { margin: 0; font-weight: 700; text-align: center; color: var(--plum-strong); }
+
+/* ---------- Cuatro redes con las mismas tres figuras ---------- */
+.cuadricula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7em; margin-top: 0.6em; align-items: stretch; }
+.celda { display: grid; gap: 0.4em; align-content: center; margin: 0; padding: 0.5em 0.8em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); transition: opacity 0.4s; }
+.celda .red-crel { max-height: 15em; }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4em 1.4em; margin: 0.3em 0 0; font-size: 0.8em; font-weight: 600; color: var(--ink-muted); }
+.leyenda span::before { content: ''; display: inline-block; width: 1.6em; height: 0.2em; margin-right: 0.5em; vertical-align: middle; border-radius: 1em; }
+.leyenda__ens::before { background: var(--plum); }
+.leyenda__der::before { background: var(--orchid); }
+.celda__pie { font-size: 1em; color: var(--ink); }
+
+/* ---------- De Sidman a la RFT ---------- */
+.tabla3 { display: grid; gap: 0.6em; margin-top: 0.8em; text-align: left; }
+.tabla3__fila { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: 0.9em; align-items: center; padding: 0.5em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 1.05em; transition: opacity 0.4s; }
+.tabla3__fila strong { color: var(--plum); }
+.tabla3__fila--cabecera { background: none; border: 0; padding-block: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+.tabla3__marco { margin: 0.4em 0 0 !important; max-width: none !important; padding: 0.9em 1.2em; background: var(--plum); color: var(--on-plum); border-radius: var(--radius-md); font-size: 1.2em !important; }
+.tabla3__marco strong { color: var(--pink) !important; }
+
+/* ---------- Mapa de familias de marcos ---------- */
+.familias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7em; list-style: none; margin: 1em 0 0; padding: 0; text-align: left; }
+.familia { display: grid; gap: 0.25em; align-content: start; padding: 0.8em 1em; border: 2px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--ink-muted); }
+.familia strong { font-size: 1.1em; color: var(--ink); }
+.familia__lab { font-size: 0.8em; font-weight: 600; color: var(--ink-muted); }
+.familias--luego { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.7em; }
+.familia--hoy { background: var(--plum-soft); border: 2px solid var(--plum); color: var(--plum-strong); }
+.familia--hoy strong { color: var(--plum-strong); }
+.familia--hoy span { font-size: 0.8em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .res3 { grid-template-columns: 1fr; }
+  .familias, .familias--luego { grid-template-columns: 1fr 1fr; }
+  .cuadricula { grid-template-columns: 1fr; }
+  .tabla3__fila { grid-template-columns: 1fr; gap: 0.3em; }
+  .tabla3__fila--cabecera { display: none; }
+  .tira { gap: 1em; }
+  .fig3--g { width: 8em; height: 8em; }
+  .fig3--m { width: 5.4em; height: 5.4em; }
+  .fig3--p { width: 3.6em; height: 3.6em; }
+  .frase3--grande { font-size: 1.4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frases-lista li, .celda, .tabla3__fila { transition: none !important; }
+}
