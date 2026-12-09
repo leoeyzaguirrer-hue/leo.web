@@ -39,6 +39,15 @@ export const site = {
 export const yearsOfPractice = new Date().getFullYear() - site.clinicalSince;
 
 /** Las tres zonas del sitio: la portada (y lo común), el consultorio y la formación. */
+/**
+ * Accesos al espacio de alumnos del Máster Ítaca: quedan ocultos hasta esta fecha (hora de Bolivia)
+ * y aparecen solos ese día. Para cambiarla, edita solo esta línea.
+ */
+export const itacaDesde = '2027-01-15';
+
+/** ¿Ya llegó la fecha? Se calcula al compilar; en el navegador, main.js revisa lo mismo cada visita. */
+export const yaVisible = (desde?: string) => !desde || Date.now() >= new Date(`${desde}T00:00:00-04:00`).getTime();
+
 export type Zona = 'inicio' | 'consultorio' | 'formacion';
 
 /** Zona a la que pertenece una ruta. Decide el menú, el pie y la miga de pan. */
@@ -76,6 +85,8 @@ export interface MenuLink {
   href: string;
   label: string;
   desc?: string;
+  /** Fecha (AAAA-MM-DD) desde la que se muestra el enlace; antes queda oculto. */
+  desde?: string;
   /** Enlace que cambia de zona (se muestra más discreto). */
   cambio?: boolean;
 }
@@ -115,7 +126,7 @@ const menuGeneral: (MenuLink | MenuGroup)[] = [
   {
     label: 'Formación',
     items: [
-      { href: '/itaca', label: 'Máster Ítaca', desc: 'Laboratorios RFT para alumnos (con clave)' },
+      { href: '/itaca', label: 'Máster Ítaca', desc: 'Laboratorios RFT para alumnos (con clave)', desde: itacaDesde },
       { href: '/formacion/recursos', label: 'Recursos', desc: 'Materiales para consultantes y clínicos' },
       { href: '/formacion/blog', label: 'Blog', desc: 'Artículos de psicología contextual' },
       { href: '/formacion/profesionales', label: 'Para profesionales', desc: 'Supervisión y formación para terapeutas' },
@@ -154,7 +165,7 @@ export const footerNavs: Record<Zona, MenuLink[]> = {
     { href: '/privacidad', label: 'Privacidad' },
   ],
   formacion: [
-    { href: '/itaca', label: 'Máster Ítaca' },
+    { href: '/itaca', label: 'Máster Ítaca', desde: itacaDesde },
     { href: '/formacion/blog', label: 'Blog' },
     { href: '/formacion/recursos', label: 'Recursos' },
     { href: '/formacion/profesionales', label: 'Para profesionales' },

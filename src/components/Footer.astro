@@ -1,5 +1,5 @@
 ---
-import { site, footerNavs, instagramPorZona, zonaDe, whatsappUrl } from '../config/site';
+import { site, footerNavs, instagramPorZona, zonaDe, whatsappUrl, yaVisible } from '../config/site';
 
 const year = new Date().getFullYear();
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
@@ -29,7 +29,7 @@ const instagrams = (zona === 'inicio' ? [instagramPorZona.formacion, instagramPo
     <nav aria-label="Pie de página">
       <h2>Secciones</h2>
       <ul class="site-footer__links">
-        {enlaces.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {enlaces.map((item) => <li data-desde={item.desde} hidden={!yaVisible(item.desde)}><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
     <div>

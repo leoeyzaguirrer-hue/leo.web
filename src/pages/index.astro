@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import foto from '../assets/leo-consultorio.jpg';
 import retrato from '../assets/leo-retrato.jpg';
-import { whatsappUrl, waMessages, yearsOfPractice } from '../config/site';
+import { whatsappUrl, waMessages, yearsOfPractice, itacaDesde, yaVisible } from '../config/site';
 import { puertas, queHace, pilares, enfoques } from '../data/servicios';
 import { primeraSesion, sesionesYPagos } from '../data/faq';
 import { tarifas } from '../data/tarifas';
@@ -59,7 +59,7 @@ const secciones = [
   <section class="hero bg-navy">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <a class="itaca-pill" href="/itaca">
+        <a class="itaca-pill" href="/itaca" data-desde={itacaDesde} hidden={!yaVisible(itacaDesde)}>
           <span class="hexdot" aria-hidden="true"></span>
           <span>¿Eres alumno del <b>Máster Ítaca</b>? Entra a tus laboratorios</span>
           <Icon name="arrow" size={16} />
@@ -146,7 +146,7 @@ const secciones = [
           </span>
           <Icon name="arrow" size={22} />
         </a>
-        <a class="medico-link medico-link--itaca" href="/itaca">
+        <a class="medico-link medico-link--itaca" href="/itaca" data-desde={itacaDesde} hidden={!yaVisible(itacaDesde)}>
           <span class="medico-link__icon" aria-hidden="true"><Icon name="lock" size={26} /></span>
           <span class="medico-link__text">
             <b>Soy alumno del Máster Ítaca</b>

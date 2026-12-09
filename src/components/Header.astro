@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { menus, zonas, zonaDe, whatsappUrl, waMessages, type MenuGroup, type MenuLink } from '../config/site';
+import { menus, zonas, zonaDe, whatsappUrl, waMessages, yaVisible, type MenuGroup, type MenuLink } from '../config/site';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const zona = zonaDe(path);
@@ -43,7 +43,7 @@ const mensaje = zona === 'formacion' ? waMessages.formacion : waMessages.agendar
               </button>
               <div class="nav__panel" id={`menu-${slug(item.label)}`}>
                 {item.items.map((sub) => (
-                  <a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}>
+                  <a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined} data-desde={sub.desde} hidden={!yaVisible(sub.desde)}>
                     <span class="hexdot" aria-hidden="true" />
                     <span>
                       <b>{sub.label}</b>

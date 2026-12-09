@@ -1003,3 +1003,7 @@ a.ccard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0, 54,
 }
 @media (prefers-reduced-motion: reduce) { .promo { transition: none; transform: none; } }
 @media print { .promo { display: none !important; } }
+
+/* Contenido con fecha (data-desde): oculto hasta el día indicado */
+[data-desde][hidden] { display: none !important; }
+.doors-extra:has(> [data-desde][hidden]) { grid-template-columns: 1fr; }

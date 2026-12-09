@@ -3,6 +3,12 @@
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // --- Contenido con fecha (accesos al Máster Ítaca): aparece solo cuando llega el día, hora de Bolivia ---
+  document.querySelectorAll('[data-desde]').forEach(function (el) {
+    var desde = new Date(el.getAttribute('data-desde') + 'T00:00:00-04:00').getTime();
+    if (!isNaN(desde) && Date.now() >= desde) el.hidden = false;
+  });
+
   // --- Menú móvil ---
   var toggle = document.querySelector('[data-nav-toggle]');
   var nav = document.querySelector('[data-nav]');
