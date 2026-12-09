@@ -137,6 +137,21 @@ Avance del lab 03 · contenido en [`contenido/03-clases-relacionales.md`](conten
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 04 · contenido en [`contenido/04-transformacion.md`](contenido/04-transformacion.md):
+
+- [x] 💻 Revisar los dos experimentos originales (`laboratorio-transformacion` + `transformacion-experimento`): 7 fallos,
+      el principal que la simulación de Dougher et al. (2007) cuenta el resultado al revés
+- [x] 💻 Rediseño en 16 pasos con sonido real (decisión de Leo): seis figuras del mismo tamaño, solo una suena; la
+      incomodidad se copia (igual), crece (más que), baja (menos que) o se invierte (opuesto), con una figura de control
+- [x] 💻 Teoría (condicionamiento, generalización y transformación), glosario, guion del video (4 min aprox.)
+- [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas
+      [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02 y sonido con Web Audio: modo presentación en `/itaca/docente/lab-04` y versión
+      del alumno en `/itaca/04-transformacion/experimento` (otros estímulos: GROL, PISK, DUMA, LEFO, RANU, MIZE)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
