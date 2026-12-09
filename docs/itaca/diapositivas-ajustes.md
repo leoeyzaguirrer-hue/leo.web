@@ -58,6 +58,12 @@ laboratorio: primero se vive, después se explica.
 | 205 | "Las metáforas consisten en establecer un marco de coordinación y un marco de equivalencias" | Coordinación y equivalencia son lo mismo aquí. Mejor: "una metáfora relaciona en coordinación **dos redes de relaciones**" (Stewart y Barnes-Holmes, 2001) |
 | 82 a 85 | El ejemplo de Cfunc: "El error es algo malo" frente a "El error es una oportunidad de aprendizaje" | Ese ejemplo cambia **con qué se coordina** "error": es un cambio de red (Crel y contenido), no de Cfunc. Para el Cfunc, usar **la misma frase en dos contextos** (lab 05: "Mi jefe es un león" en una reunión y en una fiesta; "Un KIBO es un limón" en la lista del súper y al imaginarlo). El ejemplo del error puede quedar como "cambiar el contenido" |
 | 26 y 86 | Los 3 pasos de ACT-RFT citados como 2015 en una diapositiva y 2016 en otra | Unificar el año. [verificar: Törneke, Luciano, Barnes-Holmes y Bond, en *The Wiley handbook of contextual behavioral science*, 2016] |
+| 182 | "Villatte, J. L., & Hayes, S. C. (2020). Dominando la conversación clínica" | Falta el primer autor: **Villatte, M., Villatte, J. L., & Hayes, S. C.** (original en inglés de 2016; traducción de 2020) |
+| 180 | "La coherencia" como "un reforzador muy potente", sin matiz | Agregar que es la propuesta de la RFT con **apoyo experimental sugerente, no definitivo** (Bordieri et al., 2016; Wray et al., 2012). La diapositiva nueva "80 de 81" (abajo) lo muestra |
+| 183 | El ciclo "No se debe confiar en la gente" tiene las flechas y los textos superpuestos (en el PDF se lee "Mantenemos a la gente alejada" mezclado) | Ordenar el ciclo en cuatro pasos: regla → mantengo a la gente lejos → los otros reaccionan con conflicto o abandono → "esto demuestra que no se debe confiar" |
+| 192 y 193 | "Regla Predomínate", "claves relaciónales" | "Regla **predominante**", "claves **relacionales**". Completar la cita de Luciano y Valdivia-Salas (2006) [verificar: fuente] |
+| 194 | "YO = Inutil" | "Inútil", con tilde |
+| 197 | "No sería TLP si no me enojo con la gente" | Cuidar que no se lea como que el diagnóstico explica la conducta. Sugerencia: "La etiqueta 'soy TLP' se mantiene coherente cambiando la función de los conflictos: enojarse confirma la etiqueta" |
 
 ---
 
@@ -93,7 +99,17 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
    a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
    página 3.
 
-Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
+8. **Bloque 7 (lab 06): "Hoy nadie les va a decir si acertaron".** Antes de la pág. 180, el experimento de los seis
+   dibujos en tres cajas, y después una diapositiva con la cifra: **80 de 81 personas usaron una regla que nadie les dio**
+   (Bordieri et al., 2016).
+9. **Bloque 7 (lab 06): ¿sentido o puntos?** Una diapositiva con las dos puertas (tarea con sentido o al azar) y la idea:
+   la coherencia pesa, pero compite con otras consecuencias (Wray et al., 2012). Va bien antes de la pág. 184 ("si la
+   coherencia se convierte en la única guía…").
+10. **Bloque 7 (lab 06): descartar, reinterpretar, reorganizar**, con la red de la pág. 194 ("Yo = inútil") y las
+    experiencias del lab ("aprobé el examen" → "fue suerte"). Completa la pág. 197.
+11. **Bloque 7 (lab 06): de "¿es verdad?" a "¿te sirve?"**, como cierre del bloque y puente a las reglas (bloque 8).
+
+Cuando estén los labs 07 a 09, esta lista se completa con lo que haga falta de cada uno.
 
 ---
 

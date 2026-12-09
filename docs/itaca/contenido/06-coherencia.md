@@ -13,7 +13,11 @@
 > Dougher, Hamilton y Guinther (2012): personas que, sin ninguna retroalimentación, ordenan estímulos ambiguos con una regla
 > propia y consistente, y que prefieren tareas en las que se puede "dar sentido". Ver página 3.
 >
-> **Pendiente:** cruzar con las diapositivas de coherencia de Leo (págs. 179 a 197 del PDF de diciembre de 2026).
+> **Línea de clase:** sigue las diapositivas de Leo sobre coherencia (págs. 179 a 197 del PDF de diciembre de 2026): la
+> coherencia como reforzador (180), "creando coherencia" con la manzana, el rambután y la yaca (185 a 188), las redes que
+> evocan acciones que las confirman (183), "Yo = inútil" en coordinación y jerarquía (194 a 196) y la regla "los otros
+> tienen intenciones dudosas" (Luciano y Valdivia-Salas, 192 y 193). Los ajustes sugeridos a esas diapositivas están en
+> [`diapositivas-ajustes.md`](../diapositivas-ajustes.md), bloque 7.
 >
 > **Lugar en la serie:** el lab 05 terminó con "¿por qué cuesta tanto soltar una frase que no ayuda?". Este lab lo
 > responde: porque **encaja**, y que encaje es reforzante. El lab 07 muestra cómo esa misma coherencia sostiene reglas que
@@ -32,8 +36,8 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega tres usos
 | Bloque | Uso nuevo en este lab | Dónde aparece |
 |---|---|---|
 | `fase` | **Tarea ambigua sin retroalimentación:** la clase ordena dibujos en cajas sin ninguna regla dada; la pantalla solo dice "Registrado" | Página 1, pasos 4 y 5 |
-| `fase` | **Elección entre dos tareas** (con sentido o al azar), con un costo que sube | Página 1, pasos 8 y 9 |
-| `fase` | **Experiencias que llegan a una red:** la clase elige qué hace la persona con cada una, entre descartar, reinterpretar o reorganizar | Página 1, pasos 11 y 12 |
+| `fase` | **Elección entre dos tareas** (con sentido o al azar), con un costo que sube | Página 1, pasos 9 y 10 |
+| `fase` | **Experiencias que llegan a una red:** la clase elige qué hace la persona con cada una, entre descartar, reinterpretar o reorganizar | Página 1, pasos 12 y 13 |
 
 ---
 
@@ -127,7 +131,7 @@ Cambios de la versión del alumno: textos en segunda persona del singular, carte
 
 Las mismas teclas que en los labs anteriores. Escala de 1 a 5 con las teclas 1 a 5, como en los labs 04 y 05.
 
-### Los 16 pasos
+### Los 17 pasos
 
 | # | Parte | Paso |
 |---|---|---|
@@ -136,17 +140,18 @@ Las mismas teclas que en los labs anteriores. Escala de 1 a 5 con las teclas 1 a
 | 3 | Inicio | Hoy nadie les va a decir si acertaron |
 | 4 | Dar sentido sin que nadie corrija | Seis dibujos, tres cajas |
 | 5 | Dar sentido sin que nadie corrija | ¿Qué regla usaron? |
-| 6 | Dar sentido sin que nadie corrija | TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja |
-| 7 | Dar sentido sin que nadie corrija | Resultados: nadie dijo "correcto" |
-| 8 | ¿Sentido o puntos? | Dos tareas, el mismo pago |
-| 9 | ¿Sentido o puntos? | La tarea al azar paga más |
-| 10 | La red de Ignacio | Soy inútil · siempre fallo · nadie me quiere |
-| 11 | La red de Ignacio | Tres experiencias que no encajan |
-| 12 | La red de Ignacio | Una experiencia ambigua |
-| 13 | La red de Ignacio | Resultados: lo mismo que hicieron con los dibujos |
-| 14 | Cierre | Los dos lados de la coherencia |
-| 15 | Cierre | En consulta: de "¿es verdad?" a "¿te sirve?" |
-| 16 | Cierre | Adelanto: una regla que nace de la red |
+| 6 | Dar sentido sin que nadie corrija | Creando coherencia: rambután y yaca |
+| 7 | Dar sentido sin que nadie corrija | TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja |
+| 8 | Dar sentido sin que nadie corrija | Resultados: nadie dijo "correcto" |
+| 9 | ¿Sentido o puntos? | Dos tareas, el mismo pago |
+| 10 | ¿Sentido o puntos? | La tarea al azar paga más |
+| 11 | La red de Ignacio | Soy inútil · siempre fallo · nadie me quiere |
+| 12 | La red de Ignacio | Tres experiencias que no encajan |
+| 13 | La red de Ignacio | Una experiencia ambigua |
+| 14 | La red de Ignacio | Resultados: lo mismo que hicieron con los dibujos |
+| 15 | Cierre | Los dos lados de la coherencia |
+| 16 | Cierre | En consulta: de "¿es verdad?" a "¿te sirve?" |
+| 17 | Cierre | Adelanto: una regla que nace de la red |
 
 ### Inicio
 
@@ -209,7 +214,21 @@ Después, por clics:
 **80 de 81 personas usaron una regla que nadie les dio**
 :::
 
-:::fase Paso 6 · TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja
+:::fase Paso 6 · Creando coherencia: rambután y yaca
+**Sigue las diapositivas de Leo** "Creando coherencia" (págs. 185 a 188).
+**Qué se ve, por clics:**
+1. "Una manzana es más pequeña que una sandía", con los dos dibujos al lado. Texto: "Esta frase se puede comprobar
+   mirando".
+2. "**Un rambután es más pequeño que una yaca.**" Sin dibujos. Pregunta: "¿Cuál de las dos frutas es más grande?".
+   Opciones: El rambután · La yaca · No se puede saber.
+3. Aparecen los dibujos: un rambután pequeño y una yaca enorme. Texto: "Encaja".
+**Nota para Leo:** casi nadie conoce las dos frutas, y aun así la clase responde "la yaca" sin dudar: deriva la relación
+inversa (A < B, entonces B > A). Al ver los dibujos, suele haber un pequeño alivio o un "¡ah!": eso es la coherencia
+funcionando como reforzador. Si alguien conoce las frutas, mejor: preguntar si se sorprendió de que encajara. Es el puente
+entre lo no arbitrario (la manzana, que se ve) y lo arbitrario (TAVO, que no se puede ver).
+:::
+
+:::fase Paso 7 · TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja
 **Qué se ve:** dos frases, que quedan fijas arriba:
 1. "**TAVO** es más grande que **MIRK**."
 2. "**MIRK** es más grande que **SEPA**."
@@ -222,8 +241,8 @@ Después, por clics:
 nada por decirla. ¿Por qué cuesta?".
 :::
 
-:::fase Paso 7 · Resultados: nadie dijo "correcto"
-**Qué se ve:** las cajas del paso 4, las respuestas del paso 6 y la barra de incomodidad. Por clics:
+:::fase Paso 8 · Resultados: nadie dijo "correcto"
+**Qué se ve:** las cajas del paso 4, las respuestas del paso 7 y la barra de incomodidad. Por clics:
 1. "Con los dibujos, dieron sentido a algo que no lo tenía."
 2. "Con TAVO, MIRK y SEPA, respondieron casi todos igual, sin dudar."
 3. "Y decir lo que no encaja incomodó."
@@ -237,7 +256,7 @@ mejor con la elección de la parte 2.
 
 ### Parte 2 · ¿Sentido o puntos?
 
-:::fase Paso 8 · Dos tareas, el mismo pago
+:::fase Paso 9 · Dos tareas, el mismo pago
 **Qué se ve:** dos puertas.
 - **Puerta azul:** "Preguntas sobre TAVO, MIRK y SEPA. Se pueden responder."
 - **Puerta naranja:** "Preguntas sobre palabras que nunca vieron. No hay forma de saber la respuesta."
@@ -247,7 +266,7 @@ elección cuando lo único que cambia es si se puede dar sentido.
 **Patrón esperado:** casi todos eligen la puerta azul.
 :::
 
-:::fase Paso 9 · La tarea al azar paga más
+:::fase Paso 10 · La tarea al azar paga más
 **Qué se hace:** la misma elección dos veces más, con otro pago para la puerta naranja:
 1. Azul: 1 punto · Naranja: **2 puntos**.
 2. Azul: 1 punto · Naranja: **5 puntos**.
@@ -259,7 +278,7 @@ elección cuando lo único que cambia es si se puede dar sentido.
    dar sentido, y cuando ese contexto empieza a costar, muchos cambian."
 **Patrón esperado:** azul con pago igual; menos azul a medida que sube el pago de la naranja.
 **Nota para Leo:** esta es una buena noticia para la clínica: si la coherencia es una consecuencia más, otras
-consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en el paso 15.
+consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en el paso 16.
 :::
 
 :::consigna
@@ -270,14 +289,16 @@ Preferimos lo que tiene sentido. Pero cuando otra cosa importa más, podemos ele
 
 ### Parte 3 · La red de Ignacio
 
-:::fase Paso 10 · Soy inútil · siempre fallo · nadie me quiere
+:::fase Paso 11 · Soy inútil · siempre fallo · nadie me quiere
 **Qué se ve:** la red del laboratorio original: tres nodos, **SOY INÚTIL**, **SIEMPRE FALLO** y **NADIE ME QUIERE**,
 unidos por flechas en las dos direcciones. Texto: "Ignacio, 34 años. Cada frase confirma a las otras dos".
 **Nota para Leo:** remarcar que no se analiza si la red es verdadera, sino cómo se mantiene. Es la misma estructura que
-TAVO, MIRK y SEPA, con otro contenido.
+TAVO, MIRK y SEPA, con otro contenido. Enlaza con las diapositivas "Yo = inútil" (págs. 194 y 195): "yo" en coordinación
+con "inútil", y por jerarquía todo lo que entra en esa clase ("no habla mucho", "falla en todo", "no hace bien las
+cosas").
 :::
 
-:::fase Paso 11 · Tres experiencias que no encajan
+:::fase Paso 12 · Tres experiencias que no encajan
 **Qué se ve:** llegan tres experiencias, una por vez (las del laboratorio original), como fichas que entran desde un
 costado:
 1. "Aprobé el examen."
@@ -295,7 +316,7 @@ original). Si eligió reorganizar, un nodo se agrieta.
 reorganizar existe. Casi nunca es la más votada.
 :::
 
-:::fase Paso 12 · Una experiencia ambigua
+:::fase Paso 13 · Una experiencia ambigua
 **Qué se ve:** una ficha distinta, gris: "**Hoy no salió ni bien ni mal.**" (del laboratorio original). Pregunta: "¿Qué
 piensa Ignacio?". Opciones:
 1. "Esto demuestra que estoy mejorando."
@@ -305,17 +326,19 @@ Después del voto, por clics: "Lo ambiguo también se ordena. Y se ordena hacia 
 aparece debajo, como una ficha nueva: "**Regla:** no hay que confiar cuando algo parece tranquilo".
 **Nota para Leo:** es el mismo fenómeno que los dibujos del paso 4: ante algo que no tiene un sentido claro, damos uno,
 y el que damos depende de la historia. En Bordieri et al. (2016), las personas ordenaron estímulos ambiguos de forma
-"congruente con su historia de aprendizaje previa". La regla queda en pantalla para el paso 16.
+"congruente con su historia de aprendizaje previa". La regla queda en pantalla para el paso 17.
 :::
 
-:::fase Paso 13 · Resultados: lo mismo que hicieron con los dibujos
-**Qué se ve:** la red de Ignacio, ahora con los nodos pequeños que se agregaron en los pasos 11 y 12, y al lado, las cajas
+:::fase Paso 14 · Resultados: lo mismo que hicieron con los dibujos
+**Qué se ve:** la red de Ignacio, ahora con los nodos pequeños que se agregaron en los pasos 12 y 13, y al lado, las cajas
 del paso 4. Por clics:
 1. "Las tres estrategias, con nombre: **descartar** (el dato no entra), **reinterpretar** (entra con un sentido que
    encaja), **reorganizar** (la red cambia)."
 2. "Las dos primeras mantienen la red. Y la hacen más grande: cada experiencia reinterpretada es una relación más."
 3. "Con lo ambiguo, ustedes y la red de Ignacio hicieron lo mismo: le dieron un sentido que encaja con lo que ya había."
 4. "**Lo que les permitió dar sentido sin que nadie corrigiera es lo mismo que mantiene la red que le hace daño.**"
+5. Y un ciclo, como en la diapositiva de la pág. 183: "Soy inútil" → no se presenta al ascenso → no lo ascienden → "ves,
+   siempre fallo". "**La red también guía lo que Ignacio hace, y lo que hace produce nuevas experiencias que encajan.**"
 **Nota para Leo:** es la idea central. Una precisión de lenguaje: "la red se defiende" es una forma de hablar. La red no
 hace nada: es **Ignacio** quien descarta, reinterpreta o reorganiza, porque que encaje lo refuerza.
 :::
@@ -328,7 +351,7 @@ Ignacio hizo con sus experiencias lo mismo que ustedes con los dibujos: darles u
 
 ### Cierre
 
-:::fase Paso 14 · Los dos lados de la coherencia
+:::fase Paso 15 · Los dos lados de la coherencia
 **Qué se ve:** dos columnas que se llenan por clics:
 
 | **La coherencia nos ayuda a…** | **La coherencia nos atrapa cuando…** |
@@ -341,7 +364,7 @@ Debajo: "**Coherente no es lo mismo que verdadero, ni lo mismo que útil.**"
 **Nota para Leo:** sin coherencia no habría lenguaje. El problema no es la coherencia: es cuando es lo único que pesa.
 :::
 
-:::fase Paso 15 · En consulta: de "¿es verdad?" a "¿te sirve?"
+:::fase Paso 16 · En consulta: de "¿es verdad?" a "¿te sirve?"
 **Qué se ve:** dos respuestas posibles de un terapeuta a Ignacio, por clics:
 1. "**Pero aprobaste el examen: eso demuestra que no eres inútil.**" Debajo, la ficha rebota hacia la red: "Es otro
    dato. Ignacio ya sabe qué hacer con los datos".
@@ -360,8 +383,8 @@ más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).
 Discutir si "soy inútil" es verdad le da a Ignacio otro dato que acomodar. Preguntar si le sirve cambia el juego.
 :::
 
-:::fase Paso 16 · Adelanto: una regla que nace de la red
-**Qué se ve:** la regla del paso 12, "**No hay que confiar cuando algo parece tranquilo**". Pregunta: "Ignacio sigue esta
+:::fase Paso 17 · Adelanto: una regla que nace de la red
+**Qué se ve:** la regla del paso 13, "**No hay que confiar cuando algo parece tranquilo**". Pregunta: "Ignacio sigue esta
 regla: cuando todo va bien, se prepara para lo peor y no disfruta nada. ¿Por qué la sigue?". Opciones: Porque le
 funciona · Porque encaja con lo que cree de sí mismo · No se puede saber. La clase responde y Leo marca. No se comenta.
 **Para qué:** un gancho hacia el laboratorio 07 (reglas). En el original, esta regla era el "Nivel 2"; aquí queda como
@@ -401,20 +424,20 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
 :::nota-desarrollo Especificaciones (para el prototipo)
 - **Reutilizar el motor del lab 02** (`public/js/itaca-lab02-experimento.js`) y la escala de 1 a 5 del lab 04. Lo nuevo
   de este lab:
-  1. **Tarea ambigua sin retroalimentación** (pasos 4 a 6): después de cada elección, solo "Registrado", en gris, sin
+  1. **Tarea ambigua sin retroalimentación** (pasos 4 a 7): después de cada elección, solo "Registrado", en gris, sin
      color ni sonido. Ninguna opción se marca como correcta en ningún momento de la parte 1.
   2. **Seis dibujos simples** (círculo, línea, triángulo; dos colores) en el lenguaje visual de los estímulos de Ítaca.
      En la versión del alumno, se arrastran o se tocan para elegir la caja.
-  3. **Dos puertas con pago** (pasos 8 y 9): un contador de puntos simbólico.
-  4. **Fichas que llegan a la red** (pasos 11, 12 y 15): una tarjeta que entra desde un costado; si se descarta o
-     reinterpreta, se suma un nodo pequeño en el borde; si se reorganiza, un nodo se agrieta. En el paso 15, rebota. Con
+  3. **Dos puertas con pago** (pasos 9 y 10): un contador de puntos simbólico.
+  4. **Fichas que llegan a la red** (pasos 12, 13 y 16): una tarjeta que entra desde un costado; si se descarta o
+     reinterpreta, se suma un nodo pequeño en el borde; si se reorganiza, un nodo se agrieta. En el paso 16, rebota. Con
      `prefers-reduced-motion`, sin movimiento.
-  5. **Orden aleatorio** de las opciones en los pasos 11 y 12 (en la versión del alumno; en la de clase, fijo para que
+  5. **Orden aleatorio** de las opciones en los pasos 12 y 13 (en la versión del alumno; en la de clase, fijo para que
      Leo sepa dónde está cada una).
 - **Rutas:** `/itaca/docente/lab-06` (modo presentación) y `/itaca/06-coherencia/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** paso, estímulo, caja o respuesta elegida, regla declarada (paso 5), puerta elegida y pago
-  (pasos 8 y 9), estrategia (descartar, reinterpretar, reorganizar) y tiempo de respuesta en milisegundos.
+  (pasos 9 y 10), estrategia (descartar, reinterpretar, reorganizar) y tiempo de respuesta en milisegundos.
 - **Versión del alumno, paso 5:** además de la pregunta, la pantalla calcula si el alumno fue consistente por forma o por
   color (como el criterio del 80 % de Bordieri et al.) y se lo muestra: "Tus elecciones siguieron la forma en 6 de 6".
 - **Accesibilidad:** las redes y los dibujos tienen descripción en texto para lectores de pantalla; el color nunca es la
@@ -568,6 +591,14 @@ y sentir alivio cuando un dato la confirma ("ya lo sabía"). Ese alivio es la co
 **Por qué no manda siempre.** En los estudios, cuando acceder al contexto con sentido empieza a costar, muchas personas
 cambian. La coherencia compite con otras consecuencias. Esa es la puerta por la que entra la clínica.
 
+**Cuando algo amenaza la red.** Como dicen las diapositivas (pág. 197), cuando una red coherente se ve amenazada, se
+restaura la coherencia **cambiando la función** del evento que no encaja: el examen aprobado pasa a ser "suerte" o "una
+amenaza". Y la red también guía la conducta, que produce experiencias que la confirman (pág. 183): quien cree que "no se
+debe confiar en la gente" mantiene a los demás lejos, los demás reaccionan con distancia o conflicto, y eso "demuestra"
+que no se podía confiar. Matthieu Villatte lo describe así: "comenzamos a defender nuestras ideas como si nos
+protegiéramos contra un ataque físico, como si el mundo simbólico se hubiera fusionado con el mundo intrínseco"
+(Villatte et al., 2016). [verificar: página en la edición en español, 2020]
+
 **Una precisión de lenguaje.** Decimos "la red se defiende" o "la red absorbe" como forma de hablar. Pero la red no hace
 nada: quien descarta, reinterpreta o reorganiza es la persona, y lo hace porque que encaje la refuerza.
 :::
@@ -608,30 +639,30 @@ una regla? Casi seguro que sí. Nadie te la pidió."
 "En un estudio con 81 personas, 80 usaron una regla para una tarea así. Solo una eligió al azar. Desde chicos aprendimos
 que lo que decimos tiene que tener sentido. Con los años, que algo encaje se volvió una recompensa en sí misma. En la RFT
 le llamamos coherencia."
-*Visual: [pasos 5 y 7] la cifra "80 de 81".*
+*Visual: [pasos 5 y 8] la cifra "80 de 81".*
 
 **1:05 – 1:40 · Sentido o puntos**
 "Y si te doy a elegir entre una tarea con sentido y otra al azar, que pagan lo mismo, eliges la que tiene sentido. Pero si
 la otra paga cinco veces más, quizás cambias. La coherencia pesa. Pero no es lo único que pesa."
-*Visual: [pasos 8 y 9] las dos puertas y las barras.*
+*Visual: [pasos 9 y 10] las dos puertas y las barras.*
 
 **1:40 – 2:40 · Ignacio**
 "Ahora, Ignacio. Ignacio cree que es inútil, que siempre falla, que nadie lo quiere. Y todo encaja. Aprueba un examen:
 'fue suerte'. Lo elogian: 'no me conocen de verdad'. Un día no pasa ni bien ni mal: 'es la calma antes del fracaso'. Es
 lo mismo que hiciste con los dibujos: darle un sentido que encaje. Lo que te deja aprender sin que nadie te corrija es
 lo que mantiene la red que a Ignacio le hace daño."
-*Visual: [pasos 10 a 13] la red y las fichas.*
+*Visual: [pasos 11 a 14] la red y las fichas.*
 
 **2:40 – 3:20 · Qué hacer en consulta**
 "Si le dices 'pero aprobaste, no eres inútil', le das otro dato que acomodar. Prueba con otra pregunta: cuando aparece
 'soy inútil', ¿qué haces después? ¿Te acerca a lo que te importa? Ya no discutes si es verdad. Preguntas si sirve. Y le
 das peso a algo que importa más que tener razón."
-*Visual: [paso 15].*
+*Visual: [paso 16].*
 
 **3:20 – 3:40 · Cierre**
 "Y de esa red nace una regla: 'no hay que confiar cuando algo parece tranquilo'. ¿Por qué la seguiría, si no le sirve?
 Eso es el laboratorio siete: las reglas."
-*Visual: [paso 16].*
+*Visual: [paso 17].*
 :::
 
 ### Glosario
@@ -798,18 +829,23 @@ de más) que, a su vez, encajan con la red.
 - Cambiar el criterio: "¿Revisar tres veces te acerca al profesional y a la persona que quieres ser?".
 :::
 
-:::vineta-clinica 2 · «Ya lo sabía»
-**Situación.** Valentina, de 27 años, cree que "la gente siempre se termina yendo". Cuando una amiga cancela un café,
-dice en sesión, casi con alivio: "Ya lo sabía. Siempre pasa".
+:::vineta-clinica 2 · «Los otros tienen intenciones dudosas»
+**Situación.** Basada en el ejemplo de Luciano y Valdivia-Salas (2006) de las diapositivas (págs. 192 y 193). Daniela, de
+31 años, llega nueva a un trabajo. Una compañera le pregunta: "Hola, ¿qué tal? ¿Dónde trabajabas antes?". Daniela piensa:
+"Quiere averiguar qué sé y qué no, para usarlo contra mí". Una amiga le pide que cuide a su hijo mientras va de compras:
+"Va a comprarse ropa mejor que la mía para llamar la atención".
 
-**Lo que se ve desde la coherencia.** El alivio es la pista. La cancelación duele, pero encaja, y que encaje refuerza.
-Cuando las amigas se quedan, Valentina no lo nota o piensa "todavía no se van". Lo ambiguo (un mensaje que tarda) se
-resuelve siempre hacia la misma historia.
+**Lo que se ve desde la coherencia.** Desde chica, Daniela aprendió a relacionar los gestos de los demás con que "quieren
+algo" ("si me dice que le gusta mi dibujo es porque busca algo de mí"). Con los años, esa red se volvió una regla
+predominante: **los otros tienen intenciones dudosas**. Ahora, cualquier situación ambigua (una pregunta, un favor) se
+ordena hacia esa regla, igual que el día "ni bien ni mal" de Ignacio. Y su desconfianza aleja a los demás, lo que le da
+más experiencias que encajan.
 
 **Implicaciones para la intervención.**
-- Notar juntos el alivio de "ya lo sabía", sin juzgarlo: es la coherencia, no un deseo de sufrir.
-- Explorar qué hace Valentina cuando la red está activa (¿se aleja antes de que la dejen?) y cómo eso ayuda a confirmarla.
-- Practicar notar lo que no encaja sin obligarse a creerlo: "aparece 'todavía no se van'… y le respondo el mensaje igual".
+- No discutir cada interpretación ("seguro tu compañera solo quería conversar"): es otra experiencia que acomodar.
+- Ayudarla a notar el patrón: "¿Qué tienen en común lo que pensaste de tu compañera y de tu amiga?". Ver la regla como
+  regla, no como descripción del mundo.
+- Preguntar por la funcionalidad: "Cuando sigues esa regla, ¿qué pasa con las relaciones que te importan?".
 :::
 
 :::vineta-clinica 3 · La explicación que hay que tener clara
@@ -859,7 +895,9 @@ hiciste con eso?
   Press/New Harbinger. (Coherencia: pp. 84 a 85; la historia del yo: p. 110.) [verificar: páginas de la edición en papel
   y traducción al español]
 - Villatte, M., Villatte, J. L., & Hayes, S. C. (2016). *Mastering the clinical conversation: Language as intervention*.
-  Guilford Press.
+  Guilford Press. [Traducción citada en las diapositivas: *Dominando la conversación clínica*, 2020; verificar editorial]
+- Luciano, C., & Valdivia-Salas, S. (2006). Nuevas perspectivas en el tratamiento de los trastornos de la personalidad.
+  [verificar: fuente completa; citado en las diapositivas de Leo, pág. 192]
 
 **Los estudios**
 
