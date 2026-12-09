@@ -98,11 +98,7 @@ const menuGeneral: (MenuLink | MenuGroup)[] = [
   {
     label: 'Terapia',
     items: [
-      { href: '/consultorio', label: 'Consultorio', desc: 'Todo lo que necesitas para empezar terapia' },
-      { href: '/consultorio/ansiedad', label: 'Terapia para la ansiedad', desc: 'Preocupación, pánico y ansiedad social' },
-      { href: '/consultorio/depresion', label: 'Depresión y sentido de vida', desc: 'Desánimo, vacío y falta de rumbo' },
-      { href: '/consultorio/ruptura-de-pareja', label: 'Duelo, rupturas y pareja', desc: 'Pérdidas, separaciones y conflictos de pareja' },
-      { href: '/consultorio/bipolaridad', label: 'Bipolaridad', desc: 'Junto a tu tratamiento psiquiátrico' },
+      { href: '/consultorio#que-atiendo', label: 'Qué atiendo', desc: 'Ansiedad, depresión, duelo y pareja, bipolaridad' },
       { href: '/consultorio/como-trabajo', label: 'Cómo trabajo', desc: 'Análisis funcional y flexibilidad psicológica' },
       { href: '/consultorio/proceso', label: 'El proceso', desc: 'Paso a paso, presencial u online' },
     ],
@@ -120,7 +116,6 @@ const menuGeneral: (MenuLink | MenuGroup)[] = [
     label: 'Formación',
     items: [
       { href: '/itaca', label: 'Máster Ítaca', desc: 'Laboratorios RFT para alumnos (con clave)' },
-      { href: '/formacion', label: 'Formación y docencia', desc: 'Todo el espacio académico' },
       { href: '/formacion/recursos', label: 'Recursos', desc: 'Materiales para consultantes y clínicos' },
       { href: '/formacion/blog', label: 'Blog', desc: 'Artículos de psicología contextual' },
       { href: '/formacion/profesionales', label: 'Para profesionales', desc: 'Supervisión y formación para terapeutas' },
