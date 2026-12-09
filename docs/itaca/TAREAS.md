@@ -167,6 +167,23 @@ Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-con
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 08 · contenido en [`contenido/08-valores.md`](contenido/08-valores.md):
+
+- [x] 💻 Revisar el experimento original (`valores`): 7 fallos, el principal que el alumno no deriva nada (solo elige
+      de listas) y que dice que hay augmenting sin mostrarlo
+- [x] 🎥 Leo elige el diseño (9 dic): opción A, "Un «es» que solo baja"
+- [x] 💻 Rediseño en 16 pasos: "Toby es Pancho" y "Toby es un perro"; jerarquía con palabras sin sentido (ZIMA, VORK,
+      PELT, LUSO, NIRA), propiedades que bajan y no suben; la pirámide del original ("Contribuir al bienestar de otros")
+      como prueba de augmenting de 1 a 5; una acción nueva que se ubica sola; lo que no sube ("no fui → soy un
+      desastre"), meta y valor, y "si nadie fuera a enterarse nunca"
+- [x] 💻 Teoría (cruzada con las diapositivas 121 a 139), glosario, guion del video (4 min aprox.), preguntas (8),
+      ejercicios (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-08` y versión del alumno en
+      `/itaca/08-valores/experimento` (otros estímulos: FASU, NOLK, DIRP, WEMA, YOTI; valor "Vivir con honestidad")
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio

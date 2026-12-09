@@ -58,6 +58,8 @@ laboratorio: primero se vive, después se explica.
 | 205 | "Las metáforas consisten en establecer un marco de coordinación y un marco de equivalencias" | Coordinación y equivalencia son lo mismo aquí. Mejor: "una metáfora relaciona en coordinación **dos redes de relaciones**" (Stewart y Barnes-Holmes, 2001) |
 | 82 a 85 | El ejemplo de Cfunc: "El error es algo malo" frente a "El error es una oportunidad de aprendizaje" | Ese ejemplo cambia **con qué se coordina** "error": es un cambio de red (Crel y contenido), no de Cfunc. Para el Cfunc, usar **la misma frase en dos contextos** (lab 05: "Mi jefe es un león" en una reunión y en una fiesta; "Un KIBO es un limón" en la lista del súper y al imaginarlo). El ejemplo del error puede quedar como "cambiar el contenido" |
 | 26 y 86 | Los 3 pasos de ACT-RFT citados como 2015 en una diapositiva y 2016 en otra | Unificar el año. [verificar: Törneke, Luciano, Barnes-Holmes y Bond, en *The Wiley handbook of contextual behavioral science*, 2016] |
+| 132 a 135 | La pirámide de valores con "Ser buen padre" en la cima | Tu propia diapositiva 129 (Villatte, 2016) dice que la cima es una **cualidad de acción**. "Ser buen padre" se parece a un juicio o a una meta (se puede "no ser", y entonces las fallas suben). Mejor: "Criar de forma atenta, honesta y responsable". Lab 08, página 3 |
+| 127 | Definición de valor citada como Olaz (2022) | La definición es de Wilson y DuFrene (2009); conviene citar el original y, si quieres, a Olaz como fuente en español. [verificar] |
 
 ---
 
@@ -92,6 +94,13 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
 7. **Bloque 6 (lab 05): cambiar el contenido o cambiar el contexto**, lado a lado, con tu ejemplo "fracasar se parece más
    a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
    página 3.
+
+8. **Bloque 9 (lab 08): "Toby es Pancho" y "Toby es un perro".** El mismo «es», coordinación y jerarquía, con la
+   tabla de coordinación, jerarquía y comparación (está en `08-valores.md`, página 3). Reemplaza el ejemplo de la
+   pág. 79.
+9. **Bloque 9 (lab 08): el árbol con las flechas que solo bajan** (paso 8): las propiedades de la categoría pasan a
+   sus miembros; las de un miembro no suben. Va antes de la pirámide de valores (págs. 130 a 135).
+10. **Bloque 9 (lab 08): meta, valor y regla**, lado a lado (está en `08-valores.md`, página 3).
 
 Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
 
