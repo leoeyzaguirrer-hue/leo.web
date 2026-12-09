@@ -6,7 +6,7 @@ export const site = {
   role: 'Psicólogo y psicoterapeuta conductual-contextual',
   roleShort: 'Psicoterapeuta Conductual-Contextual',
   // Título de la portada en Google y al compartir: lo que la gente busca, no la jerga.
-  homeTitle: 'Psicólogo en La Paz y online · Ansiedad, depresión, duelo y pareja',
+  homeTitle: 'Psicólogo en La Paz y online · Terapia y formación en psicología contextual',
   description:
     'Psicólogo en La Paz: terapia para ansiedad, depresión, falta de sentido, duelo, rupturas y problemas de pareja, con terapias contextuales basadas en evidencia. Presencial en La Paz y online.',
   locale: 'es-BO',
@@ -38,18 +38,37 @@ export const site = {
 /** Años de experiencia clínica, calculados al construir el sitio. */
 export const yearsOfPractice = new Date().getFullYear() - site.clinicalSince;
 
-/** Orden lineal de las secciones (lo usan los enlaces «Anterior / Siguiente»). */
+/** Las tres zonas del sitio: la portada (y lo común), el consultorio y la formación. */
+export type Zona = 'inicio' | 'consultorio' | 'formacion';
+
+/** Zona a la que pertenece una ruta. Decide el menú, el pie y la miga de pan. */
+export function zonaDe(pathname: string): Zona {
+  if (pathname === '/consultorio' || pathname.startsWith('/consultorio/')) return 'consultorio';
+  if (pathname === '/formacion' || pathname.startsWith('/formacion/')) return 'formacion';
+  return 'inicio';
+}
+
+export const zonas = {
+  inicio: { label: 'Inicio', href: '/' },
+  consultorio: { label: 'Consultorio', href: '/consultorio' },
+  formacion: { label: 'Formación', href: '/formacion' },
+} as const;
+
+/** Instagram de cada zona. El del consultorio queda en null hasta que exista: así no aparece en ninguna página. */
+export const instagramPorZona: Record<'consultorio' | 'formacion', { handle: string; url: string } | null> = {
+  consultorio: null,
+  formacion: { handle: '@leo.eyzaguirre', url: 'https://www.instagram.com/leo.eyzaguirre/' },
+};
+
+/** Orden lineal de las páginas del consultorio (lo usan los enlaces «Anterior / Siguiente»). */
 export const nav = [
-  { href: '/', label: 'Inicio' },
-  { href: '/quien-soy', label: 'Quién soy' },
-  { href: '/como-trabajo', label: 'Cómo trabajo' },
-  { href: '/enfoques', label: 'Enfoques' },
-  { href: '/proceso', label: 'Proceso' },
-  { href: '/tarifas', label: 'Tarifas' },
-  { href: '/hoja-de-vida', label: 'Hoja de vida' },
-  { href: '/preguntas-frecuentes', label: 'Preguntas' },
-  { href: '/recursos', label: 'Recursos' },
-  { href: '/contacto', label: 'Contacto' },
+  { href: '/consultorio', label: 'Consultorio' },
+  { href: '/consultorio/como-trabajo', label: 'Cómo trabajo' },
+  { href: '/consultorio/enfoques', label: 'Enfoques' },
+  { href: '/consultorio/proceso', label: 'Proceso' },
+  { href: '/consultorio/tarifas', label: 'Tarifas' },
+  { href: '/consultorio/preguntas-frecuentes', label: 'Preguntas' },
+  { href: '/consultorio/contacto', label: 'Contacto' },
 ] as const;
 
 /** Menú principal agrupado: pocas opciones arriba y el detalle en desplegables. */
@@ -57,66 +76,92 @@ export interface MenuLink {
   href: string;
   label: string;
   desc?: string;
+  /** Enlace que cambia de zona (se muestra más discreto). */
+  cambio?: boolean;
 }
 export interface MenuGroup {
   label: string;
   items: MenuLink[];
 }
-export const menu: (MenuLink | MenuGroup)[] = [
-  { href: '/', label: 'Inicio' },
-  {
-    label: 'Sobre mí',
-    items: [
-      { href: '/quien-soy', label: 'Quién soy', desc: 'Mi presentación y la base de mi trabajo' },
-      { href: '/hoja-de-vida', label: 'Hoja de vida', desc: 'Formación, experiencia clínica y docencia' },
-      { href: '/profesionales', label: 'Para profesionales', desc: 'Supervisión y formación para terapeutas' },
-    ],
-  },
-  {
-    label: 'Terapia',
-    items: [
-      { href: '/terapia-ansiedad', label: 'Terapia para la ansiedad', desc: 'Preocupación, pánico y ansiedad social' },
-      { href: '/terapia-depresion', label: 'Depresión y sentido de vida', desc: 'Desánimo, vacío y falta de rumbo' },
-      { href: '/terapia-duelo', label: 'Duelo, rupturas y pareja', desc: 'Pérdidas, separaciones y conflictos de pareja' },
-      { href: '/como-trabajo', label: 'Cómo trabajo', desc: 'Análisis funcional y flexibilidad psicológica' },
-      { href: '/enfoques', label: 'Enfoques', desc: 'ACT, FAP, Activación Conductual y DBT' },
-      { href: '/proceso', label: 'El proceso', desc: 'Paso a paso, presencial u online' },
-    ],
-  },
-  {
-    label: 'Consulta',
-    items: [
-      { href: '/tarifas', label: 'Tarifas', desc: 'Precios por sesión y paquetes' },
-      { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes', desc: 'Primera sesión, pagos y confidencialidad' },
-      { href: '/contacto', label: 'Contacto', desc: 'WhatsApp, correo y consultorio' },
-    ],
-  },
-  {
-    label: 'Recursos',
-    items: [
-      { href: '/recursos', label: 'Recursos', desc: 'Materiales para consultantes y clínicos' },
-      { href: '/blog', label: 'Blog', desc: 'Artículos de psicología contextual' },
-    ],
-  },
-];
 
-export const footerNav = [
-  { href: '/quien-soy', label: 'Quién soy' },
-  { href: '/terapia-ansiedad', label: 'Terapia para la ansiedad' },
-  { href: '/terapia-depresion', label: 'Depresión y sentido de vida' },
-  { href: '/terapia-duelo', label: 'Duelo, rupturas y pareja' },
-  { href: '/como-trabajo', label: 'Cómo trabajo' },
-  { href: '/enfoques', label: 'Enfoques' },
-  { href: '/proceso', label: 'El proceso' },
-  { href: '/tarifas', label: 'Tarifas' },
-  { href: '/hoja-de-vida', label: 'Hoja de vida' },
-  { href: '/profesionales', label: 'Para profesionales' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/recursos', label: 'Recursos' },
-  { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
-  { href: '/contacto', label: 'Contacto' },
-  { href: '/privacidad', label: 'Privacidad' },
-] as const;
+/** Un menú por zona. */
+export const menus: Record<Zona, (MenuLink | MenuGroup)[]> = {
+  inicio: [
+    { href: '/consultorio', label: 'Consultorio' },
+    { href: '/consultorio/medicos', label: 'Para médicos' },
+    { href: '/formacion', label: 'Formación' },
+    { href: '/quien-soy', label: 'Quién soy' },
+  ],
+  consultorio: [
+    { href: '/consultorio', label: 'Para ti' },
+    {
+      label: 'Qué atiendo',
+      items: [
+        { href: '/consultorio/ansiedad', label: 'Ansiedad', desc: 'Preocupación, pánico y ansiedad social' },
+        { href: '/consultorio/depresion', label: 'Depresión', desc: 'Desánimo, vacío y falta de rumbo' },
+        { href: '/consultorio/bipolaridad', label: 'Bipolaridad', desc: 'Junto a tu tratamiento psiquiátrico' },
+        { href: '/consultorio/ruptura-de-pareja', label: 'Ruptura de pareja y duelo', desc: 'Pérdidas, separaciones y problemas de pareja' },
+      ],
+    },
+    {
+      label: 'Cómo es',
+      items: [
+        { href: '/consultorio/como-trabajo', label: 'Cómo trabajo', desc: 'Análisis funcional y flexibilidad psicológica' },
+        { href: '/consultorio/enfoques', label: 'Enfoques', desc: 'ACT, FAP, Activación Conductual y DBT' },
+        { href: '/consultorio/proceso', label: 'El proceso', desc: 'Paso a paso, presencial u online' },
+        { href: '/consultorio/tarifas', label: 'Tarifas', desc: 'Precios por sesión y paquetes' },
+        { href: '/consultorio/preguntas-frecuentes', label: 'Preguntas frecuentes', desc: 'Primera sesión, pagos y confidencialidad' },
+        { href: '/consultorio/contacto', label: 'Contacto', desc: 'WhatsApp, correo y consultorio' },
+      ],
+    },
+    { href: '/consultorio/medicos', label: 'Para médicos' },
+    { href: '/formacion', label: 'Formación', cambio: true },
+  ],
+  formacion: [
+    { href: '/formacion', label: 'Formación' },
+    { href: '/itaca', label: 'Máster Ítaca' },
+    { href: '/formacion/blog', label: 'Blog' },
+    { href: '/formacion/recursos', label: 'Recursos' },
+    { href: '/formacion/profesionales', label: 'Profesionales' },
+    { href: '/formacion/hoja-de-vida', label: 'Hoja de vida' },
+    { href: '/consultorio', label: 'Consultorio', cambio: true },
+  ],
+};
+
+/** Enlaces del pie, por zona. */
+export const footerNavs: Record<Zona, MenuLink[]> = {
+  inicio: [
+    { href: '/consultorio', label: 'Consultorio' },
+    { href: '/consultorio/medicos', label: 'Para médicos' },
+    { href: '/formacion', label: 'Formación' },
+    { href: '/quien-soy', label: 'Quién soy' },
+    { href: '/consultorio/contacto', label: 'Contacto' },
+    { href: '/privacidad', label: 'Privacidad' },
+  ],
+  consultorio: [
+    { href: '/consultorio/ansiedad', label: 'Ansiedad' },
+    { href: '/consultorio/depresion', label: 'Depresión' },
+    { href: '/consultorio/bipolaridad', label: 'Bipolaridad' },
+    { href: '/consultorio/ruptura-de-pareja', label: 'Ruptura de pareja y duelo' },
+    { href: '/consultorio/como-trabajo', label: 'Cómo trabajo' },
+    { href: '/consultorio/proceso', label: 'El proceso' },
+    { href: '/consultorio/tarifas', label: 'Tarifas' },
+    { href: '/consultorio/preguntas-frecuentes', label: 'Preguntas frecuentes' },
+    { href: '/consultorio/medicos', label: 'Para médicos' },
+    { href: '/consultorio/contacto', label: 'Contacto' },
+    { href: '/quien-soy', label: 'Quién soy' },
+    { href: '/privacidad', label: 'Privacidad' },
+  ],
+  formacion: [
+    { href: '/itaca', label: 'Máster Ítaca' },
+    { href: '/formacion/blog', label: 'Blog' },
+    { href: '/formacion/recursos', label: 'Recursos' },
+    { href: '/formacion/profesionales', label: 'Para profesionales' },
+    { href: '/formacion/hoja-de-vida', label: 'Hoja de vida' },
+    { href: '/quien-soy', label: 'Quién soy' },
+    { href: '/privacidad', label: 'Privacidad' },
+  ],
+};
 
 /** Enlace a WhatsApp con un mensaje prellenado. Toda la agenda pasa por aquí. */
 export function whatsappUrl(message = 'Hola Leo, vi tu página y quisiera más información.') {
@@ -132,4 +177,8 @@ export const waMessages = {
   tarifasExterior: 'Hola Leo, vi tus tarifas y quisiera agendar una sesión online (estoy fuera de Bolivia).',
   profesionales: 'Hola Leo, soy profesional de la psicología y quisiera información sobre supervisión o formación.',
   blog: 'Hola Leo, leí tu blog y quisiera hacerte una consulta.',
-  noSe: 'Hola Leo, quisiera consultarte por algo que no vi en la lista de tu página.',} as const;
+  noSe: 'Hola Leo, quisiera consultarte por algo que no vi en la lista de tu página.',
+  medicos: 'Hola Leo, soy médico y quisiera derivarte a un paciente.',
+  bipolaridad: 'Hola Leo, vi tu página sobre bipolaridad y quisiera agendar una primera sesión.',
+  formacion: 'Hola Leo, vi tu espacio de formación y quisiera más información.',
+} as const;

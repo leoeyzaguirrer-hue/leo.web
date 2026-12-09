@@ -1,22 +1,22 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import Icon from '../components/Icon.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { whatsappUrl, waMessages } from '../config/site';
-import { pasos } from '../data/servicios';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { whatsappUrl, waMessages } from '../../config/site';
+import { pasos } from '../../data/servicios';
 
 const colores = ['hx-navy', 'hx-blue', 'hx-yellow', 'hx-blue', 'hx-navy'];
 ---
 
 <Base
   title="El proceso"
-  description="Cómo es el proceso de terapia: primer contacto, evaluación inicial con análisis funcional, objetivos, sesiones de trabajo y cierre. Presencial u online."
+  description="Cómo es el proceso de terapia: primer contacto, evaluación inicial con análisis funcional, objetivos, sesiones de trabajo y cierre. Presencial en La Paz u online."
   waMessage={waMessages.agendar}
 >
-  <PageHero eyebrow="04 · Paso a paso" title="¿Cómo es el proceso?" crumb="El proceso" bg="navy" lead="Cada proceso es único, pero suele seguir este camino." />
+  <PageHero eyebrow="Paso a paso" title="¿Cómo es el proceso?" crumb="El proceso" bg="navy" lead="Cada proceso es único, pero suele seguir este camino." />
 
   <section class="sec bg-dots">
     <div class="wrap">

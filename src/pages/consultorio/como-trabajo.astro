@@ -1,11 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import Icon from '../components/Icon.astro';
-import { whatsappUrl, waMessages } from '../config/site';
-import { principios, puertas, tambien } from '../data/servicios';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import { whatsappUrl, waMessages } from '../../config/site';
+import { principios, puertas, tambien } from '../../data/servicios';
 
 const colores = ['hx-navy', 'hx-blue', 'hx-yellow'];
 const puntos = ['hexdot--navy', 'hexdot--blue', ''];
@@ -23,11 +23,11 @@ const hexaflex = [
 
 <Base
   title="Cómo trabajo"
-  description="Psicoterapia conductual-contextual: análisis funcional, flexibilidad psicológica y ciencia del comportamiento aplicada a tu historia."
+  description="Psicoterapia conductual-contextual: análisis funcional, flexibilidad psicológica y ciencia del comportamiento aplicada a tu historia. Presencial en La Paz y online."
   waMessage={waMessages.agendar}
 >
   <PageHero
-    eyebrow="02 · Método"
+    eyebrow="Método"
     title="¿Cómo trabajo?"
     crumb="Cómo trabajo"
     bg="deep"

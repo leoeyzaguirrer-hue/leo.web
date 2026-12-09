@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import { waMessages } from '../config/site';
-import { enfoques } from '../data/servicios';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import { waMessages } from '../../config/site';
+import { enfoques } from '../../data/servicios';
 
 const cabeceras = [
   { head: 'ecard__head--navy', sigla: 'hx-yellow' },
@@ -16,11 +16,11 @@ const cabeceras = [
 
 <Base
   title="Enfoques"
-  description="Terapia de Aceptación y Compromiso (ACT), Psicoterapia Analítica Funcional (FAP), Activación Conductual (AC) y Terapia Dialéctico Conductual (DBT)."
+  description="Terapia de Aceptación y Compromiso (ACT), Psicoterapia Analítica Funcional (FAP), Activación Conductual (AC) y Terapia Dialéctico Conductual (DBT), en La Paz y online."
   waMessage={waMessages.agendar}
 >
   <PageHero
-    eyebrow="03 · Modelos"
+    eyebrow="Modelos"
     title="Los enfoques con los que trabajo"
     crumb="Enfoques"
     bg="blue"

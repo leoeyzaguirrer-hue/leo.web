@@ -1,12 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Cta from '../../components/Cta.astro';
-import Icon from '../../components/Icon.astro';
-import { site, waMessages } from '../../config/site';
-import { formatDate } from '../../config/format';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Cta from '../../../components/Cta.astro';
+import Icon from '../../../components/Icon.astro';
+import { site, waMessages } from '../../../config/site';
+import { formatDate } from '../../../config/format';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -44,7 +44,7 @@ const schema = {
         <Content />
       </div>
       <p class="mt">
-        <a class="link-arrow" href="/blog"><Icon name="arrow" size={18} /> Volver al blog</a>
+        <a class="link-arrow" href="/formacion/blog"><Icon name="arrow" size={18} /> Volver al blog</a>
       </p>
     </div>
   </article>

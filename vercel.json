@@ -11,7 +11,87 @@
     },
     {
       "source": "/servicios",
-      "destination": "/quien-soy",
+      "destination": "/consultorio",
+      "permanent": true
+    },
+    {
+      "source": "/terapia-ansiedad",
+      "destination": "/consultorio/ansiedad",
+      "permanent": true
+    },
+    {
+      "source": "/terapia-depresion",
+      "destination": "/consultorio/depresion",
+      "permanent": true
+    },
+    {
+      "source": "/terapia-duelo",
+      "destination": "/consultorio/ruptura-de-pareja",
+      "permanent": true
+    },
+    {
+      "source": "/consultorio/duelo",
+      "destination": "/consultorio/ruptura-de-pareja",
+      "permanent": true
+    },
+    {
+      "source": "/como-trabajo",
+      "destination": "/consultorio/como-trabajo",
+      "permanent": true
+    },
+    {
+      "source": "/enfoques",
+      "destination": "/consultorio/enfoques",
+      "permanent": true
+    },
+    {
+      "source": "/proceso",
+      "destination": "/consultorio/proceso",
+      "permanent": true
+    },
+    {
+      "source": "/tarifas",
+      "destination": "/consultorio/tarifas",
+      "permanent": true
+    },
+    {
+      "source": "/preguntas-frecuentes",
+      "destination": "/consultorio/preguntas-frecuentes",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/consultorio/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/recursos",
+      "destination": "/formacion/recursos",
+      "permanent": true
+    },
+    {
+      "source": "/profesionales",
+      "destination": "/formacion/profesionales",
+      "permanent": true
+    },
+    {
+      "source": "/hoja-de-vida",
+      "destination": "/formacion/hoja-de-vida",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/formacion/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/formacion/blog/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/medicos",
+      "destination": "/consultorio/medicos",
       "permanent": true
     }
   ],

@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// La URL pública vive en un solo lugar. Al comprar el dominio:
-// define SITE_URL en Vercel (Settings → Environment Variables) o cambia el valor por defecto.
-const site = process.env.SITE_URL || 'https://leoweb-phi.vercel.app';
+// La URL pública vive en un solo lugar: el dominio propio. SITE_URL en Vercel la reemplaza si hiciera falta.
+const site = process.env.SITE_URL || 'https://leoeyzaguirre.com';
 
 export default defineConfig({
   site,

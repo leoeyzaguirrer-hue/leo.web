@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import Icon from '../components/Icon.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import retrato from '../assets/leo-retrato.jpg';
-import { site, whatsappUrl, waMessages } from '../config/site';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import retrato from '../../assets/leo-retrato.jpg';
+import { site, whatsappUrl, waMessages } from '../../config/site';
 import {
   perfil,
   enfoquesCv,
@@ -19,17 +19,17 @@ import {
   eventos,
   conferencias,
   membresias,
-} from '../data/cv';
+} from '../../data/cv';
 
 const chipColor = (i: number) => (i < 3 ? 'hx-navy' : i < 5 ? 'hx-blue' : 'hx-yellow');
 ---
 
 <Base
   title="Hoja de vida"
-  description="Hoja de vida de Leonardo Eyzaguirre Rojas, psicoterapeuta conductual-contextual: formación, experiencia clínica, docencia, cursos y actividad académica."
+  description="Hoja de vida de Leonardo Eyzaguirre Rojas, psicoterapeuta conductual-contextual: formación, experiencia clínica, docencia, cursos y actividad académica. Psicólogo en La Paz, Bolivia."
   waMessage={waMessages.general}
 >
-  <PageHero eyebrow="06 · Hoja de vida" title="Leonardo Eyzaguirre Rojas" crumb="Hoja de vida" bg="deep" lead="Psicoterapeuta Conductual-Contextual">
+  <PageHero eyebrow="Hoja de vida" title="Leonardo Eyzaguirre Rojas" crumb="Hoja de vida" bg="deep" lead="Psicoterapeuta Conductual-Contextual">
     <div class="phero__chips">
       <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -206,7 +206,7 @@ const chipColor = (i: number) => (i < 3 ? 'hx-navy' : i < 5 ? 'hx-blue' : 'hx-ye
         <div class="wcard"><h3>Docencia</h3><p>Docente de posgrado en programas de terapias contextuales en Bolivia y en el exterior.</p></div>
         <div class="wcard"><h3>Talleres y conferencias</h3><p>Expositor en congresos y jornadas nacionales e internacionales sobre terapias contextuales.</p></div>
       </div>
-      <p class="mt"><a class="link-arrow" href="/profesionales">Más sobre supervisión y formación <Icon name="arrow" size={18} /></a></p>
+      <p class="mt"><a class="link-arrow" href="/formacion/profesionales">Más sobre supervisión y formación <Icon name="arrow" size={18} /></a></p>
     </div>
   </section>
 

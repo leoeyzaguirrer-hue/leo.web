@@ -1,0 +1,73 @@
+---
+// Página breve de bipolaridad. Prudente a propósito: acompañamiento psicológico siempre junto al tratamiento psiquiátrico.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { waMessages } from '../../config/site';
+
+const senales = [
+  'Mi ánimo sube y baja y no sé cuándo va a cambiar',
+  'Hay semanas en que no paro y otras en que no puedo levantarme',
+  'Me cuesta sostener el trabajo, el estudio o mis relaciones cuando cambia mi ánimo',
+  'Después de una crisis no sé cómo retomar mi vida',
+];
+const acompanamiento = [
+  { titulo: 'Entender tus cambios de ánimo', texto: 'Miramos juntos en qué situaciones aparecen y qué señales los anuncian.' },
+  { titulo: 'Rutinas que te sostengan', texto: 'Sueño, horarios y actividades que te ayuden a mantener la estabilidad.' },
+  { titulo: 'Volver a lo que te importa', texto: 'Pasos concretos para retomar tus proyectos y tus vínculos.' },
+];
+---
+
+<Base
+  title="Bipolaridad: terapia psicológica en La Paz y online"
+  description="Acompañamiento psicológico para personas con trastorno bipolar en La Paz, Bolivia, y online, siempre junto al tratamiento psiquiátrico."
+  waMessage={waMessages.bipolaridad}
+>
+  <PageHero
+    eyebrow="Bipolaridad · La Paz y online"
+    title="Cuando tu ánimo sube y baja sin aviso"
+    crumb="Bipolaridad"
+    bg="navy"
+    lead="Acompañamiento psicológico para vivir con más estabilidad, siempre junto a tu tratamiento psiquiátrico."
+  />
+
+  <section class="sec bg-dots">
+    <div class="wrap split">
+      <div class="sec__head" data-reveal>
+        <p class="kicker">¿Te pasa esto?</p>
+        <h2 class="h2 h2--xl">Algunas formas en que se vive</h2>
+      </div>
+      <div class="split__wide stack">
+        <ul class="chips chips--lg" data-reveal-group>
+          {senales.map((s, i) => <li class="chip chip--outline"><span class:list={['hexdot', i % 2 ? 'hexdot--blue' : '']} aria-hidden="true" />{s}</li>)}
+        </ul>
+        <div class="note note--cream" data-reveal>
+          <span class="hexdot hexdot--lg" aria-hidden="true"></span>
+          <p>La terapia psicológica no reemplaza el tratamiento psiquiátrico: lo acompaña. Trabajo en coordinación con tu psiquiatra. Si todavía no tienes uno, lo conversamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white line-top">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <p class="kicker">Cómo te acompaño</p>
+        <h2 class="h2 h2--xl">Lo que trabajamos en terapia</h2>
+      </div>
+      <div class="grid grid--3" data-reveal-group>
+        {
+          acompanamiento.map((a) => (
+            <div class="card card--flat">
+              <h3 class="h3">{a.titulo}</h3>
+              <p>{a.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="txt crisis-note">Si en este momento estás en riesgo, acude al servicio de emergencias más cercano o pide ayuda a alguien de confianza ahora.</p>
+    </div>
+  </section>
+
+  <Cta message={waMessages.bipolaridad} />
+</Base>

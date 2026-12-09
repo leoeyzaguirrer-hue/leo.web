@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Icon from '../components/Icon.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { site, whatsappUrl, waMessages } from '../config/site';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { site, whatsappUrl, waMessages } from '../../config/site';
 ---
 
 <Base
@@ -13,7 +13,7 @@ import { site, whatsappUrl, waMessages } from '../config/site';
   waMessage={waMessages.agendar}
 >
   <PageHero
-    eyebrow="08 · Escríbeme"
+    eyebrow="Escríbeme"
     title="El primer paso puede ser un mensaje"
     crumb="Contacto"
     bg="navy"
@@ -61,7 +61,7 @@ import { site, whatsappUrl, waMessages } from '../config/site';
       <div class="cards cards--wide" data-reveal-group>
         <div class="box bg-white">
           <h2>¿Eres profesional de la psicología?</h2>
-          <p class="txt">Supervisión de casos, docencia y talleres en terapias contextuales. <a href="/profesionales">Ver más</a></p>
+          <p class="txt">Supervisión de casos, docencia y talleres en terapias contextuales. <a href="/formacion/profesionales">Ver más</a></p>
         </div>
         <div class="box">
           <h2>Si estás en crisis</h2>
@@ -70,7 +70,7 @@ import { site, whatsappUrl, waMessages } from '../config/site';
       </div>
 
       <p class="center" data-reveal>
-        <a class="link-arrow" href="/preguntas-frecuentes">¿Tienes dudas? Mira las preguntas frecuentes <Icon name="arrow" size={18} /></a>
+        <a class="link-arrow" href="/consultorio/preguntas-frecuentes">¿Tienes dudas? Mira las preguntas frecuentes <Icon name="arrow" size={18} /></a>
       </p>
     </div>
   </section>

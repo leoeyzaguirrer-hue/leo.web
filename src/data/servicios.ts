@@ -60,7 +60,7 @@ export const puertas: {
 }[] = [
   {
     id: 'ansiedad',
-    href: '/terapia-ansiedad',
+    href: '/consultorio/ansiedad',
     titulo: 'Ansiedad',
     texto: 'Cuando la preocupación no se apaga, el cuerpo vive en alerta y empiezas a dejar de lado lo que te importa para no sentirla.',
     senales: ['«No puedo dejar de darle vueltas»', '«Evito cosas por miedo a sentirme mal»', '«Mi cuerpo está siempre en alerta»'],
@@ -70,7 +70,7 @@ export const puertas: {
   },
   {
     id: 'depresion',
-    href: '/terapia-depresion',
+    href: '/consultorio/depresion',
     titulo: 'Depresión y sentido de vida',
     texto: 'Cuando todo cuesta, nada entusiasma o sientes que tu vida perdió el rumbo y quieres volver a una vida con valor.',
     senales: ['«Todo me cuesta el doble»', '«Siento que solo sobrevivo»', '«No sé qué quiero de mi vida»'],
@@ -80,7 +80,7 @@ export const puertas: {
   },
   {
     id: 'duelo',
-    href: '/terapia-duelo',
+    href: '/consultorio/ruptura-de-pareja',
     titulo: 'Duelo, rupturas y problemas de pareja',
     texto: 'Cuando perdiste a alguien, por una muerte o una separación, o cuando tu relación se volvió una fuente de dolor.',
     senales: ['«No puedo dejar de pensar en esa persona»', '«Discutimos siempre por lo mismo»', '«Todos esperan que ya lo haya superado»'],

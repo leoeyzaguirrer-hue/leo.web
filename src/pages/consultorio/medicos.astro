@@ -1,0 +1,69 @@
+---
+// Página breve para médicos y psiquiatras que quieren derivar. Información general, a propósito.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { whatsappUrl, waMessages } from '../../config/site';
+
+const recibo = ['Ansiedad', 'Depresión', 'Ruptura de pareja y duelo', 'Bipolaridad, siempre junto al tratamiento psiquiátrico'];
+const derivo = ['Trastorno mental grave', 'Terapia de pareja', 'Terapia familiar', 'Niños'];
+const experiencia = ['Consulta privada en La Paz desde 2017', 'Máster en Análisis Funcional del Comportamiento', 'Formado en ACT, DBT y FAP'];
+---
+
+<Base
+  title="Para médicos: derivación a psicoterapia en La Paz"
+  description="Información para médicos y psiquiatras de La Paz, Bolivia: casos que recibo, casos que derivo, cómo derivar a un paciente y qué informe de retorno recibe."
+  waMessage={waMessages.medicos}
+>
+  <PageHero
+    eyebrow="¿Es médico o psiquiatra?"
+    title="Derivación a psicoterapia en La Paz"
+    crumb="Para médicos"
+    bg="navy"
+    lead="Aquí encuentra qué casos puedo recibir, cuáles derivo a otros colegas y cómo coordinamos el tratamiento."
+  />
+
+  <section class="sec bg-white">
+    <div class="wrap grid grid--3" data-reveal-group>
+      <div class="card card--tint">
+        <h2 class="h3">Casos que recibo</h2>
+        <ul class="list-dots">{recibo.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <div class="card card--flat">
+        <h2 class="h3">Casos que derivo</h2>
+        <ul class="list-dots">{derivo.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <div class="card card--navy on-dark">
+        <h2 class="h3">Experiencia</h2>
+        <ul class="list-hex">{experiencia.map((r) => <li><span class="hexdot" aria-hidden="true" />{r}</li>)}</ul>
+        <a class="link-arrow link-arrow--yellow" href="/formacion/hoja-de-vida">Ver hoja de vida completa <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-dots line-top">
+    <div class="wrap split">
+      <div class="card card--flat stack" data-reveal>
+        <h2 class="h2">Cómo derivar</h2>
+        <p class="txt">Pídale a su paciente que me escriba por WhatsApp y mencione que viene de su parte. Si prefiere coordinar antes, escríbame usted directamente.</p>
+        <p class="txt">Me ayuda saber el motivo de la derivación y, si corresponde, el diagnóstico y la medicación actual.</p>
+        <div class="btn-row">
+          <a class="btn btn--wa" href={whatsappUrl(waMessages.medicos)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={20} /> Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="stack" data-reveal>
+        <div class="note note--cream note--col">
+          <h2 class="h3">Informe de retorno</h2>
+          <p>Con la autorización de su paciente, le envío una nota breve después de la evaluación inicial: motivo de consulta y plan de trabajo. Si hay cambios importantes, le aviso.</p>
+        </div>
+        <div class="soon">
+          <Icon name="doc" size={30} />
+          <span><b>Hoja de derivación (PDF)</b><small>Próximamente</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -2,19 +2,33 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { menu, whatsappUrl, waMessages, type MenuGroup, type MenuLink } from '../config/site';
+import { menus, zonas, zonaDe, whatsappUrl, waMessages, type MenuGroup, type MenuLink } from '../config/site';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const zona = zonaDe(path);
+const menu = menus[zona];
+// Una ruta es la actual si coincide exacto; las portadas de zona (/consultorio, /formacion) solo marcan su propia página.
+const esPortada = (href: string) => href === '/' || href === '/consultorio' || href === '/formacion';
+const isCurrent = (href: string) => (esPortada(href) ? path === href : path === href || path.startsWith(href + '/'));
 const isGroup = (item: MenuLink | MenuGroup): item is MenuGroup => 'items' in item;
 const slug = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+const mensaje = zona === 'formacion' ? waMessages.formacion : waMessages.agendar;
 ---
 
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
-    <a class="brand" href="/" aria-label="Leo Eyzaguirre, psicoterapeuta. Ir al inicio">
-      <Image src={logo} alt="" width={222} height={92} loading="eager" />
-    </a>
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="Leo Eyzaguirre. Ir a la portada">
+        <Image src={logo} alt="" width={222} height={92} loading="eager" />
+      </a>
+      {
+        zona !== 'inicio' && (
+          <a class:list={['zona-tag', `zona-tag--${zona}`]} href={zonas[zona].href}>
+            {zonas[zona].label}
+          </a>
+        )
+      }
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-nav-toggle>
       <span></span>
     </button>
@@ -40,15 +54,16 @@ const slug = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
               </div>
             </div>
           ) : (
-            <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            <a class:list={['nav__link', item.cambio && 'nav__link--cambio', zona !== 'inicio' && item.href === zonas[zona].href && 'nav__link--raiz']} href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.cambio && <span class="sr-only">Ir a </span>}
               {item.label}
             </a>
           ),
         )
       }
-      <a class="btn btn--wa btn--sm" href={whatsappUrl(waMessages.agendar)} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--wa btn--sm" href={whatsappUrl(mensaje)} target="_blank" rel="noopener noreferrer">
         <WhatsAppIcon size={20} />
-        Agendar
+        {zona === 'formacion' ? 'Escríbeme' : 'Agendar'}
       </a>
     </nav>
   </div>

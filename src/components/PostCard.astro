@@ -9,7 +9,7 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<a class="card post-card" href={`/blog/${post.id}`}>
+<a class="card post-card" href={`/formacion/blog/${post.id}`}>
   <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
   <h3 class="h3">{post.data.title}</h3>
   <p>{post.data.description}</p>

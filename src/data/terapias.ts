@@ -1,4 +1,4 @@
-// Contenido de las páginas por especialidad (/terapia-ansiedad, /terapia-depresion, /terapia-duelo).
+// Contenido de las páginas por especialidad (/consultorio/ansiedad, /consultorio/depresion, /consultorio/ruptura-de-pareja).
 // Todas usan el mismo molde: src/components/TerapiaPage.astro.
 // Cuidado con el lenguaje: nada que sugiera que la evaluación o el diagnóstico no importan.
 
@@ -301,7 +301,7 @@ export const duelo: Terapia = {
     },
     {
       q: '¿Atiendes problemas de pareja?',
-      a: 'Sí, en terapia individual: acompaño a una persona con lo que le pasa en su relación, ya sean conflictos que se repiten, una infidelidad o la duda de seguir o terminar. Si buscan terapia de pareja, con los dos juntos, escríbeme y lo conversamos.',
+      a: 'Sí, en terapia individual: acompaño a una persona con lo que le pasa en su relación, ya sean conflictos que se repiten, una infidelidad o la duda de seguir o terminar. La terapia de pareja, con los dos juntos, no la hago: si es lo que buscan, les recomiendo a un colega que trabaje con parejas.',
     },
     online(', y puedes hacerla desde un lugar donde te sientas cómodo para hablar de algo tan personal.'),
   ],

@@ -1,0 +1,120 @@
+---
+// Portada del consultorio: para quien busca terapia.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { whatsappUrl, waMessages } from '../../config/site';
+import { tarifas } from '../../data/tarifas';
+
+const bolivia = tarifas.find((t) => t.id === 'bolivia')!;
+const exterior = tarifas.find((t) => t.id === 'exterior')!;
+
+const motivos = [
+  { href: '/consultorio/ansiedad', titulo: 'Ansiedad', color: 'hx-yellow', voces: ['«No puedo dejar de pensar.»', '«Siento que algo malo va a pasar.»'] },
+  { href: '/consultorio/depresion', titulo: 'Depresión', color: 'hx-blue', voces: ['«Nada me da ganas.»', '«Me cuesta levantarme y no sé por qué.»'] },
+  { href: '/consultorio/bipolaridad', titulo: 'Bipolaridad', color: 'hx-navy', voces: ['«Mi ánimo sube y baja y no sé cuándo va a cambiar.»'] },
+  { href: '/consultorio/ruptura-de-pareja', titulo: 'Ruptura de pareja y duelo', color: 'hx-yellow', voces: ['«No sé cómo seguir sin esa persona.»', '«Reviso su perfil todo el día.»'] },
+];
+
+const pasos = [
+  { n: '1', color: 'hx-yellow', titulo: 'Me escribes por WhatsApp.', texto: 'Acordamos día, hora y si será presencial u online.' },
+  { n: '2', color: 'hx-blue', titulo: 'Conversamos.', texto: 'Me cuentas qué te pasa, desde cuándo y qué te gustaría que cambie.' },
+  { n: '3', color: 'hx-navy', titulo: 'Decidimos juntos.', texto: 'Si puedo acompañarte, armamos un plan. Si otra persona puede hacerlo mejor, te lo digo.' },
+];
+---
+
+<Base
+  title="Terapia psicológica en La Paz y online"
+  description="Consultorio de psicología en La Paz, Bolivia: terapia para ansiedad, depresión, bipolaridad y rupturas de pareja. Presencial en Irpavi, La Paz, y online."
+  waMessage={waMessages.agendar}
+>
+  <PageHero
+    eyebrow="Terapia psicológica · La Paz y online"
+    title="Cuando lo que sientes empieza a ocuparlo todo"
+    crumb="Consultorio"
+    bg="blue"
+    lead="No vamos a pelear contra lo que sientes. Vamos a entender para qué funciona lo que haces y a dar pasos hacia lo que te importa."
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href={whatsappUrl(waMessages.agendar)} target="_blank" rel="noopener noreferrer">
+        <WhatsAppIcon size={22} /> Agendar primera sesión
+      </a>
+    </div>
+    <ul class="facts" slot="media">
+      <li><Icon name="home" size={26} /><span><b>Presencial</b>Irpavi, La Paz</span></li>
+      <li><Icon name="video" size={26} /><span><b>Online</b>Desde Bolivia o el exterior</span></li>
+      <li><Icon name="wallet" size={26} /><span><b>1 hora aprox. · {bolivia.precio}</b>{exterior.precio} desde el exterior</span></li>
+    </ul>
+  </PageHero>
+
+  <section class="sec bg-white" id="que-atiendo">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <p class="kicker">Qué atiendo</p>
+        <h2 class="h2 h2--xl">¿Te suena alguna de estas frases?</h2>
+      </div>
+      <div class="explore explore--4" data-reveal-group>
+        {
+          motivos.map((m) => (
+            <a class="xcard" href={m.href}>
+              <span class:list={['hxb', 'hxb--sm', m.color]} aria-hidden="true" />
+              <span class="xcard__title">{m.titulo}</span>
+              <ul class="xcard__voices">
+                {m.voces.map((v) => <li>{v}</li>)}
+              </ul>
+              <span class="link-arrow">Leer más <Icon name="arrow" size={18} /></span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="unsure" data-reveal>
+        <div class="unsure__text">
+          <p class="unsure__title">¿No encuentras aquí lo que te pasa?</p>
+          <p>Escríbeme y vemos si puedo ayudarte o a quién derivarte. <a href="/consultorio/como-trabajo#motivos">Ver todos los motivos</a></p>
+        </div>
+        <a class="btn btn--wa" href={whatsappUrl(waMessages.noSe)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon size={20} /> Conversarlo por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-dots line-top" id="primera-sesion">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <p class="kicker">Tu primera sesión</p>
+        <h2 class="h2 h2--xl">Cómo es la primera sesión</h2>
+        <ol class="hsteps">
+          {
+            pasos.map((p) => (
+              <li>
+                <span class:list={['hxb', 'hxb--sm', p.color]} aria-hidden="true">{p.n}</span>
+                <p><strong>{p.titulo}</strong> {p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="price-box" data-reveal>
+        <div class="price-box__grid">
+          <div>
+            <span class="price-box__label">Duración</span>
+            <b class="price-box__value">1 hora aprox.</b>
+            <span class="price-box__note">La primera puede extenderse un poco</span>
+          </div>
+          <div>
+            <span class="price-box__label">Tarifa</span>
+            <b class="price-box__value">{bolivia.precio}</b>
+            <span class="price-box__note">{exterior.precio} desde el exterior</span>
+          </div>
+        </div>
+        <a class="link-arrow" href="/consultorio/tarifas">Ver paquetes y tarifas <Icon name="arrow" size={18} /></a>
+        <p class="price-box__foot">Trabajo con terapias contextuales: ACT, DBT y FAP. <a href="/consultorio/enfoques">Conocer los enfoques</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

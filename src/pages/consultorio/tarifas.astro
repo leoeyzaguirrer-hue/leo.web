@@ -1,21 +1,21 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import Icon from '../components/Icon.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { whatsappUrl, waMessages } from '../config/site';
-import { tarifas } from '../data/tarifas';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { whatsappUrl, waMessages } from '../../config/site';
+import { tarifas } from '../../data/tarifas';
 ---
 
 <Base
   title="Tarifas"
-  description="Tarifas de psicoterapia individual: 250 Bs por sesión en Bolivia y 35 USD desde el exterior. Paquetes de 4 y 6 sesiones."
+  description="Tarifas de psicoterapia individual: 250 Bs por sesión en Bolivia y 35 USD desde el exterior. Paquetes de 4 y 6 sesiones. Presencial en La Paz y online."
   waMessage={waMessages.agendar}
 >
   <PageHero
-    eyebrow="05 · Psicoterapia individual"
+    eyebrow="Psicoterapia individual"
     title="Inversión en tu proceso"
     crumb="Tarifas"
     bg="yellow"
@@ -62,7 +62,7 @@ import { tarifas } from '../data/tarifas';
       </div>
 
       <p class="center" data-reveal>
-        <a class="link-arrow" href="/preguntas-frecuentes">¿Dudas sobre pagos o modalidades? Revisa las preguntas frecuentes <Icon name="arrow" size={18} /></a>
+        <a class="link-arrow" href="/consultorio/preguntas-frecuentes">¿Dudas sobre pagos o modalidades? Revisa las preguntas frecuentes <Icon name="arrow" size={18} /></a>
       </p>
     </div>
   </section>

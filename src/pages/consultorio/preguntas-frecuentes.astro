@@ -1,11 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Pager from '../components/Pager.astro';
-import Cta from '../components/Cta.astro';
-import Faq from '../components/Faq.astro';
-import { waMessages } from '../config/site';
-import { primeraSesion, sesionesYPagos } from '../data/faq';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pager from '../../components/Pager.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import { waMessages } from '../../config/site';
+import { primeraSesion, sesionesYPagos } from '../../data/faq';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -22,11 +22,11 @@ const pagos = sesionesYPagos.filter((p) => !p.q.toLowerCase().includes('consenti
 
 <Base
   title="Preguntas frecuentes"
-  description="Respuestas a las dudas más habituales sobre la primera sesión, la terapia online, las modalidades, los pagos y el consentimiento informado."
+  description="Respuestas a las dudas más habituales sobre la primera sesión, la terapia online, las modalidades, los pagos y el consentimiento informado. Consultorio en La Paz, Bolivia."
   schema={[schema]}
 >
   <PageHero
-    eyebrow="07 · Dudas"
+    eyebrow="Dudas"
     title="Preguntas frecuentes"
     bg="blue"
     lead="Es normal llegar con dudas o algo de nervios. Aquí respondo las preguntas más frecuentes. Toca cada pregunta para ver la respuesta."
@@ -54,7 +54,7 @@ const pagos = sesionesYPagos.filter((p) => !p.q.toLowerCase().includes('consenti
       <div class="sec__head" data-reveal>
         <span class="hxb hx-blue" aria-hidden="true"></span>
         <h2 class="h2 h2--xl">Sesiones y pagos</h2>
-        <p class="txt">Duración, modalidades y formas de pago. <a href="/tarifas">Ver tarifas</a></p>
+        <p class="txt">Duración, modalidades y formas de pago. <a href="/consultorio/tarifas">Ver tarifas</a></p>
       </div>
       <div class="split__wide"><Faq items={pagos} variant="blue" /></div>
     </div>

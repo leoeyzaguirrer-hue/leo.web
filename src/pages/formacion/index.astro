@@ -1,0 +1,70 @@
+---
+// Portada de Formación: lo académico (Ítaca, blog, recursos, profesionales y hoja de vida).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import retrato from '../../assets/leo-retrato.jpg';
+import { instagramPorZona, waMessages } from '../../config/site';
+
+const secciones = [
+  { href: '/formacion/hoja-de-vida', icono: 'user', titulo: 'Hoja de vida', texto: 'Formación, práctica clínica, docencia, cursos y actividad académica.', accion: 'Ver trayectoria' },
+  { href: '/formacion/blog', icono: 'pen', titulo: 'Blog', texto: 'Psicología contextual en lenguaje claro.', accion: 'Leer el blog' },
+  { href: '/formacion/recursos', icono: 'book', titulo: 'Recursos', texto: 'Materiales y lecturas recomendadas.', accion: 'Ver recursos' },
+  { href: '/formacion/profesionales', icono: 'users', titulo: 'Para profesionales', texto: 'Supervisión y cursos para colegas.', accion: 'Ver propuesta' },
+] as const;
+const ig = instagramPorZona.formacion;
+---
+
+<Base
+  title="Formación en psicología contextual desde La Paz"
+  description="Formación y docencia de Leo Eyzaguirre desde La Paz, Bolivia: Máster Ítaca, laboratorios de RFT, blog, recursos y propuestas para profesionales."
+  waMessage={waMessages.formacion}
+>
+  <PageHero
+    eyebrow="Formación y docencia"
+    title="Aprender la ciencia detrás de la terapia"
+    crumb="Formación"
+    bg="deep"
+    lead="Para estudiantes de psicología y colegas: análisis funcional, RFT y terapias contextuales, en clases, laboratorios y lecturas."
+  >
+    <div class="phero__photo" slot="media">
+      <Image src={retrato} alt="Retrato de Leo Eyzaguirre" width={420} height={484} loading="eager" />
+    </div>
+  </PageHero>
+
+  <section class="sec bg-white">
+    <div class="wrap stack stack--lg">
+      <a class="itaca-card" href="/itaca" data-reveal>
+        <span class="itaca-card__top">
+          <span class="itaca-card__tag">Máster Ítaca Formación</span>
+          <span class="itaca-card__lock"><Icon name="lock" size={20} /> Acceso con clave</span>
+        </span>
+        <span class="itaca-card__title">Laboratorios RFT</span>
+        <span class="itaca-card__text">Nueve laboratorios para experimentar cómo el lenguaje relaciona, transforma y organiza la conducta.</span>
+        <span class="btn btn--primary itaca-card__btn">Entrar al espacio de alumnos <Icon name="arrow" size={18} /></span>
+      </a>
+
+      <div class="explore explore--4" data-reveal-group>
+        {
+          secciones.map((s) => (
+            <a class="xcard" href={s.href}>
+              <span class="card__icon" aria-hidden="true"><Icon name={s.icono} size={26} /></span>
+              <span class="xcard__title">{s.titulo}</span>
+              <p>{s.texto}</p>
+              <span class="link-arrow">{s.accion} <Icon name="arrow" size={18} /></span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="note note--cream" data-reveal>
+        <span class="hexdot hexdot--lg" aria-hidden="true"></span>
+        <p>
+          ¿Buscas terapia y no formación? <a href="/consultorio">Ve al consultorio</a>.
+          {ig && <> También comparto contenido en Instagram: <a href={ig.url} target="_blank" rel="noopener noreferrer">{ig.handle}</a>.</>}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
