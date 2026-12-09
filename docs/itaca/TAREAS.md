@@ -132,7 +132,7 @@ Avance del lab 03 · contenido en [`contenido/03-clases-relacionales.md`](conten
 - [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas
       [verificar]
 - [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
-- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-03` y versión del alumno en
+- [x] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-03` y versión del alumno en
       `/itaca/03-clases-relacionales/experimento` (otros estímulos: JOSK, WIRB, DREL)
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
