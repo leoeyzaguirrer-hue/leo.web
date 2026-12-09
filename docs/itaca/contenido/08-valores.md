@@ -429,6 +429,11 @@ corrigen estos fallos:
   4. **Casilla que se marca y casilla que no se puede marcar** (paso 14): la segunda no responde al clic (con un texto
      alternativo que lo diga, para lectores de pantalla).
   5. **Dos pirámides pequeñas** lado a lado (paso 15).
+- **Regla de Leo para el modo presentación (9 de diciembre de 2026, vale para todos los labs):** cada paso cabe
+  **entero en una pantalla, sin scroll**, también en los pasos más cargados (el árbol del paso 8, la pirámide de los
+  pasos 10 a 15 y las dos pirámides del paso 15). La barra superior se oculta y aparece solo al pasar el mouse por
+  arriba. El indicador "Paso N" de abajo desaparece o queda mínimo. Hay una opción de pantalla completa (tecla F). Si un
+  paso no cabe, se reparte en más clics; no se achica la letra por debajo de lo legible en un proyector.
 - **Rutas:** `/itaca/docente/lab-08` (modo presentación) y `/itaca/08-valores/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** paso, tipo de pregunta (derivación, propiedad que baja, propiedad que sube, escala), respuesta
