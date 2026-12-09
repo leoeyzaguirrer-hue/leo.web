@@ -221,3 +221,13 @@ Esta estructura se confirma al diseñar la plantilla en Claude Design.
   `ITACA_CLAVE_DOCENTE`.
 - Nota: los archivos CSS y JS compilados (`/_astro/...`) no quedan protegidos. Los textos y la teoría van en el
   HTML, que sí lo está.
+
+## Rediseño «red viva» (9 dic 2026)
+
+- Estilos nuevos en `src/styles/itaca-vivo.css` (se carga después de `itaca.css` e `itaca-marca.css`; no cambia colores ni tipografías).
+- Portada: tarjeta «Continuar», mapa que muestra la pregunta de cada lab, tres etapas (`etapasItaca` en `src/data/itaca.ts`, nombres en borrador) y cinco paradas.
+- Estado real de cada lab: añadir el slug a `labsConExperimento` en `src/data/itaca.ts` cuando se publique su experimento (pasa de «Próximamente» a «Disponible» y su parada 1 a «Lista»).
+- Portada de lab: «primera intuición» (texto libre, guardado solo en el navegador) y ruta de cinco paradas.
+- Presentación docente en una sola pantalla: cargar `/js/itaca-escenario.js` DESPUÉS del motor en cada `docente/lab-NN.astro`. Esconde la barra de arriba (baja al acercar el mouse), simplifica el pie, ajusta la letra para que cada paso quepa sin bajar y pide pantalla completa al avanzar. No toca el motor: es el patrón para los labs siguientes.
+- Movimiento en los experimentos: las entradas son iguales para todas las opciones y ocurren antes de responder (no dan pistas). Con «reducir movimiento» todo queda quieto.
+- Pendiente (necesita tocar los motores, no se hizo): red que se dibuja en vivo durante todo el experimento y contador «enseñadas · aparecieron solas».

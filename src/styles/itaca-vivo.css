@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Ítaca «red viva»: rediseño de la portada, de la portada de cada laboratorio y capa de movimiento.
+   Se carga después de itaca.css e itaca-marca.css y solo añade o ajusta; no cambia colores ni tipografías de marca.
+   Reglas del movimiento:
+     · Solo se mueve lo que enseña o confirma algo (lo derivado «camina», el lab en curso late).
+     · En los experimentos las entradas son iguales para todas las opciones y ocurren antes de responder: no dan pistas.
+     · Con «reducir movimiento» activado todo queda quieto (bloque final).
+   Sin estilos en línea (CSP).
+   ========================================================================== */
+
+/* ---------- Tarjeta «Continuar» ---------- */
+.il-cont { display: grid; gap: var(--space-4); max-width: 520px; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--night-raised); color: var(--on-night); }
+.il-cont__head { display: flex; align-items: center; gap: var(--space-4); }
+.il-cont__emb { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--pink); }
+.il-cont__emb [hidden] { display: none; }
+.il-night .il-cont__emb .il-emb { width: 44px; height: 44px; color: var(--night-raised); --emb-ground: var(--pink); }
+.il-night .il-cont__emb .il-emb .a { fill: #ffffff; }
+.il-cont__sobre { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--on-night-muted); }
+.il-cont__titulo { font-size: 22px; line-height: 28px; font-weight: 600; color: var(--on-night); }
+.il-cont .il-progress__bar i { height: 8px; }
+.il-cont__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.il-cont__cuenta { font-size: 14px; color: var(--on-night-muted); }
+.il-cont__cuenta strong { color: var(--on-night); font-weight: 600; }
+
+/* ---------- Mapa vivo ---------- */
+.il-mapa { display: grid; gap: var(--space-4); width: 100%; max-width: 560px; margin: 0 auto; }
+.il-net__edge--derived { stroke-dasharray: 3 7; stroke-linecap: round; animation: il-hormigas 1.6s linear infinite; }
+.il-net__edge:not(.il-net__edge--todo):not(.il-net__edge--derived) { stroke-width: 4; stroke-linecap: round; }
+.il-net__halo { stroke-width: 2.5; opacity: 1; transform-box: fill-box; transform-origin: center; animation: il-latir 2.2s ease-out infinite; }
+.il-net__sel { fill: none; stroke: #ffffff; stroke-width: 3; stroke-opacity: 0; transition: stroke-opacity 0.2s; }
+.il-net a.is-sel .il-net__sel { stroke-opacity: 0.6; }
+.il-net__node { transition: fill 0.2s, stroke 0.2s; }
+.il-net__label { font-size: 13px; font-weight: 600; fill: var(--on-night); }
+.il-net__key { justify-content: center; margin: 0; font-size: 13px; }
+.il-mapcard { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: 18px var(--space-5); border-radius: 22px; background: #ffffff; color: var(--ink); }
+.il-mapcard > div { flex: 1 1 260px; min-width: 0; }
+.il-mapcard__lab { font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orchid); }
+.il-mapcard__q { margin-top: 6px; min-height: 48px; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--ink); }
+.il-mapcard__go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--plum); text-decoration: none; }
+.il-mapcard__go:hover { color: var(--plum-strong); }
+.il-night .il-mapcard__go:focus-visible { outline-color: var(--plum); }
+@keyframes il-hormigas { to { stroke-dashoffset: -20; } }
+@keyframes il-latir { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(1.7); opacity: 0; } }
+
+/* ---------- Etapas ---------- */
+.il-etapa { display: grid; gap: var(--space-5); }
+.il-etapa__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+.il-etapa__n { align-self: center; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--pink); color: var(--night-raised); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.il-etapa__nombre { margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; color: var(--ink); }
+.il-etapa__texto { font-size: 16px; line-height: 24px; color: var(--ink-muted); }
+
+/* ---------- Tarjeta de laboratorio con pregunta ---------- */
+.il-labv__tile { flex: none; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 22px; background: var(--plum-soft); }
+.il-labv__tile .il-emb { width: 52px; height: 52px; --emb-ground: var(--plum-soft); }
+.il-labv__num { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orchid); }
+.il-labv .il-lab__title { margin-top: 4px; font-size: 21px; line-height: 27px; }
+.il-labv .il-lab__sum { flex: 1; }
+.il-labv .il-lab__go { min-height: 44px; font-size: 15px; }
+.il-labv .il-lab__pages i { width: 22px; }
+.il-labv.il-lab--current { background: #ffffff; border: 2px solid var(--pink); }
+.il-labv.il-lab--current .il-labv__tile { background: #fff6d6; }
+.il-labv.il-lab--current .il-labv__tile .il-emb { --emb-ground: #fff6d6; }
+.il-labv.il-lab--soon { background: rgba(255, 255, 255, 0.55); }
+.il-labv:has(.il-lab__go):hover { border-color: var(--plum); }
+.il-labv:hover .il-emb .d, .il-labv:focus-within .il-emb .d { animation: il-hormigas-emb 0.9s linear infinite; }
+.il-chip--soon { border-style: dashed; border-color: var(--line-strong); }
+.il-chip--current { background: var(--pink); color: var(--night-raised); }
+.il-chip--done { background: var(--plum); color: #ffffff; }
+@keyframes il-hormigas-emb { to { stroke-dashoffset: -6; } }
+@media (max-width: 640px) {
+  /* En celular cada laboratorio es una fila compacta; solo el lab en curso se despliega con su pregunta. */
+  .il-labs { gap: var(--space-3); }
+  .il-labv { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: var(--space-3); row-gap: 6px; padding: var(--space-4); }
+  .il-labv .il-lab__top { display: contents; }
+  .il-labv__tile { grid-column: 1; grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 50%; align-self: center; }
+  .il-labv__tile .il-emb { width: 32px; height: 32px; }
+  .il-labv__txt { grid-column: 2; grid-row: 1; }
+  .il-labv .il-chip { grid-column: 2; grid-row: 2; justify-self: start; }
+  .il-labv .il-lab__title { margin: 0; font-size: 16px; line-height: 22px; }
+  .il-labv .il-lab__sum { display: none; }
+  .il-labv .il-lab__foot { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; opacity: 0; }
+  .il-labv.il-lab--current .il-lab__sum { display: block; grid-column: 1 / -1; }
+  .il-labv.il-lab--current .il-lab__foot { position: static; grid-column: 1 / -1; opacity: 1; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .il-etapa__nombre { font-size: 22px; line-height: 28px; }
+  .il-etapa__texto { flex-basis: 100%; font-size: 15px; }
+}
+
+/* ---------- Ruta de cinco paradas ---------- */
+.il-ruta { display: flex; flex-wrap: wrap; gap: var(--space-4); scroll-margin-top: var(--space-6); }
+.il-ruta__grupo { flex: 3 1 480px; min-width: 0; display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: var(--radius-lg); background: var(--surface-alt); }
+.il-ruta__grupo--clase { flex: 2 1 340px; background: #fff6d6; }
+.il-section--alt .il-ruta__grupo:not(.il-ruta__grupo--clase) { background: #ffffff; }
+.il-ruta__rotulo { font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--night-raised); }
+.il-ruta__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.il-ruta__lista li { display: grid; min-width: 0; }
+.il-parada { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: 18px; border-radius: 20px; background: #ffffff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s; }
+a.il-parada:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--plum); }
+.il-parada--lista { border: 2px solid var(--plum); }
+.il-parada__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; }
+.il-parada__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--plum-soft); color: var(--plum); }
+.il-parada__ico .il-ico { width: 26px; height: 26px; stroke-width: 1.8; }
+.il-parada__titulo { font-size: 17px; line-height: 23px; font-weight: 600; }
+.il-parada__texto { font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.il-parada__vista { display: none; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--plum); }
+.il-parada.is-seen .il-parada__vista { display: inline-flex; }
+
+/* ---------- Portada de laboratorio: ilustración viva y primera intuición ---------- */
+.il-cover__art--vivo .il-emb { animation: il-flotar 6s ease-in-out infinite; }
+.il-cover__art--vivo .il-emb .d { animation: il-hormigas-emb 1.2s linear infinite; }
+.il-cover__art--vivo .il-emb .a { animation: il-brillo 2.4s ease-in-out infinite; }
+@keyframes il-flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes il-brillo { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.il-intu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); }
+.il-intu__q { flex: 1 1 380px; min-width: 0; display: grid; gap: var(--space-3); }
+.il-intu .il-prompt__q { font-size: 24px; line-height: 34px; }
+.il-intu__form { flex: 1 1 320px; min-width: 0; display: grid; gap: var(--space-3); }
+.il-intu__form[hidden], .il-intu__ok[hidden] { display: none; }
+.il-intu__label { font-size: 14px; font-weight: 600; color: var(--on-night); }
+.il-intu__input { width: 100%; min-height: 96px; padding: 14px 16px; border: 2px solid transparent; border-radius: 16px; background: #ffffff; color: var(--ink); font: inherit; font-size: 16px; line-height: 24px; resize: vertical; }
+.il-intu__input:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.il-intu__ok { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--on-night); }
+.il-terms__nota { font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.il-section--alt .il-terms span { background: #ffffff; border: 1px solid var(--line); }
+.il-section--pager { padding-top: 0; }
+@media (max-width: 640px) { .il-intu { padding: var(--space-5); } .il-intu .il-prompt__q { font-size: 20px; line-height: 29px; } }
+
+/* ---------- Página interior: pasos arriba en celular y aviso «Próximamente» ---------- */
+.il-pasosm { display: none; }
+@media (max-width: 860px) {
+  .il-pasosm { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+  .il-pasosm li { display: flex; align-items: center; flex: none; }
+  .il-pasosm li.is-current { flex: 0 1 auto; min-width: 0; }
+  .il-pasosm li:not(:first-child)::before { content: ''; flex: none; width: 6px; height: 2px; background: var(--line-strong); }
+  .il-pasosm a { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 44px; min-height: 44px; padding: 0 6px; color: var(--ink); font-size: 14px; text-decoration: none; }
+  .il-pasosm strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+  .il-pasosm__n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line-strong); background: #ffffff; color: var(--ink-muted); font-size: 14px; font-weight: 700; }
+  .il-pasosm a.is-seen .il-pasosm__n { border-color: var(--plum); background: var(--plum); color: #ffffff; }
+  .il-pasosm a[aria-current="page"] .il-pasosm__n { border-color: var(--pink); background: var(--pink); color: var(--night-raised); }
+  [data-theme="light"] .il-section--marca .il-pasosm a { color: #ffffff; }
+  [data-theme="light"] .il-section--marca .il-pasosm li:not(:first-child)::before { background: rgba(255, 255, 255, 0.7); }
+}
+.il-wip--vivo { border-color: var(--line-strong); background: #ffffff; }
+.il-wip__ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--plum-soft); color: var(--plum); }
+.il-wip__ico .il-ico { width: 30px; height: 30px; stroke-width: 1.8; }
+.il-wip__titulo { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--ink); }
+.il-wip--vivo .il-row { justify-content: center; margin-top: var(--space-2); }
+
+/* ---------- Experimentos: la bienvenida no se corta en celular ---------- */
+.diapo, .bienvenida { min-width: 0; }
+.bienvenida > * { min-width: 0; max-width: 100%; }
+.bienvenida__chips .il-chip { min-height: 28px; padding-block: 6px; white-space: normal; line-height: 1.3; text-align: center; }
+
+/* ---------- Experimentos: escenario del docente y entradas en escena ---------- */
+/* Sin las notas (así se proyecta a la clase) el lienzo crece: los estímulos se ven desde el fondo del aula. */
+.il-exp--docente .esc-cuerpo:not(.esc-cuerpo--con-notas) .esc-lienzo { font-size: 1.2em; }
+.il-exp--docente .escena:fullscreen .esc-barra, .il-exp--docente .escena:fullscreen .esc-pie { padding-block: 0.5em; }
+/* La muestra aparece y las opciones suben una tras otra, de izquierda a derecha: igual para todas, antes de responder. */
+.escena .estimulo--muestra { animation: il-pop 0.45s ease-out backwards; }
+.escena .opciones .opcion:not(.opcion--mal):not(.opcion--correcta) { animation: il-subir 0.4s ease-out backwards; }
+.escena .opciones .opcion:nth-child(2):not(.opcion--mal):not(.opcion--correcta) { animation-delay: 0.08s; }
+.escena .opciones .opcion:nth-child(3):not(.opcion--mal):not(.opcion--correcta) { animation-delay: 0.16s; }
+.escena .opciones .opcion:nth-child(4):not(.opcion--mal):not(.opcion--correcta) { animation-delay: 0.24s; }
+/* Mostrar un par: cada estímulo llega por su lado y el «=» aparece entre los dos (el latido del «=» ya existía). */
+.escena .pares-fila:not(.pares-cabecera):not(.pares-fila--oculta) > :first-child { animation: il-desde-izq 0.5s ease-out backwards; }
+.escena .pares-fila:not(.pares-cabecera):not(.pares-fila--oculta) > :last-child { animation: il-desde-der 0.5s ease-out backwards; }
+/* Portada del experimento y cifras de cierre */
+.escena .portada-estimulos > * { animation: il-pop 0.45s ease-out backwards; }
+.escena .portada-estimulos > :nth-child(2) { animation-delay: 0.1s; }
+.escena .portada-estimulos > :nth-child(3) { animation-delay: 0.2s; }
+.escena .portada-estimulos > :nth-child(4) { animation-delay: 0.3s; }
+.escena .cierre-cifra strong, .escena .cifra--destacada strong { display: inline-block; animation: il-pop 0.5s 0.2s ease-out backwards; }
+@keyframes il-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes il-subir { from { transform: translateY(0.9em); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes il-desde-izq { from { transform: translateX(-2.2em); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes il-desde-der { from { transform: translateX(2.2em); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Escenario del docente: toda la ventana, sin bajar (lo activa /js/itaca-escenario.js) ---------- */
+.il-body--escenario .il-topbar, .il-body--escenario .il-exp__crumbs, .il-body--escenario .il-exp__atajos { display: none; }
+.il-body--escenario .il-exp, .il-body--escenario .il-exp--docente { padding: 0; }
+.il-body--escenario .il-exp__inner, .il-body--escenario .il-exp--docente .il-exp__inner { max-width: none; gap: 0; }
+.il-body--escenario .escena { height: 100vh; height: 100dvh; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; border: 0; border-radius: 0; box-shadow: none; font-size: clamp(14px, 0.9vw + 0.9vh, 32px); }
+.il-body--escenario .esc-lienzo { padding: 1em 2em 0.6em; overflow: hidden; }
+.esc-techo { position: absolute; inset: 0 0 auto 0; z-index: 5; background: var(--surface-raised); transform: translateY(-100%); transition: transform 0.25s ease; }
+.esc--techo .esc-techo, .esc-techo:focus-within { transform: none; box-shadow: var(--shadow-lift); }
+.esc-techo::after { content: ''; position: absolute; top: 100%; left: 50%; width: 56px; height: 5px; margin: 6px 0 0 -28px; border-radius: var(--radius-pill); background: var(--line-strong); opacity: 0.8; transition: opacity 0.2s; }
+.esc--techo .esc-techo::after, .esc-techo:focus-within::after { opacity: 0; }
+.il-body--escenario .esc-indice { inset: 1em 1em 4em auto; }
+/* Pie simple: flecha atrás, contador pequeño y el botón de avanzar */
+.il-body--escenario .esc-pie { padding: 0.3em 1em 0.5em; border-top: 0; background: transparent; }
+.il-body--escenario .esc-pista { display: none; }
+.il-body--escenario .esc-contador { font-size: 0.65em; font-weight: 500; }
+.il-body--escenario .esc-icono { width: 2.1em; height: 2.1em; }
+.il-body--escenario .esc-siguiente { margin-left: auto; min-height: 2.4em; padding: 0 1.3em; font-size: 0.85em; }
+
+/* ---------- Movimiento reducido: todo quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .il-net__edge--derived, .il-net__halo, .il-labv .il-emb .d, .il-cover__art--vivo .il-emb, .il-cover__art--vivo .il-emb .d, .il-cover__art--vivo .il-emb .a,
+  .escena .estimulo--muestra, .escena .opciones .opcion, .escena .pares-fila > *, .escena .portada-estimulos > *, .escena .cierre-cifra strong, .escena .cifra--destacada strong { animation: none !important; }
+  .il-parada, .il-net__sel, .il-net__node, .esc-techo { transition: none; }
+  a.il-parada:hover { transform: none; }
+}
