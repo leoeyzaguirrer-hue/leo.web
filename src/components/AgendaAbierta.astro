@@ -1,0 +1,48 @@
+---
+// Anuncio «Agenda abierta»: aparece en grande, al centro, al entrar a la web. Se cierra con la X, con Esc o tocando afuera.
+// Se prende o apaga desde agendaAbierta.activa en src/config/site.ts.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import foto from '../assets/leo-consultorio.jpg';
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, whatsappUrl, agendaAbierta } from '../config/site';
+import { tarifas } from '../data/tarifas';
+
+const bolivia = tarifas.find((t) => t.id === 'bolivia')!;
+const exterior = tarifas.find((t) => t.id === 'exterior')!;
+---
+
+<dialog class="promo" data-promo aria-labelledby="promo-titulo">
+  <div class="promo__card">
+    <button class="promo__cerrar" type="button" data-promo-cerrar aria-label="Cerrar el anuncio de agenda abierta">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+
+    <div class="promo__texto">
+      <span class="promo__tri promo__tri--yellow" aria-hidden="true"></span>
+      <Image class="promo__logo" src={logo} alt="Leo Eyzaguirre, psicoterapeuta" width={220} height={91} />
+      <p class="promo__kicker">Psicoterapia conductual-contextual</p>
+      <p class="promo__titulo" id="promo-titulo">Agenda <span>abierta</span></p>
+      <ul class="promo__datos">
+        <li><Icon name="home" size={20} /> Presencial en La Paz y online</li>
+        <li><Icon name="wallet" size={20} /> Sesión de 1 hora aprox. · {bolivia.precio} · {exterior.precio} desde el exterior</li>
+        <li><Icon name="phone" size={20} /> <b>{site.whatsappDisplay}</b></li>
+      </ul>
+      <div class="promo__acciones">
+        <a class="btn btn--primary btn--lg" href={whatsappUrl(agendaAbierta.mensaje)} target="_blank" rel="noopener noreferrer" data-promo-ir>
+          <WhatsAppIcon size={22} /> Agendar por WhatsApp
+        </a>
+        <button class="promo__luego" type="button" data-promo-cerrar>Seguir viendo la web</button>
+      </div>
+    </div>
+
+    <div class="promo__media">
+      <Image src={foto} alt="Leo Eyzaguirre en su consultorio" width={560} height={700} />
+      <span class="promo__tri promo__tri--blue" aria-hidden="true"></span>
+      <span class="promo__sello" aria-hidden="true"><small>Ya puedes</small><b>agendar</b><small>tu primera sesión</small></span>
+    </div>
+
+    <div class="tricolor promo__barra" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</dialog>

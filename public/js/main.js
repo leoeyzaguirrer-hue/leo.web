@@ -137,29 +137,30 @@
     });
   }
 
-  // --- Cartel «Agenda abierta»: aparece a los pocos segundos y, si lo cierras, no vuelve en esta visita ---
+  // --- Anuncio «Agenda abierta»: aparece al centro a los pocos segundos; si lo cierras, no vuelve en esta visita ---
   var promo = document.querySelector('[data-promo]');
-  if (promo) {
+  if (promo && typeof promo.showModal === 'function') {
     var clave = 'agenda-abierta-cerrado';
+    var recordar = function () { try { sessionStorage.setItem(clave, '1'); } catch (e) {} };
     var yaCerrado = false;
     try { yaCerrado = sessionStorage.getItem(clave) === '1'; } catch (e) {}
     var cerrarPromo = function () {
+      recordar();
       promo.classList.remove('is-visible');
-      try { sessionStorage.setItem(clave, '1'); } catch (e) {}
-      window.setTimeout(function () { promo.hidden = true; }, reduce ? 0 : 350);
+      window.setTimeout(function () { if (promo.open) promo.close(); }, reduce ? 0 : 250);
     };
     if (!yaCerrado) {
       window.setTimeout(function () {
-        promo.hidden = false;
+        if (doc.classList.contains('nav-open')) return;
+        promo.showModal();
         window.requestAnimationFrame(function () { promo.classList.add('is-visible'); });
-      }, 2500);
+      }, 2000);
     }
-    var x = promo.querySelector('[data-promo-cerrar]');
-    if (x) x.addEventListener('click', cerrarPromo);
+    promo.querySelectorAll('[data-promo-cerrar]').forEach(function (b) { b.addEventListener('click', cerrarPromo); });
     var ir = promo.querySelector('[data-promo-ir]');
-    if (ir) ir.addEventListener('click', function () { try { sessionStorage.setItem(clave, '1'); } catch (e) {} });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !promo.hidden) cerrarPromo();
-    });
+    if (ir) ir.addEventListener('click', function () { recordar(); promo.close(); });
+    // Esc (lo maneja el navegador) y tocar fuera del anuncio también lo cierran.
+    promo.addEventListener('cancel', function (e) { e.preventDefault(); cerrarPromo(); });
+    promo.addEventListener('click', function (e) { if (e.target === promo) cerrarPromo(); });
   }
 })();
