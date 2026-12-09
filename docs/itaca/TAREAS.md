@@ -169,17 +169,18 @@ Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-con
 
 Avance del lab 06 · contenido en [`contenido/06-coherencia.md`](contenido/06-coherencia.md):
 
-- [ ] 🎥 Pasar el original `laboratorio-coherencia` y las diapositivas de coherencia (págs. 179 a 197): el borrador se
-      escribió sin verlos, falta revisar los fallos del original
-- [x] 💻 Rediseño en 16 pasos, «La red que se defiende» (decisión de Leo): TAVO > MIRK > SEPA y prueba sin
-      retroalimentación; decir en voz alta lo que no encaja; un dato contrario (descartar, reinterpretar o reorganizar)
-      y una historia que hace encajar todo; la red "soy un fracaso" de Ignacio y su ascenso; de "¿es verdad?" a
-      "¿te sirve?"; adelanto del lab 07
-- [x] 💻 Teoría, glosario, guion del video (3,5 min aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas
-      y lecturas (APA), con marcas [verificar]
+- [x] 💻 Revisar el experimento original (`laboratorio-coherencia`): 7 fallos, el principal que el alumno no vive la
+      coherencia (solo pulsa "enviar a la red") y que la coherencia aparece como algo que hace la red, no la persona
+- [x] 💻 Rediseño en 16 pasos sobre el original (decisión de Leo: mejorar su laboratorio): tarea ambigua sin
+      retroalimentación (dibujos en cajas, como Bordieri et al., 2016); TAVO > MIRK > SEPA sin corrección; ¿sentido o
+      puntos? (Wray et al., 2012); la red original "soy inútil · siempre fallo · nadie me quiere" con sus experiencias,
+      ahora con descartar, reinterpretar o reorganizar; la experiencia ambigua y la regla como puente al lab 07
+- [x] 💻 Teoría con la evidencia (biblioteca de Leo: Bordieri et al., Törneke), glosario, guion del video (3,5 min
+      aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Cruzar con las diapositivas de coherencia (págs. 179 a 197)
 - [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
 - [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-06` y versión del alumno en
-      `/itaca/06-coherencia/experimento` (otros estímulos: BOLU, KRESA, FINDO, Renata y "soy aburrida")
+      `/itaca/06-coherencia/experimento` (otros estímulos: BOLU, KRESA, FINDO, Renata)
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
