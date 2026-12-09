@@ -434,6 +434,11 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
      `prefers-reduced-motion`, sin movimiento.
   5. **Orden aleatorio** de las opciones en los pasos 12 y 13 (en la versión del alumno; en la de clase, fijo para que
      Leo sepa dónde está cada una).
+- **Modo presentación en una sola pantalla (regla de Leo, 9 de diciembre de 2026, para todos los labs):** cada paso
+  cabe entero en la pantalla, sin scroll, también a 1280 × 720 y en un proyector. La barra superior queda oculta y
+  aparece solo al pasar el mouse por el borde de arriba. El indicador "Paso N" de abajo desaparece o queda mínimo (un
+  número pequeño en una esquina). Botón y tecla **F** para pantalla completa. Si un paso no cabe (la tabla del paso 15,
+  la red de Ignacio con sus nodos nuevos), se reparte en clics o se reduce el texto, nunca se deja scroll.
 - **Rutas:** `/itaca/docente/lab-06` (modo presentación) y `/itaca/06-coherencia/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** paso, estímulo, caja o respuesta elegida, regla declarada (paso 5), puerta elegida y pago
