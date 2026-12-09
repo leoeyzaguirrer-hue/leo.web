@@ -517,6 +517,12 @@ propio responder" y el cierre "¿desde dónde respondes?". Se corrigen estos fal
      transforma en un marco con un círculo adentro (jerarquía). La transformación se apaga con `prefers-reduced-motion`
      (se muestran los dos dibujos lado a lado).
   7. **La cruz de la Matrix** (paso 17), solo con sus cuatro rótulos y el alfiler en el centro.
+- **Regla de Leo para el modo presentación (9 de diciembre de 2026, vale para todos los labs):** cada paso cabe
+  **entero en una pantalla, sin scroll**, en el proyector y en pantalla completa (tecla F). La barra superior se oculta y
+  solo aparece al pasar el mouse por el borde de arriba. El indicador "Paso N" de abajo desaparece o queda mínimo (un
+  número pequeño en una esquina). En este lab hay que cuidarlo sobre todo en el paso 7 (tabla de siete preguntas), en los
+  pasos 8 a 11 (tres columnas con tarjetas) y en el paso 14 (dos dibujos): si no caben, se reduce el texto o se muestran
+  por clics, nunca con scroll.
 - **Rutas:** `/itaca/docente/lab-09` (modo presentación) y `/itaca/09-fabrica-yo/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** paso, eje (yo-tú, aquí-allí, ahora-entonces), nivel (simple, invertida, doble), respuesta,
