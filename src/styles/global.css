@@ -910,3 +910,25 @@ a.ccard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0, 54,
 .itaca-card__btn { align-self: flex-start; margin-top: 6px; }
 @media (max-width: 760px) { .phero__photo img { width: 180px; } .phero__media:has(.phero__photo) { justify-content: flex-start; } }
 @media (min-width: 1181px) { .nav__link--raiz { display: none; } }
+
+/* Portada: acceso directo para alumnos de Ítaca, segunda fila de puertas y bloque Quién soy */
+.itaca-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(252, 191, 20, 0.5); color: var(--white); font-size: 14px; line-height: 1.35; text-decoration: none; transition: background-color 0.2s, transform 0.3s var(--ease); }
+.itaca-pill b { color: var(--yellow); font-weight: 600; }
+.itaca-pill:hover { background: rgba(255, 255, 255, 0.18); color: var(--white); transform: translateX(3px); }
+.itaca-pill > svg { flex-shrink: 0; color: var(--yellow); }
+.doors-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 24px); }
+.doors-extra .medico-link { margin-top: clamp(16px, 2.4vw, 24px); }
+@media (max-width: 760px) { .doors-extra { grid-template-columns: 1fr; gap: 0; } }
+.medico-link--itaca { background: var(--cream); border-color: #f0d98a; }
+.medico-link--itaca .medico-link__icon { color: var(--navy); }
+.medico-link--itaca:hover { border-color: var(--yellow); }
+.about-home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+@media (max-width: 860px) { .about-home { grid-template-columns: 1fr; } }
+.hexes--sm { width: min(100%, 400px); }
+.hexes--sm .hexes__white { background: var(--tint); }
+.about-home__list { display: flex; flex-direction: column; gap: 14px; }
+.about-home__list li { display: flex; align-items: flex-start; gap: 14px; }
+.about-home__list p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.about-home .btn-row { align-items: center; }
+.explore--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) { .explore--2 { grid-template-columns: 1fr; } }

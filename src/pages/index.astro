@@ -1,23 +1,62 @@
 ---
-// Portada general: presenta a Leo y abre dos puertas, Consultorio y Formación.
+// Portada general. Mantiene la portada grande de siempre y suma las dos puertas (Consultorio y Formación),
+// un acceso directo para alumnos de Ítaca y un bloque de Quién soy.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import foto from '../assets/leo-consultorio.jpg';
 import retrato from '../assets/leo-retrato.jpg';
-import { site, waMessages, yearsOfPractice } from '../config/site';
+import { whatsappUrl, waMessages, yearsOfPractice } from '../config/site';
+import { puertas, queHace, pilares, enfoques } from '../data/servicios';
+
+const act = enfoques.find((e) => e.sigla === 'ACT')!;
+const ideas = [
+  { sigla: 'ACT', titulo: act.nombre, texto: `En ACT ${act.como.split('. ')[0]}.`, color: 'hx-yellow' },
+  { sigla: 'AF', titulo: pilares[0].titulo, texto: pilares[0].texto.split('. ')[0] + '.', color: 'hx-blue' },
+  { sigla: 'RFT', titulo: pilares[1].titulo, texto: pilares[1].texto.split('. ').slice(0, 2).join('. ') + '.', color: 'hx-navy' },
+];
+
+// Cada tarjeta lleva a su propia página.
+const secciones = [
+  { n: '01', href: '/quien-soy', tag: 'Presentación', titulo: 'Quién soy', texto: 'Quién soy, la base científica de mi trabajo y qué hace un terapeuta conductual-contextual.', color: 'hx-yellow' },
+  { n: '02', href: '/consultorio/como-trabajo', tag: 'Método', titulo: 'Cómo trabajo', texto: 'Análisis funcional, flexibilidad psicológica y los motivos de consulta que acompaño.', color: 'hx-navy' },
+  { n: '03', href: '/consultorio/enfoques', tag: 'Modelos', titulo: 'Enfoques', texto: 'ACT, FAP, Activación Conductual y DBT: para qué sirve cada uno y cómo funciona.', color: 'hx-blue' },
+  { n: '04', href: '/consultorio/proceso', tag: 'Paso a paso', titulo: 'El proceso', texto: 'Del primer contacto al cierre, y las modalidades presencial y online.', color: 'hx-navy' },
+  { n: '05', href: '/consultorio/tarifas', tag: 'Inversión', titulo: 'Tarifas', texto: 'Precios por sesión y paquetes, en Bolivia y desde el exterior.', color: 'hx-yellow' },
+  { n: '06', href: '/consultorio/preguntas-frecuentes', tag: 'Dudas', titulo: 'Preguntas frecuentes', texto: 'Tu primera sesión, confidencialidad, pagos y consentimiento informado.', color: 'hx-blue' },
+  { n: '07', href: '/consultorio/contacto', tag: 'Escríbeme', titulo: 'Contacto', texto: 'WhatsApp, correo, Instagram y dirección del consultorio.', color: 'hx-navy' },
+  { n: '08', href: '/consultorio/medicos', tag: 'Derivaciones', titulo: 'Para médicos', texto: 'Casos que recibo, casos que derivo y cómo coordinamos el tratamiento.', color: 'hx-deep' },
+  { n: '09', href: '/formacion/hoja-de-vida', tag: 'Trayectoria', titulo: 'Hoja de vida', texto: 'Formación, práctica clínica, docencia, cursos y actividad académica.', color: 'hx-yellow' },
+  { n: '10', href: '/formacion', tag: 'Docencia', titulo: 'Formación', texto: 'Máster Ítaca, laboratorios RFT y propuestas para estudiantes y colegas.', color: 'hx-blue' },
+  { n: '11', href: '/formacion/recursos', tag: 'Materiales', titulo: 'Recursos', texto: 'Materiales y lecturas para consultantes y para profesionales clínicos.', color: 'hx-navy' },
+  { n: '12', href: '/formacion/blog', tag: 'Lecturas', titulo: 'Blog', texto: 'Artículos sobre psicología contextual, en lenguaje claro.', color: 'hx-yellow' },
+];
 ---
 
-<Base
-  waMessage={waMessages.general}
-  description="Leo Eyzaguirre, psicólogo clínico en La Paz, Bolivia. Terapia psicológica presencial en La Paz y online, y formación en análisis funcional, RFT y terapias contextuales."
->
+<Base waMessage={waMessages.agendar}>
   <section class="hero bg-navy">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="eyebrow">Psicólogo clínico · La Paz, Bolivia</p>
-        <h1 class="h1 h1--hero">{site.name}</h1>
-        <p class="lead hero__lead">Acompaño a personas a construir una vida que valga la pena, incluso con lo que duele. Y enseño la ciencia que hay detrás.</p>
+        <a class="itaca-pill" href="/itaca">
+          <span class="hexdot" aria-hidden="true"></span>
+          <span>¿Eres alumno del <b>Máster Ítaca</b>? Entra a tus laboratorios</span>
+          <Icon name="arrow" size={16} />
+        </a>
+        <p class="eyebrow">Psicoterapia con terapias contextuales</p>
+        <h1 class="h1 h1--hero">Una vida que valga la pena, incluso con lo que duele</h1>
+        <p class="lead hero__lead">Hola, soy Leo, psicólogo. Te acompaño cuando la ansiedad, la tristeza o una pérdida lo ocupan todo.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={whatsappUrl(waMessages.agendar)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={22} /> Agendar por WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="#quien-soy">Conóceme <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="hero__meta">
+          <span><Icon name="home" size={18} /> Presencial en La Paz, Bolivia</span>
+          <span><Icon name="video" size={18} /> Online, en Bolivia y el exterior</span>
+        </div>
       </div>
       <div class="hero__art">
         <div class="hexes">
@@ -47,10 +86,13 @@ import { site, waMessages, yearsOfPractice } from '../config/site';
     <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
   </section>
 
-  <!-- Las dos puertas -->
-  <section class="sec bg-white" aria-labelledby="puertas-titulo">
+  <!-- Las dos puertas: consultorio y formación -->
+  <section class="sec sec--sm bg-white" aria-labelledby="puertas-titulo">
     <div class="wrap">
-      <h2 class="kicker doors__kicker" id="puertas-titulo">¿Por dónde quieres entrar?</h2>
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow eyebrow--blue">Bienvenido</p>
+        <h2 class="h2 h2--xl" id="puertas-titulo">¿Qué estás buscando?</h2>
+      </div>
       <div class="doors" data-reveal-group>
         <a class="door door--consultorio" href="/consultorio">
           <span class="door__top">
@@ -58,7 +100,7 @@ import { site, waMessages, yearsOfPractice } from '../config/site';
             <span class="door__icon" aria-hidden="true"><Icon name="arrow" size={24} /></span>
           </span>
           <span class="door__title">Busco terapia</span>
-          <span class="door__text">Ansiedad, depresión, bipolaridad, rupturas de pareja. Presencial en La Paz y online.</span>
+          <span class="door__text">Ansiedad, depresión, duelo y rupturas de pareja. Presencial en La Paz y online.</span>
         </a>
         <a class="door door--formacion" href="/formacion">
           <span class="door__top">
@@ -66,29 +108,171 @@ import { site, waMessages, yearsOfPractice } from '../config/site';
             <span class="door__icon" aria-hidden="true"><Icon name="arrow" size={24} /></span>
           </span>
           <span class="door__title">Formación y docencia</span>
-          <span class="door__text">Máster Ítaca, laboratorios RFT, cursos, recursos y blog para estudiantes y colegas.</span>
+          <span class="door__text">Máster Ítaca, laboratorios RFT, recursos y blog para estudiantes y colegas.</span>
         </a>
       </div>
-      <a class="medico-link" href="/consultorio/medicos" data-reveal>
-        <span class="medico-link__icon" aria-hidden="true"><Icon name="users" size={26} /></span>
-        <span class="medico-link__text">
-          <b>Soy médico o psiquiatra</b>
-          <small>Casos que recibo, casos que derivo y cómo coordinamos</small>
-        </span>
-        <Icon name="arrow" size={22} />
-      </a>
+      <div class="doors-extra" data-reveal-group>
+        <a class="medico-link" href="/consultorio/medicos">
+          <span class="medico-link__icon" aria-hidden="true"><Icon name="users" size={26} /></span>
+          <span class="medico-link__text">
+            <b>Soy médico o psiquiatra</b>
+            <small>Casos que recibo, casos que derivo y cómo coordinamos</small>
+          </span>
+          <Icon name="arrow" size={22} />
+        </a>
+        <a class="medico-link medico-link--itaca" href="/itaca">
+          <span class="medico-link__icon" aria-hidden="true"><Icon name="lock" size={26} /></span>
+          <span class="medico-link__text">
+            <b>Soy alumno del Máster Ítaca</b>
+            <small>Entra directo a tus laboratorios RFT con tu clave</small>
+          </span>
+          <Icon name="arrow" size={22} />
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Quién soy, en corto -->
-  <section class="sec sec--sm bg-dots">
-    <div class="wrap about-mini" data-reveal>
-      <Image class="about-mini__photo" src={retrato} alt="Retrato de Leo Eyzaguirre" width={240} height={276} />
-      <div class="about-mini__text">
-        <p class="kicker">Quién soy</p>
-        <p class="about-mini__lead">Soy Leo, psicólogo clínico. Desde {site.clinicalSince} acompaño a personas en La Paz y online, y enseño análisis funcional y RFT a estudiantes y colegas.</p>
-        <a class="link-arrow" href="/quien-soy">Conocer más de mí <Icon name="arrow" size={18} /></a>
+  <!-- Qué te trae: las tres puertas de entrada (nicho) -->
+  <section class="sec bg-dots line-top" id="que-te-trae">
+    <div class="wrap">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow eyebrow--blue">En qué me especializo</p>
+        <h2 class="h2 h2--xl">¿Qué te trae?</h2>
+        <p class="txt">Estas son las situaciones en las que me especializo. En las primeras sesiones hacemos una evaluación para entender qué te pasa y cómo ayudarte.</p>
+      </div>
+      <div class="explore" data-reveal-group>
+        {
+          puertas.map((p, i) => (
+            <a class="xcard" href={p.href ?? `/consultorio/como-trabajo#${p.id}`}>
+              <span class="xcard__top">
+                <span class:list={['hxb', p.color]}>{String(i + 1).padStart(2, '0')}</span>
+                <span class="xcard__tag">Terapia para</span>
+              </span>
+              <span class="xcard__title">{p.titulo}</span>
+              <p>{p.texto}</p>
+              <ul class="xcard__voices" aria-label="Lo que suelen decirme">
+                {p.senales.map((s) => <li>{s}</li>)}
+              </ul>
+              <span class="xcard__method">{p.enfoque}</span>
+              <span class="link-arrow">Cómo te acompaño <Icon name="arrow" size={18} /></span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="unsure" data-reveal>
+        <div class="unsure__text">
+          <p class="unsure__title">¿No encuentras aquí lo que te pasa?</p>
+          <p>
+            También acompaño trauma, emociones muy intensas, dolor persistente, relaciones difíciles y más. Escríbeme y vemos si puedo
+            ayudarte o a quién derivarte. <a href="/consultorio/como-trabajo#motivos">Ver todos los motivos</a>
+          </p>
+        </div>
+        <a class="btn btn--wa" href={whatsappUrl(waMessages.noSe)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon size={20} /> Conversarlo por WhatsApp
+        </a>
       </div>
     </div>
   </section>
+
+  <!-- Quién soy y cómo trabajo, en corto -->
+  <section class="sec bg-white" id="quien-soy">
+    <div class="wrap stack stack--lg">
+      <div class="about-home">
+        <div class="about-home__photo" data-reveal>
+          <div class="hexes hexes--sm">
+            <div class="hexes__yellow" aria-hidden="true"></div>
+            <div class="hexes__navy hx-blue" aria-hidden="true"></div>
+            <div class="hexes__white" aria-hidden="true"></div>
+            <Image class="hexes__photo" src={retrato} alt="Retrato de Leo Eyzaguirre en su escritorio, con libros de análisis de la conducta" width={480} height={552} />
+          </div>
+        </div>
+        <div class="about-home__text stack" data-reveal>
+          <p class="eyebrow eyebrow--blue">Quién soy</p>
+          <h2 class="h2 h2--xl">¡Mucho gusto! Soy Leo</h2>
+          <p class="txt">
+            Soy Leonardo Eyzaguirre, psicólogo y psicoterapeuta especializado en terapias conductuales-contextuales, también conocidas
+            como terapias de tercera generación. Creo en una terapia cálida y rigurosa a la vez: cercana en el trato, exigente con la
+            evidencia.
+          </p>
+          <ol class="about-home__list">
+            {
+              queHace.map((q, i) => (
+                <li>
+                  <span class:list={['hxb', 'hxb--sm', ['hx-navy', 'hx-blue', 'hx-yellow', 'hx-navy'][i]]} aria-hidden="true">{i + 1}</span>
+                  <p>{q}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="btn-row">
+            <a class="btn btn--navy" href="/quien-soy">Conocer más de mí <Icon name="arrow" size={18} /></a>
+            <a class="link-arrow" href="/formacion/hoja-de-vida">Ver hoja de vida <Icon name="arrow" size={18} /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="section__head section__head--center" data-reveal>
+          <p class="eyebrow eyebrow--blue">La base de mi trabajo</p>
+          <h2 class="h2">Tres ideas para entender cómo trabajo</h2>
+        </div>
+        <div class="explore" data-reveal-group>
+          {
+            ideas.map((d) => (
+              <a class="xcard" href="/consultorio/enfoques">
+                <span class="xcard__top">
+                  <span class:list={['hxb', d.color]}>{d.sigla}</span>
+                  <span class="xcard__tag">Idea clave</span>
+                </span>
+                <span class="xcard__title">{d.titulo}</span>
+                <p>{d.texto}</p>
+                <span class="link-arrow">Ver los enfoques <Icon name="arrow" size={18} /></span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explora: cada tarjeta lleva a su página -->
+  <section class="sec bg-dots line-top">
+    <div class="wrap">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow eyebrow--blue">Explora</p>
+        <h2 class="h2 h2--xl">¿Qué te gustaría conocer?</h2>
+        <p class="txt">Cada sección tiene su propio espacio. Elige por dónde empezar.</p>
+      </div>
+      <div class="explore" data-reveal-group>
+        {
+          secciones.map((s) => (
+            <a class="xcard" href={s.href}>
+              <span class="xcard__top">
+                <span class:list={['hxb', s.color]}>{s.n}</span>
+                <span class="xcard__tag">{s.tag}</span>
+              </span>
+              <span class="xcard__title">{s.titulo}</span>
+              <p>{s.texto}</p>
+              <span class="link-arrow">Entrar <Icon name="arrow" size={18} /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Frase -->
+  <section class="sec bg-deep">
+    <div class="wrap quote-band" data-reveal>
+      <span class="hxb hxb--sm hx-yellow" aria-hidden="true"></span>
+      <p class="quote-band__text">El objetivo no es dejar de sentir. Es que el malestar deje de decidir por ti.</p>
+      <p class="txt txt--light">
+        No vamos a pelear contra lo que sientes: vamos a entender para qué funciona lo que haces y a dar pasos concretos hacia lo que te
+        importa. Para eso trabajo con terapias contextuales basadas en evidencia: ACT, FAP, Activación Conductual y DBT.
+      </p>
+      <a class="link-arrow" href="/consultorio/como-trabajo">Ver cómo trabajo <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <Cta />
 </Base>

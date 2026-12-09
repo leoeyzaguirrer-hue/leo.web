@@ -7,15 +7,23 @@ import Icon from '../../components/Icon.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import { whatsappUrl, waMessages } from '../../config/site';
 import { tarifas } from '../../data/tarifas';
+import { puertas } from '../../data/servicios';
 
 const bolivia = tarifas.find((t) => t.id === 'bolivia')!;
 const exterior = tarifas.find((t) => t.id === 'exterior')!;
 
+// Las mismas tarjetas completas de la portada, más bipolaridad.
 const motivos = [
-  { href: '/consultorio/ansiedad', titulo: 'Ansiedad', color: 'hx-yellow', voces: ['«No puedo dejar de pensar.»', '«Siento que algo malo va a pasar.»'] },
-  { href: '/consultorio/depresion', titulo: 'Depresión', color: 'hx-blue', voces: ['«Nada me da ganas.»', '«Me cuesta levantarme y no sé por qué.»'] },
-  { href: '/consultorio/bipolaridad', titulo: 'Bipolaridad', color: 'hx-navy', voces: ['«Mi ánimo sube y baja y no sé cuándo va a cambiar.»'] },
-  { href: '/consultorio/ruptura-de-pareja', titulo: 'Ruptura de pareja y duelo', color: 'hx-yellow', voces: ['«No sé cómo seguir sin esa persona.»', '«Reviso su perfil todo el día.»'] },
+  ...puertas,
+  {
+    id: "bipolaridad",
+    href: "/consultorio/bipolaridad",
+    titulo: "Bipolaridad",
+    texto: "Cuando tu ánimo sube y baja sin aviso y te cuesta sostener tu vida. Siempre junto a tu tratamiento psiquiátrico.",
+    senales: ["«Hay semanas en que no paro y otras en que no puedo levantarme»", "«Después de una crisis no sé cómo retomar mi vida»"],
+    enfoque: "Junto a tu psiquiatra",
+    color: "hx-blue",
+  },
 ];
 
 const pasos = [
@@ -52,19 +60,25 @@ const pasos = [
   <section class="sec bg-white" id="que-atiendo">
     <div class="wrap">
       <div class="section__head" data-reveal>
-        <p class="kicker">Qué atiendo</p>
-        <h2 class="h2 h2--xl">¿Te suena alguna de estas frases?</h2>
+        <p class="kicker">En qué me especializo</p>
+        <h2 class="h2 h2--xl">¿Qué te trae?</h2>
+        <p class="txt">En las primeras sesiones hacemos una evaluación para entender qué te pasa y cómo ayudarte.</p>
       </div>
-      <div class="explore explore--4" data-reveal-group>
+      <div class="explore explore--2" data-reveal-group>
         {
-          motivos.map((m) => (
-            <a class="xcard" href={m.href}>
-              <span class:list={['hxb', 'hxb--sm', m.color]} aria-hidden="true" />
-              <span class="xcard__title">{m.titulo}</span>
-              <ul class="xcard__voices">
-                {m.voces.map((v) => <li>{v}</li>)}
+          motivos.map((p, i) => (
+            <a class="xcard" href={p.href}>
+              <span class="xcard__top">
+                <span class:list={["hxb", p.color]}>{String(i + 1).padStart(2, "0")}</span>
+                <span class="xcard__tag">Terapia para</span>
+              </span>
+              <span class="xcard__title">{p.titulo}</span>
+              <p>{p.texto}</p>
+              <ul class="xcard__voices" aria-label="Lo que suelen decirme">
+                {p.senales.map((v) => <li>{v}</li>)}
               </ul>
-              <span class="link-arrow">Leer más <Icon name="arrow" size={18} /></span>
+              <span class="xcard__method">{p.enfoque}</span>
+              <span class="link-arrow">Cómo te acompaño <Icon name="arrow" size={18} /></span>
             </a>
           ))
         }

@@ -23,7 +23,7 @@ export const site = {
     { handle: '@leo.eyzaguirre', url: 'https://www.instagram.com/leo.eyzaguirre/' },  ],
   address: {
     short: 'Irpavi, Calle 16, La Paz – Bolivia',
-    full: 'Calle Final Irpavi, Edificio «Palmeras», La Paz',
+    full: 'Irpavi, Calle 16, Edificio «Jumeray», La Paz',
     city: 'La Paz',
     country: 'BO',
   },
@@ -84,48 +84,54 @@ export interface MenuGroup {
   items: MenuLink[];
 }
 
-/** Un menú por zona. */
+// Menú principal: el mismo en todo el sitio, con desplegables que muestran lo que hay dentro de cada sección.
+const menuGeneral: (MenuLink | MenuGroup)[] = [
+  { href: '/', label: 'Inicio' },
+  {
+    label: 'Sobre mí',
+    items: [
+      { href: '/quien-soy', label: 'Quién soy', desc: 'Mi presentación y la base de mi trabajo' },
+      { href: '/formacion/hoja-de-vida', label: 'Hoja de vida', desc: 'Formación, experiencia clínica y docencia' },
+      { href: '/consultorio/enfoques', label: 'Enfoques', desc: 'ACT, FAP, Activación Conductual y DBT' },
+    ],
+  },
+  {
+    label: 'Terapia',
+    items: [
+      { href: '/consultorio', label: 'Consultorio', desc: 'Todo lo que necesitas para empezar terapia' },
+      { href: '/consultorio/ansiedad', label: 'Terapia para la ansiedad', desc: 'Preocupación, pánico y ansiedad social' },
+      { href: '/consultorio/depresion', label: 'Depresión y sentido de vida', desc: 'Desánimo, vacío y falta de rumbo' },
+      { href: '/consultorio/ruptura-de-pareja', label: 'Duelo, rupturas y pareja', desc: 'Pérdidas, separaciones y conflictos de pareja' },
+      { href: '/consultorio/bipolaridad', label: 'Bipolaridad', desc: 'Junto a tu tratamiento psiquiátrico' },
+      { href: '/consultorio/como-trabajo', label: 'Cómo trabajo', desc: 'Análisis funcional y flexibilidad psicológica' },
+      { href: '/consultorio/proceso', label: 'El proceso', desc: 'Paso a paso, presencial u online' },
+    ],
+  },
+  {
+    label: 'Consulta',
+    items: [
+      { href: '/consultorio/tarifas', label: 'Tarifas', desc: 'Precios por sesión y paquetes' },
+      { href: '/consultorio/preguntas-frecuentes', label: 'Preguntas frecuentes', desc: 'Primera sesión, pagos y confidencialidad' },
+      { href: '/consultorio/contacto', label: 'Contacto', desc: 'WhatsApp, correo y consultorio' },
+      { href: '/consultorio/medicos', label: 'Para médicos', desc: 'Derivar a un paciente y coordinar el tratamiento' },
+    ],
+  },
+  {
+    label: 'Formación',
+    items: [
+      { href: '/itaca', label: 'Máster Ítaca', desc: 'Laboratorios RFT para alumnos (con clave)' },
+      { href: '/formacion', label: 'Formación y docencia', desc: 'Todo el espacio académico' },
+      { href: '/formacion/recursos', label: 'Recursos', desc: 'Materiales para consultantes y clínicos' },
+      { href: '/formacion/blog', label: 'Blog', desc: 'Artículos de psicología contextual' },
+      { href: '/formacion/profesionales', label: 'Para profesionales', desc: 'Supervisión y formación para terapeutas' },
+    ],
+  },
+];
+
 export const menus: Record<Zona, (MenuLink | MenuGroup)[]> = {
-  inicio: [
-    { href: '/consultorio', label: 'Consultorio' },
-    { href: '/consultorio/medicos', label: 'Para médicos' },
-    { href: '/formacion', label: 'Formación' },
-    { href: '/quien-soy', label: 'Quién soy' },
-  ],
-  consultorio: [
-    { href: '/consultorio', label: 'Para ti' },
-    {
-      label: 'Qué atiendo',
-      items: [
-        { href: '/consultorio/ansiedad', label: 'Ansiedad', desc: 'Preocupación, pánico y ansiedad social' },
-        { href: '/consultorio/depresion', label: 'Depresión', desc: 'Desánimo, vacío y falta de rumbo' },
-        { href: '/consultorio/bipolaridad', label: 'Bipolaridad', desc: 'Junto a tu tratamiento psiquiátrico' },
-        { href: '/consultorio/ruptura-de-pareja', label: 'Ruptura de pareja y duelo', desc: 'Pérdidas, separaciones y problemas de pareja' },
-      ],
-    },
-    {
-      label: 'Cómo es',
-      items: [
-        { href: '/consultorio/como-trabajo', label: 'Cómo trabajo', desc: 'Análisis funcional y flexibilidad psicológica' },
-        { href: '/consultorio/enfoques', label: 'Enfoques', desc: 'ACT, FAP, Activación Conductual y DBT' },
-        { href: '/consultorio/proceso', label: 'El proceso', desc: 'Paso a paso, presencial u online' },
-        { href: '/consultorio/tarifas', label: 'Tarifas', desc: 'Precios por sesión y paquetes' },
-        { href: '/consultorio/preguntas-frecuentes', label: 'Preguntas frecuentes', desc: 'Primera sesión, pagos y confidencialidad' },
-        { href: '/consultorio/contacto', label: 'Contacto', desc: 'WhatsApp, correo y consultorio' },
-      ],
-    },
-    { href: '/consultorio/medicos', label: 'Para médicos' },
-    { href: '/formacion', label: 'Formación', cambio: true },
-  ],
-  formacion: [
-    { href: '/formacion', label: 'Formación' },
-    { href: '/itaca', label: 'Máster Ítaca' },
-    { href: '/formacion/blog', label: 'Blog' },
-    { href: '/formacion/recursos', label: 'Recursos' },
-    { href: '/formacion/profesionales', label: 'Profesionales' },
-    { href: '/formacion/hoja-de-vida', label: 'Hoja de vida' },
-    { href: '/consultorio', label: 'Consultorio', cambio: true },
-  ],
+  inicio: menuGeneral,
+  consultorio: menuGeneral,
+  formacion: menuGeneral,
 };
 
 /** Enlaces del pie, por zona. */
