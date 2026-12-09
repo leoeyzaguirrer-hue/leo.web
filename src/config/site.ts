@@ -23,7 +23,7 @@ export const site = {
     { handle: '@leo.eyzaguirre', url: 'https://www.instagram.com/leo.eyzaguirre/' },  ],
   address: {
     short: 'Irpavi, Calle 16, La Paz – Bolivia',
-    full: 'Calle Final Irpavi, Edificio «Palmeras», La Paz',
+    full: 'Irpavi, Calle 16, Edificio «Jumeray», La Paz',
     city: 'La Paz',
     country: 'BO',
   },
