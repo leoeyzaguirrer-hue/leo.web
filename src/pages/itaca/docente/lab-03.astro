@@ -1,0 +1,30 @@
+---
+// Lab 03 · Formación de clases relacionales en modo presentación. Zona docente: solo con la clave docente (middleware.js).
+// Leo lo proyecta en clase y lo conduce con el teclado o el control remoto.
+// La versión del alumno, con otras figuras y nombres, está en /itaca/03-clases-relacionales/experimento. Mismo motor: public/js/itaca-lab03-experimento.js
+// Diseño: sistema "Ítaca · Laboratorios RFT" en tema claro con la marca de Leo (celeste, amarillo y Cocogoose). Estilos: src/styles/itaca-lab01.css
+// Especificación: docs/itaca/contenido/03-clases-relacionales.md
+import Itaca from '../../../layouts/Itaca.astro';
+import Emblem from '../../../components/itaca/Emblem.astro';
+import '../../../styles/itaca-lab01.css';
+import '../../../styles/itaca-lab02.css';
+import '../../../styles/itaca-lab03.css';
+---
+
+<Itaca title="Presentación · Lab 03 · Zona docente" description="Modo presentación del experimento de formación de clases relacionales." bodyClass="il-body--experimento il-body--docente" sinPie>
+  <section class="il-exp il-exp--docente">
+    <div class="il-exp__inner">
+      <nav class="il-exp__crumbs" aria-label="Ruta">
+        <a href="/itaca/docente">Zona docente</a>
+        <span aria-hidden="true">/</span>
+        <span>Laboratorio 03 · Presentación</span>
+      </nav>
+      <div class="escena" data-lab03 data-modo="clase">
+        <div data-emblema hidden><Emblem numero="03" size="sm" /></div>
+        <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
+      </div>
+      <p class="il-exp__atajos">Teclas: → o espacio avanzar · ← paso anterior · 1, 2, 3 elegir · F pantalla completa · I índice · N notas · R reiniciar · Esc cerrar paneles. Funciona con un control remoto de presentaciones.</p>
+    </div>
+  </section>
+  <script is:inline src="/js/itaca-lab03-experimento.js" defer></script>
+</Itaca>
