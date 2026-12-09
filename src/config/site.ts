@@ -183,3 +183,12 @@ export const waMessages = {
   bipolaridad: 'Hola Leo, vi tu página sobre bipolaridad y quisiera agendar una primera sesión.',
   formacion: 'Hola Leo, vi tu espacio de formación y quisiera más información.',
 } as const;
+
+/**
+ * Cartel «Agenda abierta» que aparece al entrar a la web (con X para cerrarlo).
+ * Para apagarlo cuando la agenda esté llena, cambia activa a false.
+ */
+export const agendaAbierta = {
+  activa: true,
+  mensaje: 'Hola Leo, vi que tienes agenda abierta y quisiera agendar una primera sesión.',
+};

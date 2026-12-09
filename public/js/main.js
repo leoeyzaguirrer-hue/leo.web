@@ -136,4 +136,30 @@
       el.addEventListener('pointerleave', function () { el.style.transform = ''; });
     });
   }
+
+  // --- Cartel «Agenda abierta»: aparece a los pocos segundos y, si lo cierras, no vuelve en esta visita ---
+  var promo = document.querySelector('[data-promo]');
+  if (promo) {
+    var clave = 'agenda-abierta-cerrado';
+    var yaCerrado = false;
+    try { yaCerrado = sessionStorage.getItem(clave) === '1'; } catch (e) {}
+    var cerrarPromo = function () {
+      promo.classList.remove('is-visible');
+      try { sessionStorage.setItem(clave, '1'); } catch (e) {}
+      window.setTimeout(function () { promo.hidden = true; }, reduce ? 0 : 350);
+    };
+    if (!yaCerrado) {
+      window.setTimeout(function () {
+        promo.hidden = false;
+        window.requestAnimationFrame(function () { promo.classList.add('is-visible'); });
+      }, 2500);
+    }
+    var x = promo.querySelector('[data-promo-cerrar]');
+    if (x) x.addEventListener('click', cerrarPromo);
+    var ir = promo.querySelector('[data-promo-ir]');
+    if (ir) ir.addEventListener('click', function () { try { sessionStorage.setItem(clave, '1'); } catch (e) {} });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !promo.hidden) cerrarPromo();
+    });
+  }
 })();
