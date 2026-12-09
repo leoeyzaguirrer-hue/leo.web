@@ -483,6 +483,12 @@ corrigen estos fallos:
   - **Ronda 3:** igual, con la frase "Cada 10 puntos que ganes en esta ronda son 30 segundos de pausa, ahora, antes de
     seguir con la página 2". Al final, un temporizador con los segundos ganados y un botón "Empezar mi pausa" (opcional: el
     alumno puede saltarla). La pausa tiene que existir de verdad: si no, la frase sería falsa.
+- **Modo presentación en una sola pantalla (regla de Leo, 9 dic, para todos los labs):** cada paso cabe entero en la
+  pantalla, sin scroll, en un proyector de 16:9. La barra superior se oculta y solo aparece al pasar el mouse por arriba.
+  El indicador "Paso N" de abajo desaparece o queda mínimo (por ejemplo, "7/18" pequeño en una esquina). Botón y tecla
+  **F** para pantalla completa. En este lab, lo que más ocupa es el recuadro de la regla, los dos botones y el marcador
+  (pasos 4 a 13), la línea de diez ensayos (paso 6) y la tabla de tres rondas (paso 14): si no caben, se reduce el texto
+  o se reparte en clics, nunca se agrega scroll.
 - **Rutas:** `/itaca/docente/lab-07` (modo presentación) y `/itaca/07-reglas/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** ronda, ensayo, botón apretado, puntos, pagos de los dos botones, condición (regla escrita,
