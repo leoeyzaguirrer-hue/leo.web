@@ -167,6 +167,23 @@ Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-con
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 07 · contenido en [`contenido/07-reglas.md`](contenido/07-reglas.md):
+
+- [x] 💻 Revisar los experimentos originales (`laboratorio-reglas` + `nivel2-clinico`): 7 fallos, entre ellos tres modos
+      separados (como si fueran tres tipos de reglas), un pliance sin consecuencia social real, la función decidida por
+      autoinforme y la falta de la insensibilidad a las contingencias
+- [x] 💻 Tres diseños propuestos; Leo eligió "Tres razones para la misma puerta" (9 dic). Rediseño en 18 pasos con el
+      botón rojo de las diapositivas (143 a 146): la misma regla en tres rondas; cambia el mundo (tracking), quién mira
+      (pliance, con Leo mirando y con los ojos cerrados) o solo las palabras (augmenting, segundos reales de pausa)
+- [x] 💻 Teoría (la regla como red, del pliance al tracking, problemas clínicos), glosario, guion del video (4 min aprox.)
+- [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2, uno con el paraguas de tres personas), 3 viñetas clínicas
+      ilustrativas y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido, confirma los segundos de pausa de la ronda 3 y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-07` y versión del alumno en
+      `/itaca/07-reglas/experimento` (botones azul y amarillo)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio

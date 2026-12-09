@@ -93,6 +93,15 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
    a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
    página 3.
 
+8. **Bloque 8 (lab 07): el augmenting junto al pliance y el tracking.** Hoy su definición está en las págs. 122 y 123,
+   dentro de valores. Traer una diapositiva de augmenting después de la 152 (tracking), con sus dos formas: formativo
+   (crea una consecuencia nueva) y motivador (aumenta el valor de una que ya existía). Las 122 y 123 pueden quedarse en
+   valores como recordatorio.
+9. **Bloque 8 (lab 07): "la misma regla, tres razones".** Una tabla con la prueba de cada tipo: ¿quién mira? (pliance),
+   ¿qué pasa en el mundo? (tracking), ¿qué valor le dan las palabras? (augmenting). Está en `07-reglas.md`, paso 15.
+10. **Pág. 143 (botón rojo):** el experimento del lab 07 usa estos mismos botones en tres rondas. Agregar una diapositiva
+    de "ahora, el experimento" antes de la 143, y dejar las 144 a 146 para después de la ronda 1, como conclusión.
+
 Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
 
 ---
