@@ -5,6 +5,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "leoweb-phi.vercel.app"
+        }
+      ],
+      "destination": "https://leoeyzaguirre.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/itaca/prototipo-01",
       "destination": "/itaca/01-equivalencia/experimento",
       "permanent": true
