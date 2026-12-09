@@ -56,6 +56,7 @@ laboratorio: primero se vive, después se explica.
 | 73 | "Propiedades básicas de las RRAA" muestra solo la implicación mutua y la combinatoria | Agregar la tercera: **transformación de funciones** |
 | 79 | "Jerarquía: 1 es menor que 10" | Eso es **comparación**. Para jerarquía, usar pertenencia o inclusión: "los gatos son un tipo de mamífero" (ya está en la pág. 49) |
 | 205 | "Las metáforas consisten en establecer un marco de coordinación y un marco de equivalencias" | Coordinación y equivalencia son lo mismo aquí. Mejor: "una metáfora relaciona en coordinación **dos redes de relaciones**" (Stewart y Barnes-Holmes, 2001) |
+| 82 a 85 | El ejemplo de Cfunc: "El error es algo malo" frente a "El error es una oportunidad de aprendizaje" | Ese ejemplo cambia **con qué se coordina** "error": es un cambio de red (Crel y contenido), no de Cfunc. Para el Cfunc, usar **la misma frase en dos contextos** (lab 05: "Mi jefe es un león" en una reunión y en una fiesta; "Un KIBO es un limón" en la lista del súper y al imaginarlo). El ejemplo del error puede quedar como "cambiar el contenido" |
 | 26 y 86 | Los 3 pasos de ACT-RFT citados como 2015 en una diapositiva y 2016 en otra | Unificar el año. [verificar: Törneke, Luciano, Barnes-Holmes y Bond, en *The Wiley handbook of contextual behavioral science*, 2016] |
 
 ---
@@ -86,7 +87,13 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
 5. **En cada bloque, una diapositiva de "ahora, el experimento"** que marque el momento de pasar al modo presentación del
    laboratorio (`/itaca/docente/lab-0N`).
 
-Cuando estén los labs 05 a 09, esta lista se completa con lo que haga falta de cada uno.
+6. **Bloque 6 (lab 05): la tabla de cuatro casillas** (mismo o distinto Crel × mismo o distinto Cfunc), con los ejemplos
+   de la clase (está en `05-contextos.md`, paso 13).
+7. **Bloque 6 (lab 05): cambiar el contenido o cambiar el contexto**, lado a lado, con tu ejemplo "fracasar se parece más
+   a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
+   página 3.
+
+Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
 
 ---
 
