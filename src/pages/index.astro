@@ -10,6 +10,26 @@ import foto from '../assets/leo-consultorio.jpg';
 import retrato from '../assets/leo-retrato.jpg';
 import { whatsappUrl, waMessages, yearsOfPractice } from '../config/site';
 import { puertas, queHace, pilares, enfoques } from '../data/servicios';
+import { primeraSesion, sesionesYPagos } from '../data/faq';
+import { tarifas } from '../data/tarifas';
+
+// Palabras que van cambiando en el título. La última es la frase de siempre.
+const rotador = ['la ansiedad', 'la tristeza', 'una pérdida', 'lo que duele'];
+
+const bolivia = tarifas.find((t) => t.id === 'bolivia')!;
+const exterior = tarifas.find((t) => t.id === 'exterior')!;
+const faqs = [...primeraSesion, ...sesionesYPagos];
+const respuesta = (q: string) => faqs.find((x) => x.q === q)?.a ?? '';
+const pasos = [
+  { n: '1', color: 'hx-yellow', titulo: 'Me escribes', texto: 'Por WhatsApp acordamos el día, la hora y si será presencial en La Paz u online.' },
+  { n: '2', color: 'hx-blue', titulo: 'Conversamos', texto: 'En la primera sesión me cuentas qué te pasa, desde cuándo y qué te gustaría que cambie. Vamos a tu ritmo.' },
+  { n: '3', color: 'hx-navy', titulo: 'Armamos un plan', texto: 'Definimos juntos cómo trabajarlo. Si otra persona puede ayudarte mejor, te lo digo y te oriento.' },
+];
+const dudas = [
+  { q: '¿Cuánto cuesta?', a: `Cada sesión cuesta ${bolivia.precio} en Bolivia y ${exterior.precio} desde el exterior. También hay paquetes de 4 y 6 sesiones a un precio menor.` },
+  { q: '¿La terapia online funciona?', a: respuesta('¿La terapia online funciona?') + ' Solo necesitas buena conexión y un espacio tranquilo.' },
+  { q: '¿Cómo es la primera sesión?', a: respuesta('¿Qué pasa en la primera sesión?') },
+];
 
 const act = enfoques.find((e) => e.sigla === 'ACT')!;
 const ideas = [
@@ -45,7 +65,13 @@ const secciones = [
           <Icon name="arrow" size={16} />
         </a>
         <p class="eyebrow">Psicoterapia con terapias contextuales</p>
-        <h1 class="h1 h1--hero">Una vida que valga la pena, incluso con lo que duele</h1>
+        <h1 class="h1 h1--hero">
+          Una vida que valga la pena, incluso con
+          <span class="rotator" aria-hidden="true">
+            {rotador.map((r) => <span>{r}</span>)}
+          </span>
+          <span class="sr-only">lo que duele</span>
+        </h1>
         <p class="lead hero__lead">Hola, soy Leo, psicólogo. Te acompaño cuando la ansiedad, la tristeza o una pérdida lo ocupan todo.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={whatsappUrl(waMessages.agendar)} target="_blank" rel="noopener noreferrer">
@@ -169,6 +195,49 @@ const secciones = [
         </div>
         <a class="btn btn--wa" href={whatsappUrl(waMessages.noSe)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon size={20} /> Conversarlo por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empezar es simple: tres pasos y las dudas que más frenan -->
+  <section class="sec bg-navy" id="empezar">
+    <div class="wrap stack stack--lg">
+      <div class="section__head section__head--center on-dark" data-reveal>
+        <p class="eyebrow">Tu primer paso</p>
+        <h2 class="h2 h2--xl h2--light">Empezar es simple</h2>
+        <p class="txt txt--light">No necesitas tener claro qué te pasa ni saber qué decir. Así empezamos:</p>
+      </div>
+      <ol class="pasos3" data-reveal-group>
+        {
+          pasos.map((p) => (
+            <li class="pasos3__item">
+              <span class:list={['hxb', p.color]} aria-hidden="true">{p.n}</span>
+              <b>{p.titulo}</b>
+              <p>{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="dudas" data-reveal>
+        <div class="dudas__head">
+          <h3 class="dudas__title">Dudas rápidas</h3>
+          <a class="link-arrow link-arrow--yellow" href="/consultorio/preguntas-frecuentes">Ver todas las preguntas <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="faq faq--plus dudas__list">
+          {
+            dudas.map((d) => (
+              <details>
+                <summary>{d.q}</summary>
+                <p>{d.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <div class="btn-row btn-row--center" data-reveal>
+        <a class="btn btn--primary btn--lg" href={whatsappUrl(waMessages.agendar)} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon size={22} /> Escribirme por WhatsApp
         </a>
       </div>
     </div>

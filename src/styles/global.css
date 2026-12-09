@@ -932,3 +932,31 @@ a.ccard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(0, 54,
 .about-home .btn-row { align-items: center; }
 .explore--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 620px) { .explore--2 { grid-template-columns: 1fr; } }
+
+/* Portada: palabra que cambia en el título */
+.rotator { display: inline-grid; vertical-align: bottom; color: var(--yellow); }
+.rotator > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; animation: rotar 12s var(--ease) infinite both; }
+.rotator > span:nth-child(2) { animation-delay: 3s; }
+.rotator > span:nth-child(3) { animation-delay: 6s; }
+.rotator > span:nth-child(4) { animation-delay: 9s; }
+@keyframes rotar {
+  0% { opacity: 0; transform: translateY(0.35em); }
+  4%, 22% { opacity: 1; transform: none; }
+  26%, 100% { opacity: 0; transform: translateY(-0.35em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotator > span { animation: none; }
+  .rotator > span:last-child { opacity: 1; }
+}
+
+/* Portada: empezar es simple */
+.pasos3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+@media (max-width: 860px) { .pasos3 { grid-template-columns: 1fr; } }
+.pasos3__item { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 3vw, 30px); border-radius: var(--radius); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
+.pasos3__item b { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--white); }
+.pasos3__item p { font-size: 16px; line-height: 1.6; color: var(--pale); }
+.dudas { display: flex; flex-direction: column; gap: 16px; max-width: 860px; width: 100%; margin-inline: auto; }
+.dudas__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.dudas__title { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--white); }
+.dudas__list details p { color: var(--text-2); line-height: 1.6; }
+.btn-row--center { justify-content: center; }
