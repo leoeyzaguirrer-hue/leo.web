@@ -152,6 +152,22 @@ Avance del lab 04 · contenido en [`contenido/04-transformacion.md`](contenido/0
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 06 · contenido en [`contenido/06-coherencia.md`](contenido/06-coherencia.md):
+
+- [ ] 🎥 Pasar el original `laboratorio-coherencia` y las diapositivas de coherencia (págs. 179 a 197): el borrador se
+      escribió sin verlos, falta revisar los fallos del original
+- [x] 💻 Rediseño en 16 pasos, «La red que se defiende» (decisión de Leo): TAVO > MIRK > SEPA y prueba sin
+      retroalimentación; decir en voz alta lo que no encaja; un dato contrario (descartar, reinterpretar o reorganizar)
+      y una historia que hace encajar todo; la red "soy un fracaso" de Ignacio y su ascenso; de "¿es verdad?" a
+      "¿te sirve?"; adelanto del lab 07
+- [x] 💻 Teoría, glosario, guion del video (3,5 min aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas
+      y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-06` y versión del alumno en
+      `/itaca/06-coherencia/experimento` (otros estímulos: BOLU, KRESA, FINDO, Renata y "soy aburrida")
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
