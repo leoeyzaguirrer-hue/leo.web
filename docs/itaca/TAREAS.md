@@ -152,12 +152,30 @@ Avance del lab 04 · contenido en [`contenido/04-transformacion.md`](contenido/0
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-contextos.md):
+
+- [x] 💻 Revisar el experimento original (`laboratorio-contextos`): 7 fallos, el principal que no muestra el contexto
+      funcional (repite los labs 02 a 04) y que llama coordinación a "un tipo de perro" (jerarquía)
+- [x] 💻 Rediseño en 16 pasos: "Un KIBO es un limón" fija en tres contextos (lista, descripción, imaginar que se muerde);
+      el mismo contexto con otra relación (DUFE, lo opuesto); "Mi jefe es un león" en una reunión y en una fiesta;
+      tabla Crel × Cfunc; contenido o contexto en consulta y la defusión
+- [x] 💻 Teoría, glosario, guion del video (3,5 min aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas
+      y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-05` y versión del alumno en
+      `/itaca/05-contextos/experimento` (otros estímulos: ROSKI, TAMBE, "Mi tía es un huracán")
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
 - [ ] 🎥 Prueba piloto con uno o dos alumnos
 - [ ] 🎥 Enviar la clave a los alumnos
 - [ ] 🎥 Cambiar la clave en cada nueva promoción del máster (solo cambia la variable en Vercel)
+- [ ] 🎥 **Al terminar los 9 labs: ajustar las diapositivas de RFT** al orden de los laboratorios, con sus correcciones
+      y diapositivas nuevas. Guía paso a paso en [`diapositivas-ajustes.md`](diapositivas-ajustes.md) (decisión del
+      9 de diciembre de 2026)
 
 ---
 

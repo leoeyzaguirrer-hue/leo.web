@@ -1,0 +1,108 @@
+# Ajustes a las diapositivas de RFT (para hacer al terminar los 9 laboratorios)
+
+> **Recordatorio:** cuando estén los 9 laboratorios, Leo ajusta sus diapositivas "La Teoría del Marco Relacional
+> (RFT)" siguiendo esta guía. Está anotado en [TAREAS.md](TAREAS.md) → "Fase 4 · Cierre".
+>
+> **Decisión de Leo (9 de diciembre de 2026):** se mantiene el orden de los laboratorios y se ajustan las diapositivas a
+> ese orden, no al revés.
+>
+> Los números de página son los del PDF de 211 páginas que Leo pasó el 6 de diciembre de 2026. Si las diapositivas
+> cambian antes, los números pueden moverse.
+
+---
+
+## 1 · El orden nuevo
+
+Las diapositivas siguen el orden de los laboratorios. Cada bloque de diapositivas va **después** del experimento de su
+laboratorio: primero se vive, después se explica.
+
+| # | Bloque | Diapositivas de ahora (págs.) | Laboratorio |
+|---|---|---|---|
+| 0 | **Experimento del lab 01** como apertura (antes de cualquier diapositiva) | — | 01 |
+| 1 | Contextualismo funcional, **resumido a 30 minutos** | 5 a 29 | — |
+| 2 | Equivalencia de estímulos (Sidman) | 30 a 46 | 01 |
+| 3 | Aprendemos a relacionar: la clave «es» | 47 | 02 |
+| 4 | Diferentes relaciones, propiedades y tipos de marco | 48 a 51, 73 a 79 | 03 |
+| 5 | La pantera y los gatos; el lado oscuro y luminoso del lenguaje | 52 a 72 | 04 |
+| 6 | Contexto relacional (Crel) y contexto funcional (Cfunc) | 80 a 85 | 05 |
+| 7 | Coherencia | 179 a 197 | 06 |
+| 8 | Seguimiento de reglas: pliance, tracking, augmenting | 140 a 160 | 07 |
+| 9 | Valores y jerarquía | 111 a 139 (hoy dentro del paso 3 de la Matrix) | 08 |
+| 10 | Selfing, deícticos y los tres sentidos del yo | 161 a 178 (y los deícticos del paso 2, 101 a 110) | 09 |
+| 11 | **Cierre clínico:** la Matrix y los 3 pasos de ACT-RFT, y la metáfora | 86 a 110, 198 a 211 | Integra todo |
+
+### Qué se mueve, y por qué
+
+1. **El experimento del lab 01 va primero.** Hoy hay unas 25 diapositivas de contextualismo funcional antes de mostrar
+   ningún fenómeno. Para alumnos que empiezan, el contextualismo se entiende mejor como respuesta a algo que ya vivieron:
+   "¿por qué lo explicamos así y no como 'la mente procesa'?".
+2. **La coherencia sube, antes de las reglas** (hoy está casi al final, págs. 179 a 197). Muchas reglas se siguen para
+   mantener la coherencia, así que conviene verla antes.
+3. **Valores y jerarquía salen de la Matrix** (hoy en el paso 3, págs. 111 a 139) y pasan a su propio bloque, después de
+   las reglas: el augmenting (lab 07) es la base de los valores (lab 08).
+4. **La Matrix y los 3 pasos van al final** (hoy en las págs. 86 a 139, antes de reglas, yo y coherencia). Usan
+   deícticos, jerarquía y augmenting: al final, los alumnos ya los conocen y la Matrix funciona como integración de todo
+   lo aprendido.
+5. **La metáfora va al cierre clínico**, junto con la Matrix. Ya aparece en las viñetas de los labs 02 y 04, así que en
+   el cierre se retoma, no se presenta desde cero.
+
+---
+
+## 2 · Correcciones
+
+| Pág. | Qué dice ahora | Qué cambiar |
+|---|---|---|
+| 49 | "Vinculación mutua" al lado de "A = B", en la tabla de tipos de relación | La vinculación mutua es una **propiedad** de todos los marcos, no un tipo de relación. Sacarla de la tabla o moverla a la diapositiva de propiedades |
+| 73 | "Propiedades básicas de las RRAA" muestra solo la implicación mutua y la combinatoria | Agregar la tercera: **transformación de funciones** |
+| 79 | "Jerarquía: 1 es menor que 10" | Eso es **comparación**. Para jerarquía, usar pertenencia o inclusión: "los gatos son un tipo de mamífero" (ya está en la pág. 49) |
+| 205 | "Las metáforas consisten en establecer un marco de coordinación y un marco de equivalencias" | Coordinación y equivalencia son lo mismo aquí. Mejor: "una metáfora relaciona en coordinación **dos redes de relaciones**" (Stewart y Barnes-Holmes, 2001) |
+| 82 a 85 | El ejemplo de Cfunc: "El error es algo malo" frente a "El error es una oportunidad de aprendizaje" | Ese ejemplo cambia **con qué se coordina** "error": es un cambio de red (Crel y contenido), no de Cfunc. Para el Cfunc, usar **la misma frase en dos contextos** (lab 05: "Mi jefe es un león" en una reunión y en una fiesta; "Un KIBO es un limón" en la lista del súper y al imaginarlo). El ejemplo del error puede quedar como "cambiar el contenido" |
+| 26 y 86 | Los 3 pasos de ACT-RFT citados como 2015 en una diapositiva y 2016 en otra | Unificar el año. [verificar: Törneke, Luciano, Barnes-Holmes y Bond, en *The Wiley handbook of contextual behavioral science*, 2016] |
+
+---
+
+## 3 · Diapositivas nuevas para agregar
+
+Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemplos de cada archivo en
+`docs/itaca/contenido/`.
+
+1. **Bloque 4 (lab 03): "¿Qué pasa con las relaciones de no equivalencia?"** Una diapositiva solo con la pregunta, y
+   después la tabla de Sidman a la RFT:
+
+   | Sidman (equivalencia) | RFT (cualquier marco) |
+   |---|---|
+   | Simetría | Implicación mutua |
+   | Transitividad y equivalencia | Implicación combinatoria |
+   | (no existía) | Transformación de funciones |
+   | Clase de equivalencia | Un marco entre varios: el de coordinación |
+
+   Con los tres ejemplos del lab 03: "más que" vuelve como "menos que"; opuesto + opuesto = igual; distinto + distinto =
+   no se sabe.
+2. **Bloque 4 (lab 03): tabla de familias de marcos**, con su implicación mutua, su combinatoria y el laboratorio donde
+   se ven (está en `03-clases-relacionales.md`, página 3, "Las familias de marcos").
+3. **Bloque 5 (lab 04): el estudio de Dougher et al. (2007).** El estímulo "más que" el emparejado con la descarga
+   provocó **más** activación que el emparejado. Es el hallazgo que la clase vive con el sonido.
+4. **Bloque 5 (lab 04): condicionamiento, generalización y transformación**, lado a lado (está en
+   `04-transformacion.md`, página 3).
+5. **En cada bloque, una diapositiva de "ahora, el experimento"** que marque el momento de pasar al modo presentación del
+   laboratorio (`/itaca/docente/lab-0N`).
+
+6. **Bloque 6 (lab 05): la tabla de cuatro casillas** (mismo o distinto Crel × mismo o distinto Cfunc), con los ejemplos
+   de la clase (está en `05-contextos.md`, paso 13).
+7. **Bloque 6 (lab 05): cambiar el contenido o cambiar el contexto**, lado a lado, con tu ejemplo "fracasar se parece más
+   a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
+   página 3.
+
+Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
+
+---
+
+## 4 · Cómo repartir las 8 horas (propuesta del 6 de diciembre de 2026)
+
+Dos bloques de 4 horas. Si las clases se reparten de otra forma, se ajusta.
+
+**Bloque 1:** lab 01 como apertura (35 min) · contextualismo funcional (30 min) · lab 02 (35 min) · pausa (15 min) ·
+lab 03 con el paso de Sidman a la RFT (45 min) · lab 04 (35 min) · lab 05 (35 min).
+
+**Bloque 2:** lab 06 (35 min) · lab 07, con el experimento del botón rojo en vivo (45 min) · pausa (15 min) · lab 08
+(35 min) · lab 09 (40 min) · cierre clínico: la Matrix, los 3 pasos y la metáfora (60 min).
