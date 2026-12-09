@@ -21,7 +21,7 @@ const exterior = tarifas.find((t) => t.id === 'exterior')!;
 
     <div class="promo__texto">
       <span class="promo__tri promo__tri--yellow" aria-hidden="true"></span>
-      <Image class="promo__logo" src={logo} alt="Leo Eyzaguirre, psicoterapeuta" width={220} height={91} />
+      <Image class="promo__logo" src={logo} alt="Leo Eyzaguirre, psicoterapeuta" width={220} height={91} loading="eager" />
       <p class="promo__kicker">Psicoterapia conductual-contextual</p>
       <p class="promo__titulo" id="promo-titulo">Agenda <span>abierta</span></p>
       <ul class="promo__datos">
@@ -38,7 +38,7 @@ const exterior = tarifas.find((t) => t.id === 'exterior')!;
     </div>
 
     <div class="promo__media">
-      <Image src={foto} alt="Leo Eyzaguirre en su consultorio" width={560} height={700} />
+      <Image src={foto} alt="Leo Eyzaguirre en su consultorio" width={560} height={700} loading="eager" />
       <span class="promo__tri promo__tri--blue" aria-hidden="true"></span>
       <span class="promo__sello" aria-hidden="true"><small>Ya puedes</small><b>agendar</b><small>tu primera sesión</small></span>
     </div>
