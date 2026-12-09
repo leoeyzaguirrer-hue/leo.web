@@ -158,6 +158,9 @@ Avance del lab 04 · contenido en [`contenido/04-transformacion.md`](contenido/0
 - [ ] 🎥 Prueba piloto con uno o dos alumnos
 - [ ] 🎥 Enviar la clave a los alumnos
 - [ ] 🎥 Cambiar la clave en cada nueva promoción del máster (solo cambia la variable en Vercel)
+- [ ] 🎥 **Al terminar los 9 labs: ajustar las diapositivas de RFT** al orden de los laboratorios, con sus correcciones
+      y diapositivas nuevas. Guía paso a paso en [`diapositivas-ajustes.md`](diapositivas-ajustes.md) (decisión del
+      9 de diciembre de 2026)
 
 ---
 
