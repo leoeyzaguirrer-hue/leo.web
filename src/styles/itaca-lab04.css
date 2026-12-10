@@ -1,0 +1,283 @@
+/* Laboratorio 04 · Transformación de funciones. Se suma a itaca-lab01.css (estructura de la escena, barra de pasos, diapositivas,
+   ensayos), a itaca-lab02.css (frases, resumen) y a itaca-vivo.css (entradas en movimiento). Aquí va solo lo propio de este
+   laboratorio: las seis figuras del mismo tamaño, el destello que acompaña al sonido, el panel de sonido, el diagrama del orden,
+   la secuencia que avanza sola, la escala de 1 a 5, las barras que se reordenan, la tabla, el estudio real y las panteras.
+   Reglas del movimiento (las mismas del rediseño): todas las figuras entran igual, antes de responder, para no dar pistas;
+   nada anuncia el sonido; con «reducir movimiento» todo queda quieto y el destello pasa a ser un borde de color.
+   Sin estilos en línea (CSP). */
+
+/* ---------- Las seis figuras (mismo tamaño; el color no tiene que ver con la relación) ---------- */
+.forma4 { stroke: var(--ink); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.forma4--suena { fill: #cfe3f7; }
+.forma4--mas { fill: #f0d7ee; }
+.forma4--menos { fill: #fff0b8; }
+.forma4--igual { fill: #d5efe1; }
+.forma4--opuesta { fill: #e3ddf6; }
+.forma4--control { fill: #fde3d0; }
+.nom4 { display: inline-block; padding: 0.05em 0.6em; border: 2px solid var(--ink); border-radius: var(--radius-pill); font-weight: 700; letter-spacing: 0.06em; line-height: 1.35; color: var(--ink); background: var(--surface-raised); }
+.nom4--suena { background: #cfe3f7; }
+.nom4--mas { background: #f0d7ee; }
+.nom4--menos { background: #fff0b8; }
+.nom4--igual { background: #d5efe1; }
+.nom4--opuesta { background: #e3ddf6; }
+.nom4--control { background: #fde3d0; }
+
+.fig4 { display: inline-flex; flex-direction: column; align-items: center; gap: 0.45em; flex: none; }
+.fig4__forma { display: block; width: 5.6em; height: 5.6em; overflow: visible; }
+.fig4__nombre { font-size: 0.95em; }
+.fig4--sola .fig4__forma { width: 10em; height: 10em; }
+.fig4--sola .fig4__nombre { font-size: 1.6em; }
+.fig4--opcion .fig4__forma { width: 5em; height: 5em; }
+.fig4--barra { gap: 0.3em; }
+.fig4--barra .fig4__forma { width: 2.6em; height: 2.6em; }
+.fig4--barra .fig4__nombre { font-size: 0.75em; }
+.fig4--mini { flex-direction: row; }
+.fig4--mini .fig4__forma { width: 1.7em; height: 1.7em; }
+
+.tira4 { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2em 1.6em; margin: 1em auto 0; }
+.tira4--chica { font-size: 0.6em; margin: 0 0 0.6em; }
+.tira4--portada { margin-top: 1.6em; font-size: 0.95em; }
+.tira4--grande { flex-wrap: nowrap; gap: 2em; max-width: none; margin-top: 1.4em; font-size: 1.05em; }
+.diapo--portada .tira4--portada .fig4__nombre { border-color: transparent; }
+/* Entrada igual para todas, una tras otra */
+.escena .tira4 > .fig4, .escena .fig4--sola { animation: il-pop 0.45s ease-out backwards; }
+.escena .tira4 > .fig4:nth-child(2) { animation-delay: 0.08s; }
+.escena .tira4 > .fig4:nth-child(3) { animation-delay: 0.16s; }
+.escena .tira4 > .fig4:nth-child(4) { animation-delay: 0.24s; }
+.escena .tira4 > .fig4:nth-child(5) { animation-delay: 0.32s; }
+.escena .tira4 > .fig4:nth-child(6) { animation-delay: 0.4s; }
+.escena .tira4--grande > .fig4 .fig4__forma { animation: flotar4 5s ease-in-out infinite; }
+.escena .tira4--grande > .fig4:nth-child(even) .fig4__forma { animation-delay: -2.5s; }
+@keyframes flotar4 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.25em); } }
+
+/* ---------- Frases ---------- */
+.frase4 { display: inline-block; font-size: 1.1em; line-height: 1.9; color: var(--ink); text-wrap: balance; }
+.frase4--grande { font-size: 1.7em; }
+.frase4--lista { font-size: 1.1em; line-height: 1.8; text-align: left; white-space: nowrap; }
+.frase4--fija { font-size: 1.05em; line-height: 1.7; padding: 0.15em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-pill); }
+.clave4 { color: var(--plum); font-weight: 700; }
+[data-theme="light"] .clave4 { background: linear-gradient(transparent 62%, #fdc114 62%); }
+
+/* ---------- Sonido: botón de la barra, aviso de silencio y destello ---------- */
+.esc-btn--sonido[aria-pressed="true"] { border-style: dashed; }
+.esc-mudo { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15em 0.7em; border-radius: var(--radius-pill); background: var(--surface-alt); color: var(--ink-muted); font-size: 0.7em; font-weight: 600; }
+.esc-mudo[hidden] { display: none; }
+.esc-mudo .il-ico { width: 1.2em; height: 1.2em; }
+.destello4 { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 0.5em #fdc114, inset 0 0 5em 1.5em rgba(253, 193, 20, 0.75); background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 40%, rgba(253, 193, 20, 0.28)); }
+.destello4--on { animation: destello4 0.7s ease-out; }
+@keyframes destello4 { 0% { opacity: 0; } 12% { opacity: 1; } 30% { opacity: 0.55; } 45% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Paso 3: panel de sonido ---------- */
+.diapo--sonido { max-width: 44em; }
+.sonido4 { display: grid; gap: 1em; justify-items: center; max-width: 30em; margin: 1.4em auto 0; padding: 1.4em 1.6em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.sonido4__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2em; }
+.sonido4__parlante { display: inline-flex; align-items: center; gap: 0.4em; color: var(--plum); }
+.sonido4__parlante > .il-ico { width: 2.6em; height: 2.6em; stroke-width: 1.8; }
+.sonido4__ondas { display: inline-flex; align-items: center; gap: 0.22em; height: 2.2em; }
+.sonido4__ondas i { display: block; width: 0.32em; height: 30%; border-radius: 1em; background: var(--line-strong); }
+.sonido4__ondas--on i { background: var(--plum); animation: onda4 0.7s ease-in-out; }
+.sonido4__ondas--on i:nth-child(2) { animation-delay: 0.05s; }
+.sonido4__ondas--on i:nth-child(3) { animation-delay: 0.1s; }
+.sonido4__ondas--on i:nth-child(4) { animation-delay: 0.15s; }
+.sonido4__ondas--on i:nth-child(5) { animation-delay: 0.2s; }
+@keyframes onda4 { 0%, 100% { height: 30%; } 25% { height: 100%; } 50% { height: 55%; } 75% { height: 90%; } }
+.sonido4__probar { min-height: 3em; font-size: 1em; }
+.sonido4__probar kbd { margin-left: 0.3em; padding: 0 0.45em; border: 1.5px solid currentColor; border-radius: 0.35em; font: inherit; font-size: 0.8em; font-weight: 700; opacity: 0.8; }
+.sonido4__probar .il-ico { width: 1.1em; height: 1.1em; }
+.sonido4__volumen { display: flex; align-items: center; gap: 0.8em; width: 100%; font-size: 0.95em; font-weight: 600; color: var(--ink); }
+.sonido4__rango { flex: 1; min-width: 6em; accent-color: var(--plum); height: 1.6em; }
+.sonido4__valor { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.sonido4__apagar { min-height: 2.6em; font-size: 0.9em; }
+.sonido4__apagar .il-ico { width: 1.1em; height: 1.1em; }
+.sonido4__estado { margin: 0; min-height: 1.4em; font-size: 0.9em; font-weight: 600; color: var(--plum); }
+.esc--mudo .sonido4__parlante { color: var(--ink-muted); }
+
+/* ---------- Pasos 5, 6 y 8: el diagrama del orden ---------- */
+.diapo--orden4 { max-width: 66em; }
+.orden4 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4em; align-items: center; margin-top: 0.6em; }
+.orden4__frases { display: grid; gap: 0.55em; list-style: none; margin: 0; padding: 0; }
+.orden4__frases li { padding: 0.35em 0.9em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); transition: opacity 0.4s, transform 0.4s; }
+.orden4__frases li.oculto { transform: translateX(-1em); }
+.orden4__diag { width: 100%; }
+.orden4__diag--solo { max-width: 40em; margin: 0.4em auto 0; }
+.diag4 { display: block; width: 100%; height: auto; max-height: 27em; overflow: visible; }
+.diag4__linea { stroke: var(--plum); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s ease-out 0.25s; }
+.diag4__rel--opuesta .diag4__linea { stroke: var(--orchid); }
+.diag4__rel.oculto-red .diag4__linea { stroke-dashoffset: 1; }
+.diag4__rotulo { font-family: var(--font-sans); font-size: 19px; font-weight: 700; fill: var(--plum-strong); transition: opacity 0.4s 0.5s; }
+.diag4__rel--opuesta .diag4__rotulo { fill: var(--orchid); }
+.diag4__rel.oculto-red { opacity: 1; }
+.diag4__rel.oculto-red .diag4__rotulo { opacity: 0; transition-delay: 0s; }
+.diag4__nodo { transition: opacity 0.3s; }
+.diag4__entra { transform-box: fill-box; transform-origin: center; }
+.diag4__nodo:not(.oculto-red) .diag4__entra { animation: il-pop 0.45s ease-out backwards; }
+.diag4__pastilla { fill: #ffffff; stroke: var(--ink); stroke-width: 2; }
+.diag4__nombre { font-family: var(--font-sans); font-size: 17px; font-weight: 700; letter-spacing: 0.06em; fill: var(--ink); }
+.diag4__aparte { fill: none; stroke: var(--line-strong); stroke-width: 2.5; stroke-dasharray: 6 8; }
+.diag4__insignia circle { stroke-width: 3; }
+.diag4__insignia text { font-family: var(--font-sans); font-size: 24px; font-weight: 700; fill: var(--plum); }
+.diag4__insignia--duda circle { fill: #ffffff; stroke: var(--plum); }
+.diag4__insignia--sonido circle { fill: #fdc114; stroke: var(--ink); }
+.diag4__ico { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.diag4__insignia { transform-box: fill-box; transform-origin: center; animation: il-pop 0.45s ease-out backwards; }
+.diag4__insignia--duda { animation-delay: 0.35s; }
+.diapo--pregunta4 .diapo-titulo { font-size: 1.8em; }
+
+/* ---------- Paso 7: la secuencia que avanza sola ---------- */
+.secuencia4 { display: grid; grid-template-rows: minmax(13em, 1fr) auto; place-items: center; width: 100%; min-height: 16em; }
+.secuencia4__hueco { display: grid; place-items: center; min-height: 13em; }
+.secuencia4__contador { margin: 0; font-size: 0.8em; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; color: var(--ink-muted); }
+
+/* ---------- Paso 9: la escala de 1 a 5 ---------- */
+.ensayo--escala4 .ensayo-muestra { margin: 0.8em 0 0; }
+.escala4__zona { min-height: 9.5em; }
+.escala4__zona .ensayo-texto-pregunta { margin-top: 0.6em; font-size: 1.45em; animation: il-subir 0.4s ease-out backwards; }
+.escala4 { gap: 0.8em; margin-top: 1em; flex-wrap: nowrap; }
+.escala4__op { display: grid; justify-items: center; gap: 0.05em; min-width: 6.4em; height: auto; padding: 0.5em 0.9em 0.6em; }
+.escala4__n { font-size: 1.6em; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.escala4__txt { font-size: 0.8em; font-weight: 600; color: var(--ink-muted); }
+.escala4__op--1 { border-color: #cfe1f0; }
+.escala4__op--2 { border-color: #a9cbe8; }
+.escala4__op--3 { border-color: #7fb1dd; }
+.escala4__op--4 { border-color: #4f8fca; }
+.escala4__op--5 { border-color: #0455a4; }
+.escala4 .opcion:nth-child(5):not(.opcion--mal):not(.opcion--correcta) { animation-delay: 0.32s; }
+
+/* ---------- Paso 10: ¿cuál evitarían? ---------- */
+.pregunta4 { max-width: 22em; margin: 0.6em auto 0; text-wrap: balance; }
+.opcion--fig4 { width: auto; height: auto; padding: 0.9em 1.2em 0.8em; }
+
+/* ---------- Pasos 11 y 12: barras que se reordenan ---------- */
+.diapo--barras4 { max-width: 60em; }
+.barras4 { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 1.1em; height: 17em; margin: 1.2em auto 0; padding: 0; max-width: 50em; }
+.barra4 { position: relative; display: grid; grid-template-rows: 1.6em 1.1em minmax(0, 1fr) auto; justify-items: center; gap: 0.2em; flex: 1 1 0; max-width: 6.5em; height: 100%; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.barra4--quieta { transition: none; }
+.barra4__rel { align-self: end; font-size: 0.72em; font-weight: 700; letter-spacing: 0.04em; color: var(--plum); white-space: nowrap; transition: opacity 0.4s; }
+.barra4--suena .barra4__rel { color: var(--orchid); }
+.barra4__valor { font-size: 0.85em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+/* La pista lleva una línea por cada nivel de la escala (1 a 5) */
+.barra4__pista { position: relative; display: flex; align-items: flex-end; width: 3.2em; height: 100%; border-radius: 0.6em 0.6em 0 0; background: repeating-linear-gradient(to top, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%), var(--surface-alt); border-bottom: 2px solid var(--ink); }
+.barra4__relleno { display: block; width: 100%; border-radius: 0.6em 0.6em 0 0; border: 2px solid var(--ink); border-bottom: 0; transform-origin: bottom; animation: crecer4 0.8s cubic-bezier(0.3, 0.8, 0.3, 1) backwards; }
+.barra4__relleno--suena { background: #cfe3f7; }
+.barra4__relleno--mas { background: #f0d7ee; }
+.barra4__relleno--menos { background: #fff0b8; }
+.barra4__relleno--igual { background: #d5efe1; }
+.barra4__relleno--opuesta { background: #e3ddf6; }
+.barra4__relleno--control { background: #fde3d0; }
+.barra4:nth-child(3) .barra4__relleno { animation-delay: 0.08s; }
+.barra4:nth-child(4) .barra4__relleno { animation-delay: 0.16s; }
+.barra4:nth-child(5) .barra4__relleno { animation-delay: 0.24s; }
+.barra4:nth-child(6) .barra4__relleno { animation-delay: 0.32s; }
+.barra4:nth-child(7) .barra4__relleno { animation-delay: 0.4s; }
+@keyframes crecer4 { from { transform: scaleY(0); } to { transform: none; } }
+.barra4__sonido { position: absolute; left: 50%; bottom: 0.3em; display: grid; place-items: center; width: 1.7em; height: 1.7em; margin-left: -0.85em; border: 2px solid var(--ink); border-radius: 50%; background: #fdc114; color: var(--ink); animation: il-pop 0.45s 0.6s ease-out backwards; }
+.barra4__sonido .il-ico { width: 1.1em; height: 1.1em; }
+.barras4--dos { max-width: 20em; height: 16em; gap: 3em; }
+.barras4--dos .barra4 { max-width: 8em; }
+.barras4--dos .barra4__pista { width: 5em; }
+.barras4--dos .barra4__rel { font-size: 0.85em; }
+.veredicto4 { margin: 0.6em 0 0; font-size: 1.7em; font-weight: 600; color: var(--ink); transition: opacity 0.4s, transform 0.4s; }
+.veredicto4 strong { color: var(--plum); }
+.veredicto4.oculto { transform: scale(0.9); }
+.cifra4 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3em 0.6em; font-size: 1.35em; transition: opacity 0.5s; }
+.cifra4__flecha .il-ico { width: 1.3em; height: 1.3em; }
+.aviso4 { margin: 0.6em 0 0; font-size: 0.75em; font-style: italic; color: var(--ink-muted); }
+
+/* ---------- Paso 13: la tabla que se arma fila por fila ---------- */
+.diapo--tabla4 { max-width: 66em; }
+.tabla4 { display: grid; gap: 0.5em; margin-top: 0.8em; text-align: left; }
+.tabla4__fila { display: grid; grid-template-columns: 1.3fr 1.25fr 1fr; gap: 0.9em; align-items: center; padding: 0.45em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 1em; transition: opacity 0.4s, transform 0.4s; }
+.tabla4__fila.oculto { transform: translateY(0.6em); }
+.tabla4__fila--cabecera { background: none; border: 0; padding-block: 0; font-size: 0.72em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+.tabla4__rel { display: flex; align-items: center; gap: 0.6em; font-weight: 600; }
+.tabla4__que { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.6em; }
+.tabla4__nivel { padding: 0.05em 0.6em; border-radius: var(--radius-pill); background: var(--plum-soft); color: var(--plum-strong); font-size: 0.8em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tabla4__nom strong { color: var(--plum); }
+.tabla4__final { margin: 0.3em 0 0; padding: 0.7em 1.2em; border-radius: var(--radius-md); background: var(--plum); color: var(--on-plum); font-size: 1.5em; font-weight: 700; text-align: center; transition: opacity 0.4s, transform 0.4s; }
+.tabla4__final.oculto { transform: scale(0.95); }
+[data-theme="light"] .tabla4__final { box-shadow: inset 0 -0.25em 0 #fdc114; }
+
+/* ---------- Paso 14: el estudio real ---------- */
+.diapo--estudio4 { max-width: 62em; }
+.estudio4__cita { margin: 0; font-size: 0.95em; font-weight: 600; color: var(--ink-muted); }
+.estudio4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin-top: 1em; text-align: left; }
+.estudio4__col { display: grid; grid-template-rows: auto 7.5em auto; gap: 0.6em; padding: 1em 1.1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); transition: opacity 0.4s, transform 0.4s; }
+.estudio4__col.oculto { transform: translateY(0.8em); }
+.estudio4__n { margin: 0; font-size: 0.8em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--plum); }
+.estudio4__txt { margin: 0; font-size: 0.92em; line-height: 1.45; color: var(--ink); }
+.estudio4__vis { display: flex; align-items: flex-end; justify-content: center; gap: 0.9em; }
+.estudio4__vis > span { display: grid; justify-items: center; gap: 0.3em; }
+.estudio4__vis small { font-size: 0.7em; font-weight: 600; color: var(--ink-muted); }
+.estudio4__caja { display: block; border: 2px solid var(--ink); border-radius: 0.3em; background: #ffffff; }
+.estudio4__caja--p { width: 1.6em; height: 1.6em; }
+.estudio4__caja--m { width: 2.8em; height: 2.8em; background: #cfe3f7; }
+.estudio4__caja--g { width: 4em; height: 4em; }
+.estudio4__descarga { align-self: center; width: 1.8em; height: 3em; background: #fdc114; clip-path: polygon(55% 0, 10% 55%, 45% 55%, 30% 100%, 90% 40%, 55% 40%, 75% 0); }
+.estudio4__col:not(.oculto) .estudio4__descarga { animation: chispa4 1.6s ease-in-out 0.4s 2; }
+@keyframes chispa4 { 0%, 100% { opacity: 1; } 10% { opacity: 0.2; } 20% { opacity: 1; } 30% { opacity: 0.4; } 40% { opacity: 1; } }
+.estudio4__rotulo { align-self: center; font-size: 0.8em; font-weight: 700; color: var(--ink); }
+.estudio4__vis--barras { align-items: stretch; height: 100%; }
+.estudio4__barra { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 0.3em; width: 4.6em; }
+.estudio4__barra i { align-self: end; display: block; width: 1.8em; border: 2px solid var(--ink); border-bottom: 0; border-radius: 0.3em 0.3em 0 0; background: #f0d7ee; transform-origin: bottom; }
+.estudio4__barra--menos i { height: 35%; background: #fff0b8; }
+.estudio4__barra--medio i { height: 62%; background: #cfe3f7; }
+.estudio4__barra--mas i { height: 95%; }
+.estudio4__col:not(.oculto) .estudio4__barra i { animation: crecer4 0.8s cubic-bezier(0.3, 0.8, 0.3, 1) 0.2s backwards; }
+.estudio4__barra small { text-align: center; }
+.estudio4__resultado { margin-top: 1em !important; padding: 0.7em 1.2em; border-radius: var(--radius-md); background: #fff3c4; border: 2px solid var(--pink); transition: opacity 0.4s; max-width: none !important; }
+
+/* ---------- Paso 15: la función que viaja de la pantera al gato ---------- */
+.diapo--pantera4 { max-width: 62em; }
+.pantera4 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2em; align-items: center; margin-top: 1em; text-align: left; }
+.pantera4__lineas { display: grid; gap: 0.6em; list-style: none; margin: 0; padding: 0; }
+.pantera4__linea { display: grid; gap: 0.1em; padding: 0.5em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 1.3em; color: var(--ink); transition: opacity 0.4s, transform 0.4s; }
+.pantera4__linea.oculto { transform: translateX(-1em); }
+.pantera4__linea--3 { background: var(--plum-soft); border-color: var(--plum); font-weight: 600; }
+.pantera4__tag { font-size: 0.55em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum); }
+.pantera4__red { display: flex; align-items: flex-start; }
+.pantera4__nodo { position: relative; display: grid; justify-items: center; gap: 0.6em; width: 8em; }
+.pantera4__palabra { display: grid; place-items: center; width: 100%; min-height: 2.8em; border: 2px solid var(--ink); border-radius: var(--radius-pill); background: #ffffff; font-size: 1.2em; font-weight: 700; color: var(--ink); }
+.pantera4__nodo--gato .pantera4__palabra { background: var(--plum-soft); }
+.pantera4__enlace { position: relative; display: grid; place-items: center; width: 8em; height: 3.36em; transition: opacity 0.4s; }
+.pantera4__enlace::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 0.2em solid var(--plum); transform-origin: left; }
+.pantera4__enlace:not(.oculto)::before { animation: trazar4 0.6s ease-out backwards; }
+.pantera4__enlace span { position: relative; padding: 0 0.5em; background: var(--surface-raised); font-size: 0.9em; font-weight: 700; color: var(--plum); }
+.pantera4__funcion { padding: 0.25em 0.9em; border-radius: var(--radius-pill); background: #fff3c4; border: 2px solid var(--pink); color: #5a4300; font-size: 0.95em; font-weight: 700; transition: opacity 0.4s; }
+.pantera4__funcion--viaja:not(.oculto) { animation: viajar4 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+@keyframes viajar4 { 0% { transform: translateX(-16em); opacity: 0.4; } 70% { transform: translateX(0.4em); opacity: 1; } 100% { transform: none; } }
+@keyframes trazar4 { from { transform: scaleX(0); } to { transform: none; } }
+
+/* ---------- Paso 16 y cierre ---------- */
+.diapo .cierre-linea { margin-top: 0.5em; }
+.cierre-linea--pregunta { margin-top: 0.3em !important; font-weight: 600; color: var(--plum); }
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 900px) {
+  .orden4, .pantera4 { grid-template-columns: 1fr; }
+  .frase4--lista { white-space: normal; }
+  .tira4--grande { flex-wrap: wrap; gap: 1.2em 1.6em; }
+  .estudio4 { grid-template-columns: 1fr; }
+  .estudio4__col { grid-template-rows: auto 6em auto; }
+  .tabla4__fila { grid-template-columns: 1fr; gap: 0.3em; }
+  .tabla4__fila--cabecera { display: none; }
+  .escala4 { flex-wrap: wrap; gap: 0.6em; }
+  .escala4__op { min-width: 4.6em; padding-inline: 0.5em; }
+  .fig4--sola .fig4__forma { width: 7.5em; height: 7.5em; }
+  .barras4 { gap: 0.5em; padding-left: 1.6em; }
+  .barra4__pista { width: 2.2em; }
+  .barra4__rel { font-size: 0.62em; white-space: normal; text-align: center; line-height: 1.1; }
+  .pantera4__red { justify-content: center; }
+  .pantera4__nodo, .pantera4__enlace { width: 6.5em; }
+  @keyframes viajar4 { 0% { transform: translateX(-13em); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
+  .frase4--grande { font-size: 1.4em; }
+}
+
+/* ---------- Movimiento reducido: todo quieto; el destello pasa a ser un borde de color ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .escena .tira4 > .fig4, .escena .fig4--sola, .escena .tira4--grande > .fig4 .fig4__forma, .diag4__entra, .diag4__insignia, .sonido4__ondas--on i,
+  .barra4__relleno, .barra4__sonido, .estudio4__descarga, .estudio4__barra i, .pantera4__enlace::before, .pantera4__funcion--viaja, .escala4__zona .ensayo-texto-pregunta { animation: none !important; }
+  .barra4, .diag4__linea, .diag4__rotulo, .orden4__frases li, .tabla4__fila, .estudio4__col, .pantera4__linea, .veredicto4, .tabla4__final { transition: none !important; }
+  .orden4__frases li.oculto, .tabla4__fila.oculto, .estudio4__col.oculto, .pantera4__linea.oculto, .veredicto4.oculto, .tabla4__final.oculto { transform: none; }
+  .destello4 { background: none; box-shadow: inset 0 0 0 0.6em #fdc114; }
+  .destello4--on { animation: none; opacity: 1; }
+}
