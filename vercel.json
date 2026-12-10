@@ -16,6 +16,16 @@
       "permanent": true
     },
     {
+      "source": "/itaca/01-equivalencia/:pagina(que-paso|teoria)",
+      "destination": "/itaca/01-equivalencia/entender",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/01-equivalencia/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/01-equivalencia/aplicar",
+      "permanent": false
+    },
+    {
       "source": "/itaca/prototipo-01",
       "destination": "/itaca/01-equivalencia/experimento",
       "permanent": true

@@ -1,0 +1,308 @@
+---
+// Lab 01 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos, cada párrafo con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza solo en la equivalencia; lo de labs posteriores (marco de coordinación,
+// transformación de funciones, de Sidman a la RFT) solo se nombra al final, para abrir la puerta.
+// Fuentes: García y Benjumea (2002) y Törneke (2010), de la biblioteca de Leo. Animaciones: public/js/itaca-entender.js
+// añade .is-visto al entrar en pantalla; estilos en src/styles/itaca-tres.css (sin estilos en línea por la CSP).
+import Ico from '../Ico.astro';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+---
+
+<div class="ie" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Aprendiste unas pocas parejas. Respondiste a muchas que nadie te enseñó.</h2>
+      <p>En el experimento practicaste solo algunas combinaciones de figuras y sílabas. Después elegiste bien combinaciones que nunca viste: <strong>al revés</strong>, <strong>saltándote un paso</strong> y <strong>las dos cosas a la vez</strong>.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="9 relaciones aprendidas, 27 que nadie te enseñó">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="9">9</span>
+        <span class="ie-cifra__l">aprendidas</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="27">27</span>
+        <span class="ie-cifra__l">que nadie te enseñó</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Equivalencia de estímulos:</strong> unas pocas relaciones aprendidas hacen que varios estímulos funcionen como intercambiables, y respondes a relaciones nuevas entre ellos sin haberlas aprendido.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>Lo que vio Sidman</a>
+    <a href="#ie-t2"><span>2</span>Cómo se estudia</a>
+    <a href="#ie-t3"><span>3</span>Las cuatro propiedades</a>
+    <a href="#ie-t4"><span>4</span>Crece multiplicando</a>
+    <a href="#ie-t5"><span>5</span>Lo que viene</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Sidman ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">Lo que vio Sidman</h2>
+    <p>
+      En 1971, Murray Sidman trabajaba en un hospital de Massachusetts con un joven de 17 años con una discapacidad intelectual severa. El joven ya sabía relacionar <mark class="ie-m">palabras habladas con dibujos</mark>. Sidman le enseñó una sola cosa más: relacionar <mark class="ie-m">palabras habladas con palabras escritas</mark>.
+      Sin ningún entrenamiento extra, el joven empezó a relacionar <mark class="ie-m ie-m--dorada">las palabras escritas con los dibujos</mark>, en las dos direcciones, y a leerlas en voz alta. Con 20 palabras, a partir de 40 relaciones entrenadas aparecieron 40 nuevas (García y Benjumea, 2002).
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie-f1">
+        <title id="ie-f1">Triángulo: palabra hablada, dibujo y palabra escrita. Dos lados se aprendieron; el tercero apareció solo.</title>
+        <line class="ie-arista ie-arista--ya" x1="225" y1="92" x2="140" y2="200" pathLength="1" />
+        <line class="ie-arista ie-arista--ense ie-dibuja ie-d1" x1="295" y1="92" x2="380" y2="200" pathLength="1" />
+        <line class="ie-arista ie-arista--deriv ie-aparece ie-d2" x1="175" y1="245" x2="345" y2="245" />
+        <g class="ie-nodo"><rect x="190" y="22" width="140" height="70" rx="18" /><text x="260" y="54" class="ie-t-grande">«gato»</text><text x="260" y="76" class="ie-t-chica">palabra hablada</text>
+          <path class="ie-onda" d="M338 44 q8 13 0 26 M348 36 q14 21 0 42" /></g>
+        <g class="ie-nodo"><rect x="60" y="200" width="115" height="90" rx="18" />
+          <g class="ie-gato"><circle cx="117" cy="240" r="20" /><path d="M100 228 l-3 -18 l14 10 M134 228 l3 -18 l-14 10" /><circle cx="110" cy="238" r="2" class="ie-relleno" /><circle cx="124" cy="238" r="2" class="ie-relleno" /><path d="M113 247 q4 4 8 0" /></g>
+          <text x="117" y="281" class="ie-t-chica">dibujo</text></g>
+        <g class="ie-nodo"><rect x="345" y="200" width="115" height="90" rx="18" /><text x="402" y="248" class="ie-t-grande">GATO</text><text x="402" y="281" class="ie-t-chica">palabra escrita</text></g>
+        <text x="150" y="138" class="ie-rotulo ie-rotulo--ya">ya lo sabía</text>
+        <text x="372" y="138" class="ie-rotulo ie-rotulo--ense ie-aparece ie-d1">se le enseñó</text>
+        <text x="260" y="232" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">¡apareció sola!</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> se enseñaron dos lados del triángulo y el tercero apareció sin enseñarse. Eso no lo predecía ninguna teoría del aprendizaje de la época: lo que no se reforzó no debía aparecer (Törneke, 2010).</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Cómo se estudia ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Cómo se estudia la equivalencia</h2>
+    <p>
+      El procedimiento se llama <mark class="ie-m">igualación a la muestra</mark>. Arriba aparece un estímulo, la <strong>muestra</strong>. Abajo hay varias <strong>comparaciones</strong>. Eliges una y te dicen si acertaste. Lo que se aprende es una <mark class="ie-m">discriminación condicional</mark>: cuál comparación es la correcta <em>depende</em> de qué muestra hay arriba. Es lo que hiciste en el experimento.
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie-f2a">
+        <title id="ie-f2a">Una pantalla de igualación a la muestra: una figura arriba, tres sílabas abajo, se elige una y aparece un visto.</title>
+        <rect class="ie-pantalla" x="40" y="10" width="440" height="230" rx="22" />
+        <g class="ie-muestra"><rect x="220" y="28" width="80" height="70" rx="14" /><path class="ie-fig-trazo" transform="translate(240 43)" d="M8 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M22 14 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M15 27 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" /></g>
+        <text x="260" y="116" class="ie-t-chica">muestra</text>
+        <g class="ie-comp ie-comp--ok"><rect x="88" y="140" width="96" height="56" rx="14" /><text x="136" y="175" class="ie-t-media">TAV</text></g>
+        <g class="ie-comp"><rect x="212" y="140" width="96" height="56" rx="14" /><text x="260" y="175" class="ie-t-media">MUB</text></g>
+        <g class="ie-comp"><rect x="336" y="140" width="96" height="56" rx="14" /><text x="384" y="175" class="ie-t-media">KEF</text></g>
+        <text x="260" y="222" class="ie-t-chica">comparaciones</text>
+        <g class="ie-visto"><circle cx="184" cy="140" r="15" /><path d="M176 140 l6 6 l10 -11" /></g>
+        <circle class="ie-dedo" cx="0" cy="0" r="11" />
+      </svg>
+      <figcaption><strong>Esto significa:</strong> con esta figura arriba, la correcta es TAV. Con otra figura arriba, la correcta sería otra sílaba. La respuesta depende de la muestra.</figcaption>
+    </figure>
+
+    <p>
+      Hay varias formas de armar el entrenamiento (García y Benjumea, 2002). En la <mark class="ie-m">lineal</mark> se enseña A→B y después B→C. En la de <mark class="ie-m">uno a muchos</mark> la misma muestra va con varias comparaciones: A→B y A→C. Así lo hizo Sidman en 1971: la palabra hablada era la muestra compartida. En la de <mark class="ie-m">muchos a uno</mark> es al revés: varias muestras comparten la misma comparación, B→A y C→A. El estímulo que comparten se llama <strong>nodo</strong>.
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 540 230" role="img" aria-labelledby="ie-f2b">
+        <title id="ie-f2b">Tres formas de entrenar: lineal, uno a muchos y muchos a uno. El nodo compartido se ilumina.</title>
+        <defs><marker id="ie-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker></defs>
+        <!-- Lineal -->
+        <g class="ie-estr">
+          <line class="ie-flecha ie-dibuja ie-d1" x1="30" y1="120" x2="70" y2="120" pathLength="1" marker-end="url(#ie-punta)" />
+          <line class="ie-flecha ie-dibuja ie-d2" x1="110" y1="120" x2="150" y2="120" pathLength="1" marker-end="url(#ie-punta)" />
+          <g class="ie-bola"><circle cx="20" cy="120" r="17" /><text x="20" y="126">A</text></g>
+          <g class="ie-bola ie-bola--nodo"><circle cx="90" cy="120" r="17" /><text x="90" y="126">B</text></g>
+          <g class="ie-bola"><circle cx="160" cy="120" r="17" /><text x="160" y="126">C</text></g>
+          <text x="90" y="200" class="ie-t-media">Lineal</text>
+        </g>
+        <!-- Uno a muchos -->
+        <g class="ie-estr">
+          <line class="ie-flecha ie-dibuja ie-d3" x1="260" y1="78" x2="232" y2="140" pathLength="1" marker-end="url(#ie-punta)" />
+          <line class="ie-flecha ie-dibuja ie-d4" x1="280" y1="78" x2="308" y2="140" pathLength="1" marker-end="url(#ie-punta)" />
+          <g class="ie-bola ie-bola--nodo"><circle cx="270" cy="60" r="17" /><text x="270" y="66">A</text></g>
+          <g class="ie-bola"><circle cx="225" cy="158" r="17" /><text x="225" y="164">B</text></g>
+          <g class="ie-bola"><circle cx="315" cy="158" r="17" /><text x="315" y="164">C</text></g>
+          <text x="270" y="200" class="ie-t-media">Uno a muchos</text>
+        </g>
+        <!-- Muchos a uno -->
+        <g class="ie-estr">
+          <line class="ie-flecha ie-dibuja ie-d5" x1="413" y1="140" x2="441" y2="80" pathLength="1" marker-end="url(#ie-punta)" />
+          <line class="ie-flecha ie-dibuja ie-d6" x1="497" y1="140" x2="469" y2="80" pathLength="1" marker-end="url(#ie-punta)" />
+          <g class="ie-bola ie-bola--nodo"><circle cx="455" cy="60" r="17" /><text x="455" y="66">A</text></g>
+          <g class="ie-bola"><circle cx="410" cy="158" r="17" /><text x="410" y="164">B</text></g>
+          <g class="ie-bola"><circle cx="500" cy="158" r="17" /><text x="500" y="164">C</text></g>
+          <text x="455" y="200" class="ie-t-media">Muchos a uno</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la flecha va de la muestra a la comparación. En amarillo, el nodo: el estímulo que une a los otros dos.</figcaption>
+    </figure>
+
+    <p>
+      Después del entrenamiento viene la <mark class="ie-m">prueba</mark>: combinaciones nuevas, <mark class="ie-m ie-m--dorada">sin decirte si acertaste</mark>. Si en la prueba te dijeran «correcto», podrías aprender esa relación por ensayo y error, y ya no sabríamos si la derivaste. Por eso en el experimento los resultados se mostraban recién al final de cada ronda.
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie-f2c">
+        <title id="ie-f2c">Dos pantallas: en el entrenamiento aparece «¡Correcto!»; en la prueba no aparece nada.</title>
+        <g class="ie-mini">
+          <rect class="ie-pantalla" x="30" y="20" width="210" height="150" rx="18" />
+          <text x="135" y="50" class="ie-t-chica">Entrenamiento</text>
+          <rect class="ie-mini__carta" x="105" y="62" width="60" height="40" rx="10" /><text x="135" y="88" class="ie-t-media">A1</text>
+          <g class="ie-mini__fb ie-mini__fb--ok"><rect x="70" y="118" width="130" height="34" rx="17" /><text x="135" y="140">¡Correcto!</text></g>
+        </g>
+        <g class="ie-mini">
+          <rect class="ie-pantalla" x="280" y="20" width="210" height="150" rx="18" />
+          <text x="385" y="50" class="ie-t-chica">Prueba</text>
+          <rect class="ie-mini__carta" x="355" y="62" width="60" height="40" rx="10" /><text x="385" y="88" class="ie-t-media">C1</text>
+          <g class="ie-mini__fb ie-mini__fb--nada"><rect x="320" y="118" width="130" height="34" rx="17" /><text x="385" y="140">…</text></g>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> en la prueba nadie te ayuda. Si aciertas igual, la relación la derivaste tú.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Propiedades ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Las cuatro propiedades</h2>
+    <p>
+      Sidman y Tailby (1982) definieron cuándo hay de verdad una clase. Se entrena A→B y B→C, y en la prueba se buscan cuatro cosas. <mark class="ie-m">Reflexividad</mark>: cada estímulo va consigo mismo (A→A). <mark class="ie-m">Simetría</mark>: la relación al revés (B→A). <mark class="ie-m">Transitividad</mark>: combinar dos relaciones y saltarse el nodo (A→C). Y la prueba más exigente, la de <mark class="ie-m ie-m--dorada">equivalencia</mark>: combinar y dar vuelta a la vez (C→A).
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie-f3">
+        <title id="ie-f3">Red A, B, C con dos flechas entrenadas. Se encienden por turno la reflexividad, la simetría, la transitividad y la equivalencia.</title>
+        <defs>
+          <marker id="ie-punta2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+          <marker id="ie-punta3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta ie-punta--deriv" /></marker>
+        </defs>
+        <line class="ie-flecha" x1="102" y1="130" x2="236" y2="130" marker-end="url(#ie-punta2)" />
+        <line class="ie-flecha" x1="282" y1="130" x2="416" y2="130" marker-end="url(#ie-punta2)" />
+        <g class="ie-slot ie-s1"><path class="ie-deriv" d="M66 108 C30 50 130 50 94 106" marker-end="url(#ie-punta3)" /></g>
+        <g class="ie-slot ie-s2"><path class="ie-deriv" d="M240 150 Q170 200 100 152" marker-end="url(#ie-punta3)" /></g>
+        <g class="ie-slot ie-s3"><path class="ie-deriv" d="M95 108 Q260 0 425 108" marker-end="url(#ie-punta3)" /></g>
+        <g class="ie-slot ie-s4"><path class="ie-deriv" d="M425 154 Q260 260 97 154" marker-end="url(#ie-punta3)" /></g>
+        <g class="ie-bola ie-bola--g"><circle cx="80" cy="130" r="22" /><text x="80" y="137">A</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="259" cy="130" r="22" /><text x="259" y="137">B</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="438" cy="130" r="22" /><text x="438" y="137">C</text></g>
+        <g class="ie-slot ie-s1"><text x="260" y="246" class="ie-etq">Reflexividad · A→A</text></g>
+        <g class="ie-slot ie-s2"><text x="260" y="246" class="ie-etq">Simetría · B→A</text></g>
+        <g class="ie-slot ie-s3"><text x="260" y="246" class="ie-etq">Transitividad · A→C</text></g>
+        <g class="ie-slot ie-s4"><text x="260" y="246" class="ie-etq">Equivalencia · C→A</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las flechas azules se entrenaron. Las amarillas nadie las enseñó: aparecen en la prueba.</figcaption>
+    </figure>
+    <p>
+      La reflexividad la tiene que cumplir cada estímulo, la simetría cada pareja y la transitividad cada trío. La simetría parece ser la base de las otras dos: lo que se entrenó en una dirección empieza a funcionar <mark class="ie-m">en las dos</mark> (García y Benjumea, 2002). Cuando se cumplen todas, los estímulos forman una <mark class="ie-m ie-m--dorada">clase de equivalencia</mark>: cualquiera puede ocupar el lugar de los otros.
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 180" role="img" aria-labelledby="ie-f3b">
+        <title id="ie-f3b">Tres estímulos sueltos se juntan dentro de un mismo círculo: una clase.</title>
+        <circle class="ie-clase" cx="260" cy="90" r="84" />
+        <g class="ie-junta ie-junta--1"><circle cx="202" cy="90" r="24" class="ie-bolon" /><text x="202" y="97">A</text></g>
+        <g class="ie-junta ie-junta--2"><circle cx="260" cy="90" r="24" class="ie-bolon" /><text x="260" y="97">B</text></g>
+        <g class="ie-junta ie-junta--3"><circle cx="318" cy="90" r="24" class="ie-bolon" /><text x="318" y="97">C</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> ya no son tres parejas sueltas. Es un grupo donde todos van con todos.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Crece multiplicando ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Crece multiplicando</h2>
+    <p>
+      Haz la cuenta con una clase lineal. Con 3 miembros entrenas 2 relaciones y aparecen 4. Con 4 miembros, entrenas 3 y aparecen 9. Con 10, entrenas 9 y aparecen 81. <mark class="ie-m">Lo entrenado crece de uno en uno</mark>; <mark class="ie-m ie-m--dorada">lo derivado, al cuadrado</mark>. Si una clase tiene <em>n</em> miembros, entrenas <em>n</em> − 1 relaciones y aparecen (<em>n</em> − 1)² sin contar la reflexividad.
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie-f4">
+        <title id="ie-f4">Barras: con 3 miembros, 2 entrenadas y 4 derivadas; con 4, 3 y 9; con 10, 9 y 81.</title>
+        <line class="ie-base" x1="30" y1="215" x2="490" y2="215" />
+        <g><rect class="ie-barra ie-barra--e ie-d1" x="70" y="211" width="34" height="4" /><rect class="ie-barra ie-barra--d ie-d1" x="110" y="207" width="34" height="8" />
+          <text x="87" y="203" class="ie-num">2</text><text x="127" y="199" class="ie-num ie-num--d">4</text><text x="107" y="240" class="ie-t-chica">3 miembros</text></g>
+        <g><rect class="ie-barra ie-barra--e ie-d2" x="210" y="209" width="34" height="6" /><rect class="ie-barra ie-barra--d ie-d2" x="250" y="196" width="34" height="19" />
+          <text x="227" y="201" class="ie-num">3</text><text x="267" y="188" class="ie-num ie-num--d">9</text><text x="247" y="240" class="ie-t-chica">4 miembros</text></g>
+        <g><rect class="ie-barra ie-barra--e ie-d3" x="360" y="197" width="34" height="18" /><rect class="ie-barra ie-barra--d ie-d3" x="400" y="45" width="34" height="170" />
+          <text x="377" y="189" class="ie-num">9</text><text x="417" y="37" class="ie-num ie-num--d">81</text><text x="397" y="240" class="ie-t-chica">10 miembros</text></g>
+        <g class="ie-ley"><rect x="40" y="20" width="14" height="14" rx="3" class="ie-barra--e" /><text x="60" y="32">entrenadas</text>
+          <rect x="40" y="42" width="14" height="14" rx="3" class="ie-barra--d" /><text x="60" y="54">derivadas</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> cada estímulo nuevo se conecta con todos los que ya estaban. Por eso en el experimento, al sumar un grupo, las relaciones derivadas se dispararon.</figcaption>
+    </figure>
+    <p>
+      Esto se parece mucho al lenguaje. Un niño no necesita que le enseñen cada combinación entre palabras, objetos e imágenes: aprende unas pocas y deriva el resto. Además, el lenguaje va <mark class="ie-m">en las dos direcciones</mark>: si aprendes a decir «manzana» ante una manzana, también la buscas cuando oyes «manzana». Devany, Hayes y Nelson (1986) encontraron que niños con lenguaje formaban clases de equivalencia y niños sin lenguaje funcional no. Los humanos lo hacen desde alrededor de los dos años, y en otras especies no se ha demostrado de forma convincente (Törneke, 2010).
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 190" role="img" aria-labelledby="ie-f4b">
+        <title id="ie-f4b">La palabra «manzana» y una manzana: la flecha de ida se aprendió, la de vuelta apareció sola.</title>
+        <defs><marker id="ie-punta4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+          <marker id="ie-punta5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta ie-punta--deriv" /></marker></defs>
+        <g class="ie-nodo"><rect x="40" y="55" width="160" height="70" rx="18" /><text x="120" y="98" class="ie-t-grande">«manzana»</text></g>
+        <g class="ie-manzana"><circle cx="415" cy="96" r="36" /><path class="ie-hoja" d="M415 60 q4 -14 18 -16 q-4 14 -18 16" /><path class="ie-rabo" d="M415 62 v-10" /></g>
+        <path class="ie-flecha ie-dibuja ie-d1" d="M210 72 Q295 40 368 72" pathLength="1" marker-end="url(#ie-punta4)" />
+        <path class="ie-deriv ie-dibuja ie-d2" d="M368 122 Q295 154 210 122" pathLength="1" marker-end="url(#ie-punta5)" />
+        <text x="290" y="40" class="ie-rotulo ie-rotulo--ense">aprendiste</text>
+        <text x="290" y="170" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">nadie te lo enseñó</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la palabra te lleva a la cosa y la cosa a la palabra. Esa ida y vuelta es la equivalencia en la vida diaria.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Lo que viene</h2>
+    <p>
+      En todo el experimento la relación fue siempre la misma: <mark class="ie-m">«va con»</mark>, «es igual a». Más adelante le pondremos nombre: <strong>marco de coordinación</strong>. Y queda una pregunta abierta: si uno de los estímulos de la clase empieza a significar algo (alegría, miedo), ¿qué pasa con los demás?
+    </p>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 170" role="img" aria-labelledby="ie-f5">
+        <title id="ie-f5">Una red de cuatro estímulos; uno se enciende en amarillo y aparece un signo de pregunta sobre los demás.</title>
+        <line class="ie-red" x1="80" y1="90" x2="200" y2="50" /><line class="ie-red" x1="200" y1="50" x2="320" y2="120" /><line class="ie-red" x1="320" y1="120" x2="440" y2="70" /><line class="ie-red" x1="80" y1="90" x2="320" y2="120" />
+        <circle class="ie-onda-red" cx="80" cy="90" r="22" />
+        <g class="ie-bola ie-bola--chispa"><circle cx="80" cy="90" r="22" /><text x="80" y="97">A</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="200" cy="50" r="22" /><text x="200" y="57">B</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="320" cy="120" r="22" /><text x="320" y="127">C</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="440" cy="70" r="22" /><text x="440" y="77">D</text></g>
+        <text x="380" y="30" class="ie-pregunta">?</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la red no solo une estímulos. Puede que también lleve lo que sentimos de un lugar a otro. Eso lo vas a vivir en otro laboratorio.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/02-clave-es"><small>Lab 02</small><strong>La clave relacional «es»</strong><span>La palabra que nombra la equivalencia</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/04-transformacion"><small>Lab 04</small><strong>Transformación de funciones</strong><span>Cuando un miembro de la clase cambia de función</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Con la equivalencia, el análisis de conducta pudo producir en el laboratorio, medir y explicar algo que parecía solo «mental»: que unas pocas experiencias se convierten en muchas relaciones nuevas.</p>
+  </aside>
+
+  <details class="ie-glosario">
+    <summary>Glosario de este laboratorio</summary>
+    <dl>
+      <dt>Igualación a la muestra</dt><dd>Procedimiento en el que, ante una muestra, se elige una de varias comparaciones.</dd>
+      <dt>Discriminación condicional</dt><dd>Responder a un estímulo según cuál otro está presente («si esta figura, elegir TAV»).</dd>
+      <dt>Relación entrenada</dt><dd>La que se aprende directamente, con consecuencias.</dd>
+      <dt>Relación derivada</dt><dd>La que aparece de forma consistente sin haberse entrenado.</dd>
+      <dt>Lineal · uno a muchos · muchos a uno</dt><dd>Formas de entrenar: en serie (A→B, B→C), con una muestra compartida (A→B, A→C) o con una comparación compartida (B→A, C→A).</dd>
+      <dt>Nodo</dt><dd>El estímulo que une a otros dos en la red entrenada.</dd>
+      <dt>Prueba sin consecuencias</dt><dd>Ensayos en los que no se dice si acertaste, para no enseñar lo que se quiere evaluar.</dd>
+      <dt>Reflexividad</dt><dd>Cada estímulo con sí mismo (A→A).</dd>
+      <dt>Simetría</dt><dd>Una relación entrenada, al revés (de A→B a B→A).</dd>
+      <dt>Transitividad</dt><dd>Dos relaciones combinadas (de A→B y B→C a A→C).</dd>
+      <dt>Equivalencia</dt><dd>Combinadas y al revés a la vez (C→A).</dd>
+      <dt>Clase de equivalencia</dt><dd>Estímulos que cumplen todas esas propiedades entre sí; cualquiera puede ocupar el lugar de otro.</dd>
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Devany, J. M., Hayes, S. C., &amp; Nelson, R. O. (1986). Equivalence class formation in language-able and language-disabled children. <em>Journal of the Experimental Analysis of Behavior, 46</em>(3), 243–257.</li>
+      <li>García García, A., &amp; Benjumea Rodríguez, S. (2002). Orígenes, ampliación y aplicaciones de la equivalencia de estímulos. <em>Apuntes de Psicología, 20</em>(2), 171–186. https://doi.org/10.55414/cxcwq342</li>
+      <li>Sidman, M. (1971). Reading and auditory-visual equivalences. <em>Journal of Speech and Hearing Research, 14</em>(1), 5–13.</li>
+      <li>Sidman, M., &amp; Tailby, W. (1982). Conditional discrimination vs. matching to sample: An expansion of the testing paradigm. <em>Journal of the Experimental Analysis of Behavior, 37</em>(1), 5–22.</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. Context Press.</li>
+    </ul>
+  </section>
+</div>

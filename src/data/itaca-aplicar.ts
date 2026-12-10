@@ -1,0 +1,113 @@
+// Parada «Aplicar» (3 paradas): preguntas que se corrigen solas, sin IA ni revisión humana.
+// Se muestran de a una (public/js/itaca-aplicar.js). Acierto: frase de por qué + siguiente. Error: pista breve + reintentar.
+// Regla de Leo (escalera): solo preguntas sobre el tema del propio laboratorio.
+
+export interface Opcion { texto: string; ok?: boolean; /** Pista si se elige esta opción equivocada. */ pista?: string }
+export type Pregunta =
+  | { tipo: 'opcion'; enunciado: string; opciones: Opcion[]; bien: string }
+  | { tipo: 'clasificar'; enunciado: string; categorias: string[]; items: { texto: string; correcta: string }[]; pista: string; bien: string }
+  | { tipo: 'completar'; enunciado: string; /** Texto con huecos {0}, {1}… */ frase: string; huecos: { opciones: string[]; correcta: string }[]; pista: string; bien: string };
+
+export const preguntasAplicar: Record<string, Pregunta[]> = {
+  '01': [
+    {
+      tipo: 'opcion',
+      enunciado: 'Aprendiste A1→B1 y B1→C1. En la prueba ves B1 arriba y eliges A1. ¿Qué relación se puso a prueba?',
+      opciones: [
+        { texto: 'Reflexividad', pista: 'La reflexividad es un estímulo consigo mismo (A1 con A1). Aquí hay dos estímulos distintos.' },
+        { texto: 'Simetría', ok: true },
+        { texto: 'Transitividad', pista: 'La transitividad combina dos relaciones y se salta el nodo (A1→C1). Aquí solo das vuelta una.' },
+        { texto: 'Equivalencia', pista: 'La equivalencia combina y da vuelta a la vez (C1→A1). Aquí hay una sola relación, al revés.' },
+      ],
+      bien: 'Diste vuelta una relación aprendida: de A1→B1 a B1→A1. Eso es simetría.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Aprendiste A→B y B→C. Clasifica cada prueba según la propiedad que evalúa.',
+      categorias: ['Reflexividad', 'Simetría', 'Transitividad', 'Equivalencia'],
+      items: [
+        { texto: 'C→A', correcta: 'Equivalencia' },
+        { texto: 'B→A', correcta: 'Simetría' },
+        { texto: 'A→A', correcta: 'Reflexividad' },
+        { texto: 'A→C', correcta: 'Transitividad' },
+      ],
+      pista: 'Pregúntate: ¿es el mismo estímulo, una relación al revés, dos relaciones combinadas, o combinadas y al revés?',
+      bien: 'Mismo estímulo, reflexividad. Una al revés, simetría. Dos combinadas, transitividad. Combinadas y al revés, equivalencia.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'En las pruebas no se dice si acertaste hasta terminar la ronda. ¿Por qué?',
+      opciones: [
+        { texto: 'Para que el experimento dure menos.', pista: 'El tiempo no es la razón. Piensa en qué pasaría si te dijeran «correcto» en la prueba.' },
+        { texto: 'Porque si te dicen «correcto», aprendes esa relación ahí mismo y ya no se sabe si la derivaste.', ok: true },
+        { texto: 'Porque en las pruebas no hay respuestas correctas.', pista: 'Sí las hay: las que siguen la red que aprendiste. Solo que no se refuerzan.' },
+        { texto: 'Para no poner nervioso a quien responde.', pista: 'No es por los nervios. Es por lo que se quiere medir: lo que aparece sin enseñarse.' },
+      ],
+      bien: 'Una relación derivada aparece sin reforzamiento directo. Si se reforzara en la prueba, pasaría a ser entrenada.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué el experimento usa figuras raras y sílabas sin sentido, y no palabras conocidas?',
+      opciones: [
+        { texto: 'Para que sea más difícil.', pista: 'La dificultad no es el objetivo. Piensa en qué traen consigo las palabras conocidas.' },
+        { texto: 'Porque las palabras conocidas no sirven para la igualación a la muestra.', pista: 'Sí sirven (Sidman usó palabras). El problema es otro: ya tienen relaciones entre sí.' },
+        { texto: 'Para que no traigan relaciones previas (forma, orden, significado) y la única forma de acertar sea derivar.', ok: true },
+        { texto: 'Para que nadie pueda tomar notas.', pista: 'Tomar notas no es el problema. Piensa en por qué elegirías «uno» con «dos» sin entrenarlo.' },
+      ],
+      bien: 'Con estímulos arbitrarios, solo la red que aprendiste te permite responder de forma consistente.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Se entrena A1→B1, A1→C1 y A1→D1. ¿Qué forma de entrenamiento es?',
+      opciones: [
+        { texto: 'Lineal', pista: 'En la lineal cada relación sigue a la anterior (A→B, B→C, C→D). Aquí A está siempre arriba.' },
+        { texto: 'Uno a muchos', ok: true },
+        { texto: 'Muchos a uno', pista: 'En muchos a uno varias muestras van a la misma comparación (B→A, C→A). Aquí es al revés.' },
+      ],
+      bien: 'A1 es la muestra compartida: va con varias comparaciones. Es el nodo. Así entrenó Sidman en 1971.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Se entrena A→B, B→C y C→D en una clase de 4 miembros. ¿Cuántas relaciones derivadas aparecen, sin contar la reflexividad?',
+      opciones: [
+        { texto: '3', pista: '3 son las entrenadas. Cuenta las que aparecen al revés, combinando y las dos cosas.' },
+        { texto: '6', pista: 'Te faltan algunas. Hay 12 relaciones posibles entre 4 estímulos distintos; quita las entrenadas.' },
+        { texto: '9', ok: true },
+        { texto: '12', pista: '12 son todas las posibles. Tres de ellas no son derivadas: las entrenaste.' },
+      ],
+      bien: 'Con 4 miembros hay 4 × 3 = 12 relaciones posibles. Menos las 3 entrenadas, quedan 9: es (4 − 1)².',
+    },
+    {
+      tipo: 'completar',
+      enunciado: 'Completa la cuenta para una clase de 10 miembros entrenada en serie.',
+      frase: 'Entrenas {0} relaciones y aparecen {1} derivadas, sin contar la reflexividad.',
+      huecos: [
+        { opciones: ['9', '10', '45', '81', '90'], correcta: '9' },
+        { opciones: ['9', '10', '45', '81', '90'], correcta: '81' },
+      ],
+      pista: 'Entrenas una relación menos que el número de miembros. Las derivadas son ese número al cuadrado.',
+      bien: 'Entrenas 10 − 1 = 9, y aparecen 9² = 81. Lo entrenado crece de uno en uno; lo derivado, al cuadrado.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Una persona acierta todas las pruebas de simetría, pero responde al azar en las de transitividad. ¿Qué conclusión es la más adecuada?',
+      opciones: [
+        { texto: 'Le falta capacidad de razonamiento abstracto.', pista: 'Esa explicación apunta a algo interno que no se puede observar. Busca variables que se puedan cambiar.' },
+        { texto: 'No se demostró una clase de equivalencia: hay que revisar el entrenamiento y qué tan firmes eran las relaciones aprendidas.', ok: true },
+        { texto: 'Se formó una clase incompleta, que vale igual.', pista: 'Para hablar de clase tienen que cumplirse todas las propiedades.' },
+        { texto: 'La prueba estaba mal hecha, seguro.', pista: 'Podría ser, pero no es lo primero. Mira antes lo que la persona aprendió.' },
+      ],
+      bien: 'Sin todas las propiedades no hay clase. Y la explicación se busca en la historia de entrenamiento, no en una capacidad interna.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Un niño aprende que su perro se llama «Toby» (oye «Toby» y mira al perro). Después aprende que «Toby» se escribe TOBY. Un día ve escrito TOBY y busca al perro con la mirada. ¿Qué relación nadie le enseñó?',
+      opciones: [
+        { texto: 'Oír «Toby» y mirar al perro.', pista: 'Esa la aprendió directamente: fue la primera.' },
+        { texto: 'Oír «Toby» y pensar en TOBY escrito.', pista: 'Esa también se la enseñaron: es la segunda relación.' },
+        { texto: 'Ver TOBY escrito y buscar al perro.', ok: true },
+      ],
+      bien: 'De «Toby» → perro y «Toby» → TOBY derivó TOBY → perro. Es la misma jugada que hiciste en el experimento, con palabras de la vida real.',
+    },
+  ],
+};

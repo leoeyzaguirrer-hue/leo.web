@@ -1,0 +1,31 @@
+---
+// Ruta de un lab con 3 paradas (portada): tres tarjetas grandes unidas por un camino animado.
+// Conserva .il-parada y data-pag para que /js/itaca.js marque «Ya la viste».
+import Ico from './Ico.astro';
+import { iconoPagina, tieneExperimento, type LabItaca, type PaginaLab } from '../../data/itaca';
+interface Props { lab: LabItaca; paradas: PaginaLab[] }
+const { lab, paradas } = Astro.props;
+const momento = ['En clase, juntos', 'A tu ritmo', 'A tu ritmo'];
+const estado = (slug: string) => (slug === 'experimento' ? (tieneExperimento(lab.slug) ? 'Lista' : 'Pronto') : 'Nueva');
+---
+<ol class="it-ruta" id="paginas">
+  {paradas.map((p, i) => (
+    <li class="it-ruta__item">
+      <a class:list={['il-parada', 'it-parada', `it-parada--${p.slug}`]} href={`/itaca/${lab.slug}/${p.slug}`} data-pag={i + 1}>
+        <span class="it-parada__arte" aria-hidden="true">
+          <span class="it-parada__burbuja"><Ico name={iconoPagina[p.slug]} /></span>
+          <i></i><i></i><i></i>
+        </span>
+        <span class="it-parada__num">{i + 1}</span>
+        <span class="it-parada__momento">{momento[i]}</span>
+        <strong class="it-parada__titulo">{p.titulo}</strong>
+        <span class="it-parada__texto">{p.texto}</span>
+        <span class="it-parada__pie">
+          <span class:list={['it-chip', estado(p.slug) === 'Lista' && 'it-chip--lista']}>{estado(p.slug)}</span>
+          <span class="il-parada__vista"><Ico name="check" small />Ya la viste</span>
+          <span class="it-parada__ir"><Ico name="arrow" /></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
