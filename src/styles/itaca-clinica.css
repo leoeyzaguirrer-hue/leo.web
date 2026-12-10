@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Ítaca · Escena clínica (parada «Aplicar», 3 paradas). Común a todos los labs que la usan.
+   Componente: src/components/itaca/EscenaClinica.astro · JS: public/js/itaca-clinica.js.
+   Usa las variables y las piezas de preguntas (.ia-q, .ia-op, .ia-fb) de itaca-tres.css. Sin estilos en línea (CSP).
+   ========================================================================== */
+.ic [hidden], .ic[hidden] { display: none !important; }
+.ic { display: grid; gap: 22px; max-width: 760px; margin-top: 28px; padding: 30px; border-radius: 28px; background: linear-gradient(180deg, #fff 0, #fbf6fb 100%); border: 1px solid var(--t-linea); box-shadow: 0 18px 44px rgba(16, 38, 63, .08); color: var(--t-tinta); scroll-margin-top: 20px; }
+.ic:focus { outline: none; }
+.ic-cabeza { display: grid; gap: 8px; }
+.ic-t { margin: 0; font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--font-sans); color: var(--t-hondo); }
+.ic-contexto { margin: 0; font-size: 17px; line-height: 1.65; font-weight: 300; }
+.ic-aviso { margin: 0; font-size: 13px; color: var(--t-suave); font-style: italic; }
+.ic-etapa { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 13px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-morado); }
+.ic-etapa span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 10px; background: var(--t-amarillo); color: var(--t-hondo); font: 700 14px/1 Poppins, sans-serif; transform: rotate(-6deg); }
+.ic-observa, .ic-turno { display: grid; gap: 16px; }
+
+/* Sala */
+.ic-sala { padding: 14px 10px 4px; border-radius: 22px; background: var(--t-celeste); background-image: radial-gradient(circle at 1px 1px, rgba(4, 85, 164, .08) 1px, transparent 0); background-size: 18px 18px; }
+.ic-svg { display: block; width: 100%; height: auto; max-height: 260px; font-family: Poppins, sans-serif; overflow: visible; }
+.ic-alfombra { fill: rgba(4, 85, 164, .08); }
+.ic-mesa rect { fill: #c9a27a; }
+.ic-maceta { fill: #b4410e; }
+.ic-hoja { fill: #3ba55c; }
+.ic-silla { fill: none; stroke: #9fb6cc; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.ic-cuerpo { stroke: none; }
+.ic-pierna { fill: none; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.ic-cabeza-p { fill: #f2c9a5; }
+.ic-persona--t .ic-cuerpo { fill: var(--t-morado); } .ic-persona--t .ic-pierna { stroke: #4b1a49; } .ic-persona--t .ic-pelo { fill: #3b2a20; }
+.ic-persona--c .ic-cuerpo { fill: var(--t-azul); } .ic-persona--c .ic-pierna { stroke: var(--t-hondo); } .ic-persona--c .ic-pelo { fill: #6b3f1d; }
+.ic-nombre { text-anchor: middle; font-size: 14px; font-weight: 600; fill: var(--t-hondo); }
+.ic-globo { opacity: 0; transform-box: fill-box; transform-origin: bottom center; transition: opacity .25s, transform .25s; transform: scale(.7); }
+.ic-globo path { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ic-globo circle { fill: var(--t-azul); }
+.ic-persona.is-habla .ic-globo { opacity: 1; transform: scale(1); }
+.ic-persona.is-habla .ic-globo circle { animation: ic-punto 1s ease-in-out infinite; }
+.ic-persona.is-habla .ic-globo circle:nth-of-type(2) { animation-delay: .15s; }
+.ic-persona.is-habla .ic-globo circle:nth-of-type(3) { animation-delay: .3s; }
+.ic-persona { transform-box: fill-box; transform-origin: bottom center; transition: filter .3s; }
+.ic-persona.is-habla .ic-cabeza-p { animation: ic-asiente 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.ic--js .ic-svg:has(.is-habla) .ic-persona:not(.is-habla) { filter: saturate(.55) opacity(.7); }
+
+/* Diálogo */
+.ic-dialogo { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ic-linea { display: grid; gap: 2px; max-width: 82%; padding: 12px 16px; border-radius: 18px; }
+.ic-linea--t { justify-self: start; background: #f3e8f2; border-bottom-left-radius: 4px; }
+.ic-linea--c { justify-self: end; background: #e1eefa; border-bottom-right-radius: 4px; text-align: right; }
+.ic-linea__quien { font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-morado); }
+.ic-linea--c .ic-linea__quien { color: var(--t-azul); }
+.ic-linea__txt { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.ic-linea__gesto { color: var(--t-suave); font-size: 14px; }
+.ic-linea.is-entra { animation: ia-entra .4s ease; }
+.ic-controles { display: flex; flex-wrap: wrap; gap: 10px; }
+.ic-nota { padding: 18px 20px; border-radius: 18px; background: var(--t-hondo); color: #e2effa; font-size: 16px; line-height: 1.6; font-weight: 300; animation: ia-entra .5s ease; }
+.ic-nota p { margin: 0; }
+.ic-nota__t { margin-bottom: 6px !important; font: 600 12px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-amarillo); }
+
+/* Tu turno */
+.ic-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ic-q.is-entra { animation: ia-entra .5s cubic-bezier(.2, .8, .2, 1); }
+.ic-q__n { margin: 0; font: 600 12px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-morado); }
+.ic-frase { margin: 0; padding: 14px 18px; border-radius: 18px 18px 18px 4px; background: #f3e8f2; font-size: 18px; line-height: 1.6; }
+.ic-frase__quien { display: block; font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-morado); }
+.ic-hueco { display: inline-block; min-width: 6em; padding: 0 6px; border-bottom: 3px dashed var(--t-morado); color: var(--t-morado); font-weight: 600; }
+.ic-hueco.is-lleno { border-bottom-style: solid; border-color: var(--t-ok); color: var(--t-ok); animation: ia-pop .4s ease; }
+.ic-fin { display: grid; gap: 14px; padding-top: 6px; border-top: 2px dashed var(--t-amarillo); animation: ia-entra .5s ease; }
+.ic-fin__p { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 400; color: var(--t-hondo); }
+
+@keyframes ic-punto { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes ic-asiente { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@media (max-width: 720px) {
+  .ic { padding: 22px 16px; }
+  .ic-linea { max-width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ic *, .ic { animation: none !important; transition: none !important; }
+}
