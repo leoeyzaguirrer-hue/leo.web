@@ -26,6 +26,16 @@
       "permanent": false
     },
     {
+      "source": "/itaca/04-transformacion/:pagina(que-paso|teoria)",
+      "destination": "/itaca/04-transformacion/entender",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/04-transformacion/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/04-transformacion/aplicar",
+      "permanent": false
+    },
+    {
       "source": "/itaca/prototipo-01",
       "destination": "/itaca/01-equivalencia/experimento",
       "permanent": true
