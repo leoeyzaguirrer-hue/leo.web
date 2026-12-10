@@ -110,20 +110,28 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
 10. **Bloque 7 (lab 06): descartar, reinterpretar, reorganizar**, con la red de la pág. 194 ("Yo = inútil") y las
     experiencias del lab ("aprobé el examen" → "fue suerte"). Completa la pág. 197.
 11. **Bloque 7 (lab 06): de "¿es verdad?" a "¿te sirve?"**, como cierre del bloque y puente a las reglas (bloque 8).
-12. **Bloque 9 (lab 08): "Toby es Pancho" y "Toby es un perro".** El mismo «es», coordinación y jerarquía, con la
+12. **Bloque 8 (lab 07): el augmenting junto al pliance y el tracking.** Hoy su definición está en las págs. 122 y 123,
+    dentro de valores. Traer una diapositiva de augmenting después de la 152 (tracking), con sus dos formas: formativo
+    (crea una consecuencia nueva) y motivador (aumenta el valor de una que ya existía). Las 122 y 123 pueden quedarse en
+    valores como recordatorio.
+13. **Bloque 8 (lab 07): "la misma regla, tres razones".** Una tabla con la prueba de cada tipo: ¿quién mira? (pliance),
+    ¿qué pasa en el mundo? (tracking), ¿qué valor le dan las palabras? (augmenting). Está en `07-reglas.md`, paso 15.
+14. **Pág. 143 (botón rojo):** el experimento del lab 07 usa estos mismos botones en tres rondas. Agregar una diapositiva
+     de "ahora, el experimento" antes de la 143, y dejar las 144 a 146 para después de la ronda 1, como conclusión.
+15. **Bloque 9 (lab 08): "Toby es Pancho" y "Toby es un perro".** El mismo «es», coordinación y jerarquía, con la
    tabla de coordinación, jerarquía y comparación (está en `08-valores.md`, página 3). Reemplaza el ejemplo de la
    pág. 79.
-13. **Bloque 9 (lab 08): el árbol con las flechas que solo bajan** (paso 8): las propiedades de la categoría pasan a
+16. **Bloque 9 (lab 08): el árbol con las flechas que solo bajan** (paso 8): las propiedades de la categoría pasan a
    sus miembros; las de un miembro no suben. Va antes de la pirámide de valores (págs. 130 a 135).
-14. **Bloque 9 (lab 08): meta, valor y regla**, lado a lado (está en `08-valores.md`, página 3).
-15. **Bloque 10 (lab 09): «yo» cambia de dueño.** Antes de la diapositiva de los marcos deícticos (pág. 165 aprox.), una
+17. **Bloque 9 (lab 08): meta, valor y regla**, lado a lado (está en `08-valores.md`, página 3).
+18. **Bloque 10 (lab 09): «yo» cambia de dueño.** Antes de la diapositiva de los marcos deícticos (pág. 165 aprox.), una
     con la pregunta "Cuando yo digo «yo» y tú dices «yo», ¿hablamos de la misma persona?". Explica por qué los deícticos
     no se aprenden señalando (está en `09-fabrica-yo.md`, paso 2).
-16. **Bloque 10 (lab 09): el juego de perspectiva**, con un ejemplo simple, uno invertido y uno doblemente invertido
+19. **Bloque 10 (lab 09): el juego de perspectiva**, con un ejemplo simple, uno invertido y uno doblemente invertido
     (McHugh et al., 2004). Es lo que la clase vive en el acto 1 (pasos 4 a 7).
-17. **Bloque 10 (lab 09): las tres columnas**, "Yo soy · Ahora noto · ¿Desde dónde?", justo antes de las diapositivas de
+20. **Bloque 10 (lab 09): las tres columnas**, "Yo soy · Ahora noto · ¿Desde dónde?", justo antes de las diapositivas de
     los tres sentidos del yo (págs. 172 a 175 aprox.). La tercera columna vacía prepara el dibujo "Yo notando".
-18. **Bloque 10 (lab 09): "YO = inútil" al lado de "yo contengo el pensamiento 'soy inútil'"** (coordinación frente a
+21. **Bloque 10 (lab 09): "YO = inútil" al lado de "yo contengo el pensamiento 'soy inútil'"** (coordinación frente a
     jerarquía), después de la diapositiva del yo como contenido. Une con la jerarquía del bloque 9 y con el "yo como
     continente" del paso 2.
 
@@ -131,7 +139,7 @@ Una precisión para el bloque 10: la diapositiva del yo como contexto dice "posi
 Está bien; conviene remarcar en voz alta que es una **posición**, no alguien adentro, porque "soy el observador" se
 vuelve otro yo como contenido (paso 11 del lab 09).
 
-Cuando esté el lab 07, esta lista se completa con lo que haga falta.
+Con los 9 labs, esta lista queda completa.
 
 ---
 
