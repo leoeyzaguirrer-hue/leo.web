@@ -167,6 +167,24 @@ Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-con
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 06 · contenido en [`contenido/06-coherencia.md`](contenido/06-coherencia.md):
+
+- [x] 💻 Revisar el experimento original (`laboratorio-coherencia`): 7 fallos, el principal que el alumno no vive la
+      coherencia (solo pulsa "enviar a la red") y que la coherencia aparece como algo que hace la red, no la persona
+- [x] 💻 Rediseño en 17 pasos sobre el original (decisión de Leo: mejorar su laboratorio): tarea ambigua sin
+      retroalimentación (dibujos en cajas, como Bordieri et al., 2016); TAVO > MIRK > SEPA sin corrección; ¿sentido o
+      puntos? (Wray et al., 2012); la red original "soy inútil · siempre fallo · nadie me quiere" con sus experiencias,
+      ahora con descartar, reinterpretar o reorganizar; la experiencia ambigua y la regla como puente al lab 07
+- [x] 💻 Teoría con la evidencia (biblioteca de Leo: Bordieri et al., Törneke), glosario, guion del video (3,5 min
+      aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas [verificar]
+- [x] 💻 Cruzar con las diapositivas de coherencia (págs. 179 a 197): paso nuevo "rambután y yaca", ciclo de la pág. 183,
+      viñeta de Luciano y Valdivia-Salas, y ajustes sugeridos en `diapositivas-ajustes.md` (bloque 7)
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-06` y versión del alumno en
+      `/itaca/06-coherencia/experimento` (otros estímulos: BOLU, KRESA, FINDO, Renata)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 Avance del lab 08 · contenido en [`contenido/08-valores.md`](contenido/08-valores.md):
 
 - [x] 💻 Revisar el experimento original (`valores`): 7 fallos, el principal que el alumno no deriva nada (solo elige
