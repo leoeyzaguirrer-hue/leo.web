@@ -209,7 +209,7 @@ Es corto, molesto e inofensivo. Escúchenlo una vez. Quien quiera, puede taparse
 :::fase Paso 4 · Seis figuras
 **Qué se ve:** las seis figuras, del mismo tamaño, en orden aleatorio. Texto: "Son todas del mismo tamaño. Ninguna
 significa nada".
-**Nota para Leo:** hacer notar que no se parecen entre sí. Esto importa para la página 2: nadie podrá decir que una
+**Nota para Leo:** hacer notar que no se parecen entre sí. Esto importa para el cierre: nadie podrá decir que una
 molestó por "parecerse" a otra.
 :::
 
@@ -425,101 +425,27 @@ une lo mejor de los dos (una función que se siente, y el estudio de Dougher) y 
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si FOLT molestó tanto o más que BRIM
-Solo BRIM sonó. FOLT nunca. Y sin embargo FOLT les incomodó tanto o más que BRIM, y quizás la eligieron para sacarla. No
-la escucharon nunca: lo único que sabían de FOLT era una frase, "FOLT es más que BRIM". Eso que pasó se llama
-**transformación de funciones**, y es lo que Dougher y colaboradores mostraron en el laboratorio en 2007.
-:::
+### Qué hiciste
 
-:::resultado Si FOLT molestó, pero menos que BRIM
-FOLT nunca sonó y aun así molestó más que TELU, que apareció las mismas veces sin sonido. La relación "más que" no
-alcanzó a superar la experiencia directa con BRIM, y eso también es esperable: cuatro sonidos son poco, y una frase
-leída una vez es una relación débil. Lo importante es que **algo** de la función viajó hasta una figura que nunca sonó,
-y en la dirección que marcaba la relación.
-:::
+Solo una figura, BRIM, sonó. De las otras solo leíste frases, como «FOLT es más que BRIM» o «HOSK es menos que BRIM».
+Aun así, lo más probable es que FOLT te incomodara tanto o más que BRIM, que HOSK te incomodara menos y que VUNE, «lo
+opuesto de BRIM», casi no te molestara. Algo de la incomodidad viajó hasta figuras que nunca sonaron.
 
-:::resultado Si casi ninguna figura molestó, salvo BRIM
-La función se quedó en BRIM. Puede haber varias razones: las relaciones del paso 5 eran nuevas y débiles, el sonido era
-suave, o la clase respondió pensando "solo suena BRIM" (una regla). Esto último es interesante en sí mismo: lo veremos en
-el lab 07. En el estudio original, no todos los participantes mostraron la transformación; por eso se analizan los
-resultados por grupo. [verificar]
-:::
-
-### Lo que hizo el sonido
-
-:::definicion Función de estímulo
-Lo que un estímulo provoca o controla en la conducta de alguien, por su historia. Un mismo estímulo puede tener
-funciones distintas para personas distintas. Antes del experimento, BRIM no tenía ninguna función para la clase. Después
-de la parte 2, tenía una: incomodar.
-:::
-
-:::definicion Experiencia directa (condicionamiento)
-Una función que se adquiere por contacto con el estímulo. En el experimento, BRIM aparecía y después sonaba: es
-condicionamiento clásico (respondiente). Es la única experiencia directa que hubo.
-:::
-
-### Lo que hicieron las relaciones
-
-:::definicion Transferencia de funciones
-La función de un estímulo pasa, sin cambios, a otro relacionado con él. En el experimento: KESU, "igual a" BRIM, molestó
-como BRIM. Es lo que pasa en una clase de equivalencia (lab 01).
-:::
+### Cómo se llama
 
 :::definicion Transformación de funciones
-La función de un estímulo cambia la de otro **según el tipo de relación** que los une. En el experimento: FOLT, "más
-que" BRIM, molestó más; HOSK, "menos que", molestó menos; VUNE, "opuesto", molestó menos que el control. La
-transferencia es el caso particular de la coordinación.
+La función de un estímulo (aquí, incomodar) cambia la de otro **según el tipo de relación** que los une, sin contacto
+directo con él.
 :::
 
-:::red Su red, explicada
-- **Experiencia directa (con sonido):** BRIM.
-- **Relaciones que les dimos (sin sonido):** FOLT más que BRIM · HOSK menos que BRIM · KESU igual a BRIM · VUNE opuesto
-  de BRIM.
-- **Lo que se transformó:** la incomodidad de BRIM llegó a KESU (igual), aumentó en FOLT (más), disminuyó en HOSK
-  (menos) y se invirtió en VUNE (opuesto).
-- **El control:** TELU apareció tantas veces como BRIM, sin sonido y sin relación. Muestra cuánto incomoda una figura por
-  el solo hecho de estar en el experimento.
-:::
-
-### Por qué no es generalización
-
-:::teoria
-La explicación clásica para "algo que molesta sin haber sonado" es la **generalización**: un estímulo provoca una
-respuesta parecida a la de otro porque se le **parece físicamente**. Si a un niño le asustó un perro grande, puede
-asustarse con otros perros grandes.
-
-En el experimento eso no alcanza por tres razones:
-
-1. **Las figuras no se parecían.** Eran distintas entre sí y del mismo tamaño. No había nada físico que "generalizar".
-2. **El orden lo puso la relación, no el parecido.** HOSK y FOLT eran tan distintas de BRIM como TELU, y sin embargo una
-   molestó menos y la otra más.
-3. **FOLT superó a BRIM.** La generalización siempre produce respuestas **más débiles** cuanto menos se parece un
-   estímulo al original. Ningún gradiente de generalización predice que algo moleste más que el estímulo que se emparejó.
-
-Esto es lo que hace tan importante la transformación de funciones para la clínica: el sufrimiento puede llegar a lugares
-que no se parecen en nada a lo que pasó, y puede ser **mayor** que lo que pasó.
-:::
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-A una persona la mordió un perro pequeño. Desde entonces le dan miedo los perros, pero sobre todo los grandes, que nunca
-la mordieron. "Si uno pequeño me hizo esto, uno grande sería peor". Es la relación "más que" haciendo lo mismo que hizo
-con FOLT.
+A una persona la mordió un perro pequeño, y desde entonces le dan más miedo los grandes, que nunca la mordieron: «si
+uno pequeño me hizo esto, uno grande sería peor».
 :::
 
-:::reflexion
-Vuelve a la pregunta del paso 2. Lo que te dio miedo sin que nada malo te pasara, ¿con qué lo relacionaste? ¿Era "igual a"
-algo que sí te pasó, o "peor que", o "lo opuesto de" algo que te daba seguridad?
-:::
-
-:::idea-clave
-Una sola experiencia directa y unas pocas frases bastan para que algo que **nunca** te pasó te afecte, y a veces más que
-lo que sí te pasó. La función no se queda donde se aprendió: viaja por las relaciones y cambia según ellas.
-:::
-
-:::puente
-En el **laboratorio 05 · Contexto relacional y funcional** verás por qué no viaja todo: si "mi jefe es un león", le
-damos fiereza, pero no melena.
-:::
+En «Teoría y video» verás por qué esto no se explica por el parecido físico (generalización) y sí por las relaciones.
 
 ---
 

@@ -345,7 +345,7 @@ Respondan lo que les parezca. Al final veremos qué pasó.
 5. Alrededor de manzana aparecen sus funciones ("se come", "es una fruta", "crece en árboles") y se copian, una por una,
    alrededor de DAX y de ZEMO ("transformación de funciones").
 **Nota para Leo:** "Les dimos dos frases. Y de cada una sacaron varias cosas que nadie les dijo". Si la clase eligió "No se
-puede saber" en alguna, también vale: comentarlo en la página 2 (bloque `resultado`).
+puede saber" en alguna, también vale: comentarlo en voz alta al cerrar (ideas por caso en `docs/itaca/pagina2-anterior.md`).
 :::
 
 :::cifra
@@ -489,123 +489,26 @@ papá y la idea de pasar de la palabra al objeto y del objeto a la palabra. Se c
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la clase respondió según ◈ y eligió "No se puede saber" con ⧉
-Les dimos dos frases con ◈ y respondieron a varias relaciones que nunca les dijimos: al revés, combinadas y con las
-funciones de la manzana. Con ⧉, en cambio, no se atrevieron. Los estímulos eran del mismo tipo: palabras sin sentido y
-dibujos conocidos. Lo único distinto era la historia con el símbolo. A eso que hizo la diferencia lo llamamos **clave
-relacional**.
+### Qué hiciste
+
+Aprendiste un símbolo nuevo, ◈, en seis ensayos. Con una sola frase, «DAX ◈ manzana», respondiste cosas que nadie te
+dijo: que la manzana ◈ DAX, que ZEMO también es una manzana y que un DAX se come. Con ⧉, que nunca se entrenó, lo esperable
+era responder «no se puede saber». Los estímulos eran del mismo tipo: lo único distinto era tu historia con el símbolo.
+
+### Cómo se llama
+
+:::definicion Clave relacional
+Un estímulo, como «es» o ◈, que le indica a tu conducta **qué tipo de relación** derivar entre otras cosas.
 :::
 
-:::resultado Si la clase respondió según ◈ y también con ⧉
-Respondieron con ⧉ como si fuera ◈, aunque ⧉ nunca se entrenó. Esto no arruina el experimento: muestra algo más. ⧉
-apareció en el mismo lugar de la frase que ◈, entre dos palabras, justo después de aprender ◈. Ese lugar ya funcionaba
-como clave. En el lenguaje pasa todo el tiempo: si alguien dice "un DAX, o sea, una manzana", entiendes la relación aunque
-nunca te hayan enseñado "o sea" con DAX. Las claves relacionales no son solo palabras sueltas: también lo son las
-posiciones, los gestos y los tonos.
-:::
-
-:::resultado Si la clase no respondió según ◈
-Si la clase dudó o se dividió con ◈, lo primero que se revisa es el entrenamiento: seis ensayos es poco, y quizás alguien
-entendió ◈ como "parecido a" o "va con" en vez de "es". Cualquiera de las dos lecturas da respuestas distintas en la
-prueba. En los estudios con claves arbitrarias, el entrenamiento suele ser mucho más largo, con criterios de acierto
-estrictos y muchos ejemplos. [verificar: Steele y Hayes, 1991]
-:::
-
-### Lo que hizo ◈
-
-:::definicion Clave relacional (Crel)
-Un estímulo que indica **qué tipo de relación** derivar entre otros estímulos. No es uno de los estímulos que se
-relacionan: está entre ellos y le dice a la conducta cómo relacionarlos. En la RFT se abrevia **Crel** (del inglés
-*relational context*).
-:::
-
-En "DAX ◈ manzana", DAX y manzana son los estímulos relacionados; ◈ es la clave. Con otra clave ("DAX es **lo opuesto
-de** una manzana", "DAX es **más grande que** una manzana") los mismos estímulos producen otra red.
-
-:::definicion Marco de coordinación
-El patrón de responder a dos estímulos como "lo mismo que", "igual a" o "equivalente a". Sus claves más habituales en
-español son «es», «se llama», «significa», «igual a», «o sea». La equivalencia del lab 01 es, para la RFT, un caso de este
-marco.
-:::
-
-### Lo que derivaron
-
-Con una sola frase con ◈, respondieron a tres tipos de relaciones que nadie les enseñó. Las dos primeras ya las vieron
-en el lab 01 con otro nombre:
-
-:::definicion Implicación mutua
-Si A se relaciona con B, B se relaciona con A (en coordinación, de la misma forma). En el experimento: de "DAX ◈ manzana"
-a "manzana ◈ DAX". En el lab 01 se llamaba **simetría**.
-:::
-
-:::definicion Implicación combinatoria
-Dos relaciones se combinan para producir una tercera. En el experimento: de "ZEMO ◈ DAX" y "DAX ◈ manzana" a "ZEMO ◈
-manzana"; y de "DAX ◈ manzana" con lo que ya saben de manzanas y perros, a "DAX no es un perro". En el lab 01 eran la
-**transitividad** y la **equivalencia**.
-:::
-
-:::definicion Transformación de funciones
-Las funciones de un estímulo pasan a los estímulos relacionados con él, según el tipo de relación. En el experimento: si
-la manzana se come, el DAX también. Se estudia a fondo en el lab 04.
-:::
-
-:::red Su red, explicada
-La red al final de la parte 2:
-
-- Lo que les dijimos (azul): DAX ◈ manzana · ZEMO ◈ DAX.
-- Lo que derivaron (naranja): manzana ◈ DAX (mutua) · ZEMO ◈ manzana y manzana ◈ ZEMO (combinatoria) · DAX no es perro
-  (combinatoria con lo que ya sabían).
-- Lo que se transformó: "se come", "es una fruta", "crece en árboles" pasaron de manzana a DAX y a ZEMO.
-- Con ⧉: una sola línea, LUFI ⧉ perro, sin nada derivado (o, si la clase generalizó, las mismas flechas que con ◈).
-:::
-
-### Por qué ◈ funcionó tan rápido
-
-:::teoria
-A Nico, aprender «es» le llevó años y miles de ejemplos. A ustedes, ◈ les llevó seis ensayos. No es porque sean más
-inteligentes que un niño de dos años: es porque ustedes **ya tenían** el marco de coordinación. ◈ no tuvo que crear una
-forma de relacionar: solo tuvo que entrar en la misma clase que «es», «igual a» y «significa». Y eso es, otra vez, una
-relación de coordinación: "◈ es lo mismo que «es»".
-
-Esto dice algo importante sobre cómo funciona el lenguaje adulto: casi nada se aprende desde cero. Cada palabra nueva, y
-cada clave nueva, se conecta con una red enorme que ya existe.
-:::
-
-### Arbitrario y no arbitrario
-
-:::teoria
-En el lab 01 se juntaron figuras y sílabas que no se parecían en nada. Hoy pasó lo mismo: DAX no se parece a una
-manzana. Lo único que las une es ◈. A eso la RFT lo llama **responder relacional arbitrariamente aplicable**: la relación
-no depende de las propiedades físicas de los estímulos, sino de una clave, y por eso se puede aplicar a cualquier par de
-cosas.
-
-Lo opuesto es el responder relacional **no arbitrario**: elegir la más grande de dos piedras, o la que tiene el mismo
-color. Ahí la relación está en los objetos mismos. Muchos animales lo aprenden. Responder de forma arbitrariamente
-aplicable, en cambio, es lo que hace posible el lenguaje humano. [verificar: discusión sobre resultados en otras
-especies]
-:::
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-Lees en una nota: "El rambután es una fruta del sudeste asiático". Nunca viste un rambután. Pero ya sabes que se come, que
-crece en una planta, que probablemente es dulce y que lo encontrarías en una frutería y no en una ferretería. Una sola
-frase con «es» y todo lo que sabes de las frutas ahora vale para algo que nunca viste.
+Lees «el rambután es una fruta». Nunca lo viste, pero ya sabes que se come y que se vende en la frutería: una sola
+palabra, «es», hizo todo ese trabajo.
 :::
 
-:::reflexion
-En el paso 2, antes del experimento, ¿qué dijiste que sabías de un DAX? ¿De dónde salió eso, si nunca viste un DAX? Ahora
-piensa en la última palabra nueva que aprendiste por una definición ("X es un tipo de Y"). ¿Qué supiste de ella sin que
-nadie te lo dijera?
-:::
-
-:::idea-clave
-«Es» no describe una relación que ya está en las cosas: **le dice a tu conducta cómo relacionarlas**. Por eso puede unir
-un DAX con una manzana, o a una persona con la palabra "fracaso".
-:::
-
-:::puente
-En el **laboratorio 03 · Formación de clases relacionales** verás otras claves (opuesto, más que, distinto) y cómo los
-mismos estímulos forman redes muy distintas según la clave.
-:::
+En «Teoría y video» verás cómo la RFT pasó de las clases de equivalencia a las claves relacionales.
 
 ---
 

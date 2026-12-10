@@ -445,118 +445,34 @@ corrigen estos fallos:
 - **Docente: no se guarda nada. Alumno:** se guarda el paso y las respuestas solo en su navegador (localStorage).
 - **Pendiente:** el orden de la parte 2 es fijo (primero la acción sola, después en la pirámide). En un estudio se usarían
   grupos distintos; aquí la diferencia puede deberse en parte a pensar en una persona querida, no solo a la jerarquía. Se
-  comenta en la página 2.
+  comenta en voz alta al cerrar (ideas en `docs/itaca/pagina2-anterior.md`).
 :::
 
 ---
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la clase respondió "no se puede saber" en el paso 7
-Les di una propiedad a los ZIMA, y la bajaron sin dudar hasta NIRA. Les di una propiedad a un LUSO, y no la subieron a los
-ZIMA. Nadie les enseñó esa regla con estas palabras: la trajeron de toda una vida diciendo "Toby es un perro" sin pensar
-que todos los perros se llaman Toby. Eso es el **marco de jerarquía**.
-:::
+### Qué hiciste
 
-:::resultado Si alguien respondió "sí" a "¿los ZIMA tienen alas?"
-Es muy común, y es justo el error que interesa. Responder "sí" es tratar "es un tipo de" como si fuera "es igual a": la
-propiedad viaja en las dos direcciones, como en la coordinación. En la investigación pasa sobre todo con la jerarquía de
-"parte de", que es menos clara en la vida diaria (Stewart et al., 2018). Y en consulta pasa todo el tiempo: "fallé en
-esto" sube hasta "soy un fracaso".
-:::
+Con cuatro frases de «es un tipo de» armaste un árbol de categorías inventadas. Una propiedad de los ZIMA bajó sin dudar
+hasta NIRA, pero una propiedad de un LUSO no subió a los ZIMA. Después, una acción costosa valió poco sola, y más cuando
+pasó a ser una forma de algo que te importa.
 
-:::resultado Si las ganas subieron en el paso 10
-La sala de espera fue la misma. Lo que cambió es que la acción pasó a pertenecer a algo que les importa. Lo que vale el
-valor bajó hasta la acción, igual que el brillo de los ZIMA bajó hasta NIRA. Eso es el augmenting del lab 07 organizado en
-una jerarquía: un valor.
-:::
+### Cómo se llama
 
-:::resultado Si las ganas no subieron, o subieron poco
-También enseña algo. Puede que la pirámide se sintiera como impuesta ("contribuir al bienestar de otros" no es lo que a
-mí me importa), y un valor que no es propio no tiene nada que hacer bajar. O puede que pensar en una persona querida haya
-subido las ganas por sí solo, sin la pirámide. El experimento de clase no separa las dos cosas: es una demostración, no
-una medida.
-:::
-
-### Las tres propiedades, en jerarquía
-
-:::definicion Marco de jerarquía
-Responder a un estímulo como **perteneciente a** otro, o **incluido en** otro: "es un tipo de", "es parte de", "pertenece
-a". En el experimento: "un LUSO es un tipo de VORK". También se le llama marco de inclusión o de pertenencia.
-:::
-
-:::definicion Implicación mutua asimétrica
-En la jerarquía, la relación vuelve, pero como **otra** relación: si A pertenece a B, entonces B **contiene** a A (no "B
-pertenece a A"). En la coordinación, en cambio, vuelve la misma ("Toby es Pancho" → "Pancho es Toby").
-:::
-
-:::definicion Implicación combinatoria en jerarquía
-Si A pertenece a B y B pertenece a C, entonces A pertenece a C. En el experimento: LUSO → VORK → ZIMA. Y también lo que
-no se puede derivar: de "LUSO pertenece a VORK" y "PELT pertenece a ZIMA" no sale ninguna relación entre LUSO y PELT.
-:::
-
-:::definicion Transformación de funciones en jerarquía
-Las propiedades de la categoría pasan a todos sus miembros ("todos los ZIMA brillan" → NIRA brilla). Las de un miembro
-**no** pasan a la categoría ni a los otros miembros ("este LUSO tiene alas" → no se puede saber si los ZIMA tienen alas).
-:::
-
-:::definicion Valor (desde la RFT)
-Una consecuencia construida con palabras (augmenting) que está en la **cima** de una red jerárquica de acciones. Como está
-arriba, le da su función a todo lo que le pertenece: una acción costosa pasa a valer algo porque es "una forma de"
-aquello que importa. En las diapositivas de Leo, con Villatte (2016): "cualidades de acción amplias y estables que se
-ubican en la cima de una red jerárquica de relaciones", cuya función augmental "establece funciones apetitivas" en las
-conductas enmarcadas en esa jerarquía.
-:::
-
-:::red Lo que pasó, explicado
-- **Parte 1:** cuatro frases de "es un tipo de" formaron un árbol de tres niveles. La clase derivó la asimetría
-  (ZIMA no es un tipo de VORK) y la combinatoria (LUSO es un tipo de ZIMA). Una propiedad de la cima bajó a todos; una
-  propiedad de abajo no subió.
-- **Parte 2:** una acción costosa, sola, valió poco. Dentro de la pirámide (acción → acompañar → contribuir al bienestar
-  de alguien concreto), la misma acción valió más. La función de la cima bajó hasta ella. Después, una acción nueva se
-  ubicó sola en la pirámide (derivación) y recibió la misma función.
-- **Parte 3:** una acción que falla no cambia el valor, porque lo de abajo no sube. Una meta se tacha; un valor no se
-  termina. Y la misma acción vale distinto según qué haya en la cima: "que me vean" o lo que importa.
+:::definicion Marco de jerarquía y valor
+Relacionar algo como **tipo o parte** de otra cosa: las funciones bajan de la categoría a sus miembros, pero no suben.
+Un valor es una categoría construida con palabras, en la cima de esa jerarquía.
 :::
 
 ### Por qué importa
 
-:::teoria
-En el lab 07 vimos el augmenting: unas palabras ("cada punto es un minuto antes para la pausa") cambian cuánto vale una
-consecuencia. Pero en la vida nadie nos dice, acción por acción, cuánto vale. ¿Cómo es que lavar los platos, sentarse en
-una sala de espera o decir "no sé" pueden valer tanto para alguien?
-
-La respuesta de este lab: porque **pertenecen** a algo. Cuando una acción entra en una red jerárquica bajo una
-consecuencia construida verbalmente ("contribuir al bienestar de los que quiero"), recibe su función, como NIRA recibió el
-brillo de los ZIMA. No hace falta un premio para cada acción: alcanza con que pertenezca. Eso es un valor.
-
-Y la jerarquía explica también lo que pasa cuando algo falla. Si "no fui a la cita" se trata como un miembro, no sube: el
-valor sigue ahí, y la próxima acción también le pertenece. Si se trata como coordinación ("no fui = no me importa = soy un
-desastre"), la falla sube hasta la cima y la contamina.
-:::
-
 :::ejemplo En la vida cotidiana
-Un corredor aficionado se levanta a las 6 de la mañana en invierno. Levantarse con frío no tiene nada de agradable. Pero
-"levantarme a las 6" es una forma de "entrenar para la maratón", que es una forma de "cuidar mi salud", que es una forma
-de "estar bien para mis hijos". La función de arriba baja hasta el despertador. Y un día que se queda dormido, si la
-jerarquía se mantiene, es eso: un día. No es "no sirvo para esto".
+Levantarse a las 6 con frío vale algo porque es una forma de estar bien para sus hijos. El día que se queda dormido es
+solo un día: lo de abajo no sube y no rompe el valor.
 :::
 
-:::reflexion
-Piensa en algo que haces aunque no te guste, y pregúntate: ¿a qué pertenece? Si la respuesta es "a que nadie me diga
-nada", ¿qué pasaría si nadie dijera nada nunca más?
-:::
-
-:::idea-clave
-En la jerarquía, las funciones **bajan** de la categoría a sus miembros, pero **no suben**. Un valor es una categoría
-construida con palabras: le da su función a las acciones que le pertenecen, y no se termina ni se rompe cuando una acción
-se cumple o falla.
-:::
-
-:::puente
-En el **laboratorio 09 · La fábrica del yo** verás qué pasa cuando en la cima de la pirámide estás tú: el yo como
-contexto que contiene pensamientos, en lugar de ser cada uno de ellos.
-:::
+En «Teoría y video» verás qué dice la investigación sobre el marco de jerarquía y cómo se conecta con los valores.
 
 ---
 

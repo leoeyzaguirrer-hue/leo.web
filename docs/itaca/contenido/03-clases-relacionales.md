@@ -455,114 +455,27 @@ Revisión de `laboratorio-rft.html` y `js/laboratorio-rft.js` en el repo `RFT-We
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la clase respondió según las claves
-Con los mismos tres estímulos, respondieron de cuatro formas distintas: GLIP valía menos, después era igual a TAKU,
-después no se sabía. Los estímulos no cambiaron; cambió la clave. Y en cada parte derivaron relaciones que los nombres de
-Sidman no alcanzan a describir: lo que volvió no era "lo mismo", y lo que se combinó no se encadenó "igual".
-:::
+### Qué hiciste
 
-:::resultado Si la clase dudó en "opuesto + opuesto" o respondió "distintos" en la distinción
-Son los dos lugares donde más se duda, y por una buena razón: son los casos en que la combinación de dos relaciones da
-algo que **no** es una cadena de lo mismo. "Opuesto de opuesto" da "igual", y "distinto de distinto" no da nada preciso.
-Responder "distintos" por costumbre muestra algo que veremos en el lab 06 (coherencia): tendemos a completar las redes
-aunque la información no alcance.
-:::
+Con los mismos tres estímulos, GLIP, SORN y TAKU, respondiste de formas distintas según la clave: con «más que», GLIP
+valía menos; con «opuesto», era igual a TAKU; con «distinto», no se podía saber. Antes de cualquier frase quizás elegiste
+la figura grande como la que vale más, y dos frases después, la pequeña. Los estímulos no cambiaron: cambió la clave.
 
-:::resultado Si en el paso 5 la clase eligió la figura grande
-Primero respondieron por el tamaño (responder relacional no arbitrario). Dos frases después, respondieron que la más
-pequeña valía más. Nada cambió en las figuras: cambió el contexto. Ese giro es el responder relacional arbitrariamente
-aplicable.
-:::
-
-### La respuesta a la pregunta: ¿qué pasa con las relaciones de no equivalencia?
-
-:::teoria
-Los nombres de Sidman (simetría, transitividad, equivalencia) vienen de las matemáticas y describen bien una sola
-relación: "es igual a". En la equivalencia, lo que vuelve es lo mismo (si A = B, B = A) y lo que se encadena es lo mismo
-(si A = B y B = C, A = C).
-
-Con las relaciones de no equivalencia eso deja de funcionar:
-
-- Si **SORN vale más que GLIP**, no vuelve "GLIP vale más que SORN". Vuelve otra relación: "GLIP vale **menos**".
-- Si **GLIP es lo opuesto de SORN** y **SORN es lo opuesto de TAKU**, no se encadena "opuesto". Sale otra relación:
-  "GLIP es **igual** a TAKU".
-- Si **GLIP es distinto de SORN** y **SORN es distinto de TAKU**, no sale ninguna relación precisa.
-
-Por eso la RFT necesitó nombres más amplios, que sirvan para cualquier relación. No descarta los de Sidman: los incluye
-como el caso particular de la coordinación.
-:::
-
-### Las tres propiedades de un marco relacional
-
-:::definicion Implicación mutua (vinculación mutua)
-Si A se relaciona con B de cierta forma, B se relaciona con A de una forma que **se deriva** de la primera, aunque no
-sea la misma. En el experimento: "SORN vale más que GLIP" → "GLIP vale menos que SORN". La simetría de Sidman es el caso
-en que la relación de vuelta es la misma (coordinación, oposición, distinción).
-:::
-
-:::definicion Implicación combinatoria (vinculación combinatoria)
-Dos o más relaciones se combinan y producen una relación nueva entre estímulos que nunca se relacionaron. En el
-experimento: "TAKU vale más que SORN" y "SORN vale más que GLIP" → "TAKU vale más que GLIP"; "GLIP opuesto de SORN" y "SORN
-opuesto de TAKU" → "GLIP igual a TAKU". La transitividad y la equivalencia de Sidman son el caso de la coordinación.
-:::
-
-:::definicion Transformación de funciones
-Las funciones de un estímulo cambian las de otro según **el tipo de relación** que los une. En el experimento: GLIP da
-10 puntos; si TAKU vale más, da más de 10; si SORN es lo opuesto, quita puntos. No es solo que la función se "copie"
-(como en la equivalencia): se transforma de acuerdo con la relación.
-:::
+### Cómo se llama
 
 :::definicion Marco relacional
-Un patrón aprendido de responder relacionalmente bajo una clave, que muestra las tres propiedades: implicación mutua,
-implicación combinatoria y transformación de funciones. Se nombra por el tipo de relación: marco de coordinación, de
-comparación, de oposición, de distinción…
+Un patrón aprendido de relacionar cosas según una clave (igual, más que, opuesto, distinto), en el que derivas la
+relación de vuelta, combinas relaciones y transformas funciones.
 :::
 
-:::red Sus redes, explicadas
-- **Comparación:** lo que les dijimos (azul): SORN > GLIP, TAKU > SORN. Lo que derivaron (naranja): GLIP < SORN, SORN <
-  TAKU (mutua) · TAKU > GLIP, GLIP < TAKU (combinatoria). Lo que se transformó: TAKU da más de 10, SORN también.
-- **Oposición:** lo que les dijimos: GLIP opuesto de SORN, SORN opuesto de TAKU. Lo que derivaron: SORN opuesto de GLIP,
-  TAKU opuesto de SORN (mutua) · GLIP igual a TAKU y TAKU igual a GLIP (combinatoria). Lo que se transformó: SORN quita
-  puntos; TAKU da, como GLIP.
-- **Distinción:** lo que les dijimos: GLIP distinto de SORN, SORN distinto de TAKU. Lo que derivaron: SORN distinto de
-  GLIP, TAKU distinto de SORN (mutua). Entre GLIP y TAKU: nada preciso.
+### Por qué importa
+
+:::ejemplo En consulta
+La misma forma de relacionar que puso a GLIP «por debajo» puede dejar a una persona por debajo de todas las demás, sin
+que nada en ella lo indique.
 :::
 
-### Arbitrario: la red la pone la clave
-
-:::teoria
-En el paso 5, sin ninguna frase, muchos eligieron la figura grande como la que "vale más". Es lo que haría casi cualquier
-animal: relacionar por una propiedad física (**responder relacional no arbitrario**). Dos frases después, la clase
-respondió que la más pequeña valía más. Las figuras no cambiaron.
-
-A eso la RFT lo llama **responder relacional arbitrariamente aplicable (RRAA)**: la relación no depende de las propiedades
-de los estímulos sino del contexto, y por eso se puede aplicar a cualquier par de cosas. Una moneda pequeña vale más que
-un billete grande; una palabra corta puede pesar más que un discurso. Y, como veremos en consulta, una persona puede
-quedar "por debajo" de todas las demás sin que nada en ella lo indique.
-:::
-
-:::ejemplo En la vida cotidiana
-"El martes es antes que el jueves. El jueves es antes que el sábado." Sin pensarlo, sabes que el sábado es después del
-martes (mutua y combinatoria), y si el sábado es tu día libre, el martes ya te pesa un poco más que el jueves
-(transformación de funciones). Nada de eso está en las palabras "martes" o "sábado": lo pone la relación.
-:::
-
-:::reflexion
-En el paso 5, ¿qué elegiste y por qué? En el paso 10, ¿dudaste con "opuesto + opuesto"? ¿Qué te hizo dudar? Piensa en una
-frase con "más que" o "peor que" que digas de ti con frecuencia: ¿con quién te comparas, y qué funciones viajan con esa
-comparación?
-:::
-
-:::idea-clave
-La red no está en los estímulos: **la pone la clave**. Con las mismas tres figuras salieron cuatro redes. Por eso la RFT
-habla de implicación mutua, implicación combinatoria y transformación de funciones, y no solo de simetría y
-transitividad.
-:::
-
-:::puente
-En el **laboratorio 04 · Transformación de funciones** se estudia a fondo la tercera propiedad: cómo algo puede asustar,
-atraer o calmar sin contacto directo, según cómo se relacione con otras cosas.
-:::
+En «Teoría y video» verás por qué la RFT necesitó estos nombres nuevos, más amplios que los de Sidman.
 
 ---
 

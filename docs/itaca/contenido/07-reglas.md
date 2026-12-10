@@ -507,112 +507,28 @@ corrigen estos fallos:
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si en la ronda 1 la clase siguió con el botón rojo varios ensayos después del cambio
-Es el resultado más frecuente. La regla era cierta y les ahorró explorar: en los primeros ensayos ganaron más rápido
-que si hubieran probado al azar. Pero la misma regla hizo que no apretaran el verde, y por eso no vieron que el mundo había
-cambiado. Eso es la **insensibilidad a las contingencias**: la regla tapa lo que pasa.
+### Qué hiciste
+
+Seguiste la misma regla, «aprieta este botón», en tres rondas, y cada vez por una razón distinta. En la primera, la regla
+te hizo ganar rápido, pero probablemente tardaste en notar que el juego había cambiado. En la segunda, lo que sostenía tu
+elección era que alguien miraba: cuando dejó de mirar, la elección cambió. En la tercera, una frase convirtió los puntos
+en segundos de pausa, y los mismos puntos empezaron a importar más.
+
+### Cómo se llama
+
+:::definicion Pliance, tracking y augmenting
+Tres razones para seguir una regla: por lo que da quien mira (**pliance**), porque coincide con cómo funciona el mundo
+(**tracking**) o porque cambia el valor de una consecuencia (**augmenting**).
 :::
 
-:::resultado Si en la ronda 1 la clase cambió rápido al botón verde
-También es interesante: algo en el contexto les hizo desconfiar de la regla. Puede ser la historia del curso (seis
-laboratorios con alguna trampa), la caída de puntos en el botón rojo o la simple curiosidad. Fíjense que cambiaron porque **dejó de
-funcionar**: eso también es tracking. Y en la vida real, pocas reglas vienen de un profesor que hace experimentos.
-:::
-
-:::resultado Si en la ronda 2 el botón rojo bajó con los ojos cerrados
-La regla y los pagos no cambiaron. Solo cambió que Leo dejó de mirar. Lo que sostenía elegir el botón rojo con los ojos abiertos
-era la mirada y el "bien" de Leo: eso es **pliance**. Si alguien eligió el botón verde para llevarle la contraria a Leo, también
-estaba bajo el control de Leo: eso es **contrapliance**.
-:::
-
-:::resultado Si en la ronda 2 la clase eligió el botón verde incluso con Leo mirando
-La consecuencia social de un profesor en un juego de clase es débil frente a cinco puntos visibles. En la vida, quien
-mira es una madre, una pareja, un jefe, un grupo: su aprobación pesa mucho más. El experimento muestra la **prueba** del
-pliance (quitar a quien mira), aunque en clase el efecto sea pequeño.
-:::
-
-:::resultado Si en la ronda 3 la importancia subió después de la frase
-Los pagos no cambiaron. Una frase de Leo convirtió los puntos en segundos de pausa: les dio un valor que no tenían. Eso es
-**augmenting formativo**. "Piensen en el café" no agregó nada, pero hizo más presente una consecuencia que ya existía: eso
-es **augmenting motivador**.
-:::
-
-### Los tres tipos, con sus nombres
-
-:::definicion Regla
-Un estímulo verbal (una frase, dicha por otro o por uno mismo) que especifica una relación entre una conducta y sus
-consecuencias, a través de marcos de coordinación, temporales y condicionales ("si… entonces"). Por la red de la regla
-viajan funciones: la situación cambia de función **antes** de que la persona entre en contacto con sus consecuencias
-(Törneke et al., 2008).
-:::
-
-:::definicion Pliance
-Seguir una regla principalmente por las consecuencias que da quien la dio (o la comunidad) por haber hecho lo que la regla
-dice: aprobación, evitar la desaprobación. La regla se llama *ply*. Prueba: si quien da esas consecuencias deja de estar
-presente, la conducta cambia.
-:::
-
-:::definicion Tracking
-Seguir una regla por la coincidencia entre la regla y cómo funciona el mundo: la consecuencia llega por la propia
-conducta, no la da otra persona. La regla se llama *track*. Prueba: si el mundo cambia, la conducta se ajusta.
-:::
-
-:::definicion Augmenting
-Seguir una regla porque cambia el valor de una consecuencia. **Formativo:** crea un valor nuevo ("cada punto es diez
-segundos de pausa"). **Motivador:** aumenta o reduce el valor de una consecuencia que ya funcionaba ("piensen en el
-café"). La regla se llama *augmental*. No funciona sola: actúa potenciando el pliance o el tracking (Törneke et al.,
-2008).
-:::
-
-:::definicion Insensibilidad a las contingencias
-Cuando una conducta guiada por una regla no se ajusta a un cambio en las consecuencias reales, o se ajusta más tarde que
-una conducta aprendida sin regla (Hayes et al., 1986).
-:::
-
-:::red Lo que pasó, explicado
-- **Ronda 1:** la regla "si aprietan el rojo, ganan 10 puntos" coordinó el botón rojo con los puntos. La función de "da
-  puntos" viajó al rojo antes de apretarlo (lab 04). Mientras fue cierta, el tracking funcionó; cuando el mundo cambió, la regla siguió ahí.
-- **Ronda 2:** la regla "Aprieten el botón rojo" coordinó el botón rojo con la aprobación de Leo. Al quitar la mirada, se quitó esa
-  consecuencia.
-- **Ronda 3:** la frase coordinó "10 puntos" con "30 segundos de pausa". La función de la pausa viajó a los puntos. Nada del
-  juego cambió: cambió el valor de lo que el juego daba.
-:::
-
-### Por qué no se ve mirando la regla
-
-:::teoria
-La pregunta del paso 2 era por qué seguimos una regla que ya no sirve. Lo que mostró el experimento es que **"por qué"
-tiene tres respuestas distintas**, y que ninguna se lee en la regla. "Botón rojo" fue la misma palabra en las tres rondas, y
-"elegir el botón rojo" fue la misma conducta. Lo que cambió es la consecuencia que mantenía esa conducta: lo que paga el mundo, lo
-que da quien mira, el valor que le dan las palabras.
-
-Por eso pliance, tracking y augmenting no son tipos de frases, sino tipos de **función**. Para saber cuál es, hay que
-hacer lo que se hizo en clase: cambiar una cosa y mirar qué pasa. En consulta no se puede cambiar el mundo a voluntad,
-pero sí preguntar: "¿Y si nadie se enterara?", "¿Qué pasa cuando lo haces?", "¿Qué significa para ti?".
-:::
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-"Hay que llegar diez minutos antes." Para un estudiante, puede ser pliance: lo hace porque el profesor anota a los que
-llegan tarde, y deja de hacerlo cuando el profesor falta. Para una persona que viaja en tren, tracking: si llega antes,
-consigue asiento; si un día cambia el horario, cambia la hora de salir. Para otra, augmenting: "llegar antes es respetar
-al otro", y llega antes aunque nadie lo note.
+«Hay que llegar diez minutos antes» puede ser pliance para un estudiante, tracking para quien quiere asiento en el tren
+y augmenting para quien siente que así respeta al otro. La regla no dice cuál es: lo dice lo que pasa cuando cambias algo.
 :::
 
-:::reflexion
-Vuelve a la regla que pensaste en el paso 2. Hazle las tres preguntas: ¿quién mira?, ¿qué pasa en el mundo cuando la
-sigues?, ¿qué valor le dan las palabras? ¿Cuál de las tres pesa más?
-:::
-
-:::idea-clave
-Una regla es una red que cambia la función de una situación antes de vivirla. Se sigue por tres razones: porque alguien
-da consecuencias por seguirla (pliance), porque coincide con el mundo (tracking) o porque cambia el valor de una
-consecuencia (augmenting). No se distinguen por lo que dice la regla, sino por lo que pasa cuando cambias algo.
-:::
-
-:::puente
-En el **laboratorio 08 · Valores y jerarquía** verás qué pasa cuando una consecuencia construida con palabras se vuelve
-tan importante que guía una vida: los valores.
-:::
+En «Teoría y video» verás de dónde salen estos tres nombres y qué muestran los estudios sobre seguir reglas.
 
 ---
 
