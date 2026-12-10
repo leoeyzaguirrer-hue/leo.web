@@ -555,8 +555,9 @@ En «Teoría y video» verás de dónde salen estos tres nombres y qué muestran
   generalizado, el tracking que funciona a corto plazo y el augmenting que mantiene la evitación.
 - **2017 · Kissi y colegas.** Revisión sistemática: hay pocos estudios que manipulen directamente pliance, tracking y
   augmenting, y muchas definiciones distintas. Piden más investigación experimental.
-- **2017 · Harte, Barnes-Holmes, Barnes-Holmes y McEnteggart.** Las reglas **derivadas** (que hay que deducir) pueden
-  producir más persistencia ante contingencias invertidas que las reglas dadas directamente. [verificar]
+- **2017 · Harte, Barnes-Holmes, Barnes-Holmes y McEnteggart.** Comparan una regla dada directamente con una regla
+  **derivada** (que hay que deducir) cuando las contingencias se invierten. En el experimento 2, la regla **directa**
+  persistió más que la derivada (resumido en Zapparoli, Marin y Harte, 2021).
 - **2019 · Ruiz y colegas.** Cuestionario de Pliance Generalizado (GPQ): el pliance generalizado se asocia con malestar
   emocional y con la inflexibilidad psicológica. [verificar: autores y revista]
 :::

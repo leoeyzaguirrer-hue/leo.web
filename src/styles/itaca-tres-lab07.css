@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Ítaca · Lab 07 (reglas) · Dibujos de la parada «Entender».
+   Complementa itaca-tres.css (molde común). Prefijo .ie7-. Sin estilos en línea (CSP).
+   Botones como en la versión del alumno: azul = el de la regla, amarillo = el otro. Morado = relaciones.
+   Todos los dibujos van en bucle (data-ie-bucle). Lo que aparece y desaparece está visible por defecto:
+   solo se anima cuando la figura entra en pantalla (.is-visto), así sin JavaScript o con movimiento reducido se ve entero.
+   ========================================================================== */
+.ie7 { --ie7-azul: #1f6fd1; --ie7-azul-borde: #0a3d75; --ie7-amarillo: #fdc114; --ie7-amarillo-borde: #c99200; --ie7-gris: #dbe5ee; }
+.ie-svg text.ie7-izq { text-anchor: start; }
+
+/* Piezas comunes */
+.ie7-boton circle { stroke-width: 3; }
+.ie7-boton--azul circle { fill: var(--ie7-azul); stroke: var(--ie7-azul-borde); }
+.ie7-boton--amarillo circle { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); }
+.ie7-boton-t { font-size: 14px; font-weight: 700; letter-spacing: .06em; fill: #fff; }
+.ie7-boton-t--osc { fill: #5a4300; font-size: 11px; }
+.ie7-boton-t--chico { font-size: 12px; }
+.ie7-rel { font-size: 13px; font-weight: 600; fill: var(--t-morado); }
+.ie7-panel { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+
+/* Tramo 1: la regla se arma (bucle de 10 s) */
+.ie7-chip { stroke-width: 2.5; }
+.ie7-chip--azul { fill: #e3eefb; stroke: var(--ie7-azul); }
+.ie7-chip--puntos { fill: #fff6d6; stroke: var(--ie7-amarillo-borde); }
+.ie7-chip-t { font-size: 16px; font-weight: 600; fill: var(--t-hondo); }
+.ie7-flecha { fill: none; stroke: var(--t-morado); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ie7-coord { fill: none; stroke: var(--t-morado); stroke-width: 3; stroke-dasharray: 6 6; stroke-linecap: round; }
+.ie7-mas10 { font-size: 26px; font-weight: 800; fill: var(--t-ok); }
+.ie7-halo { fill: none; stroke: var(--ie7-azul); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.is-visto .ie7-en--1 { animation: ie7-en-1 10s ease infinite; }
+.is-visto .ie7-en--2 { animation: ie7-en-2 10s ease infinite; }
+.is-visto .ie7-en--3 { animation: ie7-en-3 10s ease infinite; }
+.is-visto .ie7-en--4 { animation: ie7-en-4 10s ease infinite; }
+.is-visto .ie7-mas10 { animation: ie7-mas10 10s ease infinite; }
+.is-visto .ie7-halo { animation: ie7-halo 10s ease-out infinite; }
+.is-visto .ie7-se-enciende circle { animation: ie7-enciende 10s ease infinite; }
+@keyframes ie7-en-1 { 0%, 3% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie7-en-2 { 0%, 14% { opacity: 0; } 20%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie7-en-3 { 0%, 26% { opacity: 0; } 32%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie7-en-4 { 0%, 40% { opacity: 0; } 46%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie7-mas10 { 0%, 54% { opacity: 0; transform: translateY(10px); } 60%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ie7-halo { 0%, 54% { opacity: 0; transform: scale(1); } 56% { opacity: .9; transform: scale(1); } 72% { opacity: 0; transform: scale(1.8); } 74% { opacity: .9; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes ie7-enciende { 0%, 52% { fill: #8fb3df; } 58%, 92% { fill: var(--ie7-azul); } 100% { fill: #8fb3df; } }
+
+/* Tramo 2: cuatro trabas que se iluminan una a una (bucle de 10 s) */
+.ie7-tarjeta { fill: #fff; stroke: var(--ie7-azul); stroke-width: 2.5; }
+.ie7-rama { fill: none; stroke: var(--t-linea); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ie7-traba rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie7-traba-t { font-size: 15px; font-weight: 700; fill: var(--t-hondo); }
+.is-visto .ie7-traba rect { animation: ie7-traba 10s ease infinite; }
+.is-visto .ie7-traba--2 rect { animation-delay: 2.5s; }
+.is-visto .ie7-traba--3 rect { animation-delay: 5s; }
+.is-visto .ie7-traba--4 rect { animation-delay: 7.5s; }
+@keyframes ie7-traba { 0% { fill: #fff; stroke: var(--t-linea); } 4%, 22% { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 3; } 28%, 100% { fill: #fff; stroke: var(--t-linea); stroke-width: 2; } }
+
+/* Tramo 3: dos filas de ensayos (bucle de 10 s; cada ensayo entra medio segundo después del anterior) */
+.ie7-ens { stroke-width: 3; }
+.ie7-ens--azul { fill: var(--ie7-azul); stroke: var(--ie7-azul-borde); }
+.ie7-ens--amarillo { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); }
+.ie7-ens--cero { fill: #fff; stroke-dasharray: 4 4; }
+.ie7-ley circle { stroke-width: 2; }
+.ie7-cambio { fill: none; stroke: var(--t-morado); stroke-width: 2.5; stroke-dasharray: 5 6; }
+.is-visto .ie7-ens { animation: ie7-ens 10s ease infinite; }
+.is-visto .ie7-k2 { animation-delay: .4s; } .is-visto .ie7-k3 { animation-delay: .8s; } .is-visto .ie7-k4 { animation-delay: 1.2s; }
+.is-visto .ie7-k5 { animation-delay: 1.6s; } .is-visto .ie7-k6 { animation-delay: 2s; } .is-visto .ie7-k7 { animation-delay: 2.4s; }
+.is-visto .ie7-k8 { animation-delay: 2.8s; } .is-visto .ie7-k9 { animation-delay: 3.2s; } .is-visto .ie7-k10 { animation-delay: 3.6s; }
+@keyframes ie7-ens { 0% { opacity: 0; } 4%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+
+/* Tramo 4: tres caminos desde el mismo botón (bucle de 9 s) */
+.ie7-via { fill: none; stroke: var(--t-linea); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 3 10; }
+.ie7-col rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie7-ojo path { fill: #fff; stroke: var(--t-hondo); stroke-width: 3; }
+.ie7-ojo circle { fill: var(--t-hondo); }
+.ie7-marcador rect { fill: var(--t-hondo); }
+.ie7-marcador-t { font-size: 20px; font-weight: 800; fill: var(--ie7-amarillo); }
+.ie7-lupa circle { fill: #fff6d6; stroke: var(--t-hondo); stroke-width: 3; }
+.ie7-lupa path { stroke: var(--t-hondo); stroke-width: 6; stroke-linecap: round; }
+.ie7-lupa-t { font-size: 16px; font-weight: 800; fill: var(--ie7-amarillo-borde); }
+.is-visto .ie7-col rect { animation: ie7-col 9s ease infinite; }
+.is-visto .ie7-via { animation: ie7-via 9s ease infinite, ie-marcha 1s linear infinite; }
+.is-visto .ie7-col--2 rect, .is-visto .ie7-via--2 { animation-delay: 3s; }
+.is-visto .ie7-col--3 rect, .is-visto .ie7-via--3 { animation-delay: 6s; }
+.is-visto .ie7-via--2 { animation-delay: 3s, 0s; } .is-visto .ie7-via--3 { animation-delay: 6s, 0s; }
+@keyframes ie7-col { 0% { fill: #fff; stroke: var(--t-linea); } 5%, 30% { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 3; } 36%, 100% { fill: #fff; stroke: var(--t-linea); stroke-width: 2; } }
+@keyframes ie7-via { 0% { stroke: var(--t-linea); } 5%, 30% { stroke: var(--t-morado); } 36%, 100% { stroke: var(--t-linea); } }
+.ie7-lupa { transform-box: fill-box; transform-origin: center; }
+.is-visto .ie7-lupa { animation: ie-brilla 3s ease-in-out infinite; }
+
+/* Tramo 5: formativo (crea) y motivador (aviva) (bucle de 9 s) */
+.ie7-moneda circle { stroke-width: 3; }
+.ie7-moneda--crea circle { fill: var(--ie7-gris); stroke: #8aa0b6; }
+.ie7-moneda--aviva circle { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); }
+.ie7-moneda-t { font-size: 15px; font-weight: 700; fill: var(--t-hondo); }
+.ie7-reloj { fill: none; stroke: var(--t-hondo); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ie7-dice rect { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 2; }
+.ie7-dice-t { font-size: 14px; font-weight: 600; fill: var(--t-morado); font-style: italic; }
+.ie7-efecto { font-size: 15px; font-weight: 700; fill: var(--t-ok); }
+.ie7-moneda--aviva { transform-box: fill-box; transform-origin: center; }
+.is-visto .ie7-dice { animation: ie7-dice 9s ease infinite; }
+.is-visto .ie7-efecto { animation: ie7-efecto 9s ease infinite; }
+.is-visto .ie7-moneda--crea circle { animation: ie7-crea 9s ease infinite; }
+.is-visto .ie7-moneda--aviva { animation: ie7-aviva 9s ease infinite; }
+@keyframes ie7-dice { 0%, 10% { opacity: 0; transform: translateY(10px); } 18%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ie7-efecto { 0%, 40% { opacity: 0; } 48%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie7-crea { 0%, 30% { fill: var(--ie7-gris); stroke: #8aa0b6; } 42%, 90% { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); } 100% { fill: var(--ie7-gris); stroke: #8aa0b6; } }
+@keyframes ie7-aviva { 0%, 30% { transform: scale(1); filter: none; } 42%, 88% { transform: scale(1.22); filter: drop-shadow(0 0 10px rgba(253, 193, 20, .9)); } 100% { transform: scale(1); filter: none; } }
+
+/* Tramo 6: la balanza del corto y el largo plazo (bucle de 10 s) */
+.ie7-pie { fill: var(--t-hondo); stroke: var(--t-hondo); stroke-width: 4; stroke-linejoin: round; }
+.ie7-barra { stroke: var(--t-hondo); stroke-width: 6; stroke-linecap: round; }
+.ie7-eje { fill: var(--ie7-amarillo); stroke: var(--t-hondo); stroke-width: 2; }
+.ie7-cuerda { fill: none; stroke: var(--t-suave); stroke-width: 2; }
+.ie7-plato { fill: #fff; stroke: var(--t-hondo); stroke-width: 3; }
+.ie7-carga rect { fill: var(--t-ok-suave); stroke: var(--t-ok); stroke-width: 2; }
+.ie7-carga--1 rect, .ie7-carga--2 rect { fill: var(--t-mal-suave); stroke: var(--t-mal); }
+.ie7-carga-t { font-size: 13px; font-weight: 700; fill: var(--t-tinta); }
+.ie7-viga { transform-box: view-box; transform-origin: 260px 120px; }
+.is-visto .ie7-viga { animation: ie7-viga 10s ease-in-out infinite; }
+.is-visto .ie7-carga--1 { animation: ie7-cae-1 10s ease infinite; }
+.is-visto .ie7-carga--2 { animation: ie7-cae-2 10s ease infinite; }
+@keyframes ie7-viga { 0%, 8% { transform: rotate(0); } 16%, 36% { transform: rotate(-8deg); } 48% { transform: rotate(-2deg); } 62%, 90% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
+@keyframes ie7-cae-1 { 0%, 36% { opacity: 0; transform: translateY(-40px); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ie7-cae-2 { 0%, 50% { opacity: 0; transform: translateY(-40px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+.ie7-limite { margin-top: 12px; font-size: 15px; opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ie7 *, .ie7 *::before { animation: none !important; }
+  .ie7-halo { opacity: 0 !important; }
+}

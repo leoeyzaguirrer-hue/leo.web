@@ -157,4 +157,62 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'En consulta no solo importa qué dice la persona, sino con qué clave lo relaciona. Escuchar el marco ayuda a elegir la pregunta.',
   },
+  '07': {
+    titulo: 'Andrés: «si no voy, estoy tranquilo»',
+    contexto:
+      'Andrés tiene 27 años. Hace un año que no va a las reuniones con sus amigos. Hoy cuenta que el sábado lo invitaron a un cumpleaños.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Andrés',
+    observa: [
+      { quien: 'c', texto: 'No voy a ir. Si no voy, estoy tranquilo. Lo he comprobado mil veces.' },
+      { quien: 't', texto: 'Te creo. ¿Qué pasa esas noches en que te quedas en casa?' },
+      { quien: 'c', texto: 'Se me pasa la angustia. Veo una serie y listo.', gesto: 'se encoge de hombros' },
+      { quien: 't', texto: 'Esa noche, la regla funciona. ¿Y en este año, qué ha pasado con tus amigos?' },
+      { quien: 'c', texto: 'Me invitan menos. Y cada vez me cuesta más imaginarme yendo.', gesto: 'mira por la ventana' },
+      { quien: 't', texto: 'Entonces la regla cumple lo que promete esa noche… y en el año te da lo contrario.' },
+      { quien: 'c', texto: 'Visto así, no me está saliendo tan bien.' },
+    ],
+    nota:
+      'La regla de Andrés es cierta: las noches que se queda, la angustia baja. Es tracking, pero de corto plazo, y el alivio lo refuerza cada vez. El largo plazo (menos amigos, más miedo a salir) no está en la regla, y por eso no la controla. Es la ronda 1 del experimento en la vida: la regla funcionó un tiempo y ahora tapa lo que cambió. La terapeuta no discute si la regla es verdadera; amplía el plazo.',
+    tuTurno: [
+      {
+        pregunta: '¿Qué sostiene la regla «si no voy, estoy tranquilo»?',
+        opciones: [
+          { texto: 'La aprobación de alguien que le dijo que no fuera.', pista: 'Nadie le pidió que se quedara ni lo aprueba por eso. Fíjate en lo que pasa esa noche.' },
+          { texto: 'Que coincide con lo que pasa esa noche: se le pasa la angustia. Es tracking de corto plazo.', ok: true },
+          { texto: 'Una frase que le dio a quedarse en casa un valor que no tenía.', pista: 'El alivio ya le importaba antes de cualquier frase. Lo que lo sostiene es que la regla se cumple esa noche.' },
+        ],
+        bien: 'La regla se cumple en el plazo que Andrés mira. Por eso discutirla no sirve: hay que mirar otro plazo.',
+      },
+      {
+        pregunta: 'Otra persona dice lo mismo, «tengo que ir a la cena del domingo», y agrega: «si no, mi madre se ofende». ¿Qué es y qué pregunta lo pondría a prueba?',
+        opciones: [
+          { texto: 'Pliance: «¿Y si tu madre no se enterara de que no fuiste?»', ok: true },
+          { texto: 'Tracking: «¿Qué pasa realmente en la cena cuando vas?»', pista: 'Lo que la sostiene no es lo que pasa en la cena, sino cómo reacciona su madre.' },
+          { texto: 'Augmenting: «¿Qué significa para ti ser buena hija?»', pista: 'No habla de lo que significa ir: habla de evitar que su madre se ofenda.' },
+        ],
+        bien: 'Si la sostiene la reacción de su madre, la prueba es quitar a quien mira: ¿iría igual si su madre no se enterara?',
+      },
+      {
+        pregunta: 'Una tercera persona dice: «tengo que ir a la cena del domingo; ahí me entero de cómo está mi abuela». ¿Qué es y qué pregunta lo pondría a prueba?',
+        opciones: [
+          { texto: 'Pliance: «¿Y si nadie notara que faltaste?»', pista: 'No menciona a nadie que la mire o la apruebe. Va por algo que pasa en la cena.' },
+          { texto: 'Tracking: «¿Y si pudieras saber de tu abuela de otra forma?»', ok: true },
+          { texto: 'Augmenting: «¿Qué significa para ti la familia?»', pista: 'Puede haber algo de eso, pero lo que dice es más concreto: va porque ahí se entera de algo.' },
+        ],
+        bien: 'Va porque la regla coincide con algo que pasa en la cena. La prueba es cambiar el mundo: si pudiera saber de su abuela de otra forma, ¿iría igual?',
+      },
+      {
+        pregunta: 'Una cuarta persona dice: «tengo que ir a la cena del domingo; una buena hija va». ¿Qué es y qué pregunta lo pondría a prueba?',
+        opciones: [
+          { texto: 'Pliance: «¿Y si tu madre no se enterara?»', pista: 'No habla de su madre ni de nadie que mire: habla de lo que significa ir.' },
+          { texto: 'Tracking: «¿Qué pasa realmente en la cena?»', pista: 'No habla de lo que pasa en la cena. Fíjate en el valor que la frase le da a ir.' },
+          { texto: 'Augmenting: «¿Qué significa para ti ser buena hija?»', ok: true },
+        ],
+        bien: 'Las palabras «buena hija» le dan a ir un valor que va más allá de la cena. Ahí la pregunta es por ese valor. En la vida, los tres suelen mezclarse.',
+      },
+    ],
+    cierre:
+      'La misma frase, «tengo que ir», puede sostenerse por quien mira, por lo que pasa o por lo que vale. Antes de discutir si una regla es verdadera, conviene preguntar qué la sostiene.',
+  },
 };

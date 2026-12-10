@@ -416,4 +416,104 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'Contacto: condicionamiento. Parecido: generalización, y más débil. Una relación «peor que»: transformación, y puede ser más fuerte que lo vivido.',
     },
   ],
+  '07': [
+    {
+      tipo: 'opcion',
+      enunciado: 'Ana aprieta el botón azul cada vez que su jefa la ve, aunque el amarillo pague más. ¿Qué tendría que pasar para saber que lo suyo es pliance?',
+      opciones: [
+        { texto: 'Que Ana diga que obedece a su jefa.', pista: 'Lo que alguien dice de sí mismo no basta. Hay que cambiar algo y mirar qué hace.' },
+        { texto: 'Que su jefa se vaya de vacaciones y Ana pase al amarillo, sin que cambien los puntos.', ok: true },
+        { texto: 'Que el azul deje de pagar y Ana pase al amarillo.', pista: 'Eso cambia el mundo, no a quien mira. Es la prueba del tracking.' },
+        { texto: 'Que la regla se la haya dado una persona.', pista: 'Muchas reglas que da una persona se siguen porque funcionan. Quién la dijo no decide el tipo.' },
+      ],
+      bien: 'El pliance se pone a prueba quitando a quien mira y dejando todo lo demás igual. Si la conducta cae, la sostenía la mirada de la jefa.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Bruno sigue la regla «si salgo con paraguas, no me mojo». Llegan semanas sin lluvia y deja de llevarlo. ¿Qué tipo de seguimiento de reglas era, probablemente?',
+      opciones: [
+        { texto: 'Pliance', pista: 'Nadie dejó de mirar a Bruno. Lo que cambió fue el tiempo.' },
+        { texto: 'Tracking', ok: true },
+        { texto: 'Augmenting formativo', pista: 'Ninguna frase le dio un valor nuevo al paraguas. Fíjate en qué cambió en el mundo.' },
+        { texto: 'No es seguir una regla', pista: 'Sí lo es: Bruno llevaba el paraguas por lo que dice la regla. La pregunta es qué lo sostenía.' },
+      ],
+      bien: 'Cuando el mundo cambió, su conducta cambió con él. Esa es la marca del tracking: lo sostiene que la regla coincide con lo que pasa.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'En la ronda 3 escuchaste dos frases. ¿Qué tipo de augmenting es cada una?',
+      categorias: ['Augmenting formativo', 'Augmenting motivador'],
+      items: [
+        { texto: '«Cada 10 puntos que ganes son segundos de pausa»', correcta: 'Augmenting formativo' },
+        { texto: '«Piensa en tu pausa»', correcta: 'Augmenting motivador' },
+      ],
+      pista: 'Pregúntate: antes de la frase, ¿esa consecuencia ya te importaba? Si no valía nada y la frase le dio valor, es formativo. Si ya importaba y la frase solo la avivó, es motivador.',
+      bien: 'Los puntos no valían nada: la primera frase les creó un valor (formativo). La pausa ya te importaba: la segunda solo la hizo más presente (motivador).',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '«Pliance, tracking y augmenting son tres tipos de frases: se distinguen leyendo la regla.» ¿Es cierto?',
+      opciones: [
+        { texto: 'Verdadero', pista: 'En el experimento la regla fue casi la misma en las tres rondas. ¿Qué fue lo que cambió?' },
+        { texto: 'Falso', ok: true },
+      ],
+      bien: 'Son tres funciones, no tres tipos de frase. «Aprieta el azul» puede ser cualquiera de las tres; lo decide qué consecuencia sostiene a quien la sigue.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'En la ronda 1 solo veías los puntos del botón que apretabas, nunca los del otro. ¿Por qué el experimento estaba hecho así?',
+      opciones: [
+        { texto: 'Para que fuera más difícil ganar.', pista: 'No es por la dificultad. Piensa en qué pasa en la vida cuando sigues una regla.' },
+        { texto: 'Porque al seguir una regla casi nunca vemos qué habría pasado con la otra opción.', ok: true },
+        { texto: 'Para que eligieras al azar.', pista: 'Con la regla nadie elige al azar. Justamente la regla te ahorraba probar.' },
+        { texto: 'Por un error del diseño.', pista: 'Es a propósito. Así se ve cómo una regla puede tapar un cambio.' },
+      ],
+      bien: 'Seguir una regla ahorra probar. Por eso es útil, y por eso puede tapar que el mundo cambió: eso es la insensibilidad a las contingencias.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Un adolescente hace siempre lo contrario de lo que le dicen sus padres. Lo que lo mantiene es ver cómo reaccionan. ¿Qué es?',
+      opciones: [
+        { texto: 'Tracking: ya sabe lo que le conviene.', pista: 'Lo que lo mantiene no es lo que pasa en el mundo, sino la reacción de sus padres.' },
+        { texto: 'Contrapliance: una forma de pliance.', ok: true },
+        { texto: 'Augmenting formativo.', pista: 'No hay una frase que dé un valor nuevo a una consecuencia. Fíjate en quién da las consecuencias.' },
+        { texto: 'No sigue ninguna regla.', pista: 'Sí: hace lo contrario de una regla, y por eso sigue bajo su control.' },
+      ],
+      bien: 'Va al revés de la regla, pero lo sostienen las mismas consecuencias sociales. La prueba: ¿qué hace cuando sus padres no se enteran?',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Una persona dice: «Si me quedo en casa, estoy tranquila». Y esa noche está tranquila. ¿Dónde está el problema?',
+      opciones: [
+        { texto: 'En que la regla es falsa.', pista: 'La regla es cierta: esa noche está tranquila. El problema está en otro plazo.' },
+        { texto: 'En que es cierta a corto plazo y falla a largo plazo: cada vez le cuesta más salir.', ok: true },
+        { texto: 'En que es pliance.', pista: 'Nadie la mira ni la aprueba por quedarse. Lo que la sostiene es el alivio de esa noche.' },
+        { texto: 'No hay ningún problema.', pista: 'Mira qué pasa en un año: menos salidas, más miedo a salir.' },
+      ],
+      bien: 'Es tracking que funciona en el plazo que la persona mira y falla en el que no mira. Es una de las trampas más comunes en la ansiedad.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué se dice que el augmenting «no funciona solo»?',
+      opciones: [
+        { texto: 'Porque necesita que alguien lo repita muchas veces.', pista: 'Una sola frase basta para cambiar el valor. La pregunta es qué hace falta para llegar a esa consecuencia.' },
+        { texto: 'Porque cambia cuánto vale una consecuencia, pero la conducta llega a ella por pliance o por tracking.', ok: true },
+        { texto: 'Porque solo funciona con niños.', pista: 'Funciona a cualquier edad: lo viviste en la ronda 3.' },
+        { texto: 'Porque necesita un premio físico.', pista: 'Los segundos de pausa no eran un premio que tuvieras en la mano: los creó una frase.' },
+      ],
+      bien: 'En la ronda 3, la frase hizo que los puntos importaran, y el botón que pagaba te los dio: el augmenting potenció el tracking.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Tres personas siguen la misma regla: «lleva paraguas». ¿Qué tipo de seguimiento es cada una?',
+      categorias: ['Pliance', 'Tracking', 'Augmenting'],
+      items: [
+        { texto: 'Marta: lo lleva desde que su madre le dijo que, si no, la iba a regañar.', correcta: 'Pliance' },
+        { texto: 'Bruno: lo lleva desde que llegó empapado a una entrevista.', correcta: 'Tracking' },
+        { texto: 'Iris: era de su abuela, y dice «llevarlo es llevarla conmigo».', correcta: 'Augmenting' },
+      ],
+      pista: 'Busca qué sostiene a cada una: lo que haga o diga otra persona, lo que pasa con la lluvia o el valor que le dan las palabras.',
+      bien: 'La regla es la misma; cambia la consecuencia. Si la madre de Marta se muda, ella puede dejarlo. Si llega el verano, Bruno lo deja. Iris probablemente lo lleva igual.',
+    },
+  ],
 };
