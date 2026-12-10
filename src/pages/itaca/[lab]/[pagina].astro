@@ -22,6 +22,7 @@ import '../../../styles/itaca-clinica.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
 // Paradas nuevas (3 paradas): Entender y Aplicar, por laboratorio.
 import Entender01 from '../../../components/itaca/lab01/Entender.astro';
+import Entender02 from '../../../components/itaca/lab02/Entender.astro';
 import Entender03 from '../../../components/itaca/lab03/Entender.astro';
 import Aplicar from '../../../components/itaca/Aplicar.astro';
 import { preguntasAplicar } from '../../../data/itaca-aplicar';
@@ -108,6 +109,8 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           </>
         ) : esEntender && lab.numero === '01' ? (
           <Entender01 lab={lab} />
+        ) : esEntender && lab.numero === '02' ? (
+          <Entender02 lab={lab} />
         ) : esEntender && lab.numero === '03' ? (
           <Entender03 lab={lab} />
         ) : esAplicar && preguntas.length ? (

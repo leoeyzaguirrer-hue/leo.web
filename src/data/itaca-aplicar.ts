@@ -110,6 +110,109 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'De «Toby» → perro y «Toby» → TOBY derivó TOBY → perro. Es la misma jugada que hiciste en el experimento, con palabras de la vida real.',
     },
   ],
+  '02': [
+    {
+      tipo: 'opcion',
+      enunciado: 'En la frase «Un pangolín es un mamífero», ¿cuál es la clave relacional?',
+      opciones: [
+        { texto: 'Pangolín', pista: 'El pangolín es una de las cosas que se relacionan. Busca lo que está entre ellas.' },
+        { texto: 'Mamífero', pista: 'Mamífero es la otra cosa que se relaciona. La clave es la que dice cómo relacionarlas.' },
+        { texto: '«Es»', ok: true },
+        { texto: 'La frase completa', pista: 'La frase tiene tres piezas: dos cosas que se relacionan y una que dice cómo. ¿Cuál es esa?' },
+      ],
+      bien: 'Pangolín y mamífero son lo que se relaciona. «Es» indica qué tipo de relación hacer entre ellos: de coordinación.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'En la animación, a Nico le enseñaron a señalar el árbol cuando oía «árbol», pero nunca a decir «árbol» al ver uno. ¿Por qué era importante enseñarle una sola dirección?',
+      opciones: [
+        { texto: 'Porque decir una palabra es más difícil que señalar.', pista: 'La dificultad no es la razón. Piensa en qué se quería comprobar después.' },
+        { texto: 'Para poder probar si respondía en la otra dirección sin que se la enseñaran.', ok: true },
+        { texto: 'Porque los niños primero escuchan y después hablan.', pista: 'Puede ser cierto, pero no explica el diseño. ¿Qué pasaría si le enseñaran las dos?' },
+        { texto: 'No era importante: daba lo mismo.', pista: 'Si se enseñan las dos direcciones, ya no se puede saber si alguna apareció sola.' },
+      ],
+      bien: 'Si se enseñan las dos direcciones, no hay forma de saber si la segunda se derivó. Una sola dirección enseñada y la otra probada: así se ve una relación derivada.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Te dicen: «Un KIRO es un gato». Nadie te dice nada más. ¿Qué puedes responder sin que te lo enseñen?',
+      opciones: [
+        { texto: 'Que un gato es un KIRO.', ok: true },
+        { texto: 'Nada: solo sabes lo que te dijeron.', pista: 'Mira la frase al revés. ¿Te parece verdadera, aunque nadie te la haya dicho?' },
+        { texto: 'Que un KIRO es un perro.', pista: 'Un gato no es un perro, así que eso no sale de la frase.' },
+        { texto: 'Que KIRO se parece a la palabra gato.', pista: 'No se parecen en nada. Lo que los une es la clave «es».' },
+      ],
+      bien: 'Con «es», si A va con B, B va con A. Eso se llama implicación mutua: la frase te la dieron en una dirección y la otra la pusiste tú.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Te dicen: «Un GORP es un BLIC» y «Un BLIC es un perro». Respondes que un GORP es un perro. ¿Cómo se llama lo que hiciste?',
+      opciones: [
+        { texto: 'Implicación mutua', pista: 'La mutua da vuelta una sola relación. Aquí juntaste dos frases.' },
+        { texto: 'Implicación combinatoria', ok: true },
+        { texto: 'Responder relacional no arbitrario', pista: 'GORP y BLIC no se parecen en nada a un perro. No relacionaste por parecido.' },
+        { texto: 'Generalización de la clave', pista: 'No apareció ninguna clave nueva. Combinaste dos frases con la misma clave.' },
+      ],
+      bien: 'Juntaste dos relaciones (GORP–BLIC y BLIC–perro) y salió una tercera que nadie te dijo. Eso es implicación combinatoria.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Qué necesitó Nico para poder decir «árbol» al ver un árbol, sin que nadie se lo enseñara?',
+      opciones: [
+        { texto: 'Ver muchos árboles distintos.', pista: 'Ver árboles no le enseña a relacionar una palabra con una cosa. Piensa en lo que pasó antes, con la pelota y el perro.' },
+        { texto: 'Que su papá lo felicitara cada vez que decía «árbol».', pista: 'Si lo hubieran felicitado por decirlo, se lo habrían enseñado. Y no se lo enseñaron.' },
+        { texto: 'Muchos «es» con muchos objetos distintos, en las dos direcciones.', ok: true },
+        { texto: 'Nada: los niños nacen sabiendo hacerlo.', pista: 'Un niño más pequeño, sin esa historia, no lo hace. Algo tuvo que aprender antes.' },
+      ],
+      bien: 'Primero aprendió «es» con pelota, perro, zapato y manzana, de la palabra a la cosa y de la cosa a la palabra. Con esa historia, la vuelta del árbol apareció sola.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Cuál de estos es un ejemplo de responder relacional arbitrariamente aplicable?',
+      opciones: [
+        { texto: 'Un mono elige siempre la más grande de dos frutas.', pista: 'El tamaño está en las frutas mismas. Eso es relacionar por cómo son físicamente.' },
+        { texto: 'Una paloma picotea la luz del mismo color que la muestra.', pista: 'El color está en las luces mismas: la paloma relaciona por parecido.' },
+        { texto: 'Un niño oye «perro» y elige la tarjeta donde está escrito PERRO.', ok: true },
+        { texto: 'Un perro va hacia el plato más lleno.', pista: 'Cuál está más lleno se ve en los platos. No hace falta ninguna clave.' },
+      ],
+      bien: 'El sonido «perro» y las letras PERRO no se parecen en nada. Los une una historia con la comunidad que habla, no el parecido. Eso es RRAA.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'A ti te bastaron seis ensayos para aprender ◈. A un niño le lleva años aprender «es». ¿Por qué?',
+      opciones: [
+        { texto: 'Porque los adultos son más inteligentes.', pista: 'Esa explicación no dice qué cambió. Piensa en qué ya tenías tú antes de empezar.' },
+        { texto: 'Porque ◈ se parece al signo igual.', pista: 'El símbolo se eligió para que no se pareciera a ningún signo conocido.' },
+        { texto: 'Porque ya tenías el marco de coordinación: ◈ solo tuvo que entrar en el mismo grupo que «es».', ok: true },
+        { texto: 'Porque el experimento era muy fácil.', pista: 'Era fácil para ti, y eso es justo lo que hay que explicar. ¿Qué traías aprendido?' },
+      ],
+      bien: 'El niño construye el marco desde cero, con miles de ejemplos. Tú ya lo tenías: ◈ solo tuvo que funcionar como «es».',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Algunas personas respondieron con ⧉ igual que con ◈, aunque ⧉ nunca se entrenó. ¿Qué explica mejor lo que pasó?',
+      opciones: [
+        { texto: 'El experimento falló.', pista: 'No falló: lo que hicieron también dice algo sobre las claves.' },
+        { texto: 'No entendieron la consigna.', pista: 'La consigna era la misma en las dos rondas. Busca qué tenía ⧉ en común con ◈.' },
+        { texto: 'Generalizaron la clave: ⧉ estaba en el mismo lugar de la frase y justo después de ◈.', ok: true },
+        { texto: '⧉ ya significaba «es» antes del experimento.', pista: '⧉ es un símbolo que casi nadie usa. No traía significado.' },
+      ],
+      bien: 'Una clave no es solo su forma: el lugar en la frase y el momento también funcionan como contexto. Eso es generalización de la clave.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: '¿Qué frases relacionan con una clave de coordinación («es igual a», «es lo mismo que»)? Fíjate bien: que aparezca la palabra «es» no basta.',
+      categorias: ['Coordinación', 'Otra relación'],
+      items: [
+        { texto: '«Mi hermano es igual a mi papá»', correcta: 'Coordinación' },
+        { texto: '«Esta casa es más grande que la anterior»', correcta: 'Otra relación' },
+        { texto: '«O sea, que soy un desastre»', correcta: 'Coordinación' },
+        { texto: '«Lo contrario de valiente es cobarde»', correcta: 'Otra relación' },
+      ],
+      pista: 'Pregúntate si la frase dice que dos cosas son lo mismo. «Más grande que» y «lo contrario de» relacionan de otra forma, aunque lleven «es».',
+      bien: '«Igual a» y «o sea» coordinan. En «es más grande que» la clave es «más grande que», y en «lo contrario de», la oposición. Esas otras claves las verás en el lab 03.',
+    },
+  ],
   '03': [
     {
       tipo: 'opcion',

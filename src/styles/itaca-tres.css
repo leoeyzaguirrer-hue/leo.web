@@ -294,6 +294,7 @@
 .ih-n circle { fill: #fff; stroke: rgba(255, 255, 255, .5); stroke-width: 8; paint-order: stroke; filter: drop-shadow(0 12px 22px rgba(0, 20, 60, .35)); }
 .ih-n path { fill: none; stroke: #71286e; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .ih-n text { text-anchor: middle; font-size: 22px; font-weight: 700; fill: #0a3d75; }
+.ih-n text.ih-t-larga { font-size: 17px; }
 .ih-n { transform-box: fill-box; transform-origin: center; animation: ih-n 9s ease infinite; }
 .ih-n2 { animation-delay: .15s; } .ih-n3 { animation-delay: .3s; } .ih-n4 { animation-delay: .45s; }
 .ih-e { stroke: #d6e8f7; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ih-e 9s ease infinite; }
@@ -412,6 +413,40 @@
   .ie-fig { padding-top: 54px; }
 }
 
+/* ---------------- LAB 02 · dibujos de «Entender» ---------------- */
+/* La clave como píldora morada entre dos cosas que se relacionan */
+.ie-clave-pill { fill: var(--t-morado); filter: drop-shadow(0 6px 12px rgba(113, 40, 110, .25)); }
+.ie-clave-pill--nueva { fill: var(--t-amarillo); }
+.ie-clave-t { font-size: 22px; font-weight: 700; fill: #fff; }
+.ie-clave-t--chica { font-size: 16px; }
+.ie-clave-pill--nueva + .ie-clave-t { fill: var(--t-hondo); }
+/* «es» cae entre Juan y médico */
+.ie-cae { opacity: 0; transform: translateY(-60px); }
+.is-visto .ie-cae { animation: ie2-cae .8s cubic-bezier(.3, 1.4, .5, 1) .5s forwards; }
+/* ◈ entra al grupo de claves */
+.ie-entra { transform: translateX(-260px); }
+.is-visto .ie-entra { animation: ie2-entra 1.4s cubic-bezier(.3, 1.2, .5, 1) 2.2s forwards; }
+/* Dibujos simples de objetos */
+.ie-dib { fill: #fff; stroke: var(--t-hondo); stroke-width: 2.6; stroke-linejoin: round; }
+.ie-dib-l { fill: none; stroke: var(--t-hondo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ie-dib-ojo { fill: var(--t-hondo); }
+.ie-arbol rect { fill: #8a5a2b; }
+.ie-arbol circle { fill: #3aa76d; filter: drop-shadow(0 6px 10px rgba(58, 167, 109, .3)); }
+/* Dos estados que se alternan (mutua / combinatoria) */
+.ie-alt { opacity: 0; }
+.is-visto .ie-alt { animation: ie2-alt 8s ease infinite; }
+.is-visto .ie-a2 { animation-delay: 4s; }
+@keyframes ie2-cae { to { opacity: 1; transform: none; } }
+@keyframes ie2-entra { to { transform: none; } }
+@keyframes ie2-alt { 0% { opacity: 0; } 6%, 44% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ie-cae, .ie-entra { opacity: 1 !important; transform: none !important; }
+  .ie-a1 { opacity: 1 !important; }
+}
+.ie:not(.ie--js) .ie-cae, .ie:not(.ie--js) .ie-entra { opacity: 1; transform: none; }
+.ie:not(.ie--js) .ie-a1 { opacity: 1; }
+.ie-junta .ie-clave-t { fill: #fff; font-size: 16px; }
+.ie-t-zemo { font-size: 13px !important; }
 /* ---------------- ENTENDER · dibujos del lab 03 (prefijo ie3-) ---------------- */
 .ie3-fig path { fill: #fff; stroke: var(--t-hondo); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 6px 10px rgba(4, 85, 164, .15)); }
 .ie3-clave { font-size: 18px; font-weight: 700; fill: var(--t-morado); }

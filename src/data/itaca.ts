@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '03-clases-relacionales'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
@@ -70,11 +70,11 @@ export const labsItaca: LabItaca[] = [
     numero: '02', slug: '02-clave-es', titulo: 'La clave relacional «es»', corto: '«Es»',
     resumen: 'Cómo una palabra controla la forma de relacionar.', publicado: false,
     metas: [
-      'Qué es una clave relacional y cómo controla la forma de responder.',
-      'Por qué la palabra «es» crea relaciones entre cosas que nunca viste juntas.',
-      'Cómo aparece esto en frases como «soy un fracaso».',
+      'Qué es una clave relacional y cómo se aprende: muchos ejemplos, en las dos direcciones.',
+      'La diferencia entre relacionar por parecido y relacionar por una clave (RRAA).',
+      'Qué se deriva con «es»: el marco de coordinación, con su implicación mutua y combinatoria.',
     ],
-    conceptos: ['Clave relacional', 'Crel', 'Marco de coordinación', 'Responder relacional arbitrariamente aplicable'],
+    conceptos: ['Clave relacional', 'Marco de coordinación', 'Implicación mutua', 'Implicación combinatoria', 'RRAA'],
     pregunta: 'Si te digo que un DAX es una manzana, ¿qué sabes ya de un DAX sin haberlo visto nunca?',
     conecta: [
       { slug: '01-equivalencia', porque: 'La equivalencia que «es» pone en palabras' },

@@ -26,6 +26,13 @@
       "permanent": false
     },
     {
+      "source": "/itaca/02-clave-es/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/02-clave-es/aplicar",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/02-clave-es/:pagina(que-paso|teoria)",
+      "destination": "/itaca/02-clave-es/entender",
       "source": "/itaca/03-clases-relacionales/:pagina(que-paso|teoria)",
       "destination": "/itaca/03-clases-relacionales/entender",
       "permanent": false

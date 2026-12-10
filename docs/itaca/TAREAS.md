@@ -311,6 +311,10 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
 
 - Lab 01: hecho. Entender en `src/components/itaca/lab01/Entender.astro`; preguntas en `src/data/itaca-aplicar.ts`;
   motor de preguntas `public/js/itaca-aplicar.js`; animaciones `public/js/itaca-entender.js`; estilos `src/styles/itaca-tres.css`.
+- Lab 02: hecho. Entender en `src/components/itaca/lab02/Entender.astro` (cinco tramos: qué es una clave, cómo se
+  aprende, parecido o clave, marco de coordinación, lo que viene). Escena clínica solo «Observa» (Tomás, «soy») en
+  `src/data/itaca-clinica.ts`. Portada: `HeroRed` acepta `lab` con sus propios estímulos. Plan en la carpeta del
+  proyecto `itaca/tres-paradas/lab02-plan.md`.
 - Lab 03: hecho. Entender en `src/components/itaca/lab03/Entender.astro` (seis tramos; dibujos con prefijo `ie3-` en
   itaca-tres.css); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Martín: comparación y oposición) en
   `src/data/itaca-clinica.ts`. Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab03-plan.md.

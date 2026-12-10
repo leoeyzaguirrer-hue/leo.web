@@ -1,0 +1,287 @@
+---
+// Lab 02 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en la clave «es», el marco de coordinación y la implicación mutua y
+// combinatoria. Lo de labs posteriores (otras claves y marcos: lab 03; transformación de funciones: lab 04; clave
+// funcional y contexto: lab 05) solo se nombra al final.
+// Fuentes de la biblioteca de Leo: Törneke (2010, cap. 4) y Vargas-Mendoza (2006). Además: Hayes et al. (2001),
+// Lipkens et al. (1993) y Luciano et al. (2007). Animaciones: public/js/itaca-entender.js; estilos: src/styles/itaca-tres.css.
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const L = '02';
+const glosario = Object.entries(glosarios[L] ?? {});
+---
+
+<div class="ie" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Un símbolo que no significaba nada empezó a decirte cómo relacionar.</h2>
+      <p>Aprendiste ◈ en seis frases de verdadero o falso. Después te dimos una sola frase nueva, «DAX ◈ manzana», y respondiste cosas que nadie te dijo: que la manzana ◈ DAX, que ZEMO también va con la manzana y que un DAX se come. Con ⧉, que nunca se entrenó, lo esperable era «no se puede saber». Las palabras eran del mismo tipo: <strong>lo único distinto era tu historia con el símbolo</strong>.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="2 frases con el símbolo, 4 respuestas que nadie te enseñó">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="2">2</span>
+        <span class="ie-cifra__l">frases con ◈</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="4">4</span>
+        <span class="ie-cifra__l">respuestas que nadie te enseñó</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Clave relacional:</strong> un estímulo, como «es» o ◈, que le indica a tu conducta qué tipo de relación hacer entre otras cosas.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>Qué es una clave</a>
+    <a href="#ie-t2"><span>2</span>Una clave se aprende</a>
+    <a href="#ie-t3"><span>3</span>Por parecido o por clave</a>
+    <a href="#ie-t4"><span>4</span>El marco de coordinación</a>
+    <a href="#ie-t5"><span>5</span>Lo que viene</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Qué es una clave ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">Qué es una clave relacional</h2>
+    <div class="ie-p">
+      <p>En el laboratorio 01 viste que, después de aprender unas pocas parejas, respondías a otras que nadie te enseñó: las <T lab={L} id="relacion-derivada">relaciones derivadas</T>. Pero quedó una pregunta sin responder: ¿qué le indica a tu conducta <em>cómo</em> relacionar dos cosas?</p>
+      <p>Mira la frase «Juan es médico». Tiene tres piezas. Dos son <mark class="ie-m">las cosas que se relacionan</mark>: Juan y médico. La tercera no se relaciona con nada: está entre las dos y <mark class="ie-m ie-m--dorada">dice de qué forma relacionarlas</mark>. Es la palabra «es». A esa tercera pieza la teoría de los marcos relacionales (RFT) la llama <T lab={L} id="clave">clave relacional</T>, o <strong>Crel</strong> (Törneke, 2010).</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 220" role="img" aria-labelledby="ie-f1">
+        <title id="ie-f1">La frase «Juan es médico»: Juan y médico son dos cajas; «es» baja entre ellas y se dibuja la línea que las une.</title>
+        <line class="ie-arista ie-arista--ense ie-dibuja ie-d2" x1="160" y1="90" x2="360" y2="90" pathLength="1" />
+        <g class="ie-nodo"><rect x="30" y="55" width="130" height="70" rx="18" /><text x="95" y="98" class="ie-t-grande">Juan</text></g>
+        <g class="ie-nodo"><rect x="360" y="55" width="130" height="70" rx="18" /><text x="425" y="98" class="ie-t-grande">médico</text></g>
+        <g class="ie-cae"><rect class="ie-clave-pill" x="222" y="66" width="76" height="48" rx="24" /><text x="260" y="98" class="ie-clave-t">es</text></g>
+        <text x="95" y="155" class="ie-rotulo ie-rotulo--ense ie-aparece ie-d3">se relaciona</text>
+        <text x="425" y="155" class="ie-rotulo ie-rotulo--ense ie-aparece ie-d3">se relaciona</text>
+        <text x="260" y="155" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d4">la clave: dice cómo</text>
+        <text x="260" y="200" class="ie-t-chica ie-aparece ie-d5">tres piezas: dos cosas y una clave</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> Juan y médico son lo que se relaciona. «Es» no es ninguna de las dos: es la pieza que une y dice de qué forma.</figcaption>
+    </figure>
+    <div class="ie-p">
+      <p>Dos cosas importantes sobre las claves. La primera: <mark class="ie-m">«es» no trae nada en su forma</mark> que signifique «igual». Son dos letras. Funciona como clave porque, durante años, las personas que te rodeaban respondieron de cierta forma cuando aparecía. Por eso ◈, un símbolo inventado, pudo aprender la misma función en seis frases.</p>
+      <p>La segunda: <mark class="ie-m ie-m--dorada">una clave puede ser casi cualquier cosa</mark>. Una palabra («es», «o sea», «significa»), un signo (=), un gesto de señalar o el lugar que algo ocupa en una frase. Lo que hace que algo sea una clave no es cómo se ve, sino lo que hace con tu conducta.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie-f1b">
+        <title id="ie-f1b">Entre DAX y manzana, la clave va cambiando de forma: «es», «significa», el signo igual y ◈. La línea entre los dos se mantiene.</title>
+        <line class="ie-arista ie-arista--ense" x1="150" y1="90" x2="370" y2="90" />
+        <g class="ie-nodo"><rect x="30" y="55" width="120" height="70" rx="18" /><text x="90" y="98" class="ie-t-grande">DAX</text></g>
+        <g class="ie-manzana"><circle cx="425" cy="94" r="32" /><path class="ie-hoja" d="M425 62 q4 -14 18 -16 q-4 14 -18 16" /></g>
+        <g class="ie-slot ie-s1"><rect class="ie-clave-pill" x="210" y="66" width="100" height="48" rx="24" /><text x="260" y="98" class="ie-clave-t">es</text></g>
+        <g class="ie-slot ie-s2"><rect class="ie-clave-pill" x="196" y="66" width="128" height="48" rx="24" /><text x="260" y="98" class="ie-clave-t">significa</text></g>
+        <g class="ie-slot ie-s3"><rect class="ie-clave-pill" x="210" y="66" width="100" height="48" rx="24" /><text x="260" y="99" class="ie-clave-t">=</text></g>
+        <g class="ie-slot ie-s4"><rect class="ie-clave-pill" x="210" y="66" width="100" height="48" rx="24" /><text x="260" y="99" class="ie-clave-t">◈</text></g>
+        <text x="260" y="170" class="ie-t-chica">la forma cambia · lo que hace es el mismo</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> «es», «significa», = y ◈ se ven distinto, pero entre DAX y la manzana hacen lo mismo. Una clave se define por lo que hace, no por su forma.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Una clave se aprende ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Una clave se aprende: muchos ejemplos, dos direcciones</h2>
+    <div class="ie-p">
+      <p>Nadie nace sabiendo usar «es». En la animación del experimento viste cómo lo aprende un niño como Nico. Su papá le pregunta «¿dónde está la pelota?» y lo felicita cuando la señala: <mark class="ie-m">de la palabra a la cosa</mark>. Otras veces le muestra el perro y le pregunta «¿qué es esto?», y lo felicita cuando dice «perro»: <mark class="ie-m">de la cosa a la palabra</mark>.</p>
+      <p>Esto pasa con la pelota, el perro, el zapato, la manzana y cientos de cosas más, miles de veces. Los objetos cambian todo el tiempo, pero hay algo que se repite: las palabras «es», «¿qué es esto?», «se llama». Poco a poco, el niño aprende que lo importante para relacionar no es el objeto, sino <mark class="ie-m ie-m--dorada">esas palabras que se repiten</mark> (Törneke, 2010). A esta historia la RFT la llama <T lab={L} id="met">entrenamiento con múltiples ejemplares</T>.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 230" role="img" aria-labelledby="ie-f2">
+        <title id="ie-f2">La clave «es» queda fija en el centro. A los lados van pasando pares de palabra y dibujo: pelota, perro, zapato y manzana, cada uno con flechas en las dos direcciones.</title>
+        <defs>
+          <marker id="ie2-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+        </defs>
+        <line class="ie-flecha" x1="160" y1="80" x2="350" y2="80" marker-end="url(#ie2-punta)" />
+        <line class="ie-flecha" x1="350" y1="126" x2="160" y2="126" marker-end="url(#ie2-punta)" />
+        <rect class="ie-clave-pill" x="216" y="80" width="80" height="46" rx="23" /><text x="256" y="111" class="ie-clave-t">es</text>
+        <g class="ie-slot ie-s1"><g class="ie-nodo"><rect x="30" y="68" width="130" height="70" rx="18" /><text x="95" y="111" class="ie-t-grande">«pelota»</text></g>
+          <circle class="ie-dib" cx="420" cy="103" r="32" /><path class="ie-dib-l" d="M390 96 q30 18 60 0 M420 71 v64" /></g>
+        <g class="ie-slot ie-s2"><g class="ie-nodo"><rect x="30" y="68" width="130" height="70" rx="18" /><text x="95" y="111" class="ie-t-grande">«perro»</text></g>
+          <circle class="ie-dib" cx="420" cy="106" r="28" /><path class="ie-dib" d="M396 90 q-18 4 -14 34 q12 -4 18 -22 z M444 90 q18 4 14 34 q-12 -4 -18 -22 z" /><ellipse cx="420" cy="116" rx="7" ry="5" class="ie-dib-ojo" /><circle cx="411" cy="100" r="3" class="ie-dib-ojo" /><circle cx="429" cy="100" r="3" class="ie-dib-ojo" /></g>
+        <g class="ie-slot ie-s3"><g class="ie-nodo"><rect x="30" y="68" width="130" height="70" rx="18" /><text x="95" y="111" class="ie-t-grande">«zapato»</text></g>
+          <path class="ie-dib" d="M384 120 v-34 h22 q6 16 26 18 q22 4 24 16 z" /></g>
+        <g class="ie-slot ie-s4"><g class="ie-nodo"><rect x="30" y="68" width="130" height="70" rx="18" /><text x="95" y="111" class="ie-t-grande">«manzana»</text></g>
+          <g class="ie-manzana"><circle cx="420" cy="106" r="30" /><path class="ie-hoja" d="M420 76 q4 -14 18 -16 q-4 14 -18 16" /></g></g>
+        <text x="256" y="60" class="ie-t-chica">de la palabra a la cosa</text>
+        <text x="256" y="160" class="ie-t-chica">de la cosa a la palabra</text>
+        <text x="256" y="205" class="ie-rotulo ie-rotulo--deriv">los objetos cambian · «es» se queda</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> cada objeto se aprende en las dos direcciones, y los objetos van cambiando. Lo único que se repite siempre es la clave. Eso es lo que el niño termina aprendiendo.</figcaption>
+    </figure>
+    <div class="ie-p">
+      <p>Después de muchos ejemplos ocurre algo nuevo. A Nico le enseñan una palabra en una sola dirección: oye «árbol» y señala el árbol. Nunca le preguntan «¿qué es esto?» frente a un árbol. Y un día, al ver uno, dice <strong>«¡árbol!»</strong>. Esa vuelta <mark class="ie-m ie-m--dorada">nadie se la enseñó</mark>.</p>
+      <p>Ya no aprende pares sueltos: aprendió una forma de responder que se aplica sola a cosas nuevas. A eso se le llama <T lab={L} id="operante">operante generalizada</T>. Hay estudios que lo muestran. Lipkens, Hayes y Hayes (1993) siguieron a una niña durante su segundo año de vida y registraron cuándo empezaba a responder en la dirección que no se le había enseñado. Luciano, Gómez-Becerra y Rodríguez-Valverde (2007) mostraron que, con una bebé, enseñar con muchos ejemplos en las dos direcciones hizo aparecer relaciones derivadas que antes no aparecían.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie-f2b">
+        <title id="ie-f2b">La palabra «árbol» y un árbol: la flecha de ida se enseñó; la de vuelta aparece sola, en amarillo.</title>
+        <defs>
+          <marker id="ie2-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+          <marker id="ie2-p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta ie-punta--deriv" /></marker>
+        </defs>
+        <g class="ie-nodo"><rect x="40" y="60" width="150" height="70" rx="18" /><text x="115" y="103" class="ie-t-grande">«árbol»</text></g>
+        <g class="ie-arbol"><rect x="410" y="104" width="12" height="40" rx="3" /><circle cx="416" cy="84" r="34" /></g>
+        <path class="ie-flecha ie-dibuja ie-d1" d="M200 76 Q290 44 368 76" pathLength="1" marker-end="url(#ie2-p2)" />
+        <path class="ie-deriv ie-dibuja ie-d2" d="M368 126 Q290 158 200 126" pathLength="1" marker-end="url(#ie2-p3)" />
+        <text x="285" y="42" class="ie-rotulo ie-rotulo--ense">se lo enseñaron</text>
+        <text x="285" y="180" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">¡nadie se lo enseñó!</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> a Nico le enseñaron solo la ida (de la palabra al árbol). La vuelta apareció sola, porque antes había aprendido «es» con muchos objetos y en las dos direcciones.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Por parecido o por clave ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Por parecido o por clave</h2>
+    <div class="ie-p">
+      <p>Hay dos maneras de relacionar cosas. La primera es <mark class="ie-m">por cómo son</mark>: dos manzanas van juntas porque se parecen, una piedra es más grande que otra porque se ve más grande. A esto se le llama <T lab={L} id="no-arbitrario">responder relacional no arbitrario</T>. «No arbitrario» quiere decir que la relación está en las cosas mismas. Muchos animales lo hacen.</p>
+      <p>La segunda manera es <mark class="ie-m ie-m--dorada">porque una clave lo indica</mark>. Un DAX y una manzana no se parecen en nada: uno es una palabra inventada y la otra, una fruta. Lo único que los une es «es» (o ◈). Como la clave no depende de cómo son las cosas, con ella <strong>cualquier cosa se puede relacionar con cualquier cosa</strong>. A esto se le llama <T lab={L} id="rraa">responder relacional arbitrariamente aplicable</T>, o RRAA (Törneke, 2010; Vargas-Mendoza, 2006).</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 230" role="img" aria-labelledby="ie-f3">
+        <title id="ie-f3">Dos tarjetas. A la izquierda, dos manzanas iguales unidas por su parecido. A la derecha, DAX y una manzana unidos solo por la clave «es».</title>
+        <rect class="ie-pantalla" x="20" y="20" width="230" height="170" rx="20" />
+        <rect class="ie-pantalla" x="270" y="20" width="230" height="170" rx="20" />
+        <g class="ie-manzana"><circle cx="80" cy="96" r="28" /><path class="ie-hoja" d="M80 68 q4 -12 16 -14 q-4 12 -16 14" /></g>
+        <g class="ie-manzana"><circle cx="190" cy="96" r="28" /><path class="ie-hoja" d="M190 68 q4 -12 16 -14 q-4 12 -16 14" /></g>
+        <line class="ie-arista ie-arista--ya ie-dibuja ie-d1" x1="110" y1="96" x2="160" y2="96" pathLength="1" />
+        <text x="135" y="150" class="ie-rotulo ie-rotulo--ense ie-aparece ie-d1">se parecen</text>
+        <g class="ie-nodo"><rect x="292" y="70" width="80" height="54" rx="14" /><text x="332" y="104" class="ie-t-media">DAX</text></g>
+        <g class="ie-manzana"><circle cx="452" cy="97" r="28" /><path class="ie-hoja" d="M452 69 q4 -12 16 -14 q-4 12 -16 14" /></g>
+        <line class="ie-arista ie-arista--deriv ie-aparece ie-d3" x1="372" y1="97" x2="422" y2="97" />
+        <g class="ie-aparece ie-d3"><rect class="ie-clave-pill" x="377" y="78" width="40" height="38" rx="19" /><text x="397" y="104" class="ie-clave-t ie-clave-t--chica">es</text></g>
+        <text x="385" y="150" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d4">solo los une la clave</text>
+        <text x="135" y="215" class="ie-t-chica">no arbitrario</text>
+        <text x="385" y="215" class="ie-t-chica">arbitrariamente aplicable</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> a la izquierda, la relación está en las manzanas mismas. A la derecha, DAX y la manzana no tienen nada en común: los une solo la clave. Por eso se puede aplicar a cualquier par de cosas.</figcaption>
+    </figure>
+    <div class="ie-p">
+      <p>En la vida diaria las dos maneras se mezclan todo el tiempo. Pero la segunda es la que hace posible el lenguaje: una palabra puede ir con una cosa que no se le parece en nada, y una frase puede relacionar cosas que nunca viste juntas (Törneke, 2010).</p>
+    </div>
+  </section>
+
+  <!-- ============ Tramo 4 · Marco de coordinación ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">El marco de coordinación: lo que se deriva con «es»</h2>
+    <div class="ie-p">
+      <p>Cuando una forma de relacionar se aprende así, con muchos ejemplos y bajo el control de una clave, la RFT la llama <T lab={L} id="marco">marco relacional</T>. La palabra «marco» es una imagen: como el marco de un cuadro, la forma se queda y lo que va adentro cambia. Hoy un DAX y una manzana; mañana, cualquier otra pareja.</p>
+      <p>El marco de «es», «igual a», «lo mismo que» y «significa» se llama <mark class="ie-m ie-m--dorada"><T lab={L} id="coordinacion">marco de coordinación</T></mark>. Es probablemente el primero que aprenden los niños y el más básico de todos: casi todo lo que se estudió como equivalencia en el laboratorio 01 es un caso de este marco (Hayes, Barnes-Holmes y Roche, 2001; Vargas-Mendoza, 2006).</p>
+      <p>Con una clave de coordinación se derivan dos tipos de relaciones. Las dos las hiciste en el experimento:</p>
+      <ul class="ie-lista">
+        <li><strong><T lab={L} id="mutua">Implicación mutua</T>:</strong> si te dicen que un DAX es una manzana, ya sabes que una manzana es un DAX. La relación funciona en las dos direcciones. En el lab 01 la llamaste simetría.</li>
+        <li><strong><T lab={L} id="combinatoria">Implicación combinatoria</T>:</strong> si además ZEMO es un DAX, ya sabes que ZEMO es una manzana. Dos relaciones se combinan y sale una tercera. En el lab 01 la llamaste transitividad.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie-f4">
+        <title id="ie-f4">Red con DAX, manzana y ZEMO. Las dos frases que te dimos están en azul. En amarillo se encienden por turno la implicación mutua (manzana es DAX) y la combinatoria (ZEMO es manzana).</title>
+        <defs>
+          <marker id="ie2-p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+          <marker id="ie2-p5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta ie-punta--deriv" /></marker>
+        </defs>
+        <line class="ie-flecha" x1="292" y1="70" x2="396" y2="70" marker-end="url(#ie2-p4)" />
+        <line class="ie-flecha" x1="130" y1="160" x2="228" y2="94" marker-end="url(#ie2-p4)" />
+        <text x="345" y="56" class="ie-t-chica">te lo dijimos</text>
+        <text x="150" y="112" class="ie-t-chica">te lo dijimos</text>
+        <g class="ie-alt ie-a1"><path class="ie-deriv" d="M400 92 Q345 130 292 92" marker-end="url(#ie2-p5)" /><text x="260" y="246" class="ie-etq">Implicación mutua · manzana es DAX</text></g>
+        <g class="ie-alt ie-a2"><path class="ie-deriv" d="M130 190 Q300 240 410 104" marker-end="url(#ie2-p5)" /><text x="260" y="246" class="ie-etq">Implicación combinatoria · ZEMO es manzana</text></g>
+        <g class="ie-bola ie-bola--g"><circle cx="260" cy="70" r="30" /><text x="260" y="76">DAX</text></g>
+        <g class="ie-manzana"><circle cx="430" cy="74" r="30" /><path class="ie-hoja" d="M430 44 q4 -12 16 -14 q-4 12 -16 14" /></g>
+        <g class="ie-bola ie-bola--g"><circle cx="105" cy="180" r="30" /><text x="105" y="185" class="ie-t-zemo">ZEMO</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las flechas azules son las dos frases que te dimos. Las amarillas, que se encienden por turno, las pusiste tú: una al revés (mutua) y otra combinando las dos (combinatoria).</figcaption>
+    </figure>
+    <div class="ie-p">
+      <p>Queda una pregunta del experimento. ¿Por qué a ti te bastaron seis frases para aprender ◈, si a un niño le lleva años aprender «es»? Porque tú <mark class="ie-m">ya tenías el marco de coordinación</mark>. ◈ no tuvo que construir una forma nueva de relacionar: solo tuvo que <mark class="ie-m ie-m--dorada">entrar en el grupo de claves que ya hacen ese trabajo</mark>, junto a «es», «igual a» y «significa». Nico, en cambio, tuvo que armar el marco desde cero.</p>
+      <p>Y si con ⧉ respondiste lo mismo que con ◈, también tiene explicación: ⧉ estaba en el mismo lugar de la frase y llegó justo después. Respondiste a un estímulo nuevo como a la clave que ya conocías. Eso se llama <T lab={L} id="generalizacion">generalización de la clave</T>.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie-f4b">
+        <title id="ie-f4b">Un círculo amarillo con las claves «es», «igual a» y «significa». El símbolo ◈ llega desde un lado y entra al grupo.</title>
+        <circle class="ie-clase" cx="300" cy="100" r="86" />
+        <g class="ie-junta ie-junta--2"><rect class="ie-clave-pill" x="262" y="36" width="76" height="40" rx="20" /><text x="300" y="63" class="ie-clave-t ie-clave-t--chica">es</text></g>
+        <g class="ie-junta ie-junta--2"><rect class="ie-clave-pill" x="224" y="86" width="92" height="40" rx="20" /><text x="270" y="113" class="ie-clave-t ie-clave-t--chica">igual a</text></g>
+        <g class="ie-junta ie-junta--2"><rect class="ie-clave-pill" x="262" y="136" width="110" height="40" rx="20" /><text x="317" y="163" class="ie-clave-t ie-clave-t--chica">significa</text></g>
+        <g class="ie-entra"><rect class="ie-clave-pill ie-clave-pill--nueva" x="324" y="86" width="52" height="40" rx="20" /><text x="350" y="114" class="ie-clave-t">◈</text></g>
+        <text x="80" y="104" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d4">6 frases</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las claves de coordinación ya formaban un grupo en tu historia. A ◈ le bastaron seis frases para entrar en él y empezar a funcionar como «es».</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Lo que viene</h2>
+    <div class="ie-p">
+      <p>En el experimento también respondiste que <mark class="ie-m">un DAX se come</mark>. Eso es algo más que relacionar: lo que vale para la manzana pasó al DAX. Ese paso tiene nombre propio, transformación de funciones, y lo vas a vivir en el laboratorio 04.</p>
+      <p>Además, «es» no es la única clave. Hay claves que relacionan de otras formas, como «lo contrario de» o «más grande que», y con las mismas palabras arman redes muy distintas. Eso es el laboratorio 03. Y más adelante verás por qué «mi jefe es un león» no te hace pensar que tu jefe tiene melena: el resto del contexto también cuenta.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 180" role="img" aria-labelledby="ie-f5">
+        <title id="ie-f5">DAX y la manzana unidos por ◈. Junto a la manzana aparece «se come», y sobre el DAX, un signo de pregunta.</title>
+        <line class="ie-arista ie-arista--ense" x1="160" y1="96" x2="370" y2="96" />
+        <rect class="ie-clave-pill" x="236" y="74" width="48" height="44" rx="22" /><text x="260" y="104" class="ie-clave-t">◈</text>
+        <g class="ie-nodo"><rect x="40" y="62" width="120" height="68" rx="18" /><text x="100" y="104" class="ie-t-grande">DAX</text></g>
+        <circle class="ie-onda-red" cx="425" cy="96" r="30" />
+        <g class="ie-manzana"><circle cx="425" cy="96" r="30" /><path class="ie-hoja" d="M425 66 q4 -12 16 -14 q-4 12 -16 14" /></g>
+        <text x="425" y="170" class="ie-rotulo ie-rotulo--deriv">se come</text>
+        <text x="100" y="40" class="ie-pregunta">?</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la manzana tiene algo que el DAX no tenía: se come. Cómo pasa eso de una a otra es la pregunta del laboratorio 04.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/03-clases-relacionales"><small>Lab 03</small><strong>Formación de clases relacionales</strong><span>Otras claves además de «es»</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/04-transformacion"><small>Lab 04</small><strong>Transformación de funciones</strong><span>Por qué el DAX «se come»</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Una clave relacional es contexto aprendido. «Es» funciona porque tienes una historia con «es», no porque «es» tenga algo especial. Y lo que se aprende se puede estudiar, enseñar y cambiar.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (Eds.). (2001). <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em>. Kluwer Academic/Plenum.</li>
+      <li>Lipkens, R., Hayes, S. C., &amp; Hayes, L. J. (1993). Longitudinal study of the development of derived relations in an infant. <em>Journal of Experimental Child Psychology, 56</em>(2), 201–239.</li>
+      <li>Luciano, C., Gómez-Becerra, I., &amp; Rodríguez-Valverde, M. (2007). The role of multiple-exemplar training and naming in establishing derived equivalence in an infant. <em>Journal of the Experimental Analysis of Behavior, 87</em>(3), 349–365.</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. Context Press.</li>
+      <li>Vargas-Mendoza, J. E. (2006). <em>Bases de la teoría de los marcos relacionales: Apuntes para un seminario</em>. Asociación Oaxaqueña de Psicología.</li>
+    </ul>
+  </section>
+</div>

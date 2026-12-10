@@ -78,6 +78,26 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'Tener más miedo a lo que nunca pasó no es «irracional»: es lo esperable en alguien que usa el lenguaje. Por eso, en consulta, además de «¿qué te pasó?», conviene preguntar «¿con qué lo relacionas?».',
   },
+  '02': {
+    titulo: 'Tomás y el «soy»',
+    contexto:
+      'Tomás tiene 29 años. Hace dos meses no le renovaron el contrato y desde entonces casi no responde los mensajes de sus amigos. Es su segunda sesión.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Tomás',
+    observa: [
+      { quien: 'c', texto: 'No me renovaron. Soy un fracaso, así de simple.' },
+      { quien: 't', texto: '¿Qué quieres decir con «fracaso»?' },
+      { quien: 'c', texto: 'Que no sirvo. Los fracasados no consiguen trabajo… así que yo tampoco voy a conseguir.', gesto: 'mira el suelo' },
+      { quien: 't', texto: 'Y la semana pasada, cuando se te rompió el celular, ¿qué pensaste?' },
+      { quien: 'c', texto: 'Lo mismo. «¿Ves? Otra prueba».' },
+      { quien: 't', texto: 'Me fijo en algo: cuando dices «soy», parece que todo lo que sale mal queda pegado a ti. ¿Lo notas también?' },
+      { quien: 'c', texto: 'Nunca lo había pensado así.', gesto: 'se queda en silencio' },
+    ],
+    nota:
+      'La clave aquí es «soy»: pone a Tomás y a «fracaso» en un marco de coordinación, igual que ◈ puso al DAX con la manzana. De ahí Tomás deriva cosas que nadie le dijo. Combina dos frases («soy un fracaso» y «los fracasados no consiguen trabajo») y concluye que él no va a conseguir trabajo: implicación combinatoria. Y la relación funciona en las dos direcciones: cualquier cosa que sale mal, como el celular roto, vuelve hacia él como «otra prueba». La terapeuta no discute si Tomás es o no un fracaso, porque esa discusión usaría la misma clave. Le muestra la clave.',
+    cierre:
+      'Una sola palabra como «soy» puede organizar mucho de lo que una persona hace. Detectarla en lo que dice el consultante es el primer paso. Qué hacer con ella lo verás en los laboratorios siguientes.',
+  },
   '03': {
     titulo: 'Martín: «todos son mejores que yo»',
     contexto:
