@@ -330,3 +330,7 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
   no dar términos por supuestos); cada término técnico del texto va con `<T id="...">` (src/components/itaca/Termino.astro)
   y muestra su definición al pasar el mouse o tocar; el glosario sale de la misma lista (`src/data/itaca-glosario.ts`) y
   se ve en tarjetas; los dibujos se repiten solos cada 10 s mientras se ven y tienen botón «Ver de nuevo».
+- Celular (Leo, 10 dic): cada lab de tres paradas cumple la regla de `docs/itaca/movil.md` (texto de 18 px, dibujos
+  de borde a borde con rótulos más grandes, botones de 44 px, definiciones como hoja inferior, experimento a pantalla
+  completa). Los estilos están en `src/styles/itaca-movil.css`: al hacer los dibujos de un lab nuevo, sumar ahí sus clases
+  de rótulo y revisar cada dibujo a 390 px.

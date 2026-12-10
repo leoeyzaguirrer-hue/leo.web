@@ -8,6 +8,7 @@ import RutaTres from '../../components/itaca/RutaTres.astro';
 import HeroRed from '../../components/itaca/HeroRed.astro';
 import { labsItaca, labPorSlug, paginasDe, tieneTresParadas, etapaDe, tieneExperimento, type LabItaca } from '../../data/itaca';
 import '../../styles/itaca-tres.css';
+import '../../styles/itaca-movil.css';
 
 export function getStaticPaths() {
   return labsItaca.map((lab, i) => ({ params: { lab: lab.slug }, props: { lab, siguiente: labsItaca[i + 1], anterior: labsItaca[i - 1] } }));

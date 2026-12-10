@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Ítaca · Celular (versión alumno). Se carga DESPUÉS de las demás hojas de /itaca, así que solo corrige.
+   Regla para todos los labs (también 05-09 cuando pasen a tres paradas), ver docs/itaca/movil.md:
+     1. Texto de lectura a 18 px, nunca menos de 15 px en nada que se lea.
+     2. Menos marcos dentro de marcos: la sección y las tarjetas ceden margen para que el texto y los dibujos
+        usen casi todo el ancho de la pantalla.
+     3. Los dibujos van de borde a borde de su tarjeta y sus rótulos crecen (el SVG se achica en celular, sus
+        letras no deben quedar bajo ~10 px reales).
+     4. Todo lo que se toca mide al menos 44 px de alto.
+     5. Las definiciones de términos suben como hoja desde abajo (en táctil no hay «pasar el mouse»).
+     6. El experimento ocupa la pantalla: sin marco, cabecera compacta y botones solo con ícono.
+   Nada cambia en escritorio ni en la vista docente: todo está dentro de @media (max-width: 600px) y, para
+   el experimento, bajo [data-modo="alumno"].
+   Marca: colores de itaca-marca.css / itaca-tres.css. Sin estilos en línea (CSP).
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  /* ---------- Página: menos margen lateral ---------- */
+  .il-section { padding-left: 12px; padding-right: 12px; }
+  .il-content { gap: 20px; }
+  .il-content__head { gap: 8px; }
+  .il-lead { font-size: 17px; line-height: 1.5; }
+
+  /* ---------- Portada: tarjetas de las paradas ---------- */
+  .it-parada__texto { font-size: 16px; }
+  .it-chip { font-size: 13px; padding: 5px 12px; }
+
+  /* ---------- ENTENDER ---------- */
+  .ie { font-size: 18px; line-height: 1.65; gap: 24px; }
+  .ie-cierre { padding: 24px 18px; border-radius: 22px; }
+  .ie-cifra__l { font-size: 14px; }
+  .ie-tramo { padding: 28px 16px 20px; border-radius: 22px; gap: 16px; }
+  .ie-tramo__n { left: 16px; }
+  .ie-tramo__t { font-size: 23px; }
+
+  /* Índice de tramos: botones cómodos para el dedo */
+  /* (antes se cortaba a la derecha: ahora se desliza de lado) */
+  .ie-indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 18px; padding: 6px; gap: 4px; }
+  .ie-indice::-webkit-scrollbar { display: none; }
+  .ie-indice a { flex: none; }
+  .ie-indice a { min-height: 44px; font-size: 14px; padding: 6px 12px 6px 6px; }
+  .ie-indice span { width: 28px; height: 28px; font-size: 13px; }
+
+  /* Dibujos de borde a borde de la tarjeta */
+  .ie-fig { margin-left: -12px; margin-right: -12px; padding: 12px 6px 14px; border-radius: 16px; }
+  .ie-fig figcaption { font-size: 16.5px; line-height: 1.55; padding: 0 8px; }
+  .ie-svg { max-height: none; }
+  /* «Ver de nuevo» deja de flotar encima del dibujo: va en su propia línea, arriba a la derecha. */
+  .ie-repetir { position: static; order: -1; justify-self: end; min-height: 40px; margin: 0 4px -4px; padding: 6px 14px; font-size: 14px; opacity: 1; }
+  .ie-repetir span { font-size: 16px; }
+
+  /* Rótulos dentro de los dibujos: más grandes (en unidades del dibujo) */
+  .ie-t-chica { font-size: 13px; } /* va en dibujos densos: crece poco */
+  .ie-t-media { font-size: 19px; }
+  .ie-t-grande { font-size: 25px; }
+  .ie-rotulo { font-size: 17px; }
+  .ie-rotulo--deriv { font-size: 18px; }
+  .ie-etq { font-size: 19px; }
+  .ie-num { font-size: 18px; }
+  .ie-num--d { font-size: 21px; }
+  .ie-ley text { font-size: 16px; }
+  .ie-clave-t--chica, .ie-junta .ie-clave-t { font-size: 18px; }
+  .ie-t-zemo { font-size: 16px !important; }
+  .ie3-rel { font-size: 16px; }
+  .ie3-rel--d { font-size: 18px; }
+  .ie3-rel.ie3-rel--mini { font-size: 11px; } /* red de cuatro familias: no hay sitio para crecer */
+  .ie3-rel--mini.ie3-rel--d { font-size: 13px; }
+  .ie3-celda--rft ~ .ie-t-media { font-size: 16px; } /* tabla Sidman/RFT: cajas angostas */
+  .ie3-celda--rft ~ .ie-t-chica { font-size: 12px; }
+  .ie3-pie { font-size: 17px; }
+  .ie3-tachado { font-size: 17px; }
+  .ie3-pastilla__t { font-size: 17px; }
+  .ie4-txt-fuerte { font-size: 17px; }
+  .ie4-rel-txt { font-size: 16px; }
+  .ie4-viaja text { font-size: 16px; }
+  .ie4-tus__t { font-size: 14px; }
+  .ie4-tus__nom { font-size: 15px; }
+  .ie4-tus__rel { font-size: 13px; }
+
+  /* Glosario y referencias */
+  .ie-glosario summary { padding: 16px; min-height: 44px; font-size: 18px; }
+  .ie-glosario summary small { font-size: 14px; }
+  .ie-gcard dt { font-size: 17px; }
+  .ie-gcard dd { font-size: 16px; }
+  .ie-refs { font-size: 15px; }
+  .ie-clave { padding: 20px 18px; font-size: 19px; }
+
+  /* Definición de un término: hoja que sube desde abajo, a todo el ancho.
+     (itaca-entender.js le pone left/top junto a la palabra; aquí se anulan.) */
+  .ie-tip {
+    left: 0 !important; right: 0; top: auto !important; bottom: 0;
+    width: auto; max-height: 60vh; overflow-y: auto;
+    z-index: 70;
+    padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    font-size: 17px; line-height: 1.55;
+    box-shadow: 0 -12px 40px rgba(10, 61, 117, .35);
+    animation: im-sube .25s ease;
+  }
+  /* La flecha que apuntaba a la palabra pasa a ser el «asa» de la hoja. */
+  .ie-tip::before, .ie-tip--abajo::before, .ie-tip--arriba::before { position: static; display: block; width: 44px; height: 5px; margin: -10px auto 14px; border-radius: 99px; background: rgba(255, 255, 255, .35); transform: none; }
+  .ie-tip__t { font-size: 18px; }
+  .ie-tip__ir { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; }
+
+  /* ---------- APLICAR ---------- */
+  .ia-cabeza p { font-size: 17px; }
+  .ia-prog { padding: 10px 12px; }
+  .ia-prog__n { font-size: 14px; }
+  .ia-q { padding: 24px 16px 20px; border-radius: 22px; }
+  .ia-q__t { font-size: 21px; }
+  .ia-op { min-height: 56px; padding: 14px; font-size: 17px; }
+  .ia-op:hover:not(:disabled) { transform: none; }
+  .ia-op__l { width: 34px; height: 34px; font-size: 15px; }
+  .ia-fila { padding: 12px 10px; }
+  .ia-chip { min-height: 44px; padding: 10px 14px; font-size: 16px; }
+  .ia-frase { font-size: 19px; }
+  .ia-hueco { min-height: 44px; font-size: 18px; }
+  .ia-fb { padding: 14px; }
+  .ia-fb p { font-size: 17px; }
+  .ia-sol { font-size: 16px; }
+  .ia-fin { padding: 40px 18px 30px; }
+
+  /* Escena clínica */
+  .ic { padding: 22px 14px; border-radius: 22px; }
+  .ic-contexto { font-size: 18px; }
+  .ic-aviso { font-size: 14px; }
+  .ic-linea { max-width: 92%; }
+  .ic-linea__txt { font-size: 17.5px; }
+  .ic-linea__gesto { font-size: 15px; }
+  .ic-nota { font-size: 17px; }
+
+  /* ---------- EXPERIMENTO (alumno) ---------- */
+  /* La escena se sale del margen de la sección y ocupa todo el ancho. */
+  .il-content > .escena[data-modo="alumno"],
+  .il-content .escena[data-modo="alumno"] {
+    margin-left: -12px; margin-right: -12px;
+    border-left: 0; border-right: 0; border-radius: 0;
+    font-size: 17px;
+    min-height: calc(100svh - 150px);
+    grid-template-columns: minmax(0, 1fr); /* sin esto, la fila de puntos de pasos ensanchaba la escena y cortaba los botones */
+  }
+  .escena[data-modo="alumno"] .esc-pasos { min-width: 0; overflow: hidden; }
+  .escena[data-modo="alumno"] .esc-barra { padding: 0.5em 0.75em; gap: 0.5em; }
+  .escena[data-modo="alumno"] .esc-titulo__texto { font-size: 0.85em; }
+  .escena[data-modo="alumno"] .esc-acciones { flex-wrap: nowrap; gap: 0.35em; }
+  /* Botones de la barra: solo el ícono (el nombre sigue ahí para lectores de pantalla). */
+  .escena[data-modo="alumno"] .esc-btn { font-size: 0; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .escena[data-modo="alumno"] .esc-btn .il-ico { width: 20px; height: 20px; }
+  .escena[data-modo="alumno"] .esc-lienzo { padding: 0.9em 0.8em; }
+  .escena[data-modo="alumno"] .esc-pie { padding: 0.6em 0.8em; }
+  /* En celular no hay teclado: los atajos sobran. */
+  .il-exp__atajos { display: none; }
+}
+
+@keyframes im-sube { from { transform: translateY(100%); } to { transform: none; } }
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .ie-tip { animation: none; }
+}
