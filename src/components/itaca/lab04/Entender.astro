@@ -75,11 +75,11 @@ const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * 
   </section>
 
   <nav class="ie-indice" aria-label="Tramos de la teoría">
-    <a href="#ie-t1"><span>1</span>Qué es una función</a>
+    <a href="#ie-t1"><span>1</span>La función</a>
     <a href="#ie-t2"><span>2</span>Tres caminos</a>
-    <a href="#ie-t3"><span>3</span>Los experimentos</a>
-    <a href="#ie-t4"><span>4</span>Se copia, cambia o se invierte</a>
-    <a href="#ie-t5"><span>5</span>Viaja cualquier función</a>
+    <a href="#ie-t3"><span>3</span>Experimentos</a>
+    <a href="#ie-t4"><span>4</span>Copia, cambia, invierte</a>
+    <a href="#ie-t5"><span>5</span>También evitar</a>
     <a href="#ie-t6"><span>6</span>Lo que viene</a>
   </nav>
 
@@ -158,7 +158,7 @@ const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * 
           <text x="450" y="36" class="ie-t-media">Relación</text>
           <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(408, 80, .9)} />
           <path class="ie4-fig ie4-fig--fuerte" d={F.pisk} transform={en(492, 80, .9)} />
-          <path class="ie4-rel" d="M428 80 h40" /><text x="450" y="70" class="ie4-rel-txt">más que</text>
+          <path class="ie4-rel" d="M428 80 h40" /><text x="450" y="112" class="ie4-rel-txt">más que</text>
           <line class="ie4-base" x1="385" y1="210" x2="515" y2="210" />
           <rect class="ie4-barra ie4-barra--5" x="390" y="140" width="36" height="70" rx="5" />
           <rect class="ie4-barra ie4-barra--6 ie4-barra--fuerte" x="474" y="112" width="36" height="98" rx="5" />
@@ -216,24 +216,24 @@ const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * 
       </ul>
     </div>
     <figure class="ie-fig ie-anim" data-ie-bucle>
-      <svg class="ie-svg" viewBox="0 0 520 280" role="img" aria-labelledby="ie4-f4">
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie4-f4">
         <title id="ie4-f4">GROL en el centro, cargada. La carga viaja por cuatro líneas: a LEFO llega igual, a PISK más fuerte, a DUMA más débil y a RANU invertida (en calma). MIZE, sin línea, no cambia.</title>
-        <line class="ie4-via ie4-via--1" x1="260" y1="140" x2="110" y2="60" />
-        <line class="ie4-via ie4-via--2" x1="260" y1="140" x2="410" y2="60" />
-        <line class="ie4-via ie4-via--3" x1="260" y1="140" x2="110" y2="220" />
-        <line class="ie4-via ie4-via--4" x1="260" y1="140" x2="410" y2="220" />
-        <text x="168" y="88" class="ie4-rel-txt">igual a</text>
-        <text x="352" y="88" class="ie4-rel-txt">más que</text>
-        <text x="168" y="206" class="ie4-rel-txt">menos que</text>
-        <text x="352" y="206" class="ie4-rel-txt">lo opuesto de</text>
-        <circle class="ie4-halo" cx="260" cy="140" r="34" />
-        <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(260, 140, 1.3)} />
-        <text x="260" y="190" class="ie-t-media">GROL</text>
-        <g class="ie4-nodo ie4-nodo--igual"><circle cx="110" cy="60" r="30" /><path class="ie4-fig" d={F.lefo} transform={en(110, 60, .9)} /><text x="110" y="108" class="ie-t-chica">LEFO · se copia</text></g>
-        <g class="ie4-nodo ie4-nodo--mas"><circle cx="410" cy="60" r="30" /><path class="ie4-fig" d={F.pisk} transform={en(410, 60, .9)} /><text x="410" y="108" class="ie-t-chica">PISK · más fuerte</text></g>
-        <g class="ie4-nodo ie4-nodo--menos"><circle cx="110" cy="220" r="30" /><path class="ie4-fig" d={F.duma} transform={en(110, 220, .9)} /><text x="110" y="268" class="ie-t-chica">DUMA · más débil</text></g>
-        <g class="ie4-nodo ie4-nodo--opuesta"><circle cx="410" cy="220" r="30" /><path class="ie4-fig" d={F.ranu} transform={en(410, 220, .9)} /><text x="410" y="268" class="ie-t-chica">RANU · al revés</text></g>
-        <g class="ie4-nodo ie4-nodo--control"><circle cx="490" cy="140" r="22" /><path class="ie4-fig" d={F.mize} transform={en(490, 140, .65)} /><text x="490" y="180" class="ie-t-chica">MIZE · nada</text></g>
+        <line class="ie4-via ie4-via--1" x1="260" y1="150" x2="110" y2="70" />
+        <line class="ie4-via ie4-via--2" x1="260" y1="150" x2="410" y2="70" />
+        <line class="ie4-via ie4-via--3" x1="260" y1="150" x2="110" y2="230" />
+        <line class="ie4-via ie4-via--4" x1="260" y1="150" x2="410" y2="230" />
+        <text x="186" y="104" class="ie4-rel-txt ie4-rel-txt--fondo">igual a</text>
+        <text x="334" y="104" class="ie4-rel-txt ie4-rel-txt--fondo">más que</text>
+        <text x="186" y="204" class="ie4-rel-txt ie4-rel-txt--fondo">menos que</text>
+        <text x="334" y="204" class="ie4-rel-txt ie4-rel-txt--fondo">lo opuesto de</text>
+        <circle class="ie4-halo" cx="260" cy="150" r="30" />
+        <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(260, 150, 1.3)} />
+        <text x="260" y="196" class="ie-t-media">GROL</text>
+        <g class="ie4-nodo ie4-nodo--igual"><circle cx="110" cy="70" r="30" /><path class="ie4-fig" d={F.lefo} transform={en(110, 70, .9)} /><text x="110" y="26" class="ie-t-chica">LEFO · se copia</text></g>
+        <g class="ie4-nodo ie4-nodo--mas"><circle cx="410" cy="70" r="30" /><path class="ie4-fig" d={F.pisk} transform={en(410, 70, .9)} /><text x="410" y="26" class="ie-t-chica">PISK · más fuerte</text></g>
+        <g class="ie4-nodo ie4-nodo--menos"><circle cx="110" cy="230" r="30" /><path class="ie4-fig" d={F.duma} transform={en(110, 230, .9)} /><text x="110" y="284" class="ie-t-chica">DUMA · más débil</text></g>
+        <g class="ie4-nodo ie4-nodo--opuesta"><circle cx="410" cy="230" r="30" /><path class="ie4-fig" d={F.ranu} transform={en(410, 230, .9)} /><text x="410" y="284" class="ie-t-chica">RANU · al revés</text></g>
+        <g class="ie4-nodo ie4-nodo--control"><circle cx="492" cy="150" r="22" /><path class="ie4-fig" d={F.mize} transform={en(492, 150, .65)} /><text x="492" y="190" class="ie-t-chica">MIZE · nada</text></g>
       </svg>
       <figcaption><strong>Esto significa:</strong> desde GROL salen cuatro caminos, uno por relación. Por cada camino llega la incomodidad, pero transformada: igual, más fuerte, más débil o al revés. MIZE no tiene camino, y no le llega nada.</figcaption>
     </figure>
@@ -255,7 +255,7 @@ const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * 
           <path class="ie4-oreja" d="M62 82 l8 -30 l20 22 z M138 82 l-8 -30 l-20 22 z" />
           <circle cx="100" cy="102" r="42" />
           <circle class="ie4-ojo" cx="84" cy="96" r="5" /><circle class="ie4-ojo" cx="116" cy="96" r="5" />
-          <path class="ie4-boca" d="M90 118 q10 8 20 0" />
+          <path class="ie4-colmillos" d="M86 116 h28 M90 116 l3 8 l3 -8 M104 116 l3 8 l3 -8" />
           <text x="100" y="172" class="ie-t-media">pantera</text>
         </g>
         <g class="ie4-peligro ie4-peligro--origen"><path d="M100 14 l16 28 h-32 z" /><text x="100" y="38">!</text></g>
@@ -312,7 +312,7 @@ const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * 
     </figure>
     <div class="ie-puertas">
       <a class="ie-puerta" href="/itaca/05-contextos"><small>Lab 05</small><strong>Claves relacionales y funcionales</strong><span>Por qué viajan unas funciones y no otras</span><Ico name="arrow" /></a>
-      <a class="ie-puerta" href="/itaca/07-reglas"><small>Lab 07</small><strong>Reglas</strong><span>Cuando una frase cambia lo que harás</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/07-reglas"><small>Lab 07</small><strong>Reglas: pliance, tracking y augmenting</strong><span>Cuando una frase cambia lo que harás</span><Ico name="arrow" /></a>
     </div>
   </section>
 

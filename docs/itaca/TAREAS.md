@@ -311,6 +311,10 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
 
 - Lab 01: hecho. Entender en `src/components/itaca/lab01/Entender.astro`; preguntas en `src/data/itaca-aplicar.ts`;
   motor de preguntas `public/js/itaca-aplicar.js`; animaciones `public/js/itaca-entender.js`; estilos `src/styles/itaca-tres.css`.
+- Lab 02: hecho. Entender en `src/components/itaca/lab02/Entender.astro` (cinco tramos: qué es una clave, cómo se
+  aprende, parecido o clave, marco de coordinación, lo que viene). Escena clínica solo «Observa» (Tomás, «soy») en
+  `src/data/itaca-clinica.ts`. Portada: `HeroRed` acepta `lab` con sus propios estímulos. Plan en la carpeta del
+  proyecto `itaca/tres-paradas/lab02-plan.md`.
 - Para migrar otro lab: sumar su slug a `labsTresParadas` (src/data/itaca.ts) y a `TRES_PARADAS` (public/js/itaca.js),
   crear su `Entender.astro`, sus preguntas en `itaca-aplicar.ts` y las redirecciones de sus páginas viejas en vercel.json.
 - La versión docente y la guía docente (`docs/itaca/contenido/NN-*.md`) no cambian.

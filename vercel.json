@@ -26,6 +26,16 @@
       "permanent": false
     },
     {
+      "source": "/itaca/02-clave-es/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/02-clave-es/aplicar",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/02-clave-es/:pagina(que-paso|teoria)",
+      "destination": "/itaca/02-clave-es/entender",
+      "permanent": false
+    },
+    {
       "source": "/itaca/04-transformacion/:pagina(que-paso|teoria)",
       "destination": "/itaca/04-transformacion/entender",
       "permanent": false

@@ -17,6 +17,8 @@
 .ie4-rel { fill: none; stroke: var(--t-morado); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 6; }
 .ie4-rel.ie-dibuja { stroke-dasharray: 1; }
 .ie4-rel-txt { font-size: 13px; font-weight: 600; fill: var(--t-morado); }
+.ie4-rel-txt--fondo { paint-order: stroke; stroke: var(--t-celeste); stroke-width: 6px; stroke-linejoin: round; }
+.ie4-colmillos { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ie4-base { stroke: var(--t-linea); stroke-width: 2; }
 .ie4-sonido path { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; }
 .ie4-flecha-tiempo path { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

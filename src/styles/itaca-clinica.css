@@ -46,7 +46,7 @@
 .ic-linea--c { justify-self: end; background: #e1eefa; border-bottom-right-radius: 4px; text-align: right; }
 .ic-linea__quien { font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-morado); }
 .ic-linea--c .ic-linea__quien { color: var(--t-azul); }
-.ic-linea__txt { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.ic-linea__txt { margin: 0; font-size: 16.5px; line-height: 1.5; font-weight: 300; }
 .ic-linea__gesto { color: var(--t-suave); font-size: 14px; }
 .ic-linea.is-entra { animation: ia-entra .4s ease; }
 .ic-controles { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -58,7 +58,7 @@
 .ic-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .ic-q.is-entra { animation: ia-entra .5s cubic-bezier(.2, .8, .2, 1); }
 .ic-q__n { margin: 0; font: 600 12px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-morado); }
-.ic-frase { margin: 0; padding: 14px 18px; border-radius: 18px 18px 18px 4px; background: #f3e8f2; font-size: 18px; line-height: 1.6; }
+.ic-frase { margin: 0; font-weight: 300; padding: 14px 18px; border-radius: 18px 18px 18px 4px; background: #f3e8f2; font-size: 18px; line-height: 1.6; }
 .ic-frase__quien { display: block; font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-morado); }
 .ic-hueco { display: inline-block; min-width: 6em; padding: 0 6px; border-bottom: 3px dashed var(--t-morado); color: var(--t-morado); font-weight: 600; }
 .ic-hueco.is-lleno { border-bottom-style: solid; border-color: var(--t-ok); color: var(--t-ok); animation: ia-pop .4s ease; }
@@ -74,3 +74,4 @@
 @media (prefers-reduced-motion: reduce) {
   .ic *, .ic { animation: none !important; transition: none !important; }
 }
+.ic .ia-op { font-weight: 400; } .ic .ia-fb p { font-weight: 300; }

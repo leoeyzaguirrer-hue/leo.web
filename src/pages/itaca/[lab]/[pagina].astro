@@ -23,11 +23,12 @@ import '../../../styles/itaca-clinica.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
 // Paradas nuevas (3 paradas): Entender y Aplicar, por laboratorio.
 import Entender01 from '../../../components/itaca/lab01/Entender.astro';
+import Entender02 from '../../../components/itaca/lab02/Entender.astro';
 import Entender04 from '../../../components/itaca/lab04/Entender.astro';
-import EscenaClinica from '../../../components/itaca/EscenaClinica.astro';
-import { escenasClinicas } from '../../../data/itaca-clinica';
 import Aplicar from '../../../components/itaca/Aplicar.astro';
 import { preguntasAplicar } from '../../../data/itaca-aplicar';
+import EscenaClinica from '../../../components/itaca/EscenaClinica.astro';
+import { escenasClinicas } from '../../../data/itaca-clinica';
 
 export function getStaticPaths() {
   return labsItaca.flatMap((lab, li) =>
@@ -109,6 +110,8 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           </>
         ) : esEntender && lab.numero === '01' ? (
           <Entender01 lab={lab} />
+        ) : esEntender && lab.numero === '02' ? (
+          <Entender02 lab={lab} />
         ) : esEntender && lab.numero === '04' ? (
           <Entender04 lab={lab} />
         ) : esAplicar && preguntas.length ? (
