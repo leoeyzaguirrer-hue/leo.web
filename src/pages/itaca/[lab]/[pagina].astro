@@ -10,6 +10,7 @@ import { labsItaca, paginasLab, iconoPagina, tieneExperimento, type LabItaca, ty
 import '../../../styles/itaca-lab01.css';
 import '../../../styles/itaca-lab02.css';
 import '../../../styles/itaca-lab03.css';
+import '../../../styles/itaca-lab04.css';
 import '../../../styles/itaca-lab06.css';
 import '../../../styles/itaca-contenido.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
@@ -35,9 +36,11 @@ const esExperimento01 = lab.slug === '01-equivalencia' && pagina.slug === 'exper
 const esExperimento02 = lab.slug === '02-clave-es' && pagina.slug === 'experimento';
 // Y el del Lab 03 (clases relacionales). Motor: public/js/itaca-lab03-experimento.js
 const esExperimento03 = lab.slug === '03-clases-relacionales' && pagina.slug === 'experimento';
+// Lab 04 (transformación de funciones, con sonido). Motor: public/js/itaca-lab04-experimento.js
+const esExperimento04 = lab.slug === '04-transformacion' && pagina.slug === 'experimento';
 // Y el del Lab 06 (coherencia). Motor: public/js/itaca-lab06-experimento.js
 const esExperimento06 = lab.slug === '06-coherencia' && pagina.slug === 'experimento';
-const esExperimento = esExperimento01 || esExperimento02 || esExperimento03 || esExperimento06;
+const esExperimento = esExperimento01 || esExperimento02 || esExperimento03 || esExperimento04 || esExperimento06;
 // Contenido escrito del laboratorio (docs/itaca/contenido/NN-*.md), leído por src/lib/itaca-contenido.ts.
 // Página 1 sin experimento propio: solo los bloques para el alumno (no la guía de pasos del docente).
 const contenido = paginaContenido(lab.numero, i + 1);
@@ -71,11 +74,11 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
         </div>
         {esExperimento ? (
           <>
-            <div class="escena" data-lab01={esExperimento01 ? '' : null} data-lab02={esExperimento02 ? '' : null} data-lab03={esExperimento03 ? '' : null} data-lab06={esExperimento06 ? '' : null} data-modo="alumno" data-siguiente={`${base}/${siguiente.slug}`}>
+            <div class="escena" data-lab01={esExperimento01 ? '' : null} data-lab02={esExperimento02 ? '' : null} data-lab03={esExperimento03 ? '' : null} data-lab04={esExperimento04 ? '' : null} data-lab06={esExperimento06 ? '' : null} data-modo="alumno" data-siguiente={`${base}/${siguiente.slug}`}>
               <div data-emblema hidden><Emblem numero={lab.numero} size="sm" /></div>
               <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
             </div>
-            <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · 1, 2, 3 para elegir · P pausa · F pantalla completa · R para empezar de nuevo.</p>
+            <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · {esExperimento04 ? '1 a 5 para elegir · M sonido' : esExperimento06 ? '1 a 5 para elegir' : '1, 2, 3 para elegir'} · P pausa · F pantalla completa · R para empezar de nuevo.</p>
           </>
         ) : htmlContenido ? (
           <>
@@ -109,6 +112,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
   {esExperimento01 && <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>}
   {esExperimento02 && <script is:inline src="/js/itaca-lab02-experimento.js" defer></script>}
   {esExperimento03 && <script is:inline src="/js/itaca-lab03-experimento.js" defer></script>}
+  {esExperimento04 && <script is:inline src="/js/itaca-lab04-experimento.js" defer></script>}
   {esExperimento06 && <script is:inline src="/js/itaca-lab06-experimento.js" defer></script>}
 
   <nav class="il-mbar" slot="after" aria-label={`Páginas del laboratorio ${lab.numero}`}>
