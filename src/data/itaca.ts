@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '05-contextos'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
@@ -115,11 +115,11 @@ export const labsItaca: LabItaca[] = [
     numero: '05', slug: '05-contextos', titulo: 'Claves relacionales y funcionales', corto: 'Claves',
     resumen: 'Crel y Cfunc: qué controla cómo respondemos.', publicado: false,
     metas: [
-      'La diferencia entre clave relacional (Crel) y clave funcional (Cfunc).',
-      'Cómo el contexto decide qué relación se deriva y qué función se transforma.',
-      'Por qué en clínica intervenimos sobre el contexto y no solo sobre el contenido.',
+      'Por qué una misma frase hace cosas distintas según el contexto: no viaja todo.',
+      'La diferencia entre clave relacional (Crel), que decide qué relación, y clave funcional (Cfunc), que decide qué función viaja.',
+      'Por qué en consulta a veces conviene cambiar el contexto de un pensamiento en vez de discutir su contenido.',
     ],
-    conceptos: ['Crel', 'Cfunc', 'Control contextual', 'Transformación de funciones'],
+    conceptos: ['Clave relacional (Crel)', 'Clave funcional (Cfunc)', 'Contenido y contexto', 'Defusión'],
     pregunta: '¿Te pasa lo mismo al leer «limón» en una receta que al imaginarlo en tu boca?',
     conecta: [
       { slug: '03-clases-relacionales', porque: 'Las claves relacionales (Crel)' },

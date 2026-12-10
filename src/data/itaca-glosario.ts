@@ -73,4 +73,18 @@ export const glosarios: Record<string, Record<string, EntradaGlosario>> = {
     reforzante: { termino: 'Función reforzante', def: 'Que un estímulo funcione como premio o como castigo para la conducta que lo produce.' },
     evitacion: { termino: 'Evitación', def: 'Hacer algo para no entrar en contacto con un estímulo que incomoda. Por la transformación de funciones, se puede evitar algo que nunca hizo daño.' },
   },
+  '05': {
+    funcion: { termino: 'Función de estímulo', def: 'Lo que un estímulo provoca o pone en marcha en tu conducta: que se te haga agua la boca, que lo veas amarillo, que te dé miedo. Lo viste en el laboratorio 04.' },
+    transformacion: { termino: 'Transformación de funciones', def: 'Las funciones de un estímulo pasan a otro según la relación que los une, sin contacto directo. Fue el tema del laboratorio 04.' },
+    claves: { termino: 'Claves contextuales', def: 'Nombre general para las pistas del contexto que controlan cómo relacionamos y respondemos. Son de dos tipos: claves relacionales (Crel) y claves funcionales (Cfunc).' },
+    crel: { termino: 'Clave relacional (Crel)', def: 'La pista del contexto que indica qué relación derivar entre estímulos: «es», «lo opuesto de», «mejor que». Si cambia, cambia la red.' },
+    cfunc: { termino: 'Clave funcional (Cfunc)', def: 'La pista del contexto que indica qué funciones viajan por una relación, entre todas las posibles: una consigna, un lugar, quién habla, un tono de voz, lo que pasó justo antes.' },
+    'clase-funcional': { termino: 'Clase funcional', def: 'Un grupo de cosas que se define por lo que hacen y no por cómo son. Por eso la misma palabra puede ser Crel en una frase y Cfunc en otra.' },
+    'control-contextual': { termino: 'Control contextual', def: 'Que una conducta ocurra o no, o tome una forma u otra, según el contexto en el que aparece.' },
+    contenido: { termino: 'Contenido', def: 'Lo que dice un pensamiento o una frase: la relación que expresa («yo es fracaso»).' },
+    contexto: { termino: 'Contexto (en consulta)', def: 'Las condiciones en las que ese contenido aparece y controla la conducta: cómo se dice, dónde, para qué, desde dónde se mira.' },
+    fusion: { termino: 'Fusión', def: 'Responder a un pensamiento como si fuera lo que dice: sus funciones mandan sobre lo que haces.' },
+    defusion: { termino: 'Defusión', def: 'Cambiar el contexto en el que aparece un pensamiento para que sus funciones manden menos, sin cambiar lo que dice. Desde la RFT, es un cambio de clave funcional.' },
+    reestructuracion: { termino: 'Reestructuración cognitiva', def: 'Intervención que busca cambiar el contenido de un pensamiento: discutirlo, buscar pruebas o proponer otra relación en su lugar.' },
+  },
 };

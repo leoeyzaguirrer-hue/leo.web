@@ -19,6 +19,7 @@ import '../../../styles/itaca-lab09.css';
 import '../../../styles/itaca-contenido.css';
 import '../../../styles/itaca-tres.css';
 import '../../../styles/itaca-tres-lab04.css';
+import '../../../styles/itaca-tres-lab05.css';
 import '../../../styles/itaca-clinica.css';
 import '../../../styles/itaca-movil.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
@@ -27,6 +28,7 @@ import Entender01 from '../../../components/itaca/lab01/Entender.astro';
 import Entender02 from '../../../components/itaca/lab02/Entender.astro';
 import Entender03 from '../../../components/itaca/lab03/Entender.astro';
 import Entender04 from '../../../components/itaca/lab04/Entender.astro';
+import Entender05 from '../../../components/itaca/lab05/Entender.astro';
 import Aplicar from '../../../components/itaca/Aplicar.astro';
 import { preguntasAplicar } from '../../../data/itaca-aplicar';
 import EscenaClinica from '../../../components/itaca/EscenaClinica.astro';
@@ -118,6 +120,8 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           <Entender03 lab={lab} />
         ) : esEntender && lab.numero === '04' ? (
           <Entender04 lab={lab} />
+        ) : esEntender && lab.numero === '05' ? (
+          <Entender05 lab={lab} />
         ) : esAplicar && preguntas.length ? (
           <>
             <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} escena={!!escena} />
@@ -155,6 +159,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
   {esExperimento01 && <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>}
   {esEntender && <script is:inline src="/js/itaca-entender.js" defer></script>}
   {esEntender && lab.numero === '04' && <script is:inline src="/js/itaca-entender-lab04.js" defer></script>}
+  {esEntender && lab.numero === '05' && <script is:inline src="/js/itaca-entender-lab05.js" defer></script>}
   {esAplicar && <script is:inline src="/js/itaca-aplicar.js" defer></script>}
   {escena && <script is:inline src="/js/itaca-clinica.js" defer></script>}
   {esExperimento02 && <script is:inline src="/js/itaca-lab02-experimento.js" defer></script>}

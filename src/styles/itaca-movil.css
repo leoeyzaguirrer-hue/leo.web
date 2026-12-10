@@ -76,6 +76,22 @@
   .ie4-tus__t { font-size: 14px; }
   .ie4-tus__nom { font-size: 15px; }
   .ie4-tus__rel { font-size: 13px; }
+  .ie5-puerta-t { font-size: 18px; }
+  .ie5-llega-t { font-size: 17px; }
+  .ie5-llega-t--fuerte { font-size: 17px; }
+  .ie5-ficha-t { font-size: 20px; }
+  .ie5-etq { font-size: 16px; }
+  .ie5-podio-t { font-size: 16px; }
+  .ie5-podio-t--oscuro { font-size: 15px; }
+  .ie5-sat-t { font-size: 16px; }
+  .ie5-cab { font-size: 16px; }
+  .ie5-celda-t { font-size: 16px; }
+  .ie5-marco-t { font-size: 17px; }
+  .ie5-frase-t { font-size: 24px; }
+  .ie5-pesa-cab { font-size: 15px; }
+  .ie5-tus__t { font-size: 14px; }
+  .ie5-tus__nom { font-size: 15px; }
+  .ie5-tus__rel { font-size: 14px; }
 
   /* Glosario y referencias */
   .ie-glosario summary { padding: 16px; min-height: 44px; font-size: 18px; }
