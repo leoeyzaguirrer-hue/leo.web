@@ -10,9 +10,9 @@ import { diapositivas } from '../../../lib/itaca-contenido';
 import '../../../styles/itaca-contenido.css';
 
 export function getStaticPaths() {
-  // Los labs 01 a 03 tienen su propia página de presentación.
+  // Los labs 01 a 03 y 07 tienen su propia página de presentación.
   return labsItaca
-    .filter((lab) => !['01', '02', '03'].includes(lab.numero) && diapositivas(lab.numero).length)
+    .filter((lab) => !['01', '02', '03', '07'].includes(lab.numero) && diapositivas(lab.numero).length)
     .map((lab) => ({ params: { lab: `lab-${lab.numero}` }, props: { lab } }));
 }
 const { lab } = Astro.props;
