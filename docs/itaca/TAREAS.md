@@ -147,8 +147,9 @@ Avance del lab 04 · contenido en [`contenido/04-transformacion.md`](contenido/0
 - [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas
       [verificar]
 - [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
-- [ ] 💻 Prototipo con el motor del lab 02 y sonido con Web Audio: modo presentación en `/itaca/docente/lab-04` y versión
-      del alumno en `/itaca/04-transformacion/experimento` (otros estímulos: GROL, PISK, DUMA, LEFO, RANU, MIZE)
+- [x] 💻 Prototipo (motor `itaca-lab04-experimento.js`, sonido con Web Audio y destello): modo presentación en
+      `/itaca/docente/lab-04` (una pantalla, con `itaca-escenario.js`) y versión del alumno en
+      `/itaca/04-transformacion/experimento` (otros estímulos: GROL, PISK, DUMA, LEFO, RANU, MIZE)
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
