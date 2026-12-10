@@ -1,0 +1,300 @@
+---
+// Lab 09 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en los marcos deícticos, los tres sentidos del yo y el yo como contexto.
+// Como último lab, retoma con otra mirada coherencia (06), jerarquía (08) y defusión (05) en un solo tramo corto,
+// sin volver a explicarlos. La Matrix solo se nombra.
+// Fuentes de la biblioteca de Leo: McHugh, Stewart y Almada (2019), Montoya-Rodríguez, Rendón y Quiroga-Baquero (2020),
+// McHugh, Barnes-Holmes y Barnes-Holmes (2004), Hayes (1995) y Foody et al. (2013). Plan aprobado: itaca/tres-paradas/lab09-plan.md.
+// Estímulos y persona: los de la versión del alumno del experimento (triángulo verde, estrella naranja; Renata, «soy aburrida»).
+// Animaciones: public/js/itaca-entender.js (común). Estilos: itaca-tres.css (común) e itaca-tres-lab09.css (prefijo ie9-).
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+const estrella = 'M0 -17 L4.2 -5.8 L16.2 -5.3 L6.8 2.2 L10 13.8 L0 7.2 L-10 13.8 L-6.8 2.2 L-16.2 -5.3 L-4.2 -5.8 Z';
+const triangulo = 'M0 -16 L15 12 H-15 Z';
+// Monigote de pie: cabeza y cuerpo, con el centro de la cabeza en (x, y).
+const cuerpo = (x: number, y: number) => `M${x} ${y + 14} v40 M${x} ${y + 26} l-15 10 M${x} ${y + 26} l15 10 M${x} ${y + 54} l-10 24 M${x} ${y + 54} l10 24`;
+// Tramo 2: tres filas (simple, invertida, doble).
+const filas = [
+  { y: 58, nombre: 'Simple', sub: '¿qué tengo yo?', clase: 'simple' },
+  { y: 166, nombre: 'Invertida', sub: 'si yo fuera tú…', clase: 'inv' },
+  { y: 274, nombre: 'Doble', sub: '…y aquí fuera allí', clase: 'doble' },
+];
+// Tramo 4: lo que aparece y se va alrededor del alfiler (de la versión del alumno).
+const contenidos = [
+  { t: 'noto sueño', x: 118, y: 52 },
+  { t: 'soy aburrida', x: 402, y: 52 },
+  { t: 'recuerdo una risa', x: 100, y: 150 },
+  { t: 'tengo miedo', x: 420, y: 150 },
+  { t: 'noto calor', x: 128, y: 248 },
+  { t: 'noto el ruido', x: 400, y: 248 },
+];
+---
+
+<div class="ie ie9" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">«Yo» cambió de dueño. Lo único que no cambió fue desde dónde respondías.</h2>
+      <p>Respondiste preguntas desde tu lugar, después desde el lugar de otro y después con dos inversiones a la vez. Lo difícil no era el contenido (un triángulo, un banco), sino <strong>cambiar el punto desde el que respondías</strong>. Luego escribiste «yo soy…» y «ahora noto…», y al intentar llenar la tercera columna, todo lo que ponías caía a las otras dos.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="Dos columnas se llenaron; una quedó vacía">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n">2</span>
+        <span class="ie-cifra__l">columnas se llenaron</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n">1</span>
+        <span class="ie-cifra__l">quedó vacía: desde dónde escribías</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Marcos deícticos:</strong> relaciones que se definen desde quien habla: yo-tú, aquí-allí, ahora-entonces. <strong>Yo como contexto:</strong> lo que queda constante en todas ellas. No es un quién, es un <strong>desde dónde</strong>.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>«Yo» cambia de dueño</a>
+    <a href="#ie-t2"><span>2</span>Cómo se estudia</a>
+    <a href="#ie-t3"><span>3</span>Tres maneras de decir yo</a>
+    <a href="#ie-t4"><span>4</span>No es un observador</a>
+    <a href="#ie-t5"><span>5</span>Con otra mirada</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · «Yo» cambia de dueño ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">«Yo» cambia de dueño</h2>
+    <div class="ie-p">
+      <p>Una palabra como «mesa» se aprende señalando: alguien muestra una mesa y dice «mesa». La diga quien la diga, apunta a lo mismo. «Yo» no funciona así. Cuando tu mamá dice «yo», habla de ella; cuando tú dices «yo», hablas de ti. La palabra correcta depende de <strong>quién habla</strong>. Lo mismo pasa con «aquí» y «ahora»: no nombran un lugar ni una hora fijos, señalan desde dónde se habla. Por eso se llaman palabras <T lab="09" id="deictico">deícticas</T>.</p>
+      <p>Y por eso se aprenden de otra forma: con miles de preguntas en las que la respuesta cambia según la posición. «¿Qué haces tú?»: «yo juego». «¿Qué hago yo?»: «tú cocinas». Un niño muy pequeño, si le preguntas qué desayunó, puede contarte lo que desayunó su hermana: todavía no sabe que, cuando le preguntan por «tú», tiene que responder con «yo» (Montoya-Rodríguez et al., 2020).</p>
+      <p>Con el tiempo, lo que se abstrae de todas esas preguntas no es un objeto, es <strong>una perspectiva</strong>. A esas relaciones la RFT las llama <mark class="ie-m"><T lab="09" id="marcos-deicticos">marcos deícticos</T></mark>: yo-tú, aquí-allí y ahora-entonces (Barnes-Holmes et al., 2001). Es lo que practicaste en el primer acto del experimento.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 290" role="img" aria-labelledby="ie9-f1">
+        <title id="ie9-f1">Dos escenas. A la izquierda, dos personas dicen «mesa» y las dos flechas apuntan a la misma mesa. A la derecha, dos personas dicen «yo» y cada flecha vuelve a quien habla.</title>
+        <rect class="ie9-panel" x="6" y="6" width="248" height="252" rx="18" />
+        <rect class="ie9-panel ie9-panel--dorado" x="266" y="6" width="248" height="252" rx="18" />
+        <!-- «mesa»: un solo objeto -->
+        <g class="ie9-esc ie9-esc--1">
+          <g class="ie9-globo"><rect x="18" y="22" width="76" height="34" rx="12" /><text x="56" y="45" class="ie9-globo__t">mesa</text></g>
+          <g class="ie9-globo"><rect x="166" y="22" width="76" height="34" rx="12" /><text x="204" y="45" class="ie9-globo__t">mesa</text></g>
+          <g class="ie9-persona"><circle cx="48" cy="86" r="13" /><path d={cuerpo(48, 86)} /></g>
+          <g class="ie9-persona"><circle cx="212" cy="86" r="13" /><path d={cuerpo(212, 86)} /></g>
+          <g class="ie9-mesa"><rect x="100" y="176" width="60" height="10" rx="3" /><path d="M108 186 v34 M152 186 v34" /></g>
+          <path class="ie9-flecha ie9-dibuja" pathLength="1" d="M64 118 Q90 140 104 168" />
+          <path class="ie9-flecha ie9-dibuja" pathLength="1" d="M196 118 Q170 140 156 168" />
+          <path class="ie9-punta ie9-tarde" d="M98 162 l7 8 l2 -10" />
+          <path class="ie9-punta ie9-tarde" d="M162 162 l-7 8 l-2 -10" />
+        </g>
+        <text x="130" y="282" class="ie-t-media ie9-pie">apunta a lo mismo</text>
+        <!-- «yo»: cambia de dueño -->
+        <g class="ie9-esc ie9-esc--2">
+          <g class="ie9-globo ie9-globo--yo"><rect x="278" y="22" width="60" height="34" rx="12" /><text x="308" y="45" class="ie9-globo__t">yo</text></g>
+          <g class="ie9-globo ie9-globo--yo"><rect x="442" y="22" width="60" height="34" rx="12" /><text x="472" y="45" class="ie9-globo__t">yo</text></g>
+          <g class="ie9-persona ie9-persona--a"><circle cx="318" cy="96" r="13" /><path d={cuerpo(318, 96)} /></g>
+          <g class="ie9-persona ie9-persona--b"><circle cx="462" cy="96" r="13" /><path d={cuerpo(462, 96)} /></g>
+          <path class="ie9-flecha ie9-flecha--a ie9-dibuja" pathLength="1" d="M286 58 Q262 120 302 136" />
+          <path class="ie9-flecha ie9-flecha--b ie9-dibuja" pathLength="1" d="M494 58 Q512 120 478 136" />
+          <path class="ie9-punta ie9-punta--a ie9-tarde" d="M292 128 l10 8 l-10 6" />
+          <path class="ie9-punta ie9-punta--b ie9-tarde" d="M488 128 l-10 8 l10 6" />
+        </g>
+        <text x="390" y="282" class="ie-t-media ie9-pie ie9-pie--dorado">cambia de dueño</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> «mesa» apunta a lo mismo la diga quien la diga. «Yo» apunta a quien lo dice: cambia de dueño cada vez.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Cómo se estudia ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Cómo se estudia: simple, invertida y doble</h2>
+    <div class="ie-p">
+      <p>Para estudiar los marcos deícticos, Louise McHugh y su equipo armaron un protocolo de preguntas en tres niveles (McHugh, Barnes-Holmes y Barnes-Holmes, 2004). Son las mismas que respondiste con el triángulo verde y la estrella naranja.</p>
+      <ul class="ie9-lista">
+        <li><strong>Simple:</strong> «Yo tengo un triángulo verde y tú una estrella naranja. ¿Qué tengo yo?». Basta con responder desde tu lugar.</li>
+        <li><strong><T lab="09" id="invertida">Invertida</T>:</strong> «Si yo fuera tú y tú fueras yo, ¿qué tendría yo?». Hay que ponerse en el lugar del otro: la estrella naranja.</li>
+        <li><strong><T lab="09" id="doble">Doblemente invertida</T>:</strong> se invierten dos marcos a la vez, por ejemplo yo-tú y aquí-allí. Las dos inversiones se anulan y todo queda como al principio, pero hay que seguir la pista de las dos.</li>
+      </ul>
+      <p>Lo que cuesta no es el contenido, sino <mark class="ie-m ie-m--dorada">cambiar el punto desde el que respondes</mark>. Los niños responden bien las preguntas simples mucho antes que las invertidas y las dobles, y la precisión sigue mejorando hasta la adultez (McHugh et al., 2004). A esa habilidad se le llama <T lab="09" id="toma-perspectiva">toma de perspectiva</T>. Permite la empatía («si yo estuviera en tu lugar») y planificar («cuando tenga 80»), y también preocuparse («¿qué pensarán de mí?»).</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 330" role="img" aria-labelledby="ie9-f2">
+        <title id="ie9-f2">Tres filas con «yo» a la izquierda y «tú» a la derecha. Yo tengo un triángulo verde y tú una estrella naranja. En la fila simple no se mueven. En la invertida se cruzan y cambian de dueño. En la doble se cruzan dos veces y vuelven a su lugar.</title>
+        {filas.map((f) => (
+          <g class:list={['ie9-fila', `ie9-fila--${f.clase}`]}>
+            <rect class="ie9-fila__fondo" x="6" y={f.y - 46} width="508" height="94" rx="16" />
+            <text x="22" y={f.y - 6} class="ie9-fila__n">{f.nombre}</text>
+            <text x="22" y={f.y + 20} class="ie-t-chica ie9-fila__s">{f.sub}</text>
+            <g class="ie9-quien"><circle cx="218" cy={f.y} r="24" /><text x="218" y={f.y + 6} class="ie9-quien__t">yo</text></g>
+            <g class="ie9-quien ie9-quien--tu"><circle cx="476" cy={f.y} r="24" /><text x="476" y={f.y + 6} class="ie9-quien__t">tú</text></g>
+            <g transform={`translate(282 ${f.y})`}><path class="ie9-obj ie9-obj--tri" d={triangulo} /></g>
+            <g transform={`translate(412 ${f.y})`}><path class="ie9-obj ie9-obj--est" d={estrella} /></g>
+          </g>
+        ))}
+      </svg>
+      <figcaption><strong>Esto significa:</strong> en la invertida, los objetos cambian de dueño. En la doble cambian dos veces y vuelven a su lugar. Lo que se mueve es la perspectiva, no las cosas.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Tres maneras de decir yo ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Tres maneras de decir yo</h2>
+    <div class="ie-p">
+      <p>Sobre estos marcos se arma lo que llamamos «yo». McHugh, Stewart y Almada (2019) lo resumen en dos aprendizajes. El primero es notar y nombrar con precisión lo que te pasa: «tengo miedo», y no solo «estoy mal». El segundo es responder desde <T lab="09" id="yo-aqui-ahora">yo-aquí-ahora</T>, distinto de otro-allá-entonces. Por eso hablan de <T lab="09" id="selfing">selfing</T>: el yo como algo que se <strong>hace</strong>, no como una cosa que se tiene.</p>
+      <p>Con esos dos aprendizajes aparecen tres maneras de decir yo (Hayes, 1995):</p>
+      <ul class="ie9-lista">
+        <li><strong><T lab="09" id="yo-contenido">Yo como contenido</T>:</strong> lo que dices que eres. «Soy aburrida», «soy de Lima». Sirve para contar tu historia y saber quién eres. El riesgo es que se vuelva rígido y haya que defenderlo.</li>
+        <li><strong><T lab="09" id="yo-proceso">Yo como proceso</T>:</strong> lo que notas mientras pasa. «Ahora noto sueño». Sirve para darte cuenta y ajustar. El riesgo es convertirlo en una vigilancia ansiosa de ti.</li>
+        <li><strong><T lab="09" id="yo-contexto">Yo como contexto</T>:</strong> el lugar desde el que dices las otras dos. No tiene frase propia.</li>
+      </ul>
+      <p>Eso fue la tercera columna. Todo lo que intentabas escribir ahí, como «desde mi cabeza» o «desde el observador», <mark class="ie-m">caía a una de las otras dos</mark>: era algo que notabas o algo que decías ser.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 320" role="img" aria-labelledby="ie9-f3">
+        <title id="ie9-f3">Tres columnas: «Yo soy…», «Ahora noto…» y «¿Desde dónde?». En la tercera aparecen tarjetas: «desde mi cabeza» cae a la segunda columna, «el observador» y «desde mí» caen a la primera. La tercera queda vacía, solo con un alfiler que dice «aquí, ahora».</title>
+        {[
+          { x: 6, cab: 'Yo soy…', nom: 'contenido' },
+          { x: 180, cab: 'Ahora noto…', nom: 'proceso' },
+          { x: 354, cab: '¿Desde dónde?', nom: 'contexto' },
+        ].map((c, k) => (
+          <g class:list={['ie9-col', `ie9-col--${k + 1}`]}>
+            <rect x={c.x} y="6" width="160" height="262" rx="16" />
+            <text x={c.x + 80} y="34" class="ie9-col__cab">{c.cab}</text>
+            <text x={c.x + 80} y="300" class="ie-t-media ie9-col__nom">{c.nom}</text>
+          </g>
+        ))}
+        <g class="ie9-tarjeta ie9-tarjeta--fija"><rect x="16" y="54" width="140" height="36" rx="10" /><text x="86" y="77" class="ie9-tarjeta__t">soy aburrida</text></g>
+        <g class="ie9-tarjeta ie9-tarjeta--fija"><rect x="190" y="54" width="140" height="36" rx="10" /><text x="260" y="77" class="ie9-tarjeta__t">noto sueño</text></g>
+        <!-- Las que se intentan escribir en la tercera y caen (dx, dy en el CSS) -->
+        <g class="ie9-cae ie9-cae--1"><g class="ie9-tarjeta ie9-tarjeta--intento"><rect x="364" y="54" width="140" height="36" rx="10" /><text x="434" y="77" class="ie9-tarjeta__t">desde mi cabeza</text></g></g>
+        <g class="ie9-cae ie9-cae--2"><g class="ie9-tarjeta ie9-tarjeta--intento"><rect x="364" y="54" width="140" height="36" rx="10" /><text x="434" y="77" class="ie9-tarjeta__t">el observador</text></g></g>
+        <g class="ie9-cae ie9-cae--3"><g class="ie9-tarjeta ie9-tarjeta--intento"><rect x="364" y="54" width="140" height="36" rx="10" /><text x="434" y="77" class="ie9-tarjeta__t">desde mí</text></g></g>
+        <g class="ie9-pin3">
+          <path class="ie9-alfiler" d="M434 216 C430 208 420 200 420 188 A14 14 0 1 1 448 188 C448 200 438 208 434 216 Z" />
+          <circle class="ie9-alfiler__ojo" cx="434" cy="188" r="5" />
+          <text x="434" y="246" class="ie9-pin3__t">aquí, ahora</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las dos primeras columnas se llenan. La tercera no, porque cualquier cosa que escribas ya es algo que dices ser o algo que notas. Lo único que queda es desde dónde escribes.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · El yo como contexto no es un observador ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">El yo como contexto no es un «observador»</h2>
+    <div class="ie-p">
+      <p>Mira todas las respuestas que diste en el experimento. Cambiaban los objetos, los bancos, los días y las frases sobre ti. Lo único que se repetía era el punto desde el que respondías: yo, aquí, ahora. Eso es el yo como contexto: <mark class="ie-m ie-m--dorada">lo que queda constante en todas tus respuestas deícticas</mark> (McHugh et al., 2019). Es como el alfiler «usted está aquí»: el plano cambia, y el alfiler siempre marca desde dónde miras.</p>
+      <p>Por eso no se puede mirar como un objeto. Para mirarlo tendrías que estar en otra perspectiva, y esa sería, otra vez, la tuya. Y por eso tiene una trampa: si lo conviertes en una frase, como «soy el observador», deja de ser contexto. Pasa a ser una descripción más de ti, con su propia regla («si soy el observador, no debería afectarme»). Vuelve a ser contenido.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie9-f4">
+        <title id="ie9-f4">Un alfiler quieto en el centro, con el rótulo «yo-aquí-ahora». A su alrededor aparecen y se van, por turnos: noto sueño, soy aburrida, recuerdo una risa, tengo miedo, noto calor, noto el ruido.</title>
+        <circle class="ie9-halo" cx="260" cy="150" r="66" />
+        {contenidos.map((c, k) => (
+          <g class:list={['ie9-pasa', `ie9-pasa--${k + 1}`]}>
+            <rect x={c.x - 96} y={c.y - 20} width="192" height="40" rx="20" />
+            <text x={c.x} y={c.y + 6} class="ie9-pasa__t">{c.t}</text>
+          </g>
+        ))}
+        <path class="ie9-alfiler" d="M260 176 C254 162 236 150 236 132 A24 24 0 1 1 284 132 C284 150 266 162 260 176 Z" />
+        <circle class="ie9-alfiler__ojo" cx="260" cy="132" r="9" />
+        <ellipse class="ie9-alfiler__sombra" cx="260" cy="180" rx="14" ry="4" />
+        <text x="260" y="206" class="ie9-yoaqui">yo-aquí-ahora</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> pensamientos, sensaciones y recuerdos aparecen y se van. El alfiler no se mueve: no es uno de ellos, es el lugar desde donde se notan.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Con otra mirada (labs 05, 06 y 08) ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Retomando con otra mirada</h2>
+    <div class="ie-p">
+      <p>Con esto puedes mirar de nuevo tres cosas de laboratorios anteriores. Toma la frase de Renata, «soy aburrida». Dicha así, pone al yo en <T lab="09" id="coordinacion">coordinación</T> con «aburrida»: todo lo de «aburrida» (vergüenza, quedarse callada) pasa a todo el yo. Y como viste en el laboratorio 06, la <T lab="09" id="coherencia">coherencia</T> se encarga de que cada experiencia nueva encaje con esa frase.</p>
+      <p>Ahora dila así: «estoy teniendo el pensamiento de que soy aburrida». La frase sigue ahí, pero «estoy» la sitúa en yo-aquí-ahora y «teniendo» la pone en <T lab="09" id="jerarquia">jerarquía</T>, como en el laboratorio 08: el pensamiento pasa a ser <mark class="ie-m">una parte que el yo contiene</mark>, junto con otras («noto sueño», «quiero aprender guitarra»). Lo que vale para una parte no pasa al todo. Por eso la <T lab="09" id="defusion">defusión</T> del laboratorio 05 no discute si Renata es aburrida: cambia la relación entre el yo y lo que piensa.</p>
+      <p>Hay datos que apoyan esta lectura. En un estudio, un ejercicio de ACT que ponía los pensamientos negativos sobre uno mismo en jerarquía con el yo redujo más el malestar que otro que solo los presentaba como distintos del yo (Foody et al., 2013). En clase, todo esto se junta en la Matrix, con el «tú que nota» en el centro.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie9-f5">
+        <title id="ie9-f5">A la izquierda, un círculo gris lleno con «YO = ABURRIDA»; debajo, vergüenza y quedarse callada. A la derecha, un círculo grande con el rótulo yo-aquí-ahora que contiene cuatro tarjetas: soy aburrida (en gris, chica), noto sueño, recuerdo una risa y aprender guitarra.</title>
+        <g class="ie9-coord">
+          <circle class="ie9-coord__c" cx="122" cy="132" r="100" />
+          <text x="122" y="126" class="ie9-coord__t">YO =</text>
+          <text x="122" y="154" class="ie9-coord__t">ABURRIDA</text>
+          <text x="122" y="262" class="ie-t-chica ie9-func">vergüenza · quedarse callada</text>
+          <text x="122" y="290" class="ie-t-media ie9-pie">coordinación</text>
+        </g>
+        <path class="ie9-flecha ie9-flecha--paso ie9-dibuja" pathLength="1" d="M230 132 H268" />
+        <path class="ie9-punta ie9-punta--paso ie9-tarde" d="M262 124 l8 8 l-8 8" />
+        <g class="ie9-jer">
+          <circle class="ie9-jer__c" cx="394" cy="140" r="118" />
+          <text x="394" y="62" class="ie9-jer__rot">yo-aquí-ahora</text>
+          {[
+            { t: 'soy aburrida', y: 98, gris: true },
+            { t: 'noto sueño', y: 134 },
+            { t: 'recuerdo una risa', y: 170 },
+            { t: 'aprender guitarra', y: 206 },
+          ].map((c, k) => (
+            <g class:list={['ie9-parte', `ie9-parte--${k + 1}`, c.gris && 'ie9-parte--gris']}>
+              <rect x="312" y={c.y - 16} width="164" height="32" rx="16" />
+              <text x="394" y={c.y + 5} class="ie9-parte__t">{c.t}</text>
+            </g>
+          ))}
+          <text x="394" y="290" class="ie-t-media ie9-pie ie9-pie--dorado">jerarquía</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> en coordinación, «aburrida» tiñe todo el yo. En jerarquía, es una cosa más dentro de un yo-aquí-ahora que contiene mucho más.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/05-contextos"><small>Lab 05</small><strong>Claves relacionales y funcionales</strong><span>La defusión como cambio de clave</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/06-coherencia"><small>Lab 06</small><strong>Coherencia</strong><span>Por qué la historia se defiende</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/08-valores"><small>Lab 08</small><strong>Valores y jerarquía</strong><span>La parte y el todo</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>El yo no es una cosa que tienes: se hace con marcos deícticos. Lo que dices que eres es contenido, lo que notas es proceso, y el lugar desde donde lo dices, siempre yo-aquí-ahora, es contexto. Cuando el yo queda en coordinación con un pensamiento, ese pensamiento manda; en jerarquía, es solo una parte.</p>
+  </aside>
+
+  <p class="ie9-limites"><strong>Un límite:</strong> los tres sentidos del yo son una distinción para analizar. En la vida se mezclan todo el tiempo, y una misma frase puede funcionar distinto según el contexto. Y responder bien las preguntas del protocolo no mide, por sí solo, la empatía de nadie.</p>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Barnes-Holmes, D., Hayes, S. C., &amp; Dymond, S. (2001). Self and self-directed rules. En S. C. Hayes, D. Barnes-Holmes y B. Roche (Eds.), <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em> (pp. 119–139). Kluwer Academic/Plenum.</li>
+      <li>Foody, M., Barnes-Holmes, Y., Barnes-Holmes, D., &amp; Luciano, C. (2013). An empirical investigation of hierarchical versus distinction relations in a self-based ACT exercise. <em>International Journal of Psychology and Psychological Therapy, 13</em>(3), 373–388.</li>
+      <li>Hayes, S. C. (1995). Knowing selves. <em>The Behavior Therapist, 18</em>, 94–96.</li>
+      <li>McHugh, L., Barnes-Holmes, Y., &amp; Barnes-Holmes, D. (2004). Perspective-taking as relational responding: A developmental profile. <em>The Psychological Record, 54</em>(1), 115–144.</li>
+      <li>McHugh, L., Stewart, I., &amp; Almada, P. (2019). <em>A contextual behavioral guide to the self: Theory and practice</em>. Context Press.</li>
+      <li>Montoya-Rodríguez, M. M., Rendón Arango, M. I., &amp; Quiroga-Baquero, L. A. (2020). <em>La toma de perspectiva: Una conceptualización desde la psicología contextual</em>. Caligrama.</li>
+    </ul>
+  </section>
+</div>
