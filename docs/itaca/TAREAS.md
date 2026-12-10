@@ -167,6 +167,24 @@ Avance del lab 05 · contenido en [`contenido/05-contextos.md`](contenido/05-con
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 09 · contenido en [`contenido/09-fabrica-yo.md`](contenido/09-fabrica-yo.md):
+
+- [x] 💻 Revisar el experimento original (`fabrica-yo` + `fabrica-yo-fases2-6`): 9 fallos, entre ellos que las preguntas
+      deícticas no tienen inversiones, que "yo soy mi pensamiento" se marca como error y el medidor inventado de
+      "claridad del yo"
+- [x] 🎥 Leo eligió el diseño (9 dic): opción C en tres actos
+- [x] 💻 Rediseño en 17 pasos: la palabra que cambia de dueño (juego de perspectiva simple, invertida y doble, McHugh et
+      al. 2004); tres maneras de decir yo (la tercera columna que no se llena); el alfiler "usted está aquí", "soy
+      inútil" en coordinación y en jerarquía (Ignacio, lab 06), la misma frase desde tres lugares y el puente al paso 2
+- [x] 💻 Cruzado con las diapositivas del selfing (págs. 161 a 178 y 101 a 110)
+- [x] 💻 Teoría, glosario, guion del video (4 min aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas
+      y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-09` y versión del alumno en
+      `/itaca/09-fabrica-yo/experimento` (otros estímulos: triángulo verde y estrella naranja, bancos, Renata)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio

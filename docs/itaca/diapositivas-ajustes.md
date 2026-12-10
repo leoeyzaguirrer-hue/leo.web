@@ -93,7 +93,22 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
    a aprender" (contenido) y "estoy teniendo el pensamiento de que…" (contexto: defusión). Está en `05-contextos.md`,
    página 3.
 
-Cuando estén los labs 06 a 09, esta lista se completa con lo que haga falta de cada uno.
+8. **Bloque 10 (lab 09): «yo» cambia de dueño.** Antes de la diapositiva de los marcos deícticos (pág. 165 aprox.), una
+   con la pregunta "Cuando yo digo «yo» y tú dices «yo», ¿hablamos de la misma persona?". Explica por qué los deícticos
+   no se aprenden señalando (está en `09-fabrica-yo.md`, paso 2).
+9. **Bloque 10 (lab 09): el juego de perspectiva**, con un ejemplo simple, uno invertido y uno doblemente invertido
+   (McHugh et al., 2004). Es lo que la clase vive en el acto 1 (pasos 4 a 7).
+10. **Bloque 10 (lab 09): las tres columnas**, "Yo soy · Ahora noto · ¿Desde dónde?", justo antes de las diapositivas de
+    los tres sentidos del yo (págs. 172 a 175 aprox.). La tercera columna vacía prepara el dibujo "Yo notando".
+11. **Bloque 10 (lab 09): "YO = inútil" al lado de "yo contengo el pensamiento 'soy inútil'"** (coordinación frente a
+    jerarquía), después de la diapositiva del yo como contenido. Une con la jerarquía del bloque 9 y con el "yo como
+    continente" del paso 2.
+
+Una precisión para el bloque 10: la diapositiva del yo como contexto dice "posición de observador estable y flexible".
+Está bien; conviene remarcar en voz alta que es una **posición**, no alguien adentro, porque "soy el observador" se
+vuelve otro yo como contenido (paso 11 del lab 09).
+
+Cuando estén los labs 06 a 08, esta lista se completa con lo que haga falta de cada uno.
 
 ---
 
