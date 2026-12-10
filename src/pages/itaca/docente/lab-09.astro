@@ -1,0 +1,31 @@
+---
+// Lab 09 · La fábrica del yo en modo presentación. Zona docente: solo con la clave docente (middleware.js).
+// Leo lo proyecta en clase y lo conduce con el teclado o el control remoto (D marca "la clase se dividió" en el acto 1).
+// La versión del alumno, con otras figuras y ejemplos, está en /itaca/09-fabrica-yo/experimento. Mismo motor: public/js/itaca-lab09-experimento.js
+// Escenario de una sola pantalla (barra oculta, sin bajar, F pantalla completa): public/js/itaca-escenario.js
+// Estilos: src/styles/itaca-lab01.css, itaca-lab02.css e itaca-lab09.css. Especificación: docs/itaca/contenido/09-fabrica-yo.md
+import Itaca from '../../../layouts/Itaca.astro';
+import Emblem from '../../../components/itaca/Emblem.astro';
+import '../../../styles/itaca-lab01.css';
+import '../../../styles/itaca-lab02.css';
+import '../../../styles/itaca-lab09.css';
+---
+
+<Itaca title="Presentación · Lab 09 · Zona docente" description="Modo presentación del experimento de la fábrica del yo." bodyClass="il-body--experimento il-body--docente" sinPie>
+  <section class="il-exp il-exp--docente">
+    <div class="il-exp__inner">
+      <nav class="il-exp__crumbs" aria-label="Ruta">
+        <a href="/itaca/docente">Zona docente</a>
+        <span aria-hidden="true">/</span>
+        <span>Laboratorio 09 · Presentación</span>
+      </nav>
+      <div class="escena" data-lab09 data-modo="clase">
+        <div data-emblema hidden><Emblem numero="09" size="sm" /></div>
+        <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
+      </div>
+      <p class="il-exp__atajos">Teclas: → o espacio avanzar · ← paso anterior · 1, 2, 3 elegir · 1 a 5 escala · D la clase se dividió · acerca el mouse arriba para ver la barra · F pantalla completa · I índice · N notas · R reiniciar · Esc cerrar paneles. Funciona con un control remoto de presentaciones.</p>
+    </div>
+  </section>
+  <script is:inline src="/js/itaca-lab09-experimento.js" defer></script>
+  <script is:inline src="/js/itaca-escenario.js" defer></script>
+</Itaca>
