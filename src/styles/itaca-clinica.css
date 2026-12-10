@@ -75,3 +75,14 @@
   .ic *, .ic { animation: none !important; transition: none !important; }
 }
 .ic .ia-op { font-weight: 400; } .ic .ia-fb p { font-weight: 300; }
+
+/* Celular (≤ 600 px). Va aquí y no en itaca-movil.css porque este archivo se carga después y lo pisaría. */
+@media (max-width: 600px) {
+  .ic { padding: 22px 14px; border-radius: 22px; }
+  .ic-contexto { font-size: 18px; }
+  .ic-aviso { font-size: 14px; }
+  .ic-linea { max-width: 92%; }
+  .ic-linea__txt { font-size: 17.5px; }
+  .ic-linea__gesto { font-size: 15px; }
+  .ic-nota { font-size: 17px; }
+}
