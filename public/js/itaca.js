@@ -5,7 +5,7 @@
   var CLAVE = 'itaca-progreso-v1';
   var TOTAL_PAGINAS = 5;
   // Labs que ya pasaron a 3 paradas (src/data/itaca.ts → labsTresParadas). Mantener igual en los dos lados.
-  var TRES_PARADAS = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '07-reglas'];
+  var TRES_PARADAS = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '06-coherencia', '07-reglas'];
   function totalDe(slug) { return TRES_PARADAS.indexOf(slug) !== -1 ? 3 : TOTAL_PAGINAS; }
 
   function leer() {

@@ -53,6 +53,16 @@
       "permanent": false
     },
     {
+      "source": "/itaca/06-coherencia/:pagina(que-paso|teoria)",
+      "destination": "/itaca/06-coherencia/entender",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/06-coherencia/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/06-coherencia/aplicar",
+      "permanent": false
+    },
+    {
       "source": "/itaca/07-reglas/:pagina(que-paso|teoria)",
       "destination": "/itaca/07-reglas/entender",
       "permanent": false

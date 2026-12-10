@@ -22,6 +22,10 @@ Vale para los labs 01-04 y para cada lab que pase a tres paradas (05-09). La vis
    - Dejar aire alrededor de los rótulos: deben aguantar un 30 % más de tamaño sin chocar.
    - Si un dibujo es muy ancho o denso (cuatro redes en fila, tablas), mejor dos filas que una: en celular no crecerá.
    - Revisar cada dibujo a 390 px antes de dar el lab por hecho.
+   - Ojo con el orden de las hojas: al construir, `itaca-movil.css` queda **antes** que las hojas propias de cada lab
+     (`itaca-tres-labNN.css`), así que un tamaño de celular para una clase de esa hoja no gana si se pone en
+     `itaca-movil.css`. Ponerlo al final de la hoja del propio lab, en su `@media (max-width: 600px)` (así lo hace el
+     lab 06). Con el lab 04 pasa esto: sus rótulos `ie4-` en celular siguen en el tamaño de escritorio.
 4. **Todo lo que se toca mide al menos 44 px de alto** (opciones, fichas, índice de tramos, «Ver de nuevo»).
 5. **«Ver de nuevo» va en su propia línea**, arriba a la derecha del dibujo, no encima.
 6. **Definiciones de términos: hoja que sube desde abajo**, a todo el ancho, con letra de 17 px.

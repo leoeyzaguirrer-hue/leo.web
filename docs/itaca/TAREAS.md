@@ -323,6 +323,11 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
   nueve preguntas en `itaca-aplicar.ts`; escena clínica (Sofía y el avión: Observa + Tu turno) en `itaca-clinica.ts`.
   La escena clínica común (`EscenaClinica.astro`, `itaca-clinica.js`, `itaca-clinica.css`) nació en este lab.
   Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab04-plan.md.
+- Lab 06: hecho. Entender en `src/components/itaca/lab06/Entender.astro` (cinco tramos: sin que nadie corrija, de
+  dónde sale, sentido o puntos, lo que no encaja, las dos caras; dibujos con prefijo `ie6-` en
+  `src/styles/itaca-tres-lab06.css`); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Ignacio, «fue suerte»:
+  Observa + Tu turno) en `itaca-clinica.ts`. Usa los estímulos y la persona de la versión del alumno (BOLU, KRESA,
+  FINDO; Renata). Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab06-plan.md.
 - Lab 07: hecho. Entender en `src/components/itaca/lab07/Entender.astro` (seis tramos: qué es una regla, entender no es
   seguir, dejar de mirar, tres razones, augmenting formativo y motivador, cuándo atrapan; dibujos con prefijo `ie7-` en
   `src/styles/itaca-tres-lab07.css`, todos en bucle); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Andrés,
