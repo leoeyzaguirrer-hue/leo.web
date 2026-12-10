@@ -5,11 +5,11 @@ import Itaca from '../../../layouts/Itaca.astro';
 import Emblem from '../../../components/itaca/Emblem.astro';
 import Ico from '../../../components/itaca/Ico.astro';
 import '../../../styles/itaca-lab01.css';
-import { labsItaca } from '../../../data/itaca';
+import { labsItaca, tieneExperimento } from '../../../data/itaca';
 import { contenidoLab, diapositivas } from '../../../lib/itaca-contenido';
 
-// Labs sin experimento propio pero con contenido escrito: presentación genérica de sus pasos (docente/[lab].astro).
-const genericos = labsItaca.filter((l) => !['01', '02', '03'].includes(l.numero) && diapositivas(l.numero).length);
+// Labs 04 en adelante: con experimento propio (docente/lab-NN.astro) o, mientras tanto, la presentación genérica de sus pasos (docente/[lab].astro).
+const genericos = labsItaca.filter((l) => !['01', '02', '03'].includes(l.numero) && (tieneExperimento(l.slug) || diapositivas(l.numero).length));
 // Guía completa (con guion y notas de desarrollo) para todo lab con contenido escrito.
 const conGuia = labsItaca.filter((l) => contenidoLab(l.numero));
 ---
@@ -76,7 +76,7 @@ const conGuia = labsItaca.filter((l) => contenidoLab(l.numero));
               </div>
               <Emblem numero={l.numero} size="md" />
             </div>
-            <p class="il-lab__sum">{l.numero === '07' ? 'Modo presentación con los botones rojo y verde, tres rondas (el mundo cambia, quién mira, lo que valen los puntos) y la tabla de las tres razones.' : 'Presentación de los pasos del experimento, con tus notas (tecla N), mientras se construye el experimento interactivo.'}</p>
+            <p class="il-lab__sum">{tieneExperimento(l.slug) ? 'Modo presentación del experimento interactivo, en una sola pantalla. Mismas teclas, barra de pasos y notas que los anteriores.' : 'Presentación de los pasos del experimento, con tus notas (tecla N), mientras se construye el experimento interactivo.'}</p>
             <div class="il-lab__foot">
               <span class="il-chip il-chip--class">En clase</span>
               <a class="il-lab__go" href={`/itaca/docente/lab-${l.numero}`}>Abrir la presentación <Ico name="arrow" small /></a>
