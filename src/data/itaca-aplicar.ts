@@ -110,4 +110,107 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'De «Toby» → perro y «Toby» → TOBY derivó TOBY → perro. Es la misma jugada que hiciste en el experimento, con palabras de la vida real.',
     },
   ],
+  '03': [
+    {
+      tipo: 'opcion',
+      enunciado: 'Te enseñan: «A es más rápido que B». Sin que nadie te lo diga, respondes: «B es más lento que A». ¿Qué propiedad aparece?',
+      opciones: [
+        { texto: 'Simetría', pista: 'Con simetría volvería lo mismo: «B es más rápido que A». Y eso es falso. Aquí la relación volvió cambiada.' },
+        { texto: 'Implicación mutua', ok: true },
+        { texto: 'Implicación combinatoria', pista: 'La combinatoria junta dos relaciones. Aquí hay una sola, que vuelve en la otra dirección.' },
+        { texto: 'Transformación de funciones', pista: 'Aquí no cambia lo que algo provoca. Solo se deriva la relación de vuelta.' },
+      ],
+      bien: 'La relación volvió, pero dada vuelta: «más rápido» se volvió «más lento». Eso es implicación mutua, y no simetría.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '«Frío es lo opuesto de caliente. Caliente es lo opuesto de helado.» ¿Qué se deriva entre frío y helado?',
+      opciones: [
+        { texto: 'Frío es lo opuesto de helado.', pista: 'Haz el recorrido: frío está en un lado, caliente en el otro, y helado… ¿en qué lado queda?' },
+        { texto: 'Frío es igual (o parecido) a helado.', ok: true },
+        { texto: 'No se puede saber.', pista: 'Con «distinto» no se podría saber. Con «opuesto», sí: lo opuesto de lo opuesto tiene respuesta.' },
+        { texto: 'Frío vale más que helado.', pista: 'Ninguna frase habla de más o de menos. La clave es «opuesto».' },
+      ],
+      bien: 'Lo opuesto de lo opuesto es igual. Dos relaciones de oposición se juntaron y dieron una de otro tipo: implicación combinatoria.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '«Ana es distinta de Bea. Bea es distinta de Carla.» ¿Qué se puede derivar entre Ana y Carla?',
+      opciones: [
+        { texto: 'Son distintas.', pista: 'Es lo que solemos decir por costumbre. Pero ¿y si Ana y Carla fueran gemelas? Las dos frases seguirían siendo ciertas.' },
+        { texto: 'Son iguales.', pista: 'Eso pasaría con «opuesto» + «opuesto». Con «distinto» no hay una respuesta segura.' },
+        { texto: 'Nada preciso: pueden parecerse o no.', ok: true },
+        { texto: 'Ana es lo opuesto de Carla.', pista: '«Distinto» no es «opuesto». Distinto solo dice que no son lo mismo.' },
+      ],
+      bien: 'En la distinción, la relación sí vuelve (Bea es distinta de Ana), pero al juntar dos distinciones no se puede saber nada preciso.',
+    },
+    {
+      tipo: 'completar',
+      enunciado: '«WIRB vale más que JOSK. DREL vale más que WIRB.» Ordena las tres figuras de más valor a menos valor.',
+      frase: 'Vale más {0}, después {1} y al final {2}.',
+      huecos: [
+        { opciones: ['JOSK', 'WIRB', 'DREL'], correcta: 'DREL' },
+        { opciones: ['JOSK', 'WIRB', 'DREL'], correcta: 'WIRB' },
+        { opciones: ['JOSK', 'WIRB', 'DREL'], correcta: 'JOSK' },
+      ],
+      pista: 'Arma la escalera de a un escalón: WIRB queda encima de JOSK, y DREL encima de WIRB.',
+      bien: 'DREL, WIRB, JOSK. Dos frases bastaron para ordenar tres figuras, aunque JOSK sea la más grande.',
+    },
+    {
+      tipo: 'completar',
+      enunciado: 'Tres palabras inventadas: X, Y y Z. Se dice «X ___ Y» e «Y ___ Z» con cada clave. ¿Qué derivas entre X y Z?',
+      frase: 'Con «es igual a», X y Z son {0}. Con «es más grande que», X es {1} que Z. Con «es lo opuesto de», X y Z son {2}. Con «es distinto de», sobre X y Z {3}.',
+      huecos: [
+        { opciones: ['iguales', 'opuestos', 'no se sabe nada'], correcta: 'iguales' },
+        { opciones: ['más grande', 'más chico', 'igual de grande'], correcta: 'más grande' },
+        { opciones: ['iguales', 'opuestos', 'no se sabe nada'], correcta: 'iguales' },
+        { opciones: ['son iguales', 'son distintos', 'no se sabe nada'], correcta: 'no se sabe nada' },
+      ],
+      pista: 'Recorre cada red de X a Z pasando por Y. Ojo con dos casos: dos opuestos seguidos, y dos distintos seguidos.',
+      bien: 'Igual, más grande, igual y «no se sabe». Los mismos tres estímulos, cuatro resultados: lo decide la clave.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: '¿De qué familia es cada clave?',
+      categorias: ['Coordinación', 'Comparación', 'Oposición', 'Distinción'],
+      items: [
+        { texto: '«es mejor que»', correcta: 'Comparación' },
+        { texto: '«significa»', correcta: 'Coordinación' },
+        { texto: '«no es»', correcta: 'Distinción' },
+        { texto: '«es lo contrario de»', correcta: 'Oposición' },
+      ],
+      pista: 'Pregúntate: ¿dice que son lo mismo, que uno está más arriba que otro, que están en polos contrarios o solo que no son lo mismo?',
+      bien: '«Significa» es coordinación; «es mejor que», comparación; «es lo contrario de», oposición; «no es», distinción.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Una moneda pequeña vale más que una grande, y lo sabes aunque la grande «parezca» más valiosa. ¿Qué tipo de responder es?',
+      opciones: [
+        { texto: 'Responder relacional no arbitrario.', pista: 'El no arbitrario sigue a la forma: elegiría la grande. Aquí respondes en contra de la forma.' },
+        { texto: 'Responder relacional arbitrariamente aplicable (RRAA).', ok: true },
+        { texto: 'Generalización por parecido.', pista: 'La generalización también sigue a la forma física. Aquí la forma no decide.' },
+      ],
+      bien: 'El valor no está en el tamaño: lo pone una clave que acordó la comunidad («vale más que»). Por eso es arbitrariamente aplicable.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué la RFT dejó de usar «simetría» y «transitividad» como nombres generales?',
+      opciones: [
+        { texto: 'Porque Sidman estaba equivocado.', pista: 'Sidman no se equivocó: sus nombres describen muy bien la relación «igual a». El problema aparece con otras claves.' },
+        { texto: 'Porque solo describen bien la relación «igual a»; con otras claves, lo que vuelve y lo que se junta puede ser distinto.', ok: true },
+        { texto: 'Porque eran palabras demasiado difíciles para los alumnos.', pista: 'No es por dificultad. Piensa en qué pasó con «más que» al dar vuelta la relación.' },
+        { texto: 'Porque las relaciones derivadas no existen.', pista: 'Sí existen: las derivaste en el experimento. Lo que cambió fueron los nombres para describirlas.' },
+      ],
+      bien: 'Con «más que» vuelve «menos que», y con «opuesto» dos relaciones dan «igual». Por eso hacía falta implicación mutua e implicación combinatoria.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Verdadero o falso: «Para que haya un marco relacional basta con que la persona derive la relación de vuelta».',
+      opciones: [
+        { texto: 'Verdadero', pista: 'Derivar la relación de vuelta es solo una de las propiedades. ¿Cuántas hacen falta para hablar de marco?' },
+        { texto: 'Falso', ok: true },
+      ],
+      bien: 'Hacen falta las tres a la vez: implicación mutua, implicación combinatoria y transformación de funciones.',
+    },
+  ],
 };

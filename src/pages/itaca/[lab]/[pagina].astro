@@ -18,11 +18,15 @@ import '../../../styles/itaca-lab08.css';
 import '../../../styles/itaca-lab09.css';
 import '../../../styles/itaca-contenido.css';
 import '../../../styles/itaca-tres.css';
+import '../../../styles/itaca-clinica.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
 // Paradas nuevas (3 paradas): Entender y Aplicar, por laboratorio.
 import Entender01 from '../../../components/itaca/lab01/Entender.astro';
+import Entender03 from '../../../components/itaca/lab03/Entender.astro';
 import Aplicar from '../../../components/itaca/Aplicar.astro';
 import { preguntasAplicar } from '../../../data/itaca-aplicar';
+import EscenaClinica from '../../../components/itaca/EscenaClinica.astro';
+import { escenasClinicas } from '../../../data/itaca-clinica';
 
 export function getStaticPaths() {
   return labsItaca.flatMap((lab, li) =>
@@ -64,6 +68,7 @@ const esExperimento = esExperimento01 || esExperimento02 || esExperimento03 || e
 const esEntender = pagina.slug === 'entender';
 const esAplicar = pagina.slug === 'aplicar';
 const preguntas = esAplicar ? preguntasAplicar[lab.numero] ?? [] : [];
+const escena = esAplicar ? escenasClinicas[lab.numero] : undefined;
 const contenido = esEntender || esAplicar ? null : paginaContenido(lab.numero, i + 1);
 const SOLO_GUIA_PASOS = new Set(['fase']);
 const bloquesAlumno = (contenido?.bloques ?? []).filter((b) =>
@@ -103,8 +108,13 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           </>
         ) : esEntender && lab.numero === '01' ? (
           <Entender01 lab={lab} />
+        ) : esEntender && lab.numero === '03' ? (
+          <Entender03 lab={lab} />
         ) : esAplicar && preguntas.length ? (
-          <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} />
+          <>
+            <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} escena={!!escena} />
+            {escena && <EscenaClinica lab={lab} escena={escena} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} />}
+          </>
         ) : htmlContenido ? (
           <>
             {i === 0 && (
@@ -137,6 +147,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
   {esExperimento01 && <script is:inline src="/js/itaca-lab01-prototipo.js" defer></script>}
   {esEntender && <script is:inline src="/js/itaca-entender.js" defer></script>}
   {esAplicar && <script is:inline src="/js/itaca-aplicar.js" defer></script>}
+  {escena && <script is:inline src="/js/itaca-clinica.js" defer></script>}
   {esExperimento02 && <script is:inline src="/js/itaca-lab02-experimento.js" defer></script>}
   {esExperimento03 && <script is:inline src="/js/itaca-lab03-experimento.js" defer></script>}
   {esExperimento04 && <script is:inline src="/js/itaca-lab04-experimento.js" defer></script>}
