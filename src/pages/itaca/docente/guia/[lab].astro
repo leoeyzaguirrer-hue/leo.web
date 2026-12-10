@@ -1,0 +1,47 @@
+---
+// Guía completa de un laboratorio para el docente (/itaca/docente/guia/lab-NN): todo el contenido de
+// docs/itaca/contenido/NN-*.md, incluidos el guion del video y las notas de desarrollo, que el alumno no ve.
+import Itaca from '../../../../layouts/Itaca.astro';
+import { labsItaca, paginasLab } from '../../../../data/itaca';
+import { contenidoLab, bloqueAHtml } from '../../../../lib/itaca-contenido';
+import '../../../../styles/itaca-contenido.css';
+
+export function getStaticPaths() {
+  return labsItaca
+    .filter((lab) => contenidoLab(lab.numero))
+    .map((lab) => ({ params: { lab: `lab-${lab.numero}` }, props: { lab } }));
+}
+const { lab } = Astro.props;
+const contenido = contenidoLab(lab.numero)!;
+const secciones = contenido.paginas
+  .filter((p) => p.indice >= 1)
+  .map((p) => ({ ...p, html: p.bloques.map(bloqueAHtml).join('\n'), nombre: paginasLab[p.indice - 1]?.titulo ?? p.titulo }));
+const tienePresentacion = !['01', '02', '03'].includes(lab.numero);
+---
+
+<Itaca title={`Guía · Lab ${lab.numero} · Zona docente`} description={`Guía completa del laboratorio ${lab.numero} para el docente.`}>
+  <section class="il-section il-section--alt">
+    <div class="il-section__inner il-guia">
+      <nav class="il-exp__crumbs" aria-label="Ruta">
+        <a href="/itaca/docente">Zona docente</a>
+        <span aria-hidden="true">/</span>
+        <span>Laboratorio {lab.numero} · Guía completa</span>
+      </nav>
+      <p class="il-eyebrow">Solo docente · incluye el guion del video y las notas de desarrollo</p>
+      <h1 class="il-h2">Lab {lab.numero} · {lab.titulo}</h1>
+      <p class="il-lead">
+        <a href={`/itaca/docente/lab-${lab.numero}`}>{tienePresentacion ? 'Abrir el modo presentación' : 'Abrir la presentación'}</a>
+        · <a href={`/itaca/${lab.slug}`}>Ver la versión del alumno</a>
+      </p>
+      <nav class="il-guia__indice" aria-label="Secciones">
+        <ol>{secciones.map((s) => <li><a href={`#seccion-${s.indice}`}>{s.nombre}</a></li>)}</ol>
+      </nav>
+      {secciones.map((s) => (
+        <section class="il-guia__seccion" id={`seccion-${s.indice}`}>
+          <h2 class="il-h3">{s.indice} · {s.titulo}</h2>
+          <div class="il-contenido il-contenido--docente" set:html={s.html} />
+        </section>
+      ))}
+    </div>
+  </section>
+</Itaca>

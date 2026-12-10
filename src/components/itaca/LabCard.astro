@@ -1,22 +1,26 @@
 ---
-// Tarjeta de laboratorio en la portada del espacio (sistema de diseño → LabCard).
-// Estado inicial: Disponible o En preparación; /js/itaca.js lo actualiza con el progreso del alumno.
-import type { LabItaca } from '../../data/itaca';
+// Tarjeta de laboratorio en la portada del espacio. Muestra la pregunta de apertura del lab (no el resumen técnico).
+// Estado inicial: Disponible si el experimento ya está en la web, Próximamente si no; /js/itaca.js lo actualiza con el progreso.
+import { tieneExperimento, type LabItaca } from '../../data/itaca';
 import Ico from './Ico.astro';
 import Emblem from './Emblem.astro';
 interface Props { lab: LabItaca }
 const { lab } = Astro.props;
+const listo = tieneExperimento(lab.slug);
 ---
 
-<article class="il-lab" data-lab-card={lab.slug}>
+<article class:list={['il-lab', 'il-labv', !listo && 'il-lab--soon']} data-lab-card={lab.slug} data-numero={lab.numero} data-titulo={lab.titulo}>
   <div class="il-lab__top">
-    <span class="il-lab__head"><span class="il-lab__num">{lab.numero}</span><Emblem numero={lab.numero} size="sm" /></span>
-    {lab.publicado ? <span class="il-chip il-chip--open" data-chip>Disponible</span> : <span class="il-chip il-chip--soon" data-chip>En preparación</span>}
+    <span class="il-labv__tile"><Emblem numero={lab.numero} size="md" /></span>
+    {listo ? <span class="il-chip il-chip--open" data-chip>Disponible</span> : <span class="il-chip il-chip--soon" data-chip>Próximamente</span>}
   </div>
-  <div><h3 class="il-lab__title">{lab.titulo}</h3></div>
-  <p class="il-lab__sum">{lab.resumen}</p>
+  <div class="il-labv__txt">
+    <p class="il-labv__num">Laboratorio {lab.numero}</p>
+    <h4 class="il-lab__title">{lab.titulo}</h4>
+  </div>
+  <p class="il-lab__sum">{lab.pregunta}</p>
   <div class="il-lab__foot">
-    <div class="il-lab__pages" role="img" aria-label="0 de 5 páginas vistas" data-dots><i></i><i></i><i></i><i></i><i></i></div>
-    <a class="il-lab__go" href={`/itaca/${lab.slug}`}><span data-accion>Ver portada</span> <Ico name="arrow" small /></a>
+    <div class="il-lab__pages" role="img" aria-label="0 de 5 paradas vistas" data-dots><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="il-lab__go" href={`/itaca/${lab.slug}`}><span data-accion>{listo ? 'Empezar' : 'Ver de qué trata'}</span> <Ico name="arrow" small /></a>
   </div>
 </article>
