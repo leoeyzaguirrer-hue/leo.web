@@ -1,0 +1,312 @@
+---
+// Lab 03 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en seis tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en las relaciones de no equivalencia, los nombres nuevos de la RFT, qué es un
+// marco relacional y las cuatro familias del experimento. La transformación de funciones (lab 04), las claves funcionales
+// (lab 05) y los marcos temporales, de jerarquía y deícticos (labs 07, 08 y 09) solo se nombran.
+// Fuentes: Törneke (2010, cap. 4) y Hayes, Barnes-Holmes y Roche (2001), de la biblioteca de Leo; Steele y Hayes (1991);
+// Berens y Hayes (2007). Animaciones: public/js/itaca-entender.js; estilos en src/styles/itaca-tres.css (prefijos ie- e ie3-).
+// Nombres de la versión del alumno del experimento: JOSK (grande), WIRB (mediana), DREL (pequeña), «JOSK da 20 puntos».
+import Ico from '../Ico.astro';
+import Termino from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+// Formas de las figuras de la versión del alumno (las mismas del motor del experimento), en una caja de 40 × 40.
+const F = {
+  g: 'M20 3 L37 12 V28 L20 37 L3 28 V12 Z',
+  m: 'M20 4 Q34 18 34 26 Q34 36 20 36 Q6 36 6 26 Q6 18 20 4 Z',
+  p: 'M5 32 Q5 12 20 9 Q35 12 35 32 Z',
+};
+// Cuatro mini redes del tramo 5: el nodo de arriba es el del medio; abajo, la relación derivada entre los extremos.
+const familias = [
+  { nombre: 'Coordinación', clave: 'es igual a', e: 'igual', d: 'igual' },
+  { nombre: 'Comparación', clave: 'vale más que', e: 'más', d: 'más' },
+  { nombre: 'Oposición', clave: 'es lo opuesto de', e: 'opuesto', d: 'igual' },
+  { nombre: 'Distinción', clave: 'es distinto de', e: 'distinto', d: '?' },
+];
+---
+
+<div class="ie" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Las figuras nunca cambiaron. Cambió la palabra entre ellas.</h2>
+      <p>Con las mismas tres figuras respondiste de formas distintas según la frase. Con <strong>«vale más que»</strong>, JOSK terminó valiendo menos que las otras dos. Con <strong>«es lo opuesto de»</strong>, JOSK resultó igual a DREL. Con <strong>«es distinto de»</strong>, no se podía saber. Y quizás, antes de cualquier frase, elegiste la figura grande como la que vale más; dos frases después, elegiste la pequeña.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="3 figuras, siempre las mismas; 4 redes distintas">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="3">3</span>
+        <span class="ie-cifra__l">figuras, siempre las mismas</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="4">4</span>
+        <span class="ie-cifra__l">redes distintas</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Marco relacional:</strong> una forma aprendida de relacionar cosas según una clave («igual a», «más que», «opuesto de», «distinto de»). Con ella derivas cómo vuelve una relación y qué sale al juntar dos.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>Si no es «es»</a>
+    <a href="#ie-t2"><span>2</span>La chica vale más</a>
+    <a href="#ie-t3"><span>3</span>Nombres nuevos</a>
+    <a href="#ie-t4"><span>4</span>Qué es un marco</a>
+    <a href="#ie-t5"><span>5</span>Cuatro familias</a>
+    <a href="#ie-t6"><span>6</span>Lo que viene</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Si la palabra no es «es» ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">¿Y si la palabra no es «es»?</h2>
+    <div class="ie-p">
+      <p>En los laboratorios 01 y 02, todas las relaciones fueron de un solo tipo: <mark class="ie-m">«va con», «es», «es igual a»</mark>. Para describir lo que pasaba, alcanzaba con las palabras de Sidman: <Termino lab="03" id="simetria">simetría</Termino> (la relación vuelve igual) y <Termino lab="03" id="transitividad">transitividad</Termino> (dos relaciones se juntan y dan otra igual).</p>
+      <p>Pero en la vida diaria relacionamos de muchas otras formas. Decimos que algo <em>vale más que</em> otra cosa, que es <em>lo opuesto de</em> algo o que es <em>distinto de</em> algo. Cada una de esas frases es una <Termino lab="03" id="clave">clave relacional</Termino> distinta. La pregunta de este laboratorio es: <mark class="ie-m ie-m--dorada">¿qué pasa con las relaciones que no son de igualdad?</mark></p>
+      <p>Steele y Hayes (1991) lo pusieron a prueba. Primero enseñaron a un grupo de personas tres señales sin sentido que querían decir «igual», «opuesto» y «distinto». Después les mostraron relaciones nuevas, y las personas derivaron cosas que no eran equivalencias. Por ejemplo, si A era lo opuesto de B y B era lo opuesto de C, decían que A y C eran <strong>iguales</strong>. Es lo mismo que hiciste tú en el experimento.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie-f1">
+        <title id="ie-f1">Las mismas tres figuras, JOSK, WIRB y DREL. Cambia la clave entre ellas (igual, vale más, opuesto, distinto) y la relación entre JOSK y DREL cambia: igual, más, igual y no se sabe.</title>
+        <g class="ie-slot ie-s1">
+          <text x="260" y="26" class="ie3-clave">«es igual a»</text>
+          <line class="ie-flecha" x1="155" y1="100" x2="370" y2="100" /><line class="ie-flecha" x1="395" y1="130" x2="290" y2="215" /><line class="ie-deriv" x1="140" y1="140" x2="230" y2="218" />
+          <text x="262" y="88" class="ie3-rel">igual</text><text x="372" y="190" class="ie3-rel">igual</text><text x="150" y="196" class="ie3-rel ie3-rel--d">igual</text>
+        </g>
+        <g class="ie-slot ie-s2">
+          <text x="260" y="26" class="ie3-clave">«vale más que»</text>
+          <line class="ie-flecha" x1="155" y1="100" x2="370" y2="100" /><line class="ie-flecha" x1="395" y1="130" x2="290" y2="215" /><line class="ie-deriv" x1="140" y1="140" x2="230" y2="218" />
+          <text x="262" y="88" class="ie3-rel">WIRB vale más</text><text x="392" y="190" class="ie3-rel">DREL vale más</text><text x="130" y="196" class="ie3-rel ie3-rel--d">DREL vale más</text>
+        </g>
+        <g class="ie-slot ie-s3">
+          <text x="260" y="26" class="ie3-clave">«es lo opuesto de»</text>
+          <line class="ie-flecha" x1="155" y1="100" x2="370" y2="100" /><line class="ie-flecha" x1="395" y1="130" x2="290" y2="215" /><line class="ie-deriv" x1="140" y1="140" x2="230" y2="218" />
+          <text x="262" y="88" class="ie3-rel">opuesto</text><text x="380" y="190" class="ie3-rel">opuesto</text><text x="150" y="196" class="ie3-rel ie3-rel--d">¡igual!</text>
+        </g>
+        <g class="ie-slot ie-s4">
+          <text x="260" y="26" class="ie3-clave">«es distinto de»</text>
+          <line class="ie-flecha" x1="155" y1="100" x2="370" y2="100" /><line class="ie-flecha" x1="395" y1="130" x2="290" y2="215" /><line class="ie3-nada" x1="140" y1="140" x2="230" y2="218" />
+          <text x="262" y="88" class="ie3-rel">distinto</text><text x="380" y="190" class="ie3-rel">distinto</text><text x="160" y="196" class="ie3-rel ie3-rel--nada">?</text>
+        </g>
+        <g class="ie3-fig"><path transform="translate(70 60) scale(2)" d={F.g} /><text x="110" y="160" class="ie-t-media">JOSK</text></g>
+        <g class="ie3-fig"><path transform="translate(380 70) scale(1.5)" d={F.m} /><text x="410" y="148" class="ie-t-media">WIRB</text></g>
+        <g class="ie3-fig"><path transform="translate(240 212) scale(1)" d={F.p} /><text x="260" y="270" class="ie-t-media">DREL</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las tres figuras no se mueven. Lo único que cambia es la clave de arriba, y con ella cambia lo que derivas entre JOSK y DREL (la línea amarilla): igual, más, igual y «no se sabe».</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · La figura chica que vale más ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">La figura chica que vale más</h2>
+    <div class="ie-p">
+      <p>En el laboratorio 02 viste dos maneras de relacionar. Una es por cómo son las cosas: su tamaño, su color, su forma. Es el <Termino lab="03" id="no-arbitrario">responder relacional no arbitrario</Termino>, y lo hacen también muchos animales. La otra es por lo que dice una clave, aunque la forma diga otra cosa: el <Termino lab="03" id="rraa">responder relacional arbitrariamente aplicable (RRAA)</Termino>.</p>
+      <p>En este laboratorio las dos chocaron a propósito. Antes de cualquier frase, muchos eligen la figura grande como la que «vale más»: responden por el tamaño. Después de leer «WIRB vale más que JOSK» y «DREL vale más que WIRB», eligen la más pequeña. <mark class="ie-m">La clave le ganó a la forma.</mark></p>
+      <p>Törneke (2010) lo muestra con un ejemplo parecido: dos figuras, una claramente más grande, y la frase «la chica es más grande que la otra». Nadie tiene problema en responder según la frase, aunque los ojos digan lo contrario. Lo mismo pasa con las monedas: <mark class="ie-m ie-m--dorada">una moneda pequeña puede valer más que una grande</mark> porque así lo establece la comunidad, no por su tamaño. Esta forma de relacionar se aprende de a poco, con muchos ejemplos. Berens y Hayes (2007) lo enseñaron con la relación «más que / menos que» a niños pequeños.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie-f2">
+        <title id="ie-f2">Una moneda grande y una pequeña. Primero la estrella está sobre la grande, porque se ve más grande. Aparece la clave «vale más que» y la estrella pasa a la pequeña.</title>
+        <g class="ie3-moneda"><circle cx="170" cy="150" r="72" /><circle cx="170" cy="150" r="58" class="ie3-moneda__borde" /><text x="170" y="166" class="ie3-moneda__n">1</text></g>
+        <g class="ie3-moneda"><circle cx="380" cy="168" r="38" /><circle cx="380" cy="168" r="29" class="ie3-moneda__borde" /><text x="380" y="179" class="ie3-moneda__n ie3-moneda__n--chica">5</text></g>
+        <g class="ie3-fa">
+          <path class="ie3-estrella" transform="translate(152 36)" d="M18 0 L23 12 L36 13 L26 22 L29 35 L18 28 L7 35 L10 22 L0 13 L13 12 Z" />
+          <text x="260" y="238" class="ie3-pie">Por la forma: la grande «parece» valer más</text>
+        </g>
+        <g class="ie3-fb">
+          <path class="ie3-estrella" transform="translate(362 86)" d="M18 0 L23 12 L36 13 L26 22 L29 35 L18 28 L7 35 L10 22 L0 13 L13 12 Z" />
+          <rect x="196" y="20" width="128" height="34" rx="17" class="ie3-pastilla" /><text x="260" y="42" class="ie3-pastilla__t">vale más que</text>
+          <text x="260" y="238" class="ie3-pie ie3-pie--d">Por la clave: la pequeña vale más</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> si miras solo la forma, la estrella va a la moneda grande. Cuando aparece la clave «vale más que», la estrella se va a la pequeña. Eso es el RRAA: la relación la pone la clave, no la forma de las cosas.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Por qué cambiar los nombres ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Por qué hicieron falta nombres nuevos</h2>
+    <div class="ie-p">
+      <p>Con «igual a», lo que vuelve es lo mismo: si A es igual a B, B es igual a A. Eso es la simetría. Pero mira lo que pasó con «vale más que». Te dijeron «WIRB vale más que JOSK», y tú derivaste que <mark class="ie-m">JOSK vale <strong>menos</strong> que WIRB</mark>. La relación sí volvió, pero volvió cambiada. Si fuera simetría, JOSK también valdría más que WIRB, y eso es falso.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie-f3">
+        <title id="ie-f3">WIRB vale más que JOSK (se enseñó). De vuelta aparece: JOSK vale menos que WIRB. Lo que habría dicho la simetría, «JOSK vale más que WIRB», aparece tachado.</title>
+        <defs>
+          <marker id="ie3-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta" /></marker>
+          <marker id="ie3-punta-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ie-punta ie-punta--deriv" /></marker>
+        </defs>
+        <g class="ie3-fig"><path transform="translate(85 72) scale(1.5)" d={F.m} /><text x="115" y="150" class="ie-t-media">WIRB</text></g>
+        <g class="ie3-fig"><path transform="translate(365 62) scale(2)" d={F.g} /><text x="405" y="160" class="ie-t-media">JOSK</text></g>
+        <path class="ie-flecha ie-dibuja ie-d1" d="M155 78 Q260 30 355 78" pathLength="1" marker-end="url(#ie3-punta)" />
+        <text x="258" y="36" class="ie-rotulo ie-rotulo--ense">vale más que</text>
+        <path class="ie-deriv ie-dibuja ie-d2" d="M355 125 Q260 175 155 125" pathLength="1" marker-end="url(#ie3-punta-d)" />
+        <text x="258" y="178" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">vale menos que</text>
+        <g class="ie-aparece ie-d4"><text x="260" y="226" class="ie3-tachado">Simetría diría: «JOSK vale más que WIRB»</text></g>
+        <line class="ie3-tacha ie-dibuja ie-d5" x1="105" y1="221" x2="415" y2="221" pathLength="1" />
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la flecha azul es lo que te dijeron; la amarilla, lo que derivaste. La relación volvió, pero dada vuelta: «más» se volvió «menos». La palabra simetría ya no sirve para describirlo.</figcaption>
+    </figure>
+    <div class="ie-p">
+      <p>Con la transitividad pasa algo parecido. Con «es lo opuesto de», dos relaciones de oposición se juntaron y dieron <mark class="ie-m">una relación de otro tipo: igualdad</mark>. Y con «es distinto de», juntar dos relaciones no dio ninguna relación precisa.</p>
+      <p>Por eso la Teoría del Marco Relacional (RFT) propuso nombres más amplios, que sirven para cualquier clave (Hayes, Barnes-Holmes y Roche, 2001). <Termino lab="03" id="implicacion-mutua">Implicación mutua</Termino>: si A se relaciona con B, B se relaciona con A de una forma que sale de la primera, aunque no sea igual. <Termino lab="03" id="implicacion-combinatoria">Implicación combinatoria</Termino>: dos relaciones se juntan y dan una nueva, que puede ser de otro tipo. Los nombres de Sidman no se tiran: <mark class="ie-m ie-m--dorada">la simetría y la transitividad pasan a ser el caso particular de «igual a»</mark>.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 580 270" role="img" aria-labelledby="ie-f3b">
+        <title id="ie-f3b">Tabla de Sidman a la RFT: simetría pasa a implicación mutua; transitividad, a implicación combinatoria; y aparece la transformación de funciones, que se ve en el laboratorio 04.</title>
+        <text x="130" y="26" class="ie3-col">Sidman · solo «igual a»</text>
+        <text x="430" y="26" class="ie3-col ie3-col--rft">RFT · cualquier clave</text>
+        <g class="ie-aparece ie-d1">
+          <rect x="20" y="42" width="220" height="56" rx="14" class="ie3-celda" /><text x="130" y="76" class="ie-t-media">Simetría</text>
+          <path class="ie3-paso" d="M250 70 H282" marker-end="url(#ie3-punta)" />
+          <rect x="290" y="42" width="280" height="56" rx="14" class="ie3-celda ie3-celda--rft" /><text x="430" y="68" class="ie-t-media">Implicación mutua</text><text x="430" y="88" class="ie-t-chica">«más que» vuelve como «menos que»</text>
+        </g>
+        <g class="ie-aparece ie-d3">
+          <rect x="20" y="114" width="220" height="56" rx="14" class="ie3-celda" /><text x="130" y="148" class="ie-t-media">Transitividad</text>
+          <path class="ie3-paso" d="M250 142 H282" marker-end="url(#ie3-punta)" />
+          <rect x="290" y="114" width="280" height="56" rx="14" class="ie3-celda ie3-celda--rft" /><text x="430" y="140" class="ie-t-media">Implicación combinatoria</text><text x="430" y="160" class="ie-t-chica">opuesto + opuesto = igual</text>
+        </g>
+        <g class="ie-aparece ie-d5">
+          <rect x="20" y="186" width="220" height="56" rx="14" class="ie3-celda ie3-celda--vacia" /><text x="130" y="220" class="ie-t-chica">(no tenía nombre propio)</text>
+          <path class="ie3-paso" d="M250 214 H282" marker-end="url(#ie3-punta)" />
+          <rect x="290" y="186" width="280" height="56" rx="14" class="ie3-celda ie3-celda--rft" /><text x="430" y="212" class="ie-t-media">Transformación de funciones</text><text x="430" y="232" class="ie-t-chica">la verás en el laboratorio 04</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> a la izquierda, los nombres que sirven para «igual a». A la derecha, los nombres que sirven para cualquier clave. La tercera fila solo la nombramos: es el tema del próximo laboratorio.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Qué es un marco relacional ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Qué es un marco relacional</h2>
+    <div class="ie-p">
+      <p>Cuando una persona relaciona cosas según una clave y aparecen las tres propiedades, decimos que hay un <mark class="ie-m"><Termino lab="03" id="marco">marco relacional</Termino></mark>. Las tres propiedades son la implicación mutua, la implicación combinatoria y la <Termino lab="03" id="transformacion">transformación de funciones</Termino> (esta última es el tema del laboratorio 04).</p>
+      <p>La palabra «marco» es una metáfora. Un marco de cuadro sirve para cualquier foto. Del mismo modo, la clave «vale más que» sirve para cualquier par de cosas: figuras sin sentido, monedas, personas, días. <mark class="ie-m ie-m--dorada">El marco queda fijo y lo que entra en él cambia</mark> (Hayes, Barnes-Holmes y Roche, 2001).</p>
+      <p>Un detalle importante: un marco no es una cosa que tengamos guardada en la cabeza. Es algo que <strong>hacemos</strong>, una forma de responder que se aprende con la práctica. Por eso los autores prefieren decir «enmarcar relacionalmente», con un verbo.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 240" role="img" aria-labelledby="ie-f4">
+        <title id="ie-f4">Un marco de cuadro con la clave «vale más que» en el medio. A los lados entran, por turno, distintos pares: WIRB y JOSK, una moneda de 5 y una de 1, Ana y Bea, hoy y ayer.</title>
+        <rect x="40" y="36" width="440" height="160" rx="10" class="ie3-marco" />
+        <rect x="58" y="54" width="404" height="124" rx="4" class="ie3-marco__lienzo" />
+        <text x="260" y="124" class="ie3-marco__clave">vale más que</text>
+        <g class="ie-slot ie-s1"><text x="260" y="88" class="ie3-marco__cosa">WIRB</text><text x="260" y="160" class="ie3-marco__cosa">JOSK</text></g>
+        <g class="ie-slot ie-s2"><text x="260" y="88" class="ie3-marco__cosa">la moneda de 5</text><text x="260" y="160" class="ie3-marco__cosa">la de 1</text></g>
+        <g class="ie-slot ie-s3"><text x="260" y="88" class="ie3-marco__cosa">Ana</text><text x="260" y="160" class="ie3-marco__cosa">Bea</text></g>
+        <g class="ie-slot ie-s4"><text x="260" y="88" class="ie3-marco__cosa">este trabajo</text><text x="260" y="160" class="ie3-marco__cosa">el anterior</text></g>
+        <text x="260" y="226" class="ie-t-chica">el marco queda fijo · lo que entra cambia</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la clave del medio no cambia; los pares que entran sí. Como un marco de cuadro, la misma forma de relacionar sirve para cualquier cosa.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Cuatro familias ============ -->
+  <section class="ie-tramo" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Cuatro familias de marcos</h2>
+    <div class="ie-p">
+      <p>Hay muchas claves, pero se agrupan en <Termino lab="03" id="familia">familias</Termino>: claves que relacionan de la misma manera. «Más que», «mejor que» y «más rápido que», por ejemplo, son de la misma familia. En el experimento viviste cuatro:</p>
+      <ul class="ie-lista">
+        <li><strong><Termino lab="03" id="coordinacion">Coordinación</Termino></strong> («es igual a», «es», «significa»). Lo que vuelve es lo mismo y lo que se junta es lo mismo. Es la de los laboratorios 01 y 02.</li>
+        <li><strong><Termino lab="03" id="comparacion">Comparación</Termino></strong> («vale más que», «es mejor que», «es más rápido que»). Al volver, la relación se da vuelta: <mark class="ie-m">más se vuelve menos</mark>. Al juntar, se ordena como una escalera.</li>
+        <li><strong><Termino lab="03" id="oposicion">Oposición</Termino></strong> («es lo opuesto de», «es lo contrario de»). Vuelve igual (si A es lo opuesto de B, B es lo opuesto de A), pero al juntar dos, <mark class="ie-m">lo opuesto de lo opuesto es igual</mark>.</li>
+        <li><strong><Termino lab="03" id="distincion">Distinción</Termino></strong> («es distinto de», «no es»). Vuelve igual, pero al juntar dos <mark class="ie-m ie-m--dorada">no se puede saber</mark>: un perro es distinto de un gato, un gato es distinto de un lobo, y eso no dice si el perro y el lobo se parecen.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 560 250" role="img" aria-labelledby="ie-f5">
+        <title id="ie-f5">Cuatro mini redes con tres figuras cada una. Coordinación: lo derivado es igual. Comparación: más. Oposición: igual. Distinción: no se sabe. Debajo, apagadas, las familias de otros laboratorios: jerarquía, temporales y condicionales, deícticos.</title>
+        {familias.map((f, k) => {
+          const cx = 70 + 140 * k;
+          return (
+            <g class={`ie-aparece ie-d${k + 1}`}>
+              <line class="ie3-mini" x1={cx} y1={40} x2={cx - 42} y2={110} /><line class="ie3-mini" x1={cx} y1={40} x2={cx + 42} y2={110} />
+              <line class={f.d === '?' ? 'ie3-nada' : 'ie-deriv'} x1={cx - 32} y1={118} x2={cx + 32} y2={118} />
+              <text x={cx - 27} y={74} class="ie3-rel ie3-rel--mini ie3-izq">{f.e}</text><text x={cx + 27} y={74} class="ie3-rel ie3-rel--mini ie3-der">{f.e}</text>
+              <text x={cx} y={138} class={f.d === '?' ? 'ie3-rel ie3-rel--nada ie3-rel--mini' : 'ie3-rel ie3-rel--d ie3-rel--mini'}>{f.d}</text>
+              <circle class="ie3-punto" cx={cx} cy={40} r={11} /><circle class="ie3-punto" cx={cx - 42} cy={116} r={11} /><circle class="ie3-punto" cx={cx + 42} cy={116} r={11} />
+              <text x={cx} y={166} class="ie-t-media">{f.nombre}</text>
+              <text x={cx} y={184} class="ie-t-chica">«{f.clave}»</text>
+            </g>
+          );
+        })}
+        <g class="ie3-apagado">
+          <rect x="30" y="206" width="140" height="30" rx="15" /><text x="100" y="226">Jerarquía · lab 08</text>
+          <rect x="182" y="206" width="216" height="30" rx="15" /><text x="290" y="226">Temporales y condicionales · lab 07</text>
+          <rect x="410" y="206" width="124" height="30" rx="15" /><text x="472" y="226">Deícticos · lab 09</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> en las cuatro redes, las dos relaciones de arriba se enseñaron y la de abajo (amarilla) se deriva. Lo que sale depende de la familia. Las familias apagadas, como la <Termino lab="03" id="jerarquia">jerarquía</Termino>, los <Termino lab="03" id="temporales">marcos temporales y condicionales</Termino> y los <Termino lab="03" id="deicticos">marcos deícticos</Termino>, tienen su propio laboratorio.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 6 · Lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t6" aria-labelledby="ie-t6-t">
+    <p class="ie-tramo__n">6</p>
+    <h2 class="ie-tramo__t" id="ie-t6-t">Lo que viene</h2>
+    <div class="ie-p">
+      <p>La idea central de este laboratorio cabe en una frase: <mark class="ie-m ie-m--dorada">la red no está en las cosas, la pone la clave</mark>. Los mismos tres estímulos formaron cuatro redes distintas.</p>
+      <p>En el experimento también respondiste algo más. JOSK daba 20 puntos y WIRB era lo opuesto de JOSK: ¿qué hacía WIRB con los puntos? Nadie te lo dijo, y aun así lo respondiste. Qué le pasa a lo que una cosa provoca cuando viaja por una red es la tercera propiedad de un marco. La vas a ver a fondo en el laboratorio 04.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 190" role="img" aria-labelledby="ie-f6">
+        <title id="ie-f6">Red de oposición: JOSK da 20 puntos; WIRB es lo opuesto de JOSK y tiene un signo de pregunta.</title>
+        <line class="ie-red" x1="130" y1="100" x2="390" y2="100" />
+        <text x="260" y="88" class="ie3-rel">es lo opuesto de</text>
+        <circle class="ie-onda-red" cx="130" cy="100" r="40" />
+        <g class="ie3-fig"><path transform="translate(90 60) scale(2)" d={F.g} /></g>
+        <text x="130" y="168" class="ie-t-media">JOSK</text>
+        <g class="ie3-ficha"><rect x="160" y="40" width="64" height="30" rx="15" /><text x="192" y="61">+20</text></g>
+        <g class="ie3-fig"><path transform="translate(360 70) scale(1.5)" d={F.m} /></g>
+        <text x="390" y="168" class="ie-t-media">WIRB</text>
+        <text x="438" y="80" class="ie-pregunta">?</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> JOSK da puntos. WIRB está en el lado opuesto de la red. ¿Qué pasa con lo que JOSK provoca cuando cruza esa relación? Esa es la puerta al próximo laboratorio.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/04-transformacion"><small>Lab 04</small><strong>Transformación de funciones</strong><span>Lo que una cosa provoca, viajando por la red</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/05-contextos"><small>Lab 05</small><strong>Claves relacionales y funcionales</strong><span>Qué elige la relación y qué elige la función</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Sidman describió lo que pasa con «igual a». La RFT preguntó qué pasa con todas las demás claves, y respondió con nombres que sirven para cualquiera: implicación mutua, implicación combinatoria y transformación de funciones. Cuando aparecen juntas, hay un marco relacional.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Berens, N. M., &amp; Hayes, S. C. (2007). Arbitrarily applicable comparative relations: Experimental evidence for a relational operant. <em>Journal of Applied Behavior Analysis, 40</em>(1), 45–71. https://doi.org/10.1901/jaba.2007.7-06</li>
+      <li>Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (Eds.). (2001). <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em>. Kluwer Academic/Plenum.</li>
+      <li>Steele, D., &amp; Hayes, S. C. (1991). Stimulus equivalence and arbitrarily applicable relational responding. <em>Journal of the Experimental Analysis of Behavior, 56</em>(3), 519–555. https://doi.org/10.1901/jeab.1991.56-519</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. Context Press.</li>
+    </ul>
+  </section>
+</div>

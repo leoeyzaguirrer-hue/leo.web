@@ -10,6 +10,7 @@ const hexagono = 'M13 7 H27 L34 20 L27 33 H13 L6 20 Z';
 const variantes: Record<string, { nodos: [Nodo, Nodo, Nodo, Nodo]; ensenadas: string; derivadas: string }> = {
   '01': { nodos: [{ trazo: tresCirculos }, { texto: 'TAV' }, { trazo: hexagono }, { texto: 'NUZ' }], ensenadas: '3 enseñadas', derivadas: '9 que nadie enseñó' },
   '02': { nodos: [{ texto: 'DAX' }, { texto: 'manzana' }, { texto: 'KORB' }, { texto: 'ZEMO' }], ensenadas: '3 frases con ◈', derivadas: 'todo lo demás lo pusiste tú' },
+  '03': { nodos: [{ texto: 'JOSK' }, { texto: 'WIRB' }, { texto: 'DREL' }, { texto: '?' }], ensenadas: 'las mismas figuras', derivadas: 'una red distinta por cada clave' },
 };
 const v = variantes[lab] ?? variantes['01'];
 const pos = [[90, 110], [320, 90], [320, 290], [100, 290]];

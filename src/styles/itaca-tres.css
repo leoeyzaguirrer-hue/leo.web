@@ -447,3 +447,55 @@
 .ie:not(.ie--js) .ie-a1 { opacity: 1; }
 .ie-junta .ie-clave-t { fill: #fff; font-size: 16px; }
 .ie-t-zemo { font-size: 13px !important; }
+/* ---------------- ENTENDER · dibujos del lab 03 (prefijo ie3-) ---------------- */
+.ie3-fig path { fill: #fff; stroke: var(--t-hondo); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 6px 10px rgba(4, 85, 164, .15)); }
+.ie3-clave { font-size: 18px; font-weight: 700; fill: var(--t-morado); }
+.ie3-rel { font-size: 13px; font-weight: 600; fill: var(--t-azul); }
+.ie3-rel--d { fill: #b98500; font-size: 15px; }
+.ie3-rel--nada { fill: var(--t-suave); font-size: 22px; }
+.ie3-rel--mini { font-size: 11px; }
+.ie3-rel--mini.ie3-rel--d { font-size: 13px; }
+.ie3-rel--mini.ie3-rel--nada { font-size: 18px; }
+.ie3-nada { stroke: var(--t-suave); stroke-width: 3; stroke-dasharray: 4 8; stroke-linecap: round; opacity: .6; }
+.ie3-mini { stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; }
+.ie3-punto { fill: #fff; stroke: var(--t-azul); stroke-width: 3; }
+.ie3-moneda circle { fill: #f6d77c; stroke: #c99a1a; stroke-width: 3; filter: drop-shadow(0 6px 10px rgba(185, 133, 0, .25)); }
+.ie3-moneda .ie3-moneda__borde { fill: none; stroke: #e0b53c; stroke-width: 2; stroke-dasharray: 3 5; filter: none; }
+.ie3-moneda__n { font-size: 46px; font-weight: 700; fill: #8a6100; }
+.ie3-moneda__n--chica { font-size: 28px; }
+.ie3-estrella { fill: var(--t-amarillo); stroke: #e0a400; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(253, 193, 20, .8)); }
+.ie3-pastilla { fill: var(--t-morado); }
+.ie3-pastilla__t { font-size: 15px; font-weight: 600; fill: #fff; }
+.ie3-pie { font-size: 14px; font-weight: 600; fill: var(--t-azul); }
+.ie3-pie--d { fill: var(--t-morado); }
+.ie3-fa, .ie3-fb { opacity: 0; }
+.is-visto .ie3-fa { animation: ie3-fa 9s ease infinite; }
+.is-visto .ie3-fb { animation: ie3-fb 9s ease infinite; }
+@keyframes ie3-fa { 0% { opacity: 0; } 6%, 42% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes ie3-fb { 0%, 48% { opacity: 0; } 55%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.ie3-tachado { font-size: 14px; fill: var(--t-suave); }
+.ie3-tacha { stroke: var(--t-mal, #d9541e); stroke-width: 3; stroke-linecap: round; }
+.ie3-col { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; fill: var(--t-suave); }
+.ie3-col--rft { fill: var(--t-morado); }
+.ie3-celda { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie3-celda--rft { stroke: var(--t-amarillo); stroke-width: 2.5; fill: #fffbea; }
+.ie3-celda--vacia { stroke-dasharray: 6 6; }
+.ie3-paso { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; }
+.ie3-marco { fill: none; stroke: #c99a1a; stroke-width: 18; filter: drop-shadow(0 8px 14px rgba(16, 38, 63, .18)); }
+.ie3-marco__lienzo { fill: #fff; }
+.ie3-marco__clave { font-size: 18px; font-weight: 700; fill: var(--t-morado); }
+.ie3-marco__cosa { font-size: 19px; font-weight: 600; fill: var(--t-hondo); }
+.ie3-apagado rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; stroke-dasharray: 5 5; }
+.ie3-apagado text { font-size: 12px; fill: var(--t-suave); }
+.ie3-apagado { opacity: .7; }
+.ie3-ficha rect { fill: var(--t-azul); }
+.ie3-ficha text { font-size: 15px; font-weight: 700; fill: #fff; }
+.is-visto .ie3-ficha { animation: ie-flota 3s ease-in-out infinite; transform-box: fill-box; }
+.ie:not(.ie--js) .ie3-fb { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ie3-fb { opacity: 1 !important; }
+  .ie3-fa { opacity: 0 !important; }
+}
+.ie-svg text.ie3-izq { text-anchor: end; }
+.ie-svg text.ie3-der { text-anchor: start; }
+.ie3-tacha { opacity: .75; stroke-width: 2.5; }
