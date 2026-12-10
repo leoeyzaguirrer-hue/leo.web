@@ -316,4 +316,104 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'Hacen falta las tres a la vez: implicación mutua, implicación combinatoria y transformación de funciones.',
     },
   ],
+  '04': [
+    {
+      tipo: 'opcion',
+      enunciado: 'En el experimento, ¿cuál fue la única experiencia directa con el sonido?',
+      opciones: [
+        { texto: 'Leer «PISK es más que GROL».', pista: 'Esa frase creó una relación entre dos figuras, pero ninguna sonó al leerla.' },
+        { texto: 'Que GROL apareciera seguida del sonido.', ok: true },
+        { texto: 'La ronda en la que dijiste cuánto te incomodaba cada figura.', pista: 'En esa ronda no sonó nada. Busca el momento en que una figura estuvo junto al sonido.' },
+        { texto: 'Que MIZE apareciera varias veces.', pista: 'MIZE apareció, pero nunca con sonido.' },
+      ],
+      bien: 'Solo GROL estuvo junto al sonido. Todo lo que incomodaron las demás llegó por relaciones, no por contacto.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Para qué estaba MIZE, que apareció tantas veces como GROL pero nunca sonó ni tenía relación con ella?',
+      opciones: [
+        { texto: 'Para que el experimento fuera más largo.', pista: 'No es por la duración. Piensa en con qué comparas a las demás figuras.' },
+        { texto: 'Como control: para saber cuánto incomoda una figura solo por aparecer en el experimento.', ok: true },
+        { texto: 'Para confundirte.', pista: 'No busca confundir. Sirve como punto de comparación.' },
+        { texto: 'Porque era la figura opuesta a GROL.', pista: 'La opuesta era RANU. MIZE no tenía ninguna relación con GROL.' },
+      ],
+      bien: 'MIZE es el estímulo de control. Si las demás incomodan distinto que MIZE, no es por haber visto figuras: es por su relación con GROL.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'PISK molestó más que GROL. ¿Por qué eso no se puede explicar por generalización?',
+      opciones: [
+        { texto: 'Porque PISK era más grande que GROL.', pista: 'Todas las figuras eran del mismo tamaño, justamente para descartar eso.' },
+        { texto: 'Porque no se parecían, y la generalización nunca da una respuesta más fuerte que la del original.', ok: true },
+        { texto: 'Porque PISK también sonó.', pista: 'PISK nunca sonó. Solo GROL.' },
+        { texto: 'Sí es generalización: PISK se parecía a GROL.', pista: 'Mira las figuras: eran distintas a propósito. Y aunque se parecieran, la generalización da respuestas más débiles, no más fuertes.' },
+      ],
+      bien: 'Sin parecido no hay nada que generalizar, y la generalización siempre se debilita. Que PISK moleste más solo se explica por la relación «más que».',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'LEFO es «igual a» GROL, y te incomodó como GROL. ¿Cómo se llama este caso?',
+      opciones: [
+        { texto: 'Transferencia de funciones.', ok: true },
+        { texto: 'Generalización.', pista: 'LEFO no se parecía a GROL. Lo que los une es la frase «igual a».' },
+        { texto: 'Condicionamiento.', pista: 'LEFO nunca estuvo junto al sonido, así que no hubo contacto.' },
+        { texto: 'Una función invertida.', pista: 'Invertida sería si incomodara al revés. Con «igual a», la función pasa tal cual.' },
+      ],
+      bien: 'Con una relación de igualdad, la función pasa sin cambios: se copia. Es el caso particular de la transformación que se llama transferencia.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'RANU es «lo opuesto de» GROL. Comparada con MIZE (el control), ¿qué esperarías de RANU?',
+      opciones: [
+        { texto: 'Que incomode más que MIZE.', pista: 'Eso sería si la función llegara igual o aumentada. Con «opuesto», piensa en qué pasa con la función.' },
+        { texto: 'Que incomode lo mismo que MIZE.', pista: 'Sería así si no tuviera relación con GROL, como MIZE. Pero RANU sí la tiene.' },
+        { texto: 'Que incomode menos que MIZE, o incluso que calme.', ok: true },
+      ],
+      bien: 'Bajo oposición, la función se invierte. Que RANU quede por debajo del control muestra que no es que «no le llegó nada»: le llegó al revés.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'En el estudio de Dougher y su equipo (2007), tres figuras significaban «pequeño», «mediano» y «grande». ¿Cuál recibió la descarga leve?',
+      opciones: [
+        { texto: 'La «grande».', pista: 'Si hubiera sido la grande, no se podría mostrar que otra figura activara todavía más. Piensa en cuál deja margen arriba y abajo.' },
+        { texto: 'La «mediana».', ok: true },
+        { texto: 'La «pequeña».', pista: 'La pequeña fue la que menos activación provocó, y nunca recibió la descarga.' },
+        { texto: 'Las tres.', pista: 'Solo una recibió la descarga. Lo interesante es lo que pasó con las otras.' },
+      ],
+      bien: 'Con la mediana se podía probar en las dos direcciones: la «pequeña» activó menos y la «grande», más que la propia figura que recibió la descarga.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Verdadero o falso: «Para que algo nos dé miedo, tiene que habernos pasado algo malo con eso o con algo parecido».',
+      opciones: [
+        { texto: 'Verdadero.', pista: 'Eso es lo que dicen el condicionamiento y la generalización. ¿Qué pasó con PISK en el experimento?' },
+        { texto: 'Falso.', ok: true },
+      ],
+      bien: 'Basta una relación con algo que ya provoca miedo, sin contacto y sin parecido. Por eso las personas pueden temer cosas que nunca vivieron.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'A una persona le enseñan: «ZIL es más que KOR», «PAF es igual a ZIL» y «MEP es lo opuesto de KOR». Después, KOR suena varias veces junto a una música que le encanta. Las demás nunca suenan. ¿Qué esperas de cada figura?',
+      categorias: ['Más agradable que KOR', 'Menos agradable que KOR, o desagradable'],
+      items: [
+        { texto: 'ZIL', correcta: 'Más agradable que KOR' },
+        { texto: 'MEP', correcta: 'Menos agradable que KOR, o desagradable' },
+        { texto: 'PAF', correcta: 'Más agradable que KOR' },
+      ],
+      pista: 'Sigue cada relación hasta KOR. PAF es igual a ZIL, y ZIL es más que KOR. MEP es lo opuesto.',
+      bien: 'ZIL y PAF (igual a ZIL) quedan «más que» KOR, y les llega la función agradable aumentada. MEP, opuesto, la recibe invertida. Las funciones agradables viajan igual que las molestas.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Tres personas tienen miedo a los perros. Clasifica de dónde viene cada miedo.',
+      categorias: ['Condicionamiento', 'Generalización', 'Transformación de funciones'],
+      items: [
+        { texto: 'A Ana la mordió el perro de su vecino, y ahora le teme a ese perro.', correcta: 'Condicionamiento' },
+        { texto: 'A Beto lo mordió un perro chico, y le dan algo de miedo los perros chicos parecidos.', correcta: 'Generalización' },
+        { texto: 'A Carla la mordió un perro chico; le dijeron que los rottweiler son mucho peores, y les teme más que a ninguno.', correcta: 'Transformación de funciones' },
+      ],
+      pista: 'Pregúntate en cada caso: ¿hubo contacto con ese mismo perro? ¿Se parece al que mordió? ¿O lo une una frase, como «peor que»?',
+      bien: 'Contacto: condicionamiento. Parecido: generalización, y más débil. Una relación «peor que»: transformación, y puede ser más fuerte que lo vivido.',
+    },
+  ],
 };

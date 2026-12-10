@@ -1,0 +1,349 @@
+---
+// Lab 04 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en seis tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en la transformación de funciones. Retoma el lab 03 (la tercera propiedad
+// de un marco) con otra mirada y solo nombra lo de labs posteriores (claves funcionales = lab 05; reglas = 07; valores = 08).
+// Fuentes de la biblioteca de Leo: Törneke (2010, cap. 4 y 5) y Hayes, Barnes-Holmes y Roche (2001), más los estudios
+// citados. Animaciones: public/js/itaca-entender.js (común) y public/js/itaca-entender-lab04.js (tus barras del experimento).
+// Estilos: src/styles/itaca-tres.css (común) e itaca-tres-lab04.css (lo propio de este lab). Sin estilos en línea (CSP).
+// Nombres y figuras: los de la versión del alumno del experimento (public/js/itaca-lab04-experimento.js).
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+// Figuras del experimento (versión del alumno), en una caja de 40 × 40.
+const F = {
+  grol: 'M4 9 Q20 22 36 9 V31 Q20 18 4 31 Z',
+  pisk: 'M4 30 Q4 8 20 8 Q36 8 36 30 Z',
+  duma: 'M20 3.5 Q24 16 36.5 20 Q24 24 20 36.5 Q16 24 3.5 20 Q16 16 20 3.5 Z',
+  lefo: 'M20 4 Q32 2 36 14 Q40 28 28 35 Q16 40 8 30 Q0 18 10 9 Q14 5 20 4 Z',
+  ranu: 'M6 7 H34 V33 H24 V23 H16 V33 H6 Z',
+  mize: 'M20 4 L36 20 L20 36 L4 20 Z',
+};
+/** Coloca una figura de 40 × 40 centrada en (x, y) con escala s. */
+const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * s}) scale(${s})`;
+---
+
+<div class="ie ie4" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Solo una figura sonó. Otras que nunca sonaron también te incomodaron.</h2>
+      <p>GROL fue la única figura que apareció junto al sonido. De las otras solo leíste frases, como «PISK es <strong>más</strong> que GROL» o «DUMA es <strong>menos</strong> que GROL». Aun así, lo más probable es que PISK te incomodara tanto o más que GROL, que DUMA te incomodara menos y que RANU, «lo <strong>opuesto</strong> de GROL», casi no te molestara.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="1 figura sonó; 4 cambiaron sin sonar nunca">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="1">1</span>
+        <span class="ie-cifra__l">figura sonó</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="4">4</span>
+        <span class="ie-cifra__l">cambiaron sin sonar nunca</span>
+      </div>
+    </div>
+    <figure class="ie4-tus ie-anim" data-ie4-tus hidden>
+      <figcaption class="ie4-tus__t">Tus respuestas en el experimento (de 1 «nada» a 5 «muchísimo»)</figcaption>
+      <svg class="ie-svg ie4-tus__svg" viewBox="0 0 540 190" role="img" aria-labelledby="ie4-tus-t">
+        <title id="ie4-tus-t" data-ie4-tus-desc>Tu nivel de incomodidad con cada figura.</title>
+        <line class="ie4-tus__base" x1="20" y1="150" x2="520" y2="150" />
+        {[
+          ['opuesta', 'RANU', 'lo opuesto'], ['control', 'MIZE', 'sin relación'], ['menos', 'DUMA', 'menos que'],
+          ['suena', 'GROL', 'la que sonó'], ['igual', 'LEFO', 'igual a'], ['mas', 'PISK', 'más que'],
+        ].map(([rol, nombre, rel], k) => (
+          <g class:list={['ie4-tus__g', `ie4-tus__g--${rol}`]}>
+            <rect class="ie4-tus__barra" data-rol={rol} x={40 + k * 82} y="150" width="46" height="0" rx="6" />
+            <text class="ie4-tus__n" data-rol-n={rol} x={63 + k * 82} y="142"></text>
+            <text class="ie4-tus__nom" x={63 + k * 82} y="168">{nombre}</text>
+            <text class="ie4-tus__rel" x={63 + k * 82} y="184">{rel}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Transformación de funciones:</strong> lo que un estímulo provoca en ti (aquí, incomodar) cambia lo que provoca otro estímulo, <strong>según la relación</strong> que los une, sin que hayas tenido contacto directo con ese otro estímulo.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>La función</a>
+    <a href="#ie-t2"><span>2</span>Tres caminos</a>
+    <a href="#ie-t3"><span>3</span>Experimentos</a>
+    <a href="#ie-t4"><span>4</span>Copia, cambia, invierte</a>
+    <a href="#ie-t5"><span>5</span>También evitar</a>
+    <a href="#ie-t6"><span>6</span>Lo que viene</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Función ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">Qué es una función</h2>
+    <div class="ie-p">
+      <p>En psicología conductual, la <mark class="ie-m"><T lab="04" id="funcion">función</T></mark> de un <T lab="04" id="estimulo">estímulo</T> es lo que ese estímulo provoca o pone en marcha en tu conducta. No es algo que el estímulo tenga por sí mismo: depende de <mark class="ie-m">la historia que tienes con él</mark>. El olor de un hospital puede tranquilizar a una enfermera y angustiar a alguien que pasó ahí una noche difícil. Es el mismo olor, con funciones distintas.</p>
+      <p>Al comienzo del experimento, GROL era solo una figura rara. No provocaba nada. Después de aparecer cuatro veces junto al sonido, cuando volvía a aparecer ya te preparabas o te incomodaba un poco. GROL adquirió una función nueva porque estuvo presente junto al sonido: eso es <T lab="04" id="experiencia-directa">experiencia directa</T>. A esta forma de aprender se le llama <mark class="ie-m ie-m--dorada"><T lab="04" id="condicionamiento">condicionamiento</T></mark>.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 230" role="img" aria-labelledby="ie4-f1">
+        <title id="ie4-f1">GROL antes y después: al principio es una figura gris; después de sonar con ella, se tiñe y provoca incomodidad.</title>
+        <g class="ie4-antes">
+          <rect class="ie4-panel" x="30" y="20" width="200" height="180" rx="20" />
+          <text x="130" y="50" class="ie-t-chica">ANTES</text>
+          <path class="ie4-fig ie4-fig--gris" d={F.grol} transform={en(130, 112, 2.2)} />
+          <text x="130" y="182" class="ie-t-media">no provoca nada</text>
+        </g>
+        <g class="ie4-despues">
+          <rect class="ie4-panel" x="290" y="20" width="200" height="180" rx="20" />
+          <text x="390" y="50" class="ie-t-chica">DESPUÉS</text>
+          <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(390, 112, 2.2)} />
+          <g class="ie4-sonido">
+            <path d="M445 92 q10 20 0 40 M457 84 q18 28 0 56 M469 76 q26 36 0 72" />
+          </g>
+          <text x="390" y="182" class="ie-t-media ie4-txt-carga">incomoda</text>
+        </g>
+        <g class="ie4-flecha-tiempo"><path d="M240 110 h40" /><path d="M272 102 l10 8 l-10 8" /></g>
+        <text x="260" y="140" class="ie-t-chica">4 sonidos</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la figura es la misma de antes y de después. Lo que cambió fue tu historia con ella: ahora tiene una función que antes no tenía.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Tres caminos ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Tres caminos para que algo adquiera una función</h2>
+    <div class="ie-p">
+      <p>Hay tres maneras de que un estímulo empiece a provocar algo en ti. Conviene distinguirlas bien, porque el centro de este laboratorio es la tercera.</p>
+      <ul class="ie-lista">
+        <li><strong>Por contacto: <T lab="04" id="condicionamiento">condicionamiento</T>.</strong> El estímulo aparece junto a algo que ya provocaba una reacción, y se queda con esa reacción. Es lo que pasó con GROL. Es un aprendizaje que compartimos con muchas especies. Uno de los ejemplos más citados es el de Watson y Rayner (1920), que hicieron que un niño pequeño temiera a una rata blanca acompañándola de un ruido fuerte; hoy ese estudio se considera éticamente inaceptable.</li>
+        <li><strong>Por parecido: <T lab="04" id="generalizacion">generalización</T>.</strong> Respondes de forma parecida a estímulos que <em>se parecen físicamente</em> al original. Cuanto menos se parecen, más débil es la respuesta. Por eso la generalización <mark class="ie-m">nunca da una respuesta más fuerte que la del estímulo original</mark>.</li>
+        <li><strong>Por relación: <T lab="04" id="transformacion">transformación de funciones</T>.</strong> La función llega a un estímulo porque está relacionado con otro, sin contacto con lo que provocaba la reacción y sin parecido físico. Y la función que llega <mark class="ie-m ie-m--dorada">toma la forma de la relación</mark>: puede ser igual, mayor, menor o al revés.</li>
+      </ul>
+      <p>Por eso en el experimento todas las figuras eran distintas entre sí y del mismo tamaño. Así nadie podía responder por parecido: lo único que distinguía a PISK, DUMA, LEFO y RANU era su relación con GROL.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 540 250" role="img" aria-labelledby="ie4-f2">
+        <title id="ie4-f2">Tres carriles. Contacto: GROL con sonido, barra alta. Parecido: figuras cada vez menos parecidas, barras cada vez más bajas. Relación: PISK es más que GROL, barra más alta que la de GROL.</title>
+        <g class="ie4-carril ie-d1">
+          <rect class="ie4-panel" x="10" y="10" width="160" height="230" rx="18" />
+          <text x="90" y="36" class="ie-t-media">Contacto</text>
+          <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(70, 80, 1.1)} />
+          <g class="ie4-sonido ie4-sonido--chico"><path d="M100 68 q6 12 0 24 M108 62 q11 18 0 36" /></g>
+          <line class="ie4-base" x1="30" y1="210" x2="150" y2="210" />
+          <rect class="ie4-barra ie4-barra--1" x="72" y="140" width="36" height="70" rx="5" />
+          <text x="90" y="230" class="ie-t-chica">GROL</text>
+        </g>
+        <g class="ie4-carril ie-d2">
+          <rect class="ie4-panel" x="190" y="10" width="160" height="230" rx="18" />
+          <text x="270" y="36" class="ie-t-media">Parecido</text>
+          <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(222, 80, .8)} />
+          <path class="ie4-fig ie4-fig--media" d="M4 11 Q20 21 36 11 V29 Q20 19 4 29 Z" transform={en(270, 80, .8)} />
+          <path class="ie4-fig ie4-fig--suave" d="M4 14 Q20 20 36 14 V26 Q20 20 4 26 Z" transform={en(318, 80, .8)} />
+          <line class="ie4-base" x1="205" y1="210" x2="335" y2="210" />
+          <rect class="ie4-barra ie4-barra--2" x="206" y="140" width="32" height="70" rx="5" />
+          <rect class="ie4-barra ie4-barra--3" x="254" y="170" width="32" height="40" rx="5" />
+          <rect class="ie4-barra ie4-barra--4" x="302" y="192" width="32" height="18" rx="5" />
+          <text x="270" y="230" class="ie-t-chica">cada vez más débil</text>
+        </g>
+        <g class="ie4-carril ie-d3">
+          <rect class="ie4-panel ie4-panel--dorado" x="370" y="10" width="160" height="230" rx="18" />
+          <text x="450" y="36" class="ie-t-media">Relación</text>
+          <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(408, 80, .9)} />
+          <path class="ie4-fig ie4-fig--fuerte" d={F.pisk} transform={en(492, 80, .9)} />
+          <path class="ie4-rel" d="M428 80 h40" /><text x="450" y="112" class="ie4-rel-txt">más que</text>
+          <line class="ie4-base" x1="385" y1="210" x2="515" y2="210" />
+          <rect class="ie4-barra ie4-barra--5" x="390" y="140" width="36" height="70" rx="5" />
+          <rect class="ie4-barra ie4-barra--6 ie4-barra--fuerte" x="474" y="112" width="36" height="98" rx="5" />
+          <text x="450" y="230" class="ie-t-chica">¡puede ser más fuerte!</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> por parecido, la reacción se va apagando. Por relación, puede incluso crecer: PISK nunca sonó y, por ser «más que» GROL, puede incomodar más.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Los experimentos ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Lo que mostraron los experimentos</h2>
+    <div class="ie-p">
+      <p>En 1994, Michael Dougher y su equipo hicieron que varias personas aprendieran relaciones entre figuras sin sentido, como en el laboratorio 01: B, C y D quedaron en un mismo grupo, y otras tres figuras quedaron en un grupo distinto. Después, cada vez que aparecía B, la persona recibía una <mark class="ie-m">descarga eléctrica leve</mark>. Midieron la activación del cuerpo con la conductancia de la piel (un registro de la sudoración que acompaña al miedo o al estrés).</p>
+      <p>B provocó activación, como era de esperar. Pero C y D también, aunque nunca habían ido seguidas de una descarga ni se parecían a B. Las figuras del otro grupo, no. Y pasó algo más: cuando B dejó de ir seguida de la descarga (a esto se le llama <T lab="04" id="extincion">extinción</T>) y la activación bajó, <mark class="ie-m ie-m--dorada">también bajó con C y D</mark>. Lo que se aprende y lo que se desaprende viaja por las relaciones (Dougher et al., 1994; Törneke, 2010).</p>
+      <p>En 2007, el mismo grupo fue un paso más allá. Primero, tres figuras sin sentido pasaron a significar «pequeño», «mediano» y «grande». Después, la descarga leve se dio solo con la del medio. Al final, la figura «grande» provocó <mark class="ie-m ie-m--dorada">más activación que la que sí había ido con la descarga</mark>. Una persona llegó a quitarse los electrodos cuando esa figura apareció en la pantalla (Dougher et al., 2007; Törneke, 2010). Es justo lo que intentaste vivir con PISK.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie4-f3">
+        <title id="ie4-f3">Estudio de 2007: tres figuras, pequeño, mediano y grande. La descarga cae solo sobre el mediano. Los termómetros suben: pequeño poco, mediano bastante y grande todavía más.</title>
+        <g class="ie4-d07">
+          <text x="100" y="34" class="ie-t-chica">«pequeño»</text>
+          <text x="260" y="34" class="ie-t-chica">«mediano»</text>
+          <text x="420" y="34" class="ie-t-chica">«grande»</text>
+          <path class="ie4-fig ie4-fig--neutra" d={F.duma} transform={en(100, 72, 1.1)} />
+          <path class="ie4-fig ie4-fig--neutra ie4-fig--rayada" d={F.mize} transform={en(260, 72, 1.1)} />
+          <path class="ie4-fig ie4-fig--neutra" d={F.ranu} transform={en(420, 72, 1.1)} />
+          <path class="ie4-rayo" d="M250 4 l-10 22 h12 l-8 20 l20 -26 h-12 l8 -16 z" />
+          <g class="ie4-termo"><rect class="ie4-termo__tubo" x="88" y="110" width="24" height="110" rx="12" /><rect class="ie4-termo__liq ie4-termo__liq--1" x="92" y="114" width="16" height="102" rx="8" /></g>
+          <g class="ie4-termo"><rect class="ie4-termo__tubo" x="248" y="110" width="24" height="110" rx="12" /><rect class="ie4-termo__liq ie4-termo__liq--2" x="252" y="114" width="16" height="102" rx="8" /></g>
+          <g class="ie4-termo"><rect class="ie4-termo__tubo" x="408" y="110" width="24" height="110" rx="12" /><rect class="ie4-termo__liq ie4-termo__liq--3" x="412" y="114" width="16" height="102" rx="8" /></g>
+          <text x="100" y="242" class="ie-t-chica">poca activación</text>
+          <text x="260" y="242" class="ie-t-chica">la que recibió la descarga</text>
+          <text x="420" y="242" class="ie4-txt-fuerte">¡la que más!</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> el rayo cayó solo sobre la figura del medio. Pero la figura «grande», que nunca recibió nada, activó más el cuerpo. Ni el contacto ni el parecido explican eso; la relación «más que», sí.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Se copia, cambia o se invierte ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Se copia, cambia o se invierte</h2>
+    <div class="ie-p">
+      <p>En el laboratorio 03 viste que todo <T lab="04" id="marco">marco relacional</T> tiene tres propiedades, y que la tercera era esta: la transformación de funciones. Allí la viste con puntos. Aquí la viviste con algo que se siente en el cuerpo.</p>
+      <p>Cuando la relación es de igualdad, la función pasa <mark class="ie-m">tal cual</mark>: LEFO, «igual a GROL», incomoda como GROL. A este caso particular se le llama <T lab="04" id="transferencia">transferencia de funciones</T>, y es lo que se había visto en las clases de equivalencia. Con otras relaciones, la función no se copia: <mark class="ie-m ie-m--dorada">cambia según la relación</mark>. Por eso la teoría usa el nombre más general de «transformación»: el cambio no es mecánico, sigue la forma de la relación (Hayes, Barnes-Holmes y Roche, 2001).</p>
+      <ul class="ie-lista">
+        <li><strong>Igual a</strong> (LEFO): la función se <strong>copia</strong>.</li>
+        <li><strong>Más que</strong> (PISK) y <strong>menos que</strong> (DUMA): la función cambia de <strong>intensidad</strong>, hacia arriba o hacia abajo.</li>
+        <li><strong>Lo opuesto de</strong> (RANU): la función se <strong>invierte</strong>. Si GROL anuncia algo molesto, su opuesto anuncia lo contrario, y puede incomodar menos que una figura cualquiera (Whelan y Barnes-Holmes, 2004).</li>
+        <li><strong>Sin relación</strong> (MIZE): no le llega nada. Es el <T lab="04" id="control">estímulo de control</T>: muestra cuánto incomoda una figura solo por aparecer en el experimento.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie4-f4">
+        <title id="ie4-f4">GROL en el centro, cargada. La carga viaja por cuatro líneas: a LEFO llega igual, a PISK más fuerte, a DUMA más débil y a RANU invertida (en calma). MIZE, sin línea, no cambia.</title>
+        <line class="ie4-via ie4-via--1" x1="260" y1="150" x2="110" y2="70" />
+        <line class="ie4-via ie4-via--2" x1="260" y1="150" x2="410" y2="70" />
+        <line class="ie4-via ie4-via--3" x1="260" y1="150" x2="110" y2="230" />
+        <line class="ie4-via ie4-via--4" x1="260" y1="150" x2="410" y2="230" />
+        <text x="186" y="104" class="ie4-rel-txt ie4-rel-txt--fondo">igual a</text>
+        <text x="334" y="104" class="ie4-rel-txt ie4-rel-txt--fondo">más que</text>
+        <text x="186" y="204" class="ie4-rel-txt ie4-rel-txt--fondo">menos que</text>
+        <text x="334" y="204" class="ie4-rel-txt ie4-rel-txt--fondo">lo opuesto de</text>
+        <circle class="ie4-halo" cx="260" cy="150" r="30" />
+        <path class="ie4-fig ie4-fig--carga" d={F.grol} transform={en(260, 150, 1.3)} />
+        <text x="260" y="196" class="ie-t-media">GROL</text>
+        <g class="ie4-nodo ie4-nodo--igual"><circle cx="110" cy="70" r="30" /><path class="ie4-fig" d={F.lefo} transform={en(110, 70, .9)} /><text x="110" y="26" class="ie-t-chica">LEFO · se copia</text></g>
+        <g class="ie4-nodo ie4-nodo--mas"><circle cx="410" cy="70" r="30" /><path class="ie4-fig" d={F.pisk} transform={en(410, 70, .9)} /><text x="410" y="26" class="ie-t-chica">PISK · más fuerte</text></g>
+        <g class="ie4-nodo ie4-nodo--menos"><circle cx="110" cy="230" r="30" /><path class="ie4-fig" d={F.duma} transform={en(110, 230, .9)} /><text x="110" y="284" class="ie-t-chica">DUMA · más débil</text></g>
+        <g class="ie4-nodo ie4-nodo--opuesta"><circle cx="410" cy="230" r="30" /><path class="ie4-fig" d={F.ranu} transform={en(410, 230, .9)} /><text x="410" y="284" class="ie-t-chica">RANU · al revés</text></g>
+        <g class="ie4-nodo ie4-nodo--control"><circle cx="492" cy="150" r="22" /><path class="ie4-fig" d={F.mize} transform={en(492, 150, .65)} /><text x="492" y="190" class="ie-t-chica">MIZE · nada</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> desde GROL salen cuatro caminos, uno por relación. Por cada camino llega la incomodidad, pero transformada: igual, más fuerte, más débil o al revés. MIZE no tiene camino, y no le llega nada.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Viaja cualquier función ============ -->
+  <section class="ie-tramo" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Viaja cualquier función, también evitar</h2>
+    <div class="ie-p">
+      <p>En el experimento viajó una reacción del cuerpo: la incomodidad. Es una <T lab="04" id="respondiente">función respondiente</T>, como el miedo, el asco o la excitación. Pero los estudios muestran que por las relaciones puede viajar <mark class="ie-m">cualquier función</mark>: las <T lab="04" id="discriminativa">discriminativas</T> (señales que indican qué conviene hacer), las <T lab="04" id="reforzante">reforzantes</T> (lo que funciona como premio o castigo, como los puntos de los labs 01 y 03), las de responder a la propia conducta, e incluso funciones sexuales o del estado de ánimo (Törneke, 2010).</p>
+      <p>Una de las más importantes para la clínica es la <mark class="ie-m ie-m--dorada"><T lab="04" id="evitacion">evitación</T></mark>. Las personas evitan figuras que nunca se asociaron con nada desagradable, solo porque están relacionadas con otra que sí (Augustson y Dougher, 1997), y esa evitación también se transforma según relaciones de igualdad y de oposición (Dymond et al., 2007). Lo mediste en el paso «¿Cuál sacarías?» del experimento. Y tiene una consecuencia seria: si evitas lo que te dio miedo, también puedes empezar a evitar todo lo que se relaciona con eso, y la vida se achica.</p>
+      <p>Por eso el lenguaje puede cambiar la función de <em>cualquier</em> cosa. Si alguien te dice «los gatos son como panteras», puede que un gato empiece a darte un poco de miedo, aunque nunca te haya pasado nada con un gato.</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 230" role="img" aria-labelledby="ie4-f5">
+        <title id="ie4-f5">Una pantera con un aviso de peligro. La frase «es como» une a la pantera con un gato. El aviso viaja hasta el gato y una persona da un paso atrás.</title>
+        <g class="ie4-animal ie4-animal--pantera">
+          <path class="ie4-oreja" d="M62 82 l8 -30 l20 22 z M138 82 l-8 -30 l-20 22 z" />
+          <circle cx="100" cy="102" r="42" />
+          <circle class="ie4-ojo" cx="84" cy="96" r="5" /><circle class="ie4-ojo" cx="116" cy="96" r="5" />
+          <path class="ie4-colmillos" d="M86 116 h28 M90 116 l3 8 l3 -8 M104 116 l3 8 l3 -8" />
+          <text x="100" y="172" class="ie-t-media">pantera</text>
+        </g>
+        <g class="ie4-peligro ie4-peligro--origen"><path d="M100 14 l16 28 h-32 z" /><text x="100" y="38">!</text></g>
+        <path class="ie4-rel ie-dibuja ie-d1" d="M160 100 C 220 70, 280 70, 330 100" pathLength="1" />
+        <text x="245" y="70" class="ie4-rel-txt ie-aparece ie-d1">«es como»</text>
+        <g class="ie4-animal ie4-animal--gato">
+          <path class="ie4-oreja" d="M362 104 l6 -22 l14 16 z M418 104 l-6 -22 l-14 16 z" />
+          <circle cx="390" cy="118" r="28" />
+          <circle class="ie4-ojo" cx="380" cy="114" r="3.5" /><circle class="ie4-ojo" cx="400" cy="114" r="3.5" />
+          <path class="ie4-boca" d="M384 126 q6 5 12 0" />
+          <text x="390" y="172" class="ie-t-media">gato</text>
+        </g>
+        <g class="ie4-peligro ie4-peligro--viaja"><path d="M100 14 l16 28 h-32 z" /><text x="100" y="38">!</text></g>
+        <g class="ie4-persona">
+          <circle cx="480" cy="108" r="12" />
+          <path d="M480 120 v34 M480 132 l-14 10 M480 132 l14 -6 M480 154 l-10 22 M480 154 l10 22" />
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la pantera ya tenía la función de «peligro». Una sola frase la relacionó con el gato, y el aviso de peligro viajó hasta él. La persona da un paso atrás ante un gato que nunca le hizo nada.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 6 · Lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t6" aria-labelledby="ie-t6-t">
+    <p class="ie-tramo__n">6</p>
+    <h2 class="ie-tramo__t" id="ie-t6-t">Lo que viene: no viaja todo</h2>
+    <div class="ie-p">
+      <p>Si te digo «mi jefe es un león», entiendes que es fuerte o que impone. Pero no le pones melena ni te imaginas que ruge. Por la misma relación, unas funciones viajan y otras no.</p>
+      <p>¿Qué decide cuáles viajan? Lo deciden algunas pistas del contexto, que se llaman <mark class="ie-m">claves funcionales</mark>. Las vas a estudiar en el laboratorio 05. Y más adelante verás que las reglas y los valores usan este mismo proceso para cambiar lo que una acción significa para ti.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 210" role="img" aria-labelledby="ie4-f6">
+        <title id="ie4-f6">Un jefe y un león unidos por «es un». Del león al jefe viajan «fuerte» e «impone»; «melena» también intenta viajar y se tacha.</title>
+        <g class="ie4-persona ie4-persona--jefe">
+          <circle cx="90" cy="70" r="22" />
+          <path d="M60 150 q0 -50 30 -50 q30 0 30 50 z" />
+          <path class="ie4-corbata" d="M90 100 l-6 12 l6 24 l6 -24 z" />
+          <text x="90" y="180" class="ie-t-media">mi jefe</text>
+        </g>
+        <g class="ie4-leon">
+          <circle class="ie4-melena" cx="430" cy="90" r="48" />
+          <circle class="ie4-cara" cx="430" cy="92" r="30" />
+          <circle class="ie4-ojo" cx="420" cy="86" r="3.5" /><circle class="ie4-ojo" cx="440" cy="86" r="3.5" />
+          <path class="ie4-boca" d="M424 102 q6 5 12 0" />
+          <text x="430" y="180" class="ie-t-media">león</text>
+        </g>
+        <path class="ie4-rel" d="M130 90 H370" />
+        <text x="250" y="80" class="ie4-rel-txt">«es un»</text>
+        <g class="ie4-viaja ie4-viaja--1"><rect x="0" y="0" width="74" height="28" rx="14" /><text x="37" y="19">fuerte</text></g>
+        <g class="ie4-viaja ie4-viaja--2"><rect x="0" y="0" width="74" height="28" rx="14" /><text x="37" y="19">impone</text></g>
+        <g class="ie4-viaja ie4-viaja--3 ie4-viaja--no"><rect x="0" y="0" width="74" height="28" rx="14" /><text x="37" y="19">melena</text><path class="ie4-tacha" d="M6 24 L68 4" /></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> «fuerte» e «impone» llegan hasta el jefe. «Melena» intenta pasar y se queda en el camino. Por qué pasa una cosa y no la otra es la pregunta del laboratorio 05.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/05-contextos"><small>Lab 05</small><strong>Claves relacionales y funcionales</strong><span>Por qué viajan unas funciones y no otras</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/07-reglas"><small>Lab 07</small><strong>Reglas: pliance, tracking y augmenting</strong><span>Cuando una frase cambia lo que harás</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Por contacto, la función se aprende. Por parecido, viaja y se debilita. Por relación, viaja y cambia según la relación. Solo esta última explica que algo que nunca te pasó pueda pesar más que lo que sí te pasó.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Augustson, E. M., &amp; Dougher, M. J. (1997). The transfer of avoidance evoking functions through stimulus equivalence classes. <em>Journal of Behavior Therapy and Experimental Psychiatry, 28</em>(3), 181–191.</li>
+      <li>Dougher, M. J., Augustson, E., Markham, M. R., Greenway, D. E., &amp; Wulfert, E. (1994). The transfer of respondent eliciting and extinction functions through stimulus equivalence classes. <em>Journal of the Experimental Analysis of Behavior, 62</em>(3), 331–351.</li>
+      <li>Dougher, M. J., Hamilton, D. A., Fink, B. C., &amp; Harrington, J. (2007). Transformation of the discriminative and eliciting functions of generalized relational stimuli. <em>Journal of the Experimental Analysis of Behavior, 88</em>(2), 179–197.</li>
+      <li>Dymond, S., Roche, B., Forsyth, J. P., Whelan, R., &amp; Rhoden, J. (2007). Transformation of avoidance response functions in accordance with same and opposite relational frames. <em>Journal of the Experimental Analysis of Behavior, 88</em>(2), 249–262.</li>
+      <li>Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (Eds.). (2001). <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em>. Kluwer Academic/Plenum.</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. New Harbinger.</li>
+      <li>Watson, J. B., &amp; Rayner, R. (1920). Conditioned emotional reactions. <em>Journal of Experimental Psychology, 3</em>(1), 1–14.</li>
+      <li>Whelan, R., &amp; Barnes-Holmes, D. (2004). The transformation of consequential functions in accordance with the relational frames of same and opposite. <em>Journal of the Experimental Analysis of Behavior, 82</em>(2), 177–195.</li>
+    </ul>
+  </section>
+</div>

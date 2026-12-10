@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
@@ -100,11 +100,11 @@ export const labsItaca: LabItaca[] = [
     numero: '04', slug: '04-transformacion', titulo: 'Transformación de funciones', corto: 'Transformación',
     resumen: 'Cambio de función sin contacto directo.', publicado: false,
     metas: [
-      'Qué es la transformación de funciones de estímulo.',
-      'Cómo algo puede asustarte, atraerte o calmarte sin experiencia directa con eso.',
-      'Por qué este proceso explica buena parte del sufrimiento humano.',
+      'Qué es una función de estímulo y tres caminos para adquirirla: contacto, parecido y relación.',
+      'Cómo una función se copia, crece, se achica o se invierte según la relación, sin experiencia directa.',
+      'Por qué esto ayuda a entender miedos y evitaciones de cosas que nunca nos pasaron.',
     ],
-    conceptos: ['Función de estímulo', 'Transformación de funciones', 'Condicionamiento', 'Generalización'],
+    conceptos: ['Función de estímulo', 'Condicionamiento', 'Generalización', 'Transformación de funciones', 'Evitación'],
     pregunta: '¿Alguna vez algo te dio miedo sin que nada malo te pasara con eso?',
     conecta: [
       { slug: '01-equivalencia', porque: 'Las clases por las que viaja la función' },

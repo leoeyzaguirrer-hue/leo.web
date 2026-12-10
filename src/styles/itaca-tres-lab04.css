@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Ítaca · Lab 04 (transformación de funciones) · Dibujos de la parada «Entender».
+   Complementa itaca-tres.css (molde común). Prefijo .ie4-. Sin estilos en línea (CSP).
+   Colores de la función: gris = no provoca nada · naranja = incomoda · rojo = más · crema = menos · verde agua = al revés.
+   ========================================================================== */
+.ie4 { --ie4-gris: #c9d6e2; --ie4-gris-borde: #8aa0b6; --ie4-carga: #f29f05; --ie4-carga-borde: #b4410e; --ie4-fuerte: #d9480f; --ie4-suave: #fde0a8; --ie4-calma: #7cc4b4; }
+.ie4-panel { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie4-panel--dorado { stroke: var(--t-amarillo); stroke-width: 3; }
+.ie4-fig { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); stroke-width: 1.6; stroke-linejoin: round; }
+.ie4-fig--carga { fill: var(--ie4-carga); stroke: var(--ie4-carga-borde); }
+.ie4-fig--fuerte { fill: var(--ie4-fuerte); stroke: #8a2a05; }
+.ie4-fig--media { fill: #f7c36a; stroke: #c98a1c; }
+.ie4-fig--suave { fill: var(--ie4-suave); stroke: #d9b36a; }
+.ie4-fig--neutra { fill: #fff; stroke: var(--t-morado); stroke-width: 2; }
+.ie4-txt-carga { fill: var(--ie4-carga-borde); }
+.ie4-txt-fuerte { font-size: 14px; font-weight: 700; fill: var(--ie4-fuerte); }
+.ie4-rel { fill: none; stroke: var(--t-morado); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 6; }
+.ie4-rel.ie-dibuja { stroke-dasharray: 1; }
+.ie4-rel-txt { font-size: 13px; font-weight: 600; fill: var(--t-morado); }
+.ie4-rel-txt--fondo { paint-order: stroke; stroke: var(--t-celeste); stroke-width: 6px; stroke-linejoin: round; }
+.ie4-colmillos { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ie4-base { stroke: var(--t-linea); stroke-width: 2; }
+.ie4-sonido path { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; }
+.ie4-flecha-tiempo path { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tramo 1: antes y después (bucle de 8 s) */
+.ie4-despues .ie4-fig--carga { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); }
+.is-visto .ie4-despues .ie4-fig--carga { animation: ie4-se-carga 8s ease infinite; }
+.ie4-despues .ie4-sonido { opacity: 0; }
+.is-visto .ie4-despues .ie4-sonido { animation: ie4-suena 8s ease infinite; }
+.ie4-despues .ie4-txt-carga { opacity: 0; }
+.is-visto .ie4-despues .ie4-txt-carga { animation: ie4-texto 8s ease infinite; }
+@keyframes ie4-se-carga { 0%, 34% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } 44%, 92% { fill: var(--ie4-carga); stroke: var(--ie4-carga-borde); } 100% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } }
+@keyframes ie4-suena { 0%, 6% { opacity: 0; } 9%, 13% { opacity: 1; } 16%, 18% { opacity: 0; } 21%, 25% { opacity: 1; } 28%, 30% { opacity: 0; } 33%, 37% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes ie4-texto { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Tramo 2: tres carriles (una vez; se repite con «Ver de nuevo» o cada 10 s) */
+.ie4-carril { opacity: 0; }
+.is-visto .ie4-carril { animation: ie-aparece .6s ease forwards; }
+.ie4-barra { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); fill: var(--ie4-carga); }
+.ie4-barra--3 { fill: #f7c36a; } .ie4-barra--4 { fill: var(--ie4-suave); }
+.ie4-barra--fuerte { fill: var(--ie4-fuerte); filter: drop-shadow(0 0 8px rgba(217, 72, 15, .5)); }
+.is-visto .ie4-barra { animation: ie-crece .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+.is-visto .ie4-barra--1 { animation-delay: .6s; } .is-visto .ie4-barra--2 { animation-delay: 1.6s; } .is-visto .ie4-barra--3 { animation-delay: 1.9s; }
+.is-visto .ie4-barra--4 { animation-delay: 2.2s; } .is-visto .ie4-barra--5 { animation-delay: 2.9s; } .is-visto .ie4-barra--6 { animation-delay: 3.5s; }
+
+/* Tramo 3: estudio de 2007 (bucle de 9 s) */
+.ie4-rayo { fill: var(--t-amarillo); stroke: #e0a400; stroke-width: 1.5; stroke-linejoin: round; opacity: 0; }
+.is-visto .ie4-rayo { animation: ie4-rayo 9s ease infinite; }
+.is-visto .ie4-fig--rayada { animation: ie4-se-carga-9 9s ease infinite; }
+.ie4-termo__tubo { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie4-termo__liq { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); }
+.ie4-termo__liq--1 { fill: #f7c36a; } .ie4-termo__liq--2 { fill: var(--ie4-carga); } .ie4-termo__liq--3 { fill: var(--ie4-fuerte); }
+.is-visto .ie4-termo__liq--1 { animation: ie4-termo-1 9s ease infinite; }
+.is-visto .ie4-termo__liq--2 { animation: ie4-termo-2 9s ease infinite; }
+.is-visto .ie4-termo__liq--3 { animation: ie4-termo-3 9s ease infinite; }
+@keyframes ie4-rayo { 0%, 8% { opacity: 0; } 10%, 13% { opacity: 1; } 15% { opacity: .2; } 17%, 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
+@keyframes ie4-se-carga-9 { 0%, 18% { fill: #fff; stroke: var(--t-morado); } 26%, 92% { fill: var(--ie4-carga); stroke: var(--ie4-carga-borde); } 100% { fill: #fff; stroke: var(--t-morado); } }
+@keyframes ie4-termo-1 { 0%, 38% { transform: scaleY(0); } 52%, 92% { transform: scaleY(.25); } 100% { transform: scaleY(0); } }
+@keyframes ie4-termo-2 { 0%, 24% { transform: scaleY(0); } 38%, 92% { transform: scaleY(.6); } 100% { transform: scaleY(0); } }
+@keyframes ie4-termo-3 { 0%, 48% { transform: scaleY(0); } 64%, 92% { transform: scaleY(.95); } 100% { transform: scaleY(0); } }
+.ie4-d07 .ie4-txt-fuerte { opacity: 0; }
+.is-visto .ie4-d07 .ie4-txt-fuerte { animation: ie4-texto-9 9s ease infinite; }
+@keyframes ie4-texto-9 { 0%, 60% { opacity: 0; } 66%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Tramo 4: la carga viaja por cada relación (bucle de 10 s) */
+.ie4-via { stroke: var(--t-linea); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 3 11; }
+.is-visto .ie4-via { animation: ie4-via 10s ease infinite, ie-marcha 1s linear infinite reverse; }
+.is-visto .ie4-via--2 { animation-delay: .4s, 0s; } .is-visto .ie4-via--3 { animation-delay: .8s, 0s; } .is-visto .ie4-via--4 { animation-delay: 1.2s, 0s; }
+@keyframes ie4-via { 0%, 6% { stroke: var(--t-linea); } 12%, 90% { stroke: var(--ie4-carga); } 100% { stroke: var(--t-linea); } }
+.ie4-halo { fill: none; stroke: var(--ie4-carga); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.is-visto .ie4-halo { animation: ie-onda 2.5s ease-out infinite; }
+.ie4-nodo circle { fill: #fff; stroke: var(--t-linea); stroke-width: 3; }
+.ie4-nodo .ie4-fig { transform-box: fill-box; }
+.ie4-nodo { transform-box: fill-box; transform-origin: center; }
+.is-visto .ie4-nodo--igual .ie4-fig { animation: ie4-n-igual 10s ease infinite; }
+.is-visto .ie4-nodo--mas .ie4-fig { animation: ie4-n-mas 10s ease infinite; }
+.is-visto .ie4-nodo--mas circle { animation: ie4-n-mas-c 10s ease infinite; }
+.is-visto .ie4-nodo--menos .ie4-fig { animation: ie4-n-menos 10s ease infinite; }
+.is-visto .ie4-nodo--opuesta .ie4-fig { animation: ie4-n-opuesta 10s ease infinite; }
+.ie4-nodo--control circle { stroke-dasharray: 4 5; }
+@keyframes ie4-n-igual { 0%, 22% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } 30%, 90% { fill: var(--ie4-carga); stroke: var(--ie4-carga-borde); } 100% { fill: var(--ie4-gris); } }
+@keyframes ie4-n-mas { 0%, 28% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } 36%, 90% { fill: var(--ie4-fuerte); stroke: #8a2a05; } 100% { fill: var(--ie4-gris); } }
+@keyframes ie4-n-mas-c { 0%, 28% { stroke: var(--t-linea); } 36%, 90% { stroke: var(--ie4-fuerte); filter: drop-shadow(0 0 10px rgba(217, 72, 15, .55)); } 100% { stroke: var(--t-linea); } }
+@keyframes ie4-n-menos { 0%, 34% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } 42%, 90% { fill: var(--ie4-suave); stroke: #d9b36a; } 100% { fill: var(--ie4-gris); } }
+@keyframes ie4-n-opuesta { 0%, 40% { fill: var(--ie4-gris); stroke: var(--ie4-gris-borde); } 48%, 90% { fill: var(--ie4-calma); stroke: #3e8f7d; } 100% { fill: var(--ie4-gris); } }
+
+/* Tramo 5: panteras y gatos (una vez) */
+.ie4-animal circle:first-of-type, .ie4-oreja { stroke-linejoin: round; }
+.ie4-animal--pantera circle:first-of-type, .ie4-animal--pantera .ie4-oreja { fill: #2b2b38; }
+.ie4-animal--gato circle:first-of-type, .ie4-animal--gato .ie4-oreja { fill: #f5a35c; }
+.ie4-ojo { fill: #fdc114; }
+.ie4-animal--gato .ie4-ojo { fill: #2b2b38; }
+.ie4-boca { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.ie4-animal--gato .ie4-boca { stroke: #6b3f1d; }
+.ie4-peligro path { fill: var(--t-amarillo); stroke: #b4410e; stroke-width: 2; stroke-linejoin: round; }
+.ie4-peligro text { font-size: 18px; font-weight: 800; fill: #b4410e; }
+.ie4-peligro--viaja { opacity: 0; }
+.is-visto .ie4-peligro--viaja { animation: ie4-viaja-peligro 2s cubic-bezier(.4, 0, .2, 1) 1.4s forwards; }
+@keyframes ie4-viaja-peligro { 0% { opacity: 1; transform: translate(0, 0); } 50% { transform: translate(150px, 20px); } 100% { opacity: 1; transform: translate(290px, 38px); } }
+.ie4-persona circle { fill: #f2c9a5; stroke: var(--t-hondo); stroke-width: 2; }
+.ie4-persona path { fill: none; stroke: var(--t-hondo); stroke-width: 3; stroke-linecap: round; }
+.is-visto .ie4-persona { animation: ie4-atras .6s ease 3.5s forwards; }
+@keyframes ie4-atras { to { transform: translateX(16px); } }
+
+/* Tramo 6: no viaja todo (bucle de 9 s) */
+.ie4-persona--jefe circle { fill: #f2c9a5; stroke: none; }
+.ie4-persona--jefe path { fill: var(--t-azul); stroke: none; }
+.ie4-persona--jefe .ie4-corbata { fill: var(--t-amarillo); }
+.is-visto .ie4-persona--jefe { animation: none; }
+.ie4-melena { fill: #c97a1e; }
+.ie4-cara { fill: #f2b35a; }
+.ie4-leon .ie4-ojo { fill: #2b2b38; }
+.ie4-leon .ie4-boca { stroke: #6b3f1d; }
+.ie4-viaja rect { fill: #fff; stroke: var(--t-morado); stroke-width: 2; }
+.ie4-viaja text { font-size: 13px; font-weight: 600; fill: var(--t-morado); }
+.ie4-viaja--no rect { stroke: var(--ie4-fuerte); }
+.ie4-viaja--no text { fill: var(--ie4-fuerte); }
+.ie4-tacha { fill: none; stroke: var(--ie4-fuerte); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ie4-viaja { opacity: 0; transform: translate(360px, 104px); }
+.ie4-viaja--2 { transform: translate(360px, 136px); } .ie4-viaja--3 { transform: translate(360px, 168px); }
+.is-visto .ie4-viaja--1 { animation: ie4-pasa-1 9s ease infinite; }
+.is-visto .ie4-viaja--2 { animation: ie4-pasa-2 9s ease infinite; }
+.is-visto .ie4-viaja--3 { animation: ie4-pasa-3 9s ease infinite; }
+.is-visto .ie4-tacha { animation: ie4-tacha 9s ease infinite; }
+@keyframes ie4-pasa-1 { 0%, 5% { opacity: 0; transform: translate(360px, 104px); } 10% { opacity: 1; } 30%, 90% { opacity: 1; transform: translate(130px, 104px); } 100% { opacity: 0; transform: translate(130px, 104px); } }
+@keyframes ie4-pasa-2 { 0%, 15% { opacity: 0; transform: translate(360px, 136px); } 20% { opacity: 1; } 40%, 90% { opacity: 1; transform: translate(130px, 136px); } 100% { opacity: 0; transform: translate(130px, 136px); } }
+@keyframes ie4-pasa-3 { 0%, 28% { opacity: 0; transform: translate(360px, 168px); } 33% { opacity: 1; } 48%, 64% { opacity: 1; transform: translate(240px, 168px); } 74%, 100% { opacity: 0; transform: translate(240px, 168px); } }
+@keyframes ie4-tacha { 0%, 50% { stroke-dashoffset: 1; } 56%, 100% { stroke-dashoffset: 0; } }
+
+/* Tus respuestas (cierre) */
+.ie4-tus { grid-column: 1 / -1; margin: 0; padding: 14px 16px 8px; border-radius: 20px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); }
+.ie4-tus__t { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #d6e8f7; }
+.ie4-tus__base { stroke: rgba(255, 255, 255, .35); stroke-width: 2; }
+.ie4-tus__barra { fill: var(--ie4-carga); transition: y 1s cubic-bezier(.2, .8, .2, 1), height 1s cubic-bezier(.2, .8, .2, 1); }
+.ie4-tus__g--mas .ie4-tus__barra { fill: var(--ie4-fuerte); }
+.ie4-tus__g--menos .ie4-tus__barra { fill: var(--ie4-suave); }
+.ie4-tus__g--opuesta .ie4-tus__barra { fill: var(--ie4-calma); }
+.ie4-tus__g--control .ie4-tus__barra { fill: var(--ie4-gris); }
+.ie4-tus__n { font-size: 15px; font-weight: 700; fill: #fff; }
+.ie4-tus__nom { font-size: 13px; font-weight: 700; fill: #fff; }
+.ie4-tus__rel { font-size: 11px; fill: #b9d3ea; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ie4 .ie4-carril, .ie4 .ie4-txt-carga, .ie4 .ie4-txt-fuerte, .ie4 .ie4-peligro--viaja { opacity: 1 !important; }
+  .ie4 .ie4-barra { transform: none !important; }
+  .ie4 .ie4-despues .ie4-fig--carga, .ie4 .ie4-fig--rayada { fill: var(--ie4-carga) !important; stroke: var(--ie4-carga-borde) !important; }
+  .ie4 .ie4-termo__liq--1 { transform: scaleY(.25) !important; } .ie4 .ie4-termo__liq--2 { transform: scaleY(.6) !important; } .ie4 .ie4-termo__liq--3 { transform: scaleY(.95) !important; }
+  .ie4 .ie4-peligro--viaja { transform: translate(290px, 38px) !important; }
+  .ie4 .ie4-nodo--igual .ie4-fig { fill: var(--ie4-carga); } .ie4 .ie4-nodo--mas .ie4-fig { fill: var(--ie4-fuerte); }
+  .ie4 .ie4-nodo--menos .ie4-fig { fill: var(--ie4-suave); } .ie4 .ie4-nodo--opuesta .ie4-fig { fill: var(--ie4-calma); }
+  .ie4 .ie4-via { stroke: var(--ie4-carga); }
+  .ie4 .ie4-viaja--1 { opacity: 1 !important; transform: translate(130px, 104px) !important; }
+  .ie4 .ie4-viaja--2 { opacity: 1 !important; transform: translate(130px, 136px) !important; }
+  .ie4 .ie4-viaja--3 { opacity: 1 !important; transform: translate(240px, 168px) !important; }
+  .ie4 .ie4-tacha { stroke-dashoffset: 0 !important; }
+}
+/* Sin JavaScript: estado final */
+.ie4:not(.ie--js) .ie4-carril, .ie4:not(.ie--js) .ie4-txt-fuerte { opacity: 1; }
+.ie4:not(.ie--js) .ie4-barra { transform: none; }
+
+/* Aplicar: filas de clasificar con textos largos (frases de casos) */
+.ia-fila__e--largo { flex: 1 1 100%; min-width: 0; padding: 10px 14px; text-align: left; font: 400 15.5px/1.45 var(--font-sans); background: var(--t-celeste); color: var(--t-tinta); border-left: 4px solid var(--t-azul); }
