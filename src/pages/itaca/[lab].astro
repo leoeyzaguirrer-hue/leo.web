@@ -38,7 +38,7 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
       {tres ? (
         <div class="il-cover__art il-cover__art--tres">
           <span class="il-cover__num" aria-hidden="true">{lab.numero}</span>
-          <HeroRed />
+          <HeroRed lab={lab.numero} />
         </div>
       ) : (
         <div class="il-cover__art il-cover__art--vivo" aria-hidden="true">

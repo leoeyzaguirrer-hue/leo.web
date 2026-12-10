@@ -63,6 +63,7 @@
     if (cont) cont.textContent = 'Completado';
     arriba();
     fin.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('itaca:aplicar-fin', { detail: { slug: slug } }));
     try {
       var guardado = JSON.parse(localStorage.getItem('itaca-aplicar-v1')) || {};
       guardado[slug] = { completo: true, primerIntento: primeras, total: qs.length };
