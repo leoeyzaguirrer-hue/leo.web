@@ -1,4 +1,4 @@
-// Laboratorio 05 · Contexto relacional y funcional (espacio ITACA). Un solo motor con dos modos, según data-modo:
+// Laboratorio 05 · Claves relacionales y funcionales (espacio ITACA). Un solo motor con dos modos, según data-modo:
 //   · "clase" (zona docente, /itaca/docente/lab-05): Leo lo proyecta y lo conduce con el teclado o el control remoto.
 //   · "alumno" (página 1 del laboratorio): cada alumno lo repite a su ritmo, con otras palabras (ROSKI, TAMBE, "Mi tía es un huracán").
 // Se avanza con el botón "Siguiente", el teclado o el control remoto. Única excepción: en la versión del alumno, la imaginación
@@ -154,7 +154,7 @@
   const barra = el(
     'div',
     { class: 'esc-barra' },
-    el('p', { class: 'esc-titulo' }, emblema, el('span', { class: 'esc-titulo__texto' }, el('span', { class: 'esc-lab', text: 'Laboratorio 05 de 09' }), el('span', { class: 'esc-nombre', text: 'Contexto relacional y funcional' }))),
+    el('p', { class: 'esc-titulo' }, emblema, el('span', { class: 'esc-titulo__texto' }, el('span', { class: 'esc-lab', text: 'Laboratorio 05 de 09' }), el('span', { class: 'esc-nombre', text: 'Claves relacionales y funcionales' }))),
     el('div', { class: 'esc-acciones' }, btnIndice, btnNotas, btnPausa, escena.requestFullscreen ? btnPantalla : null),
   );
   const lienzo = el('div', { class: 'esc-lienzo', 'aria-live': 'polite' });
@@ -624,7 +624,7 @@
     }
     diapo({
       etiqueta: 'Laboratorio 05 de 09',
-      titulo: 'Contexto relacional y funcional',
+      titulo: 'Claves relacionales y funcionales',
       cuerpo: ['Ya lo viste en clase. Ahora lo haces tú, a tu ritmo y con **otras palabras**.'],
       extra: el('div', { class: 'bienvenida' }, fraseLimon('frase5--media'), el('div', { class: 'bienvenida__chips' }, chipsB), el('ol', { class: 'bienvenida__pasos' }, pasos), acciones.length ? el('div', { class: 'bienvenida__acciones' }, acciones) : null),
     });
@@ -687,7 +687,7 @@
         if (ALUMNO) return bienvenida();
         diapo({
           etiqueta: 'Laboratorio 05',
-          titulo: 'Contexto relacional y funcional',
+          titulo: 'Claves relacionales y funcionales',
           cuerpo: ['Una sola frase. Vamos a ver cuántas cosas distintas puede hacer.'],
           extra: el('div', { class: 'portada5' }, fraseLimon('frase5--portada')),
           clase: 'diapo--portada',
@@ -822,7 +822,7 @@
     {
       parte: PARTES.p1,
       nombre: 'Resultados: la misma frase, tres respuestas',
-      notas: 'Patrón esperado: lista ≈ cómo es < imaginar. Cada clic agrega una línea y al final el nombre: contexto funcional (Cfunc).',
+      notas: 'Patrón esperado: lista ≈ cómo es < imaginar. Cada clic agrega una línea y al final el nombre: clave funcional (Cfunc).',
       async ejecutar() {
         const lineas = [
           rt('La frase fue **la misma** las tres veces.'),
@@ -832,7 +832,7 @@
           n.classList.add('oculto', 'linea5');
           return n;
         });
-        const nombre = concepto('Contexto funcional (Cfunc)', 'Cfunc', 'Lo que selecciona qué función viaja por una relación.');
+        const nombre = concepto('Clave funcional (Cfunc)', 'Cfunc', 'Lo que selecciona qué función viaja por una relación.');
         const cifra = el('p', { class: 'cifra-grande cifra5 oculto', text: '1 relación · 3 contextos · 3 respuestas distintas' });
         diapo({
           etiqueta: 'Resultados',
@@ -886,7 +886,7 @@
           return n;
         });
         if (ALUMNO && sabor?.respuesta === 'ns') lineas.push(el('p', { class: 'resumen-nota oculto linea5', text: '«No se puede saber» también vale: lo opuesto de ácido no es tan claro como lo opuesto de caliente.' }));
-        const nombre = concepto('Contexto relacional (Crel)', 'Crel', 'Lo que selecciona qué relación se deriva.');
+        const nombre = concepto('Clave relacional (Crel)', 'Crel', 'Lo que selecciona qué relación se deriva.');
         diapo({
           etiqueta: 'Resultados',
           titulo: 'Cambió la red',

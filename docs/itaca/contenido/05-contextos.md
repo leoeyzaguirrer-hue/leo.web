@@ -1,4 +1,4 @@
-# Laboratorio 05 · Contexto relacional y funcional
+# Laboratorio 05 · Claves relacionales y funcionales
 
 > **Estado:** borrador de contenido para revisión de Leo. Usa el mismo formato y los mismos bloques que los
 > laboratorios anteriores (ver [`01-equivalencia.md`](01-equivalencia.md) → "Bloques de contenido usados").
@@ -6,11 +6,11 @@
 > **Fuente del experimento:** `RFT-Web-Leo/Laboratorio/laboratorio-contextos.html` (+ `js/laboratorio-contextos.js`).
 > El experimento se **rediseña**; los fallos del original están en las notas de desarrollo de la página 1.
 >
-> **Línea de clase:** sigue las diapositivas de Leo sobre contexto relacional y contexto funcional (págs. 80 a 85 del PDF
+> **Línea de clase:** sigue las diapositivas de Leo sobre clave relacional y clave funcional (págs. 80 a 85 del PDF
 > de diciembre de 2026), y su ejemplo clínico "fracasar es ser inútil" / "fracasar se parece más a aprender".
 >
 > **Lugar en la serie:** el lab 03 mostró **qué relación** se deriva según la clave; el lab 04, **cómo viaja** una
-> función por esa relación. Este lab muestra **qué función viaja**, y le pone nombre a los dos contextos: Crel y Cfunc.
+> función por esa relación. Este lab muestra **qué función viaja**, y le pone nombre a las dos claves: Crel y Cfunc.
 >
 > **Todo es inventado:** las palabras sin sentido y los consultantes de las viñetas.
 >
@@ -30,7 +30,7 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega un uso nu
 
 ## Portada del laboratorio
 
-# Contexto relacional y funcional
+# Claves relacionales y funcionales
 
 **La misma frase. Una vez te hace agua la boca, otra vez no te hace nada.**
 
@@ -44,17 +44,17 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega un uso nu
 :::objetivos
 Al terminar este laboratorio podrás:
 
-1. Definir el **contexto relacional (Crel)** y el **contexto funcional (Cfunc)** y distinguirlos en un ejemplo concreto.
+1. Definir la **clave relacional (Crel)** y la **clave funcional (Cfunc)** y distinguirlas en un ejemplo concreto.
 2. Explicar por qué una misma relación ("un KIBO es un limón") puede transformar funciones distintas, o ninguna, según
-   el contexto funcional.
+   la clave funcional.
 3. Predecir qué cambia si se modifica el Crel (cambia la red) y qué cambia si se modifica el Cfunc (cambia qué función
    viaja por la red).
 4. Explicar por qué en ACT se interviene sobre el contexto de un pensamiento y no solo sobre su contenido, y reconocer
-   la defusión como un cambio de contexto funcional.
+   la defusión como un cambio de clave funcional.
 :::
 
 :::conceptos
-Contexto relacional (Crel) · Contexto funcional (Cfunc) · Control contextual · Transformación de funciones · Defusión ·
+Clave relacional (Crel) · Clave funcional (Cfunc) · Control contextual · Transformación de funciones · Defusión ·
 Contenido y contexto
 :::
 
@@ -147,7 +147,7 @@ cómo viaja una función. Hoy: **qué función** viaja".
 :::
 
 :::consigna
-**Contexto relacional y funcional**
+**Claves relacionales y funcionales**
 
 Una sola frase. Vamos a ver cuántas cosas distintas puede hacer.
 :::
@@ -213,7 +213,7 @@ KIBO es un limón". Por clics:
 2. "En la lista, viajó casi nada. Al describirlo, viajaron el color y la forma. Al imaginarlo, viajó el sabor, y llegó al
    cuerpo."
 3. "Lo que cambió fue el **contexto**: lo que se les pidió hacer con la frase."
-4. El nombre: **Contexto funcional (Cfunc)**: lo que selecciona **qué función** viaja por una relación.
+4. El nombre: **Clave funcional (Cfunc)**: lo que selecciona **qué función** viaja por una relación.
 **Patrón esperado:** lista ≈ cómo es < imaginar.
 :::
 
@@ -237,7 +237,7 @@ marcó la clase. Por clics:
 1. "Mismo contexto: imaginar que lo muerden."
 2. "Otra relación: 'es' y 'lo opuesto de'."
 3. "Cambió la **red**: el sabor ácido llegó a KIBO y se invirtió en DUFE (como VUNE en el lab 04)."
-4. El nombre: **Contexto relacional (Crel)**: lo que selecciona **qué relación** se deriva.
+4. El nombre: **Clave relacional (Crel)**: lo que selecciona **qué relación** se deriva.
 **Nota para Leo:** si la clase eligió "no se puede saber" para DUFE, también sirve: "lo opuesto de ácido" no es algo tan
 claro como "lo opuesto de caliente". Comentar que la oposición funciona mejor en dimensiones con dos polos claros.
 :::
@@ -335,7 +335,7 @@ Lo veremos en el laboratorio 06.
 Revisión de `laboratorio-contextos.html` y `js/laboratorio-contextos.js` en el repo `RFT-Web-Leo`. Se conserva la idea
 de llegar a la clínica, y se corrigen estos fallos:
 
-1. **No muestra el contexto funcional, que es el tema del laboratorio.** En ningún momento la misma relación transforma
+1. **No muestra la clave funcional, que es el tema del laboratorio.** En ningún momento la misma relación transforma
    funciones distintas según el contexto. Las dos partes (SILAC y A > B > C) muestran que una función viaja por una
    relación: eso es el lab 04.
 2. **Repite los labs 02, 03 y 04.** "SILAC es un tipo de perro" repite la demostración de "DAX es una manzana" y "KESU es
@@ -388,8 +388,8 @@ la melena en una fiesta.
 
 ### Cómo se llama
 
-:::definicion Contexto relacional y contexto funcional
-El contexto relacional (Crel) decide **qué relación** derivas; el contexto funcional (Cfunc) decide **qué función** viaja
+:::definicion Clave relacional y clave funcional
+La clave relacional (Crel) decide **qué relación** derivas; la clave funcional (Cfunc) decide **qué función** viaja
 por esa relación.
 :::
 
@@ -400,7 +400,7 @@ por esa relación.
 el contexto decide qué viaja.
 :::
 
-En «Teoría y video» verás estos dos contextos con más detalle, y por qué lo que es contexto se puede cambiar.
+En «Teoría y video» verás estas dos claves con más detalle, y por qué lo que es contexto se puede cambiar.
 
 ---
 
@@ -412,11 +412,11 @@ En «Teoría y video» verás estos dos contextos con más detalle, y por qué l
 - **1988 · Wulfert y Hayes.** Muestran que la transferencia de una función a través de clases de equivalencia puede
   quedar bajo control de un estímulo contextual: la misma red transfiere una función u otra según el contexto.
   [verificar: detalles del procedimiento]
-- **2001 · Hayes, Barnes-Holmes y Roche.** *Relational Frame Theory* distingue formalmente el contexto relacional (Crel)
-  del contexto funcional (Cfunc).
+- **2001 · Hayes, Barnes-Holmes y Roche.** *Relational Frame Theory* distingue formalmente la clave relacional (Crel)
+  de la clave funcional (Cfunc).
 - **2004 · Masuda, Hayes, Sackett y Twohig.** Repetir en voz alta una palabra negativa sobre uno mismo durante unos
   segundos reduce su malestar y lo creíble que resulta: un primer estudio experimental de la defusión.
-- **2007 · Blackledge.** Analiza la defusión desde la RFT como una forma de alterar el contexto funcional en el que los
+- **2007 · Blackledge.** Analiza la defusión desde la RFT como una forma de alterar la clave funcional en el que los
   pensamientos controlan la conducta, sin cambiar su contenido.
 - **2007 · Perkins, Dougher y Greenway.** Estudian en el laboratorio cómo el contexto controla qué funciones se transfieren
   por una red relacional. [verificar: detalles]
@@ -434,7 +434,7 @@ En «Teoría y video» verás estos dos contextos con más detalle, y por qué l
 | **En el experimento** | KIBO "es" y DUFE "es lo opuesto de" | La lista, la descripción y la mordida; la reunión y la fiesta |
 :::
 
-:::teoria Los dos contextos, con más detalle
+:::teoria Las dos claves, con más detalle
 **El Crel** es lo que se estudió en los labs 02 y 03. Puede ser una palabra («es», «lo opuesto de»), un signo (=), la
 posición en una frase o un gesto. Su función es decir **qué tipo de red** se forma.
 
@@ -467,7 +467,7 @@ usando y por qué.
 :::
 
 :::idea-clave
-Lo que una frase hace contigo depende de dos contextos: el que decide **qué relación** (Crel) y el que decide **qué
+Lo que una frase hace contigo depende de dos claves: la que decide **qué relación** (Crel) y la que decide **qué
 función** viaja (Cfunc). En consulta, muchas veces es más fácil y más útil cambiar el segundo que discutir el primero.
 :::
 
@@ -475,7 +475,7 @@ función** viaja (Cfunc). En consulta, muchas veces es más fácil y más útil 
 
 :::video La misma frase, otra función: Crel y Cfunc
 **Duración:** 3 minutos y medio aprox.
-**Resumen:** qué pasó con KIBO en clase, la diferencia entre contexto relacional y funcional, por qué "mi jefe es un
+**Resumen:** qué pasó con KIBO en clase, la diferencia entre clave relacional y clave funcional, por qué "mi jefe es un
 león" no lleva a imaginarle melena, y qué tiene que ver todo esto con la defusión.
 :::
 
@@ -491,12 +491,12 @@ KIBO. … ¿Lo sentiste? La frase es la misma. Lo que cambió es el contexto."
 **0:25 – 1:05 · Qué viajó cada vez**
 "En la lista, casi nada. Al preguntarte de qué color es, viajó el amarillo. Al imaginarlo, viajó el sabor, y llegó hasta
 tu boca. Una sola relación, 'KIBO es un limón', y tres funciones distintas, según lo que hiciste con ella. A eso lo
-llamamos contexto funcional."
+llamamos clave funcional."
 *Visual: [paso 8] las tres barras.*
 
 **1:05 – 1:45 · El otro contexto**
 "Ahora cambia la relación: un DUFE es lo opuesto de un limón. Imagina que lo muerdes. Ya no es ácido. La tarea fue la
-misma; cambió la red. A lo que decide qué relación se forma lo llamamos contexto relacional. El Crel decide qué relación.
+misma; cambió la red. A lo que decide qué relación se forma lo llamamos clave relacional. El Crel decide qué relación.
 El Cfunc decide qué función viaja."
 *Visual: [pasos 10 y 13] las dos barras y la tabla de cuatro casillas.*
 
@@ -521,8 +521,8 @@ la coherencia."
 ### Glosario
 
 :::glosario
-- **Contexto relacional (Crel):** lo que indica qué relación derivar entre estímulos ("es", "lo opuesto de", "más que").
-- **Contexto funcional (Cfunc):** lo que indica qué función de los estímulos se transforma a través de la red.
+- **Clave relacional (Crel):** lo que indica qué relación derivar entre estímulos ("es", "lo opuesto de", "más que").
+- **Clave funcional (Cfunc):** lo que indica qué función de los estímulos se transforma a través de la red.
 - **Control contextual:** que una conducta ocurra o no según el contexto.
 - **Transformación de funciones:** cambio en las funciones de un estímulo según su relación con otro (lab 04).
 - **Contenido:** lo que dice un pensamiento o una frase (la red de relaciones).
@@ -664,7 +664,7 @@ Para cada situación, indica si cambió el Crel, el Cfunc o los dos.
 Un consultante dice: "**Si me pongo nervioso, es que soy débil.**"
 
 1. Escribe una intervención que cambie el **contenido** (agregue o proponga otra relación).
-2. Escribe una intervención que cambie el **contexto funcional** (deje la frase intacta).
+2. Escribe una intervención que cambie la **clave funcional** (deje la frase intacta).
 3. ¿Qué riesgo tiene cada una?
 
 **Solución (una posible):**

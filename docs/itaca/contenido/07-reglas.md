@@ -67,8 +67,8 @@ Al terminar este laboratorio podrás:
 :::
 
 :::conceptos
-Regla · Conducta gobernada por reglas · Conducta moldeada por contingencias · Pliance · Tracking · Augmenting (formativo
-y motivador) · Insensibilidad a las contingencias · Pliance generalizado · Contrapliance
+Regla · Conducta gobernada por reglas · Conducta moldeada por contingencias · Pliance · Tracking · Augmenting formativo ·
+Augmenting motivador · Insensibilidad a las contingencias · Pliance generalizado · Contrapliance
 :::
 
 :::mapa-paginas
@@ -332,8 +332,8 @@ cada 10 puntos" (paso 11) y después del café (paso 12). Debajo, el contador de
 2. "Cambiaron unas **palabras**, y con ellas cambió **cuánto valen** los puntos."
 3. El nombre: **Augmenting**: establece nuevas consecuencias o altera nuestro interés en las que ya existen
    (diapositiva 122).
-4. Dos formas: "30 segundos cada 10 puntos" **creó** un valor que los puntos no tenían (**formativo**); "piensen en el
-   café" **aumentó** el valor de una consecuencia que ya existía (**motivador**).
+4. Dos formas: "30 segundos cada 10 puntos" **creó** un valor que los puntos no tenían (**augmenting formativo**); "piensen en el
+   café" **aumentó** el valor de una consecuencia que ya existía (**augmenting motivador**).
 5. "Y fíjense: los que todavía apretaban el rojo, ahora aprietan el verde. El augmenting no funciona solo: le dio fuerza
    al tracking."
 **Nota para Leo:** el punto 5 es de Törneke et al. (2008): el augmenting actúa a través del pliance o del tracking,
@@ -440,7 +440,7 @@ corrigen estos fallos:
    cambio en el mundo, que es el hallazgo clásico (Hayes et al., 1986) y la base clínica del tema. Además, muestra los
    pagos de todos los caminos, así que no hay nada que la regla pueda ocultar.
 6. **El augmenting está mal planteado y el nivel clínico clasifica por la forma.** "Ayudas a alguien importante" se
-   presenta como "valor contra puntos", sin distinguir augmenting formativo y motivador. En `nivel2-clinico`, los casos se
+   presenta como "valor contra puntos", sin distinguir augmenting formativo y augmenting motivador. En `nivel2-clinico`, los casos se
    clasifican por su apariencia ("cuidar a un familiar" = augmenting, "reglas religiosas" = augmenting), con respuestas
    discutibles, y se mezcla qué hace el consultante con qué hace el terapeuta ("Decirle exactamente qué hacer
    (Pliance)").
@@ -550,7 +550,7 @@ En «Teoría y video» verás de dónde salen estos tres nombres y qué muestran
 - **1989 · Hayes, Zettle y Rosenfarb.** Desarrollan las definiciones de pliance, tracking y augmenting en el libro
   *Rule-governed behavior* (Hayes, Ed.).
 - **2001 · Hayes, Barnes-Holmes y Roche.** *Relational Frame Theory* explica las reglas como redes relacionales y
-  distingue el augmenting **formativo** del **motivador**.
+  distingue el **augmenting formativo** del **augmenting motivador**.
 - **2008 · Törneke, Luciano y Valdivia-Salas.** Revisan los problemas psicológicos que surgen de cada tipo: el pliance
   generalizado, el tracking que funciona a corto plazo y el augmenting que mantiene la evitación.
 - **2017 · Kissi y colegas.** Revisión sistemática: hay pocos estudios que manipulen directamente pliance, tracking y
@@ -745,12 +745,12 @@ alcanza: habría que descartar, por ejemplo, que quien le decía que llevara par
 :::
 
 :::pregunta 3
-"Cada 10 puntos son 30 segundos antes para la pausa" y "piensen en el café de la pausa". ¿Cuál es formativo y cuál
-motivador?
+"Cada 10 puntos son 30 segundos antes para la pausa" y "piensen en el café de la pausa". ¿Cuál es augmenting formativo y cuál
+augmenting motivador?
 
 **Respuesta comentada:**
-La primera es **formativa**: los puntos no tenían valor y la frase se lo creó, coordinándolos con segundos de pausa. La
-segunda es **motivadora**: la pausa ya era una consecuencia que importaba; la frase solo aumentó su valor por un momento,
+La primera es **augmenting formativo**: los puntos no tenían valor y la frase se lo creó, coordinándolos con segundos de pausa. La
+segunda es **augmenting motivador**: la pausa ya era una consecuencia que importaba; la frase solo aumentó su valor por un momento,
 haciéndola más presente.
 :::
 

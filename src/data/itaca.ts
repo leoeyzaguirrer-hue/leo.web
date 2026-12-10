@@ -62,7 +62,7 @@ export const labsItaca: LabItaca[] = [
       'Por qué la palabra «es» crea relaciones entre cosas que nunca viste juntas.',
       'Cómo aparece esto en frases como «soy un fracaso».',
     ],
-    conceptos: ['Clave relacional', 'Crel', 'Marco de coordinación', 'Responder relacional arbitrario'],
+    conceptos: ['Clave relacional', 'Crel', 'Marco de coordinación', 'Responder relacional arbitrariamente aplicable'],
     pregunta: 'Si te digo que un DAX es una manzana, ¿qué sabes ya de un DAX sin haberlo visto nunca?',
     conecta: [
       { slug: '01-equivalencia', porque: 'La equivalencia que «es» pone en palabras' },
@@ -71,9 +71,9 @@ export const labsItaca: LabItaca[] = [
   },
   {
     numero: '03', slug: '03-clases-relacionales', titulo: 'Formación de clases relacionales', corto: 'Clases',
-    resumen: 'Responder relacional arbitrario bajo distintas claves.', publicado: false,
+    resumen: 'Responder relacional arbitrariamente aplicable bajo distintas claves.', publicado: false,
     metas: [
-      'Qué significa responder de forma relacional arbitraria.',
+      'Qué significa el responder relacional arbitrariamente aplicable (RRAA).',
       'Cómo claves distintas (igual, opuesto, más que) forman redes distintas con los mismos estímulos.',
       'Las tres propiedades de un marco: implicación mutua, implicación combinatoria y transformación de funciones.',
     ],
@@ -100,17 +100,17 @@ export const labsItaca: LabItaca[] = [
     ],
   },
   {
-    numero: '05', slug: '05-contextos', titulo: 'Contexto relacional y funcional', corto: 'Contexto',
+    numero: '05', slug: '05-contextos', titulo: 'Claves relacionales y funcionales', corto: 'Claves',
     resumen: 'Crel y Cfunc: qué controla cómo respondemos.', publicado: false,
     metas: [
-      'La diferencia entre contexto relacional (Crel) y contexto funcional (Cfunc).',
+      'La diferencia entre clave relacional (Crel) y clave funcional (Cfunc).',
       'Cómo el contexto decide qué relación se deriva y qué función se transforma.',
       'Por qué en clínica intervenimos sobre el contexto y no solo sobre el contenido.',
     ],
     conceptos: ['Crel', 'Cfunc', 'Control contextual', 'Transformación de funciones'],
     pregunta: '¿Te pasa lo mismo al leer «limón» en una receta que al imaginarlo en tu boca?',
     conecta: [
-      { slug: '03-clases-relacionales', porque: 'Las claves son contexto relacional' },
+      { slug: '03-clases-relacionales', porque: 'Las claves relacionales (Crel)' },
       { slug: '04-transformacion', porque: 'El Cfunc elige qué función se transforma' },
     ],
   },
@@ -148,11 +148,11 @@ export const labsItaca: LabItaca[] = [
     numero: '08', slug: '08-valores', titulo: 'Valores y jerarquía', corto: 'Valores',
     resumen: 'Organización motivacional desde el augmenting.', publicado: false,
     metas: [
-      'Qué es un valor desde la RFT: augmenting y marcos jerárquicos.',
+      'Qué es un valor desde la RFT: augmenting y marcos de jerarquía.',
       'Cómo una red jerárquica organiza lo que más importa.',
       'Cómo trabajar valores en sesión sin convertirlos en reglas.',
     ],
-    conceptos: ['Valores', 'Augmenting', 'Marco jerárquico', 'Reforzador verbal'],
+    conceptos: ['Valores', 'Augmenting', 'Marco de jerarquía', 'Reforzador verbal'],
     pregunta: 'Si nadie fuera a enterarse nunca, ¿qué seguirías haciendo igual?',
     conecta: [
       { slug: '07-reglas', porque: 'El augmenting que da fuerza a un valor' },

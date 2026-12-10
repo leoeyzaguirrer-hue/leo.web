@@ -662,7 +662,7 @@
   const COLUMNAS = [
     { id: 'c1', cabeza: 'Yo soy ___', ayuda: 'una palabra o frase corta que te describa', nombre: 'Yo como contenido', otro: 'o yo conceptualizado', define: 'Lo que digo que soy: rasgos, roles, historias.' },
     { id: 'c2', cabeza: 'Ahora mismo noto ___', ayuda: 'algo que sientes, piensas o percibes ahora', nombre: 'Yo como proceso', otro: 'o conocimiento continuo de uno mismo', define: 'Lo que noto que hago, siento o pienso, mientras ocurre.' },
-    { id: 'c3', cabeza: '¿Desde dónde escribiste las dos anteriores?', ayuda: '', nombre: 'Yo como contexto', otro: 'o yo como perspectiva', define: 'El lugar desde el que se dicen las otras dos. No tiene frase propia: solo yo-aquí-ahora.' },
+    { id: 'c3', cabeza: '¿Desde dónde escribiste las dos anteriores?', ayuda: '', nombre: 'Yo como contexto', otro: '', define: 'El lugar desde el que se dicen las otras dos. No tiene frase propia: solo yo-aquí-ahora.' },
   ];
   const EJEMPLOS = {
     c1: ['soy profesora', 'soy ansioso', 'soy de Lima'],
@@ -1388,7 +1388,7 @@
         const rotulo = el('div', { class: 'y9-rotulo oculto' });
         diapo({ etiqueta: 'Cierre', titulo: '«Estoy teniendo el pensamiento de que…»', extra: [el('ol', { class: 'y9-defusion' }, filas), rotulo], clase: 'diapo--y9-ancha' });
         await revelar(filas, '→ la siguiente versión (lab 05)');
-        await rotar(rotulo, ['En el lab 05 vimos que la defusión cambia el contexto funcional. Ahora vemos **cómo**: con un marco deíctico (yo-aquí-ahora) y uno jerárquico (tengo, contiene).']);
+        await rotar(rotulo, ['En el lab 05 vimos que la defusión cambia la clave funcional. Ahora vemos **cómo**: con un marco deíctico (yo-aquí-ahora) y uno de jerarquía (tengo, contiene).']);
         await esperarAvance();
       },
     },

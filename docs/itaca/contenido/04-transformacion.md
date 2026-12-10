@@ -59,7 +59,7 @@ Al terminar este laboratorio podrás:
 
 :::conceptos
 Función de estímulo · Condicionamiento · Generalización · Transferencia de funciones · Transformación de funciones ·
-Experiencia directa · Contexto funcional (Cfunc)
+Experiencia directa · Clave funcional (Cfunc)
 :::
 
 :::mapa-paginas
@@ -361,7 +361,7 @@ Las panteras son peligrosas. Los gatos son como panteras. Ahora los gatos dan un
 :::fase Paso 16 · Adelanto: ¿por qué no viaja todo?
 **Qué se hace:** "Los gatos son como panteras. ¿Los gatos son negros?" (opciones: Sí · No · No se puede saber). La clase
 responde y Leo marca. Después: "Mi jefe es un león. ¿Tu jefe tiene melena?". No se comenta.
-**Para qué:** un gancho hacia el laboratorio 05 (contexto funcional, Cfunc): por qué viajan unas funciones y no otras.
+**Para qué:** un gancho hacia el laboratorio 05 (clave funcional, Cfunc): por qué viajan unas funciones y no otras.
 :::
 
 :::consigna
@@ -580,7 +580,7 @@ es el laboratorio cinco."
 - **Estímulo de control:** estímulo que pasa por el mismo procedimiento que los demás, pero sin la variable que se
   estudia (en el experimento, TELU).
 - **Extinción:** presentar el estímulo sin su consecuencia (la prueba se hizo sin sonido).
-- **Contexto funcional (Cfunc):** el contexto que selecciona qué funciones se transforman a través de una relación. Se
+- **Clave funcional (Cfunc):** la clave contextual que selecciona qué funciones se transforman a través de una relación. Se
   estudia en el lab 05.
 :::
 
@@ -802,7 +802,7 @@ Piensa en algo que evitas sin haber tenido nunca una mala experiencia con eso. �
 :::
 
 :::puente
-- **Lab 05 · Contexto relacional y funcional:** por qué viajan unas funciones y no otras.
+- **Lab 05 · Claves relacionales y funcionales:** por qué viajan unas funciones y no otras.
 - **Lab 07 · Reglas:** las reglas también transforman funciones ("si te muerde uno grande, te deja marca").
 - **Lab 01, viñeta 1:** el miedo que llegó al ascensor, ahora con el nombre del proceso.
 :::
