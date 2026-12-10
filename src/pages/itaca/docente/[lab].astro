@@ -1,6 +1,7 @@
 ---
 // Modo presentación genérico de un laboratorio que todavía no tiene experimento propio (/itaca/docente/lab-NN).
-// Zona docente: solo con la clave docente (middleware.js). Los labs 01 a 04 tienen su propia página y no pasan por aquí.
+// Zona docente: solo con la clave docente (middleware.js). Los labs con experimento propio (01 a 04, 08…) tienen su propia
+// página (docente/lab-NN.astro) y no pasan por aquí.
 // Cada ":::fase Paso N" de la página 1 de docs/itaca/contenido/NN-*.md es una diapositiva; las "Nota para Leo" van al
 // panel de notas (tecla N). Regla de Leo: cada paso cabe entero en una pantalla, sin scroll; la barra de arriba aparece
 // solo al pasar el mouse; el número de paso es mínimo; F pantalla completa. Lógica: public/js/itaca-presentacion.js
@@ -10,7 +11,7 @@ import { diapositivas } from '../../../lib/itaca-contenido';
 import '../../../styles/itaca-contenido.css';
 
 export function getStaticPaths() {
-  // Los labs con experimento propio (01 a 03, 06...) tienen su propia página de presentación (docente/lab-NN.astro).
+  // Los labs con experimento propio (01 a 04, 06, 08...) tienen su propia página de presentación (docente/lab-NN.astro).
   return labsItaca
     .filter((lab) => !tieneExperimento(lab.slug) && diapositivas(lab.numero).length)
     .map((lab) => ({ params: { lab: `lab-${lab.numero}` }, props: { lab } }));
