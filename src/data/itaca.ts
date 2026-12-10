@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '05-contextos', '06-coherencia', '07-reglas', '09-fabrica-yo'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '05-contextos', '06-coherencia', '07-reglas', '08-valores', '09-fabrica-yo'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);

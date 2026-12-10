@@ -83,6 +83,16 @@
       "permanent": false
     },
     {
+      "source": "/itaca/08-valores/:pagina(que-paso|teoria)",
+      "destination": "/itaca/08-valores/entender",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/08-valores/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/08-valores/aplicar",
+      "permanent": false
+    },
+    {
       "source": "/itaca/09-fabrica-yo/:pagina(que-paso|teoria)",
       "destination": "/itaca/09-fabrica-yo/entender",
       "permanent": false

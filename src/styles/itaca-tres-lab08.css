@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Ítaca · Lab 08 (valores y jerarquía) · Dibujos de la parada «Entender».
+   Complementa itaca-tres.css (molde común). Prefijo .ie8-. Sin estilos en línea (CSP).
+   Dibujos 2 y 3: una vez, y el JS común los repite mientras se ven. Dibujos 1, 4 y 5: en bucle.
+   ========================================================================== */
+.ie8 { --c8-oro: #e0a400; --c8-oro-suave: #fff3c4; --c8-gris: #9aa5b1; }
+
+/* ---------- Piezas comunes ---------- */
+.ie8-rama { fill: none; stroke: var(--t-linea); stroke-width: 2.5; stroke-linecap: round; }
+.ie8-nodo rect { fill: #fff; stroke: var(--t-azul); stroke-width: 2; }
+.ie8-nodo--cima rect { fill: var(--c8-oro-suave); stroke: var(--c8-oro); stroke-width: 3; }
+.ie8-nodo__t { font-size: 15px; font-weight: 700; letter-spacing: .03em; fill: var(--t-hondo); text-anchor: middle; }
+.ie8-nodo__t--cima { font-size: 16px; }
+.ie8-dir__t { font-size: 13px; font-weight: 600; fill: var(--t-hondo); text-anchor: middle; }
+.ie8-accion rect, .ie8-nueva rect, .ie8-falla rect { fill: #fff; stroke: var(--t-morado); stroke-width: 2; }
+.ie8-accion__t { font-size: 14px; font-weight: 600; fill: var(--t-hondo); text-anchor: middle; }
+.ie8-une { fill: none; stroke: var(--t-morado); stroke-width: 2.5; stroke-dasharray: 80; stroke-dashoffset: 0; }
+.ie8-lema { fill: var(--t-morado); text-anchor: middle; }
+.ie8-et { font-size: 15px; font-weight: 700; text-anchor: middle; }
+.ie8-et--ok { fill: var(--t-ok); }
+.ie8-et--mal { fill: var(--t-mal); }
+.ie8 .ie8-et--izq, .ie8 .ie8-fila, .ie8 .ie8-casilla__t, .ie8 .ie8-siempre { text-anchor: start; }
+.ie8-et--der { text-anchor: middle; }
+.ie8-sello circle { fill: var(--t-ok); stroke: #fff; stroke-width: 2; }
+.ie8-sello path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ie8-fila { font-size: 15px; font-weight: 700; fill: var(--t-morado); }
+.ie8-limites { padding: 18px 24px; border-radius: 18px; background: #fff; border: 1px dashed var(--t-linea); color: var(--t-suave); font-size: 15px; line-height: 1.5; }
+.ie8-limites ul { margin: 6px 0 0; padding-left: 18px; }
+.ie8-limites li + li { margin-top: 6px; }
+
+/* ---------- Tramo 1: lo de arriba baja, lo de abajo no sube (bucle de 8 s) ---------- */
+.ie8-baja { fill: none; stroke: var(--t-ok); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 190; stroke-dashoffset: 0; }
+.ie8-sube { fill: none; stroke: var(--t-mal); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 6 7; }
+.ie8-duda circle { fill: #fff; stroke: var(--t-mal); stroke-width: 2.5; }
+.ie8-duda__t { font-size: 20px; font-weight: 700; fill: var(--t-mal); text-anchor: middle; }
+.is-visto .ie8-baja { animation: ie8-traza 8s ease infinite; }
+.is-visto .ie8-sello { animation: ie8-ve-1 8s ease infinite; }
+.is-visto .ie8-sube { animation: ie8-ve-2 8s ease infinite; }
+.is-visto .ie8-duda { animation: ie8-ve-3 8s ease infinite; }
+@keyframes ie8-traza { 0% { stroke-dashoffset: 190; } 25%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 190; } }
+@keyframes ie8-ve-1 { 0%, 25% { opacity: 0; } 32%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie8-ve-2 { 0%, 40% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie8-ve-3 { 0%, 56% { opacity: 0; transform: scale(.6); } 64%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.ie8-duda { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Tramo 2: de cajas dentro de cajas a un árbol ---------- */
+.ie8-caja rect { fill: rgba(4, 85, 164, .06); stroke: var(--t-azul); stroke-width: 2; }
+.ie8-caja--2 rect { fill: rgba(4, 85, 164, .1); }
+.ie8-caja--3 rect { fill: var(--c8-oro-suave); stroke: var(--c8-oro); }
+.ie8-caja__t { font-size: 14px; font-weight: 600; fill: var(--t-hondo); text-anchor: middle; }
+.ie8-paso path { fill: none; stroke: var(--t-morado); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ie8-cuando { text-anchor: middle; }
+.ie8-caja, .ie8-paso, .ie8-hoja, .ie8-cuando { opacity: 0; }
+.is-visto .ie8-caja, .is-visto .ie8-paso, .is-visto .ie8-hoja, .is-visto .ie8-cuando { animation: ie-aparece .6s ease forwards; }
+.is-visto .ie8-caja--1 { animation-delay: .2s; } .is-visto .ie8-caja--2 { animation-delay: .8s; } .is-visto .ie8-caja--3 { animation-delay: 1.4s; }
+.is-visto .ie8-cuando--1 { animation-delay: 2s; } .is-visto .ie8-paso { animation-delay: 2.8s; }
+.is-visto .ie8-hoja { animation-delay: 3.4s; } .is-visto .ie8-cuando--2 { animation-delay: 4.2s; }
+
+/* ---------- Tramo 3: la acción se cuelga de la pirámide y se enciende ---------- */
+.ie8-nodo--usada rect { stroke: var(--t-morado); stroke-width: 3; }
+.ie8-brillo { fill: none; stroke: var(--c8-oro); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; opacity: .75; }
+.ie8 figure:not(.is-visto) .ie8-accion--cuelga { opacity: .4; }
+.is-visto .ie8-accion--cuelga { animation: ie8-cuelga 1s cubic-bezier(.3, 1.2, .5, 1) .4s both; }
+.is-visto .ie8-une--cuelga { animation: ie8-une .8s ease 1.4s both; }
+.is-visto .ie8-brillo { animation: ie8-brilla 1.2s ease 2.3s forwards; }
+.ie8-lema--tarde { opacity: 0; }
+.is-visto .ie8-lema--tarde { animation: ie-aparece .6s ease 4s forwards; }
+@keyframes ie8-cuelga { from { opacity: .4; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes ie8-une { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+@keyframes ie8-brilla { to { stroke-dashoffset: 0; } }
+@keyframes ie8-enciende { to { fill: var(--c8-oro-suave); stroke: var(--c8-oro); stroke-width: 3; } }
+.is-visto .ie8-accion--cuelga rect { animation: ie8-enciende .8s ease 3.4s forwards; }
+
+/* ---------- Tramo 4: genera, no se termina, resiste (bucle de 9 s) ---------- */
+.ie8-une--nueva { stroke-dashoffset: 0; }
+.ie8-nueva rect { stroke-dasharray: 5 4; }
+.ie8-casilla rect { fill: #fff; stroke: var(--t-hondo); stroke-width: 2.4; }
+.ie8-casilla--abierta rect { stroke: var(--c8-oro); stroke-dasharray: 4 4; }
+.ie8-visto { fill: none; stroke: var(--t-ok); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 0; }
+.ie8-casilla__t { font-size: 15px; font-weight: 600; fill: var(--t-hondo); }
+.ie8-siempre { fill: var(--t-morado); font-style: italic; }
+.ie8-tacha { fill: none; stroke: var(--t-mal); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 0; }
+.ie8-falla rect { stroke: var(--t-mal); }
+.is-visto .ie8-nueva { animation: ie8-nueva 9s ease infinite; }
+.is-visto .ie8-une--nueva { animation: ie8-une-b 9s ease infinite; }
+.is-visto .ie8-visto { animation: ie8-visto 9s ease infinite; }
+.is-visto .ie8-siempre { animation: ie8-ve-s 9s ease infinite; }
+.is-visto .ie8-tacha { animation: ie8-tacha 9s ease infinite; }
+.is-visto .ie8-sigue rect { animation: ie8-late 9s ease infinite; }
+@keyframes ie8-nueva { 0% { opacity: 0; transform: translateY(-14px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ie8-une-b { 0%, 10% { stroke-dashoffset: 80; } 18%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 80; } }
+@keyframes ie8-visto { 0%, 28% { stroke-dashoffset: 30; } 36%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 30; } }
+@keyframes ie8-ve-s { 0%, 38% { opacity: 0; } 46%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie8-tacha { 0%, 56% { stroke-dashoffset: 160; } 66%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 160; } }
+@keyframes ie8-late { 0%, 68% { stroke-width: 3; } 74% { stroke-width: 6; } 80%, 100% { stroke-width: 3; } }
+.is-visto .ie8-nueva rect { animation: ie8-nueva-luz 9s ease infinite; }
+@keyframes ie8-nueva-luz { 0%, 16% { fill: #fff; stroke: var(--t-morado); } 22%, 90% { fill: var(--c8-oro-suave); stroke: var(--c8-oro); } 100% { fill: #fff; } }
+
+/* ---------- Tramo 5: cuando nadie mira (bucle de 8 s) ---------- */
+.ie8-ojo__borde { fill: #fff; stroke: var(--t-hondo); stroke-width: 2.6; stroke-linejoin: round; }
+.ie8-ojo__nina { fill: var(--t-hondo); }
+.ie8-ojo__parpado { fill: none; stroke: var(--t-hondo); stroke-width: 2.6; stroke-linecap: round; }
+.ie8-ojo { transform-box: fill-box; transform-origin: center; }
+.ie8-cima-mira rect { fill: #eef1f4; stroke: var(--t-azul); stroke-width: 2; }
+.ie8-une--firme { stroke: var(--c8-oro); stroke-width: 4; }
+.ie8-accion--firme rect { fill: var(--c8-oro-suave); stroke: var(--c8-oro); stroke-width: 3; }
+.is-visto .ie8-ojo__borde, .is-visto .ie8-ojo__nina { animation: ie8-cierra 8s ease infinite; }
+.is-visto .ie8-ojo__borde, .is-visto .ie8-ojo__nina { transform-box: view-box; transform-origin: 260px 34px; }
+.is-visto .ie8-pira--mira { animation: ie8-apaga 8s ease infinite; }
+@keyframes ie8-cierra { 0%, 35% { transform: scaleY(1); } 42%, 85% { transform: scaleY(.06); } 92%, 100% { transform: scaleY(1); } }
+@keyframes ie8-apaga { 0%, 42% { opacity: 1; filter: none; } 52%, 85% { opacity: .28; filter: grayscale(1); } 95%, 100% { opacity: 1; filter: none; } }
+
+/* ---------- Sin movimiento o sin JavaScript: el estado final, quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ie8 .ie8-caja, .ie8 .ie8-paso, .ie8 .ie8-hoja, .ie8 .ie8-cuando, .ie8 .ie8-lema--tarde, .ie8 .ie8-sello, .ie8 .ie8-sube,
+  .ie8 .ie8-duda, .ie8 .ie8-nueva, .ie8 .ie8-siempre, .ie8 .ie8-accion { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .ie8 .ie8-brillo, .ie8 .ie8-baja, .ie8 .ie8-tacha, .ie8 .ie8-visto, .ie8 .ie8-une { stroke-dashoffset: 0 !important; animation: none !important; }
+  .ie8 .ie8-ojo__borde, .ie8 .ie8-ojo__nina, .ie8 .ie8-pira--mira { animation: none !important; }
+}
+.ie8:not(.ie--js) .ie8-caja, .ie8:not(.ie--js) .ie8-paso, .ie8:not(.ie--js) .ie8-hoja, .ie8:not(.ie--js) .ie8-cuando,
+.ie8:not(.ie--js) .ie8-lema--tarde, .ie8:not(.ie--js) .ie8-accion { opacity: 1; transform: none; }
+.ie8:not(.ie--js) .ie8-brillo { stroke-dashoffset: 0; }
+
+/* Celular (docs/itaca/movil.md). Va aquí y no en itaca-movil.css: en el build esta hoja carga después y la pisaría. */
+@media (max-width: 600px) {
+  .ie8-nodo__t { font-size: 18px; }
+  .ie8-nodo__t--cima { font-size: 18px; }
+  .ie8-dir__t { font-size: 15px; }
+  .ie8-accion__t { font-size: 17px; }
+  .ie8-et { font-size: 18px; }
+  .ie8-caja__t { font-size: 17px; }
+  .ie8-fila { font-size: 18px; }
+  .ie8-casilla__t { font-size: 17px; }
+  .ie8-duda__t { font-size: 24px; }
+  .ie8-limites { font-size: 16px; padding: 16px; }
+}
