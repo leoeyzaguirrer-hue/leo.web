@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '02-clave-es', '04-transformacion'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
@@ -87,9 +87,9 @@ export const labsItaca: LabItaca[] = [
     metas: [
       'Qué significa el responder relacional arbitrariamente aplicable (RRAA).',
       'Cómo claves distintas (igual, opuesto, más que) forman redes distintas con los mismos estímulos.',
-      'Las tres propiedades de un marco: implicación mutua, implicación combinatoria y transformación de funciones.',
+      'Por qué la RFT cambió los nombres de Sidman, y qué es un marco relacional.',
     ],
-    conceptos: ['Marco relacional', 'Implicación mutua', 'Implicación combinatoria', 'Oposición', 'Comparación'],
+    conceptos: ['Marco relacional', 'Implicación mutua', 'Implicación combinatoria', 'Comparación', 'Oposición', 'Distinción'],
     pregunta: 'Si A es más grande que B y B es más grande que C, ¿cómo es C respecto de A? ¿Necesitaste verlos?',
     conecta: [
       { slug: '02-clave-es', porque: 'La primera clave que trabajamos' },

@@ -315,6 +315,14 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
   aprende, parecido o clave, marco de coordinación, lo que viene). Escena clínica solo «Observa» (Tomás, «soy») en
   `src/data/itaca-clinica.ts`. Portada: `HeroRed` acepta `lab` con sus propios estímulos. Plan en la carpeta del
   proyecto `itaca/tres-paradas/lab02-plan.md`.
+- Lab 03: hecho. Entender en `src/components/itaca/lab03/Entender.astro` (seis tramos; dibujos con prefijo `ie3-` en
+  itaca-tres.css); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Martín: comparación y oposición) en
+  `src/data/itaca-clinica.ts`. Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab03-plan.md.
+- Lab 04: hecho. Entender en `src/components/itaca/lab04/Entender.astro` (seis tramos; dibujos con prefijo `ie4-` en
+  `src/styles/itaca-tres-lab04.css`; en el cierre, tus barras del experimento con `public/js/itaca-entender-lab04.js`);
+  nueve preguntas en `itaca-aplicar.ts`; escena clínica (Sofía y el avión: Observa + Tu turno) en `itaca-clinica.ts`.
+  La escena clínica común (`EscenaClinica.astro`, `itaca-clinica.js`, `itaca-clinica.css`) nació en este lab.
+  Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab04-plan.md.
 - Para migrar otro lab: sumar su slug a `labsTresParadas` (src/data/itaca.ts) y a `TRES_PARADAS` (public/js/itaca.js),
   crear su `Entender.astro`, sus preguntas en `itaca-aplicar.ts` y las redirecciones de sus páginas viejas en vercel.json.
 - La versión docente y la guía docente (`docs/itaca/contenido/NN-*.md`) no cambian.

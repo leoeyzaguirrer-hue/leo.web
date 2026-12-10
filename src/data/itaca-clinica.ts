@@ -98,4 +98,63 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'Una sola palabra como «soy» puede organizar mucho de lo que una persona hace. Detectarla en lo que dice el consultante es el primer paso. Qué hacer con ella lo verás en los laboratorios siguientes.',
   },
+  '03': {
+    titulo: 'Martín: «todos son mejores que yo»',
+    contexto:
+      'Martín tiene 26 años y hace dos semanas empezó en un trabajo nuevo. En la sesión de hoy habla de sus compañeros.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Martín',
+    observa: [
+      { quien: 'c', texto: 'En el trabajo nuevo todos son mejores que yo.' },
+      { quien: 't', texto: '¿Todos?' },
+      { quien: 'c', texto: 'Todos. Juan, Carla, hasta el que entró conmigo la misma semana.' },
+      { quien: 't', texto: '¿Y qué haces cuando piensas eso?' },
+      { quien: 'c', texto: 'Ya no pregunto nada en las reuniones.', gesto: 'baja la mirada' },
+      { quien: 'c', texto: 'Es que ahí o eres brillante o eres un fraude. Y brillante no soy.' },
+    ],
+    nota:
+      'Martín usa dos marcos del laboratorio. Uno de comparación: «mejores que yo», sin decir en qué; cada persona que conoce entra en la escalera por encima de él y, por implicación mutua, él queda «peor que todos». Otro de oposición: «brillante» o «fraude», sin nada en el medio; si no es brillante, al combinar queda del lado del fraude. Nadie le dijo que fuera un fraude: lo derivó.',
+    tuTurno: [
+      {
+        pregunta: 'En «todos son mejores que yo», ¿qué familia de marcos usa Martín?',
+        opciones: [
+          { texto: 'Coordinación', pista: 'Martín no dice que sean iguales a él. Dice que están por encima.' },
+          { texto: 'Comparación', ok: true },
+          { texto: 'Oposición', pista: '«Mejor que» no pone a las personas en dos polos: las ordena en grados, como una escalera.' },
+          { texto: 'Distinción', pista: 'No solo dice que son distintos: dice que están más arriba que él.' },
+        ],
+        bien: '«Mejor que» es una clave de comparación. Y como no dice en qué, se puede aplicar a cualquier persona y a cualquier cosa.',
+      },
+      {
+        pregunta: 'Y en «o eres brillante o eres un fraude», ¿qué familia usa?',
+        opciones: [
+          { texto: 'Comparación', pista: 'Aquí no hay grados ni escalera: solo dos extremos, sin nada en el medio.' },
+          { texto: 'Oposición', ok: true },
+          { texto: 'Coordinación', pista: 'Brillante y fraude no se presentan como iguales, sino como contrarios.' },
+        ],
+        bien: 'Son dos polos contrarios. Y con solo dos polos, todo lo que no es «brillante» queda del lado del «fraude».',
+      },
+      {
+        pregunta: 'Elige cómo sigue la terapeuta para hacer visible la comparación.',
+        frase: 'Cuando dices que son mejores que tú, me pregunto: {0}',
+        opciones: [
+          { texto: '¿mejores en qué, exactamente?', ok: true },
+          { texto: '¿no será que eres tan bueno como ellos?', pista: 'Discutir si es mejor o peor deja la comparación funcionando, solo que en otra dirección. Busca una pregunta que muestre la clave.' },
+          { texto: '¿desde cuándo te sientes inferior?', pista: 'Esa pregunta busca una causa en el pasado. Aquí se trata de ver cómo está relacionando ahora.' },
+        ],
+        bien: 'Pedir la dimensión («¿en qué?») vuelve concreta una comparación que se aplicaba a todo. Lo concreto se puede contrastar con lo que pasa en el trabajo.',
+      },
+      {
+        pregunta: '¿Qué pregunta abre grados entre «brillante» y «fraude»?',
+        opciones: [
+          { texto: '«Pero tú eres brillante, créeme.»', pista: 'Martín sigue con los mismos dos polos: solo lo cambias de lado. Busca algo que meta un punto medio.' },
+          { texto: '«Del 1 al 10, ¿qué tan bien te salió la tarea de ayer?»', ok: true },
+          { texto: '«¿Entonces crees que eres un fraude?»', pista: 'Esa pregunta lo deja dentro de la misma oposición. Busca una que ponga grados.' },
+        ],
+        bien: 'Una escala del 1 al 10 trae una comparación con grados donde la oposición solo tenía dos polos. Entre brillante y fraude aparece espacio.',
+      },
+    ],
+    cierre:
+      'En consulta no solo importa qué dice la persona, sino con qué clave lo relaciona. Escuchar el marco ayuda a elegir la pregunta.',
+  },
 };
