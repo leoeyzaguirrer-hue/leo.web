@@ -1,0 +1,120 @@
+---
+// Escena clínica (parada «Aplicar», 3 paradas): «Observa» un fragmento de sesión con dos personas sentadas y, si el lab
+// lo pide, «Tu turno» con preguntas autocorregibles de a una. Datos: src/data/itaca-clinica.ts.
+// Comportamiento: public/js/itaca-clinica.js (el diálogo aparece línea por línea; quien habla se ilumina en el dibujo).
+// Sin JavaScript se ve todo el diálogo, la nota y las respuestas en desplegables.
+import Ico from './Ico.astro';
+import type { LabItaca } from '../../data/itaca';
+import type { EscenaClinica } from '../../data/itaca-clinica';
+interface Props { lab: LabItaca; escena: EscenaClinica; siguiente: string; textoSiguiente: string }
+const { lab, escena, siguiente, textoSiguiente } = Astro.props;
+const letras = 'abcdef';
+const turnos = escena.tuTurno ?? [];
+const partes = (frase: string) => frase.split('{0}');
+---
+
+<section class="ic" id="escena" data-clinica={lab.slug} aria-labelledby="ic-t" tabindex="-1">
+  <header class="ic-cabeza">
+    <p class="ie-kicker">Última parte · En sesión</p>
+    <h2 class="ic-t" id="ic-t">{escena.titulo}</h2>
+    <p class="ic-contexto">{escena.contexto}</p>
+    <p class="ic-aviso">Escena inventada con fines de aprendizaje.</p>
+  </header>
+
+  <div class="ic-observa">
+    <p class="ic-etapa"><span>1</span>Observa</p>
+    <div class="ic-sala" data-ic-sala>
+      <svg class="ic-svg" viewBox="0 0 560 250" role="img" aria-labelledby="ic-svg-t">
+        <title id="ic-svg-t">{`Dos personas sentadas frente a frente: a la izquierda ${escena.terapeuta.toLowerCase() === 'terapeuta' ? 'la terapeuta' : escena.terapeuta}, a la derecha ${escena.consultante}.`}</title>
+        <ellipse class="ic-alfombra" cx="280" cy="222" rx="250" ry="22" />
+        <!-- Mesita con planta -->
+        <g class="ic-mesa"><rect x="252" y="160" width="56" height="8" rx="4" /><rect x="262" y="168" width="6" height="46" /><rect x="292" y="168" width="6" height="46" />
+          <path class="ic-maceta" d="M268 160 l4 -18 h16 l4 18 z" /><path class="ic-hoja" d="M280 142 q-14 -18 -4 -34 q10 14 4 34 M280 142 q14 -16 6 -30 q-12 10 -6 30" /></g>
+        <!-- Terapeuta (izquierda) -->
+        <g class="ic-persona ic-persona--t" data-ic-p="t">
+          <path class="ic-silla" d="M70 214 v-70 q0 -14 14 -14 h10 v54 h86 v30" />
+          <path class="ic-cuerpo" d="M112 182 q-6 -56 30 -64 q34 6 28 64 z" />
+          <path class="ic-pierna" d="M140 182 h54 v34" />
+          <circle class="ic-cabeza-p" cx="146" cy="96" r="22" />
+          <path class="ic-pelo" d="M124 94 q2 -28 26 -26 q20 2 20 22 q-12 -10 -46 4" />
+          <g class="ic-globo"><path d="M170 40 h64 a14 14 0 0 1 14 14 v12 a14 14 0 0 1 -14 14 h-46 l-12 12 v-12 h-6 a14 14 0 0 1 -14 -14 v-12 a14 14 0 0 1 14 -14 z" />
+            <circle cx="188" cy="60" r="4" /><circle cx="202" cy="60" r="4" /><circle cx="216" cy="60" r="4" /></g>
+          <text class="ic-nombre" x="146" y="244">{escena.terapeuta}</text>
+        </g>
+        <!-- Consultante (derecha) -->
+        <g class="ic-persona ic-persona--c" data-ic-p="c">
+          <path class="ic-silla" d="M490 214 v-70 q0 -14 -14 -14 h-10 v54 h-86 v30" />
+          <path class="ic-cuerpo" d="M448 182 q6 -56 -30 -64 q-34 6 -28 64 z" />
+          <path class="ic-pierna" d="M420 182 h-54 v34" />
+          <circle class="ic-cabeza-p" cx="414" cy="96" r="22" />
+          <path class="ic-pelo" d="M392 100 q-4 -34 24 -34 q26 0 26 30 q0 18 -6 28 q2 -24 -10 -32 q-14 10 -34 8" />
+          <g class="ic-globo"><path d="M390 40 h-64 a14 14 0 0 0 -14 14 v12 a14 14 0 0 0 14 14 h46 l12 12 v-12 h6 a14 14 0 0 0 14 -14 v-12 a14 14 0 0 0 -14 -14 z" />
+            <circle cx="344" cy="60" r="4" /><circle cx="358" cy="60" r="4" /><circle cx="372" cy="60" r="4" /></g>
+          <text class="ic-nombre" x="414" y="244">{escena.consultante}</text>
+        </g>
+      </svg>
+    </div>
+
+    <ol class="ic-dialogo" data-ic-dialogo aria-live="polite">
+      {escena.observa.map((l) => (
+        <li class:list={['ic-linea', `ic-linea--${l.quien}`]} data-ic-linea data-quien={l.quien}>
+          <span class="ic-linea__quien">{l.quien === 't' ? escena.terapeuta : escena.consultante}</span>
+          <p class="ic-linea__txt">{l.texto}{l.gesto && <em class="ic-linea__gesto"> ({l.gesto})</em>}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="ic-controles" data-ic-controles hidden>
+      <button type="button" class="il-btn il-btn--primary" data-ic-play><span aria-hidden="true">▶</span> <span data-ic-play-txt>Ver la sesión</span></button>
+      <button type="button" class="il-btn il-btn--secondary" data-ic-todo>Mostrar todo</button>
+    </div>
+
+    <aside class="ic-nota" data-ic-nota>
+      <p class="ic-nota__t">Lo que se ve aquí</p>
+      <p>{escena.nota}</p>
+    </aside>
+  </div>
+
+  {turnos.length > 0 && (
+    <div class="ic-turno" data-ic-turno>
+      <p class="ic-etapa"><span>2</span>Tu turno</p>
+      <ol class="ic-qs">
+        {turnos.map((q, n) => (
+          <li class="ia-q ic-q" data-ic-q>
+            {turnos.length > 1 && <p class="ic-q__n">{n + 1} de {turnos.length}</p>}
+            <h3 class="ia-q__t">{q.pregunta}</h3>
+            {q.frase && (
+              <p class="ic-frase"><span class="ic-frase__quien">{escena.terapeuta}:</span> «{partes(q.frase)[0]}<span class="ic-hueco" data-ic-hueco>{'_____'}</span>{partes(q.frase)[1]}»</p>
+            )}
+            <div class="ia-ops" role="group" aria-label="Opciones">
+              {q.opciones.map((o, k) => (
+                <button type="button" class="ia-op" data-ok={o.ok ? '1' : undefined} data-pista={o.pista} data-texto={o.texto}>
+                  <span class="ia-op__l">{letras[k]}</span><span class="ia-op__t">{o.texto}</span>
+                </button>
+              ))}
+            </div>
+            <div class="ia-fb ia-fb--mal" data-ic-mal role="status" hidden>
+              <span class="ia-fb__ico" aria-hidden="true">!</span>
+              <p><strong>Todavía no.</strong> <span data-ic-pista></span> Inténtalo otra vez.</p>
+            </div>
+            <div class="ia-fb ia-fb--bien" data-ic-bien role="status" hidden>
+              <span class="ia-fb__ico" aria-hidden="true"><Ico name="check" /></span>
+              <p><strong>¡Bien!</strong> {q.bien}</p>
+              {n + 1 < turnos.length && <button type="button" class="il-btn il-btn--primary ia-sig" data-ic-sig>Siguiente <Ico name="arrow" /></button>}
+            </div>
+            <details class="ia-sol" data-ic-sol>
+              <summary>Ver la respuesta</summary>
+              <p><strong>{q.opciones.find((o) => o.ok)?.texto}.</strong> {q.bien}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  <footer class="ic-fin" data-ic-fin>
+    {escena.cierre && <p class="ic-fin__p">{escena.cierre}</p>}
+    <div class="il-row">
+      <a class="il-btn il-btn--primary" href={siguiente}>{textoSiguiente} <Ico name="arrow" /></a>
+    </div>
+  </footer>
+</section>

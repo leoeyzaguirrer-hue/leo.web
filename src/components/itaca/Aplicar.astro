@@ -4,8 +4,9 @@
 import Ico from './Ico.astro';
 import type { LabItaca } from '../../data/itaca';
 import type { Pregunta } from '../../data/itaca-aplicar';
-interface Props { lab: LabItaca; preguntas: Pregunta[]; siguiente: string; textoSiguiente: string }
-const { lab, preguntas, siguiente, textoSiguiente } = Astro.props;
+// escena: el lab tiene escena clínica después de las preguntas (EscenaClinica.astro); el cierre invita a pasar a ella.
+interface Props { lab: LabItaca; preguntas: Pregunta[]; siguiente: string; textoSiguiente: string; escena?: boolean }
+const { lab, preguntas, siguiente, textoSiguiente, escena = false } = Astro.props;
 const letras = 'abcdef';
 const respuesta = (p: Pregunta) =>
   p.tipo === 'opcion' ? p.opciones.find((o) => o.ok)!.texto
@@ -46,7 +47,7 @@ const partes = (frase: string) => frase.split(/(\{\d+\})/);
           <div class="ia-clas" data-pista={p.pista}>
             {p.items.map((it) => (
               <div class="ia-fila" data-correcta={it.correcta}>
-                <span class="ia-fila__e">{it.texto}</span>
+                <span class:list={['ia-fila__e', it.texto.length > 14 && 'ia-fila__e--largo']}>{it.texto}</span>
                 <div class="ia-fila__ops" role="group" aria-label={`Propiedad de ${it.texto}`}>
                   {p.categorias.map((c) => <button type="button" class="ia-chip" data-valor={c}>{c}</button>)}
                 </div>
@@ -94,11 +95,14 @@ const partes = (frase: string) => frase.split(/(\{\d+\})/);
 
   <section class="ia-fin il-night" data-ia-fin hidden aria-labelledby="ia-fin-t" tabindex="-1">
     <div class="ia-fin__hex" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="ie-kicker">Laboratorio {lab.numero} completado</p>
+    <p class="ie-kicker">{escena ? 'Preguntas completadas' : `Laboratorio ${lab.numero} completado`}</p>
     <h2 id="ia-fin-t" class="ia-fin__t">Respondiste las {preguntas.length} preguntas.</h2>
     <p class="ia-fin__p" data-ia-resumen></p>
+    {escena && <p class="ia-fin__p">Queda una última parte: ver cómo se ve esto en una sesión.</p>}
     <div class="il-row ia-fin__acciones">
-      <a class="il-btn il-btn--primary" href={siguiente}>{textoSiguiente} <Ico name="arrow" /></a>
+      {escena
+        ? <a class="il-btn il-btn--primary" href="#escena" data-ia-escena>Ir a la sesión <Ico name="arrow" /></a>
+        : <a class="il-btn il-btn--primary" href={siguiente}>{textoSiguiente} <Ico name="arrow" /></a>}
       <button type="button" class="il-btn ia-repetir" data-ia-repetir>Hacerlas de nuevo</button>
     </div>
   </section>
