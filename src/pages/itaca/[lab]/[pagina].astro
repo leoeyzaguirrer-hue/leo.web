@@ -6,7 +6,7 @@ import Itaca from '../../../layouts/Itaca.astro';
 import Ico from '../../../components/itaca/Ico.astro';
 import Emblem from '../../../components/itaca/Emblem.astro';
 import LabMenu from '../../../components/itaca/LabMenu.astro';
-import { labsItaca, paginasLab, type LabItaca, type PaginaLab } from '../../../data/itaca';
+import { labsItaca, paginasLab, iconoPagina, tieneExperimento, type LabItaca, type PaginaLab } from '../../../data/itaca';
 import '../../../styles/itaca-lab01.css';
 import '../../../styles/itaca-lab02.css';
 import '../../../styles/itaca-lab03.css';
@@ -41,8 +41,18 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
     <div class="il-labpage">
       <LabMenu lab={lab} actual={i} />
       <div class="il-content">
+        <ol class="il-pasosm" aria-label={`Paradas del laboratorio ${lab.numero}`}>
+          {paginasLab.map((p, k) => (
+            <li class:list={[k === i && 'is-current']}>
+              <a href={`${base}/${p.slug}`} data-pag={k + 1} aria-current={k === i ? 'page' : undefined} aria-label={`Parada ${k + 1}: ${p.titulo}`}>
+                <span class="il-pasosm__n">{k + 1}</span>
+                {k === i && <strong>{p.titulo}</strong>}
+              </a>
+            </li>
+          ))}
+        </ol>
         <div class="il-content__head">
-          <p class="il-eyebrow">Página {i + 1} de {paginasLab.length} · {pagina.momento === 'clase' ? 'En clase' : 'Después de clase'}</p>
+          <p class="il-eyebrow">Parada {i + 1} de {paginasLab.length} · {pagina.momento === 'clase' ? 'En clase' : 'Después de clase'}</p>
           <h1 class="il-h2">{pagina.titulo}</h1>
           <p class="il-lead">{pagina.texto}</p>
         </div>
@@ -55,9 +65,14 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
             <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · 1, 2, 3 para elegir · P pausa · F pantalla completa · R para empezar de nuevo.</p>
           </>
         ) : (
-          <div class="il-wip">
-            <Emblem numero={lab.numero} size="lg" />
-            <p>Esta página del Laboratorio {lab.numero} todavía se está preparando. Vuelve pronto: aquí va a estar el contenido de «{pagina.titulo}».</p>
+          <div class="il-wip il-wip--vivo">
+            <span class="il-wip__ico"><Ico name={iconoPagina[pagina.slug]} /></span>
+            <p class="il-wip__titulo">Próximamente</p>
+            <p>Aquí va a estar «{pagina.titulo}» del Laboratorio {lab.numero}: {pagina.texto.charAt(0).toLowerCase() + pagina.texto.slice(1)}</p>
+            <div class="il-row">
+              {tieneExperimento(lab.slug) && <a class="il-btn il-btn--primary" href={`${base}/experimento`}>Hacer el experimento <Ico name="arrow" /></a>}
+              <a class="il-btn il-btn--secondary" href={`${base}#paginas`}>Ver las 5 paradas</a>
+            </div>
           </div>
         )}
         <nav class="il-pagenav" aria-label="Páginas del laboratorio">

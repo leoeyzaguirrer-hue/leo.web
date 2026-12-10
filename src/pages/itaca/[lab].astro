@@ -3,15 +3,16 @@
 import Itaca from '../../layouts/Itaca.astro';
 import Ico from '../../components/itaca/Ico.astro';
 import Emblem from '../../components/itaca/Emblem.astro';
-import LabMenu from '../../components/itaca/LabMenu.astro';
-import { labsItaca, labPorSlug, paginasLab, type LabItaca } from '../../data/itaca';
+import Steps from '../../components/itaca/Steps.astro';
+import { labsItaca, labPorSlug, paginasLab, etapaDe, tieneExperimento, type LabItaca } from '../../data/itaca';
 
 export function getStaticPaths() {
   return labsItaca.map((lab, i) => ({ params: { lab: lab.slug }, props: { lab, siguiente: labsItaca[i + 1], anterior: labsItaca[i - 1] } }));
 }
 interface Props { lab: LabItaca; siguiente?: LabItaca; anterior?: LabItaca }
 const { lab, siguiente, anterior } = Astro.props;
-const enClase = paginasLab.filter((p) => p.momento === 'clase').length;
+const etapa = etapaDe(lab.slug);
+const listo = tieneExperimento(lab.slug);
 const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
 ---
 
@@ -20,20 +21,15 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
     <div class="il-cover__grid">
       <div class="il-cover__text">
         <p class="il-crumbs"><a href="/itaca">Laboratorios</a><span aria-hidden="true">/</span><span>Laboratorio {lab.numero}</span></p>
-        <p class="il-eyebrow">Laboratorio {lab.numero} de 09</p>
+        <p class="il-eyebrow">Laboratorio {lab.numero} de 09 · Etapa {etapa.numero}: {etapa.nombre}</p>
         <h1 class="il-cover__title">{lab.titulo}</h1>
-        <p class="il-cover__lead">{lab.resumen} Haz el experimento sin leer la teoría antes: la idea es que lo descubras.</p>
-        <ul class="il-cover__meta">
-          <li>{paginasLab.length} páginas</li>
-          <li>{enClase} en clase · {paginasLab.length - enClase} después</li>
-          <li><Ico name="users" small />Se abre en clase</li>
-        </ul>
+        <p class="il-cover__lead">{lab.resumen} {listo ? 'Haz el experimento sin leer la teoría antes: la idea es que lo descubras.' : 'Este laboratorio todavía se está preparando: por ahora puedes ver de qué trata.'}</p>
         <div class="il-row">
-          <a class="il-btn il-btn--primary" href={`/itaca/${lab.slug}/${paginasLab[0].slug}`}>Empezar el experimento <Ico name="arrow" /></a>
-          <a class="il-btn il-btn--secondary" href="#paginas">Ver las {paginasLab.length} páginas</a>
+          {listo && <a class="il-btn il-btn--primary" href={`/itaca/${lab.slug}/${paginasLab[0].slug}`}>Empezar el experimento <Ico name="arrow" /></a>}
+          <a class:list={['il-btn', listo ? 'il-btn--secondary' : 'il-btn--primary']} href="#paginas">Ver las {paginasLab.length} paradas</a>
         </div>
       </div>
-      <div class="il-cover__art" aria-hidden="true">
+      <div class="il-cover__art il-cover__art--vivo" aria-hidden="true">
         <span class="il-cover__num">{lab.numero}</span>
         <Emblem numero={lab.numero} size="xl" />
       </div>
@@ -41,32 +37,50 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
   </section>
 
   <section class="il-section">
-    <div class="il-brief">
-      <div class="il-brief__col">
-        <div class="il-stack">
-          <h2 class="il-h3">Qué vas a aprender</h2>
-          <ol class="il-goals">{lab.metas.map((m) => <li>{m}</li>)}</ol>
+    <div class="il-section__inner">
+      <div class="il-night il-intu" data-intuicion={lab.slug}>
+        <div class="il-intu__q">
+          <p class="il-eyebrow">Antes de empezar · tu primera intuición</p>
+          <h2 class="il-prompt__q">{lab.pregunta}</h2>
+          <p class="il-prompt__note">No hace falta que lo sepas. Piensa lo primero que se te ocurra y vuelve a esta pregunta al terminar.</p>
         </div>
-        <div class="il-stack">
-          <h2 class="il-h3">Conceptos clave</h2>
-          <ul class="il-terms">{lab.conceptos.map((c) => <li><span>{c}</span></li>)}</ul>
-        </div>
+        <form class="il-intu__form" data-intu-form hidden>
+          <label class="il-intu__label" for="intuicion">Escribe lo primero que pienses</label>
+          <textarea class="il-intu__input" id="intuicion" rows="3" maxlength="280" placeholder="Lo primero que pienso es…"></textarea>
+          <div class="il-row">
+            <button class="il-btn il-btn--primary" type="submit">Guardar mi intuición</button>
+            <p class="il-intu__ok" data-intu-ok role="status" hidden><Ico name="check" small />Guardada solo en tu navegador.</p>
+          </div>
+        </form>
       </div>
-      <div class="il-brief__col">
-        <aside class="il-prompt">
-          <p class="il-eyebrow">Antes de empezar</p>
-          <p class="il-prompt__q">{lab.pregunta}</p>
-          <p class="il-prompt__note">No hace falta que lo sepas: responde lo primero que pienses y vuelve a esta pregunta al terminar.</p>
-        </aside>
-        <div class="il-stack" id="paginas">
-          <h2 class="il-h3">Las {paginasLab.length} páginas</h2>
-          <LabMenu lab={lab} flat />
+
+      <div class="il-stack">
+        <div class="il-section__head">
+          <div>
+            <p class="il-eyebrow">La ruta de este laboratorio</p>
+            <h2 class="il-h2">Cinco paradas</h2>
+          </div>
         </div>
+        <Steps lab={lab} />
       </div>
     </div>
   </section>
 
   <section class="il-section il-section--alt">
+    <div class="il-brief">
+      <div class="il-stack">
+        <h2 class="il-h3">Qué te llevas</h2>
+        <ol class="il-goals">{lab.metas.map((m) => <li>{m}</li>)}</ol>
+      </div>
+      <div class="il-stack">
+        <h2 class="il-h3">Palabras nuevas</h2>
+        <ul class="il-terms">{lab.conceptos.map((c) => <li><span>{c}</span></li>)}</ul>
+        <p class="il-terms__nota">Las vas a encontrar explicadas en la parada 3, con el glosario.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="il-section">
     <div class="il-section__inner">
       <div class="il-section__head">
         <div>
@@ -93,7 +107,7 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
     </div>
   </section>
 
-  <section class="il-section">
+  <section class="il-section il-section--pager">
     <nav class="il-pager" aria-label="Otros laboratorios">
       {
         anterior ? (
