@@ -161,3 +161,13 @@
 
 /* Aplicar: filas de clasificar con textos largos (frases de casos) */
 .ia-fila__e--largo { flex: 1 1 100%; min-width: 0; padding: 10px 14px; text-align: left; font: 400 15.5px/1.45 var(--font-sans); background: var(--t-celeste); color: var(--t-tinta); border-left: 4px solid var(--t-azul); }
+
+/* Celular (≤ 600 px). Va aquí y no en itaca-movil.css porque este archivo se carga después y lo pisaría. */
+@media (max-width: 600px) {
+  .ie4-txt-fuerte { font-size: 17px; }
+  .ie4-rel-txt { font-size: 16px; }
+  .ie4-viaja text { font-size: 16px; }
+  .ie4-tus__t { font-size: 14px; }
+  .ie4-tus__nom { font-size: 15px; }
+  .ie4-tus__rel { font-size: 13px; }
+}

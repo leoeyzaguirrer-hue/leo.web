@@ -70,12 +70,8 @@
   .ie3-pie { font-size: 17px; }
   .ie3-tachado { font-size: 17px; }
   .ie3-pastilla__t { font-size: 17px; }
-  .ie4-txt-fuerte { font-size: 17px; }
-  .ie4-rel-txt { font-size: 16px; }
-  .ie4-viaja text { font-size: 16px; }
-  .ie4-tus__t { font-size: 14px; }
-  .ie4-tus__nom { font-size: 15px; }
-  .ie4-tus__rel { font-size: 13px; }
+  /* Lab 04 (.ie4-) y escena clínica (.ic-): sus tamaños de celular viven al final de itaca-tres-lab04.css e
+     itaca-clinica.css, porque esos archivos se cargan después que este. */
 
   /* Glosario y referencias */
   .ie-glosario summary { padding: 16px; min-height: 44px; font-size: 18px; }
@@ -119,15 +115,6 @@
   .ia-fb p { font-size: 17px; }
   .ia-sol { font-size: 16px; }
   .ia-fin { padding: 40px 18px 30px; }
-
-  /* Escena clínica */
-  .ic { padding: 22px 14px; border-radius: 22px; }
-  .ic-contexto { font-size: 18px; }
-  .ic-aviso { font-size: 14px; }
-  .ic-linea { max-width: 92%; }
-  .ic-linea__txt { font-size: 17.5px; }
-  .ic-linea__gesto { font-size: 15px; }
-  .ic-nota { font-size: 17px; }
 
   /* ---------- EXPERIMENTO (alumno) ---------- */
   /* La escena se sale del margen de la sección y ocupa todo el ancho. */
