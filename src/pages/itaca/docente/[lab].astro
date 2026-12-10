@@ -1,0 +1,64 @@
+---
+// Modo presentación genérico de un laboratorio que todavía no tiene experimento propio (/itaca/docente/lab-NN).
+// Zona docente: solo con la clave docente (middleware.js). Los labs 01 a 03 tienen su propia página y no pasan por aquí.
+// Cada ":::fase Paso N" de la página 1 de docs/itaca/contenido/NN-*.md es una diapositiva; las "Nota para Leo" van al
+// panel de notas (tecla N). Regla de Leo: cada paso cabe entero en una pantalla, sin scroll; la barra de arriba aparece
+// solo al pasar el mouse; el número de paso es mínimo; F pantalla completa. Lógica: public/js/itaca-presentacion.js
+import Itaca from '../../../layouts/Itaca.astro';
+import { labsItaca } from '../../../data/itaca';
+import { diapositivas } from '../../../lib/itaca-contenido';
+import '../../../styles/itaca-contenido.css';
+
+export function getStaticPaths() {
+  // Los labs 01 a 03 tienen su propia página de presentación.
+  return labsItaca
+    .filter((lab) => !['01', '02', '03'].includes(lab.numero) && diapositivas(lab.numero).length)
+    .map((lab) => ({ params: { lab: `lab-${lab.numero}` }, props: { lab } }));
+}
+const { lab } = Astro.props;
+const pasos = diapositivas(lab.numero);
+---
+
+<Itaca title={`Presentación · Lab ${lab.numero} · Zona docente`} description={`Modo presentación del laboratorio ${lab.numero}.`} bodyClass="il-body--pres" bare>
+  <div class="il-pres" data-presentacion>
+    <header class="il-pres__barra">
+      <nav class="il-pres__crumbs" aria-label="Ruta">
+        <a href="/itaca/docente">Zona docente</a>
+        <span aria-hidden="true">/</span>
+        <span>Lab {lab.numero} · {lab.titulo}</span>
+      </nav>
+      <div class="il-pres__acciones">
+        <button type="button" data-accion="indice">Índice (I)</button>
+        <button type="button" data-accion="notas">Notas (N)</button>
+        <button type="button" data-accion="completa">Pantalla completa (F)</button>
+        <a href={`/itaca/docente/guia/lab-${lab.numero}`}>Guía completa</a>
+      </div>
+    </header>
+
+    <div class="il-pres__escenario">
+      {pasos.map((p, k) => (
+        <section class="il-pres__diapo" data-diapo={k} hidden={k !== 0} aria-label={`Paso ${p.numero}`}>
+          <div class="il-pres__ajuste">
+            <h1 class="il-pres__titulo">{p.titulo}</h1>
+            <div class="il-pres__cuerpo" set:html={p.cuerpoHtml} />
+            {p.extrasHtml && <div class="il-pres__extras" set:html={p.extrasHtml} />}
+          </div>
+          <aside class="il-pres__notas" hidden>
+            <p class="il-pres__notas-titulo">Notas · Paso {p.numero}</p>
+            {p.notasHtml ? <div set:html={p.notasHtml} /> : <p>Sin notas para este paso.</p>}
+          </aside>
+        </section>
+      ))}
+    </div>
+
+    <nav class="il-pres__indice" hidden aria-label="Índice de pasos">
+      <ol>
+        {pasos.map((p, k) => <li><button type="button" data-ir={k}>{p.numero} · {p.titulo}</button></li>)}
+      </ol>
+    </nav>
+
+    <p class="il-pres__contador" aria-live="polite"><span data-actual>1</span>/{pasos.length}</p>
+    <p class="il-sr">Teclas: → o espacio avanzar · ← anterior · I índice · N notas · F pantalla completa · Inicio y Fin. Funciona con un control remoto de presentaciones.</p>
+  </div>
+  <script is:inline src="/js/itaca-presentacion.js" defer></script>
+</Itaca>

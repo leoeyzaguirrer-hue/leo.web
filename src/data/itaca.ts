@@ -176,4 +176,21 @@ export const labsItaca: LabItaca[] = [
   },
 ];
 
+/** Labs cuyo experimento ya está en la web (página 1). Añadir aquí el slug cuando se publique el siguiente. */
+export const labsConExperimento = ['01-equivalencia', '02-clave-es', '03-clases-relacionales'];
+export const tieneExperimento = (slug: string) => labsConExperimento.includes(slug);
+
+/** Las tres etapas del recorrido (salen de la frase de portada: relaciona, transforma y organiza). BORRADOR: Leo debe validar nombres y textos. */
+export const etapasItaca = [
+  { numero: 1, nombre: 'Relacionar', texto: 'Cómo aprendemos a unir cosas que nunca vimos juntas.', labs: labsItaca.slice(0, 3) },
+  { numero: 2, nombre: 'Transformar', texto: 'Cómo esas relaciones cambian lo que sentimos y hacemos.', labs: labsItaca.slice(3, 6) },
+  { numero: 3, nombre: 'Organizar', texto: 'Cómo el lenguaje ordena reglas, valores y el yo.', labs: labsItaca.slice(6, 9) },
+];
+export const etapaDe = (slug: string) => etapasItaca.find((e) => e.labs.some((l) => l.slug === slug))!;
+
+/** Ícono (Ico.astro) de cada una de las 5 páginas, por slug. */
+export const iconoPagina: Record<string, 'flask' | 'bulb' | 'play' | 'list' | 'chat'> = {
+  experimento: 'flask', 'que-paso': 'bulb', teoria: 'play', practica: 'list', 'sesion-clinica': 'chat',
+};
+
 export const labPorSlug = (slug: string) => labsItaca.find((l) => l.slug === slug);
