@@ -126,8 +126,10 @@
     setTimeout(function () { card.classList.remove('is-destacada'); }, 2200);
   }
   raiz.querySelectorAll('.ie-term').forEach(function (a) {
-    a.addEventListener('mouseenter', function () { mostrar(a); });
-    a.addEventListener('mouseleave', cerrarLuego);
+    // Pasar el mouse abre y cierra; en pantallas táctiles solo cuenta el toque (el «mouse» que simula el
+    // celular después de tocar cerraba la definición al instante).
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') mostrar(a); });
+    a.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') cerrarLuego(); });
     a.addEventListener('focus', function () { mostrar(a); });
     a.addEventListener('blur', cerrarLuego);
     a.addEventListener('click', function (e) {
@@ -136,8 +138,8 @@
       if (abierto === a && !tip.hidden && Date.now() - abiertoEn > 500) cerrar(); else mostrar(a);
     });
   });
-  tip.addEventListener('mouseenter', function () { clearTimeout(cerrarTimer); });
-  tip.addEventListener('mouseleave', cerrarLuego);
+  tip.addEventListener('pointerenter', function () { clearTimeout(cerrarTimer); });
+  tip.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') cerrarLuego(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
   document.addEventListener('click', function (e) { if (abierto && !tip.contains(e.target) && !e.target.closest('.ie-term')) cerrar(); });
   window.addEventListener('scroll', function () { if (abierto) cerrar(); }, { passive: true });
