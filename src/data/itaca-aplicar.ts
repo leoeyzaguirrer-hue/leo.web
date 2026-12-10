@@ -717,4 +717,113 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'La regla es la misma; cambia la consecuencia. Si la madre de Marta se muda, ella puede dejarlo. Si llega el verano, Bruno lo deja. Iris probablemente lo lleva igual.',
     },
   ],
+  '09': [
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué «yo» no se aprende igual que «mesa»?',
+      opciones: [
+        { texto: 'Porque «yo» es una palabra más abstracta.', pista: 'Eso no explica cómo se aprende. Piensa a quién apunta «yo» cuando lo dice tu mamá y cuando lo dices tú.' },
+        { texto: 'Porque a quién se refiere cambia según quién la dice: no hay un objeto fijo que señalar.', ok: true },
+        { texto: 'Porque los niños aprenden primero los sustantivos.', pista: 'El orden no es lo importante. Lo importante es que «mesa» apunta siempre a lo mismo y «yo» no.' },
+        { texto: 'Porque «yo» es un pronombre.', pista: 'Es cierto, pero no explica nada. ¿Qué tiene de especial a quién apunta?' },
+      ],
+      bien: '«Mesa» apunta siempre a un tipo de objeto. «Yo» apunta a quien habla, y cambia cada vez. Por eso se aprende con muchas preguntas en las que la respuesta depende de la posición.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Yo tengo un cuadrado rojo y tú tienes un círculo azul. Si yo fuera tú y tú fueras yo, ¿qué tendrías tú?',
+      opciones: [
+        { texto: 'El círculo azul', pista: 'Eso es lo que tienes desde tu lugar. La pregunta te pide ponerte en el mío.' },
+        { texto: 'El cuadrado rojo', ok: true },
+        { texto: 'Los dos', pista: 'Cada uno tiene una sola cosa. Si tú fueras yo, ¿qué tendrías?' },
+      ],
+      bien: 'Si tú fueras yo, estarías en mi lugar, y yo tengo el cuadrado rojo. Es una pregunta invertida: se da vuelta un marco, yo-tú.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Yo estoy sentado aquí, en la silla azul. Tú estás sentado allí, en la silla negra. Si yo fuera tú y tú fueras yo, y si aquí fuera allí y allí fuera aquí, ¿dónde estarías tú sentado?',
+      opciones: [
+        { texto: 'En la silla azul', pista: 'Eso sería con una sola inversión. Aquí hay dos, y la segunda deshace la primera.' },
+        { texto: 'En la silla negra', ok: true },
+        { texto: 'No se puede saber', pista: 'Sí se puede. Sigue las dos inversiones paso a paso: yo-tú te lleva a mi silla y aquí-allí te devuelve.' },
+      ],
+      bien: 'Las dos inversiones se anulan y quedas donde estabas, en la silla negra. Por eso estas preguntas cuestan: hay que seguir la pista de dos cambios de perspectiva.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Escena: hoy estoy en la cocina; ayer estaba en el jardín. Tú estás conmigo. Clasifica cada pregunta según su nivel.',
+      categorias: ['Simple', 'Invertida', 'Doble invertida'],
+      items: [
+        { texto: '«¿Dónde estoy yo ahora?»', correcta: 'Simple' },
+        { texto: '«Si ahora fuera ayer, ¿dónde estaría yo?»', correcta: 'Invertida' },
+        { texto: '«Si yo fuera tú y ahora fuera ayer, ¿dónde estarías tú?»', correcta: 'Doble invertida' },
+        { texto: '«¿Dónde estabas tú ayer?»', correcta: 'Simple' },
+      ],
+      pista: 'Cuenta cuántos «si… fuera…» tiene cada pregunta: ninguno, uno o dos.',
+      bien: 'Sin inversión, simple. Con una inversión, invertida. Con dos a la vez, doble invertida.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué las preguntas doblemente invertidas cuestan más que las simples?',
+      opciones: [
+        { texto: 'Porque los objetos son más difíciles de recordar.', pista: 'Los objetos son los mismos en los tres niveles. Lo que cambia es otra cosa.' },
+        { texto: 'Porque hay que cambiar de perspectiva dos veces, en dos marcos a la vez, y seguir la pista de las dos.', ok: true },
+        { texto: 'Porque tienen trampa: la respuesta no sigue ninguna regla.', pista: 'Sí siguen una regla: cada inversión cambia una posición. Con dos, se anulan.' },
+      ],
+      bien: 'El contenido es el mismo; lo que aumenta es la cantidad de cambios de posición. Por eso estas preguntas sirven para estudiar cómo se desarrolla la toma de perspectiva.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Clasifica cada frase.',
+      categorias: ['Yo como contenido', 'Yo como proceso'],
+      items: [
+        { texto: '«Soy una persona muy sensible»', correcta: 'Yo como contenido' },
+        { texto: '«Ahora noto que se me acelera el corazón»', correcta: 'Yo como proceso' },
+        { texto: '«Soy alguien que observa sus pensamientos sin engancharse»', correcta: 'Yo como contenido' },
+        { texto: '«En este momento me aparece el recuerdo de mi abuela»', correcta: 'Yo como proceso' },
+      ],
+      pista: '¿Describe cómo eres (un rasgo, un rol) o lo que notas mientras pasa? Ojo: hablar de «observar» no vuelve proceso a una frase.',
+      bien: 'Los rasgos son contenido, aunque el rasgo sea «sé observar mis pensamientos». Lo que notas mientras ocurre es proceso.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Cuál de estas frases es yo como contexto?',
+      opciones: [
+        { texto: '«Soy el observador de mis pensamientos»', pista: 'Es una descripción de ti, otro rasgo. Eso es yo como contenido.' },
+        { texto: '«Ahora noto que estoy tranquila»', pista: 'Es algo que notas mientras pasa: yo como proceso.' },
+        { texto: '«Soy una persona consciente»', pista: 'Otra descripción de cómo eres: yo como contenido.' },
+        { texto: 'Ninguna: el yo como contexto no tiene una frase propia.', ok: true },
+      ],
+      bien: 'Como en la tercera columna: cualquier frase que escribas ya es algo que dices ser o algo que notas. El yo como contexto es el lugar desde donde se dicen.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Una consultante dice: «Soy una madre horrible. Ayer le grité a mi hijo y no paro de pensarlo». ¿Qué parte es yo como contenido?',
+      opciones: [
+        { texto: '«Soy una madre horrible»', ok: true },
+        { texto: '«Ayer le grité a mi hijo»', pista: 'Es algo que pasó, un recuerdo de lo que hizo. No dice cómo es ella.' },
+        { texto: '«No paro de pensarlo»', pista: 'Describe lo que le pasa con el pensamiento. Busca la parte que dice qué es ella.' },
+      ],
+      bien: '«Soy una madre horrible» pone al yo en coordinación con «madre horrible»: es un rasgo, no algo que pasó ni algo que nota.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Qué cambia entre «soy inútil» y «estoy teniendo el pensamiento de que soy inútil»?',
+      opciones: [
+        { texto: 'Que el pensamiento desaparece.', pista: 'El pensamiento sigue en la frase. Lo que cambia es dónde queda respecto del yo.' },
+        { texto: 'Que la segunda frase demuestra que no es verdad.', pista: 'Ninguna de las dos discute si es verdad. Mira qué relación hay entre «yo» e «inútil» en cada una.' },
+        { texto: 'Que el yo deja de estar en coordinación con «inútil» y pasa a contenerlo, en jerarquía, desde yo-aquí-ahora.', ok: true },
+      ],
+      bien: 'En «soy inútil», lo de «inútil» pasa a todo el yo. En la segunda, «estoy» sitúa el yo-aquí-ahora y «teniendo» vuelve el pensamiento una parte. Es la defusión vista desde los marcos.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Verdadero o falso: el objetivo de la terapia es eliminar el yo como contenido y quedarse solo con el yo como contexto.',
+      opciones: [
+        { texto: 'Verdadero', pista: 'Sin yo como contenido no podrías contar tu historia ni decir quién eres. El problema es otro.' },
+        { texto: 'Falso', ok: true },
+      ],
+      bien: 'El yo como contenido es necesario. El problema aparece cuando es la única perspectiva y se vuelve rígido. Lo que se busca es poder moverse entre los tres.',
+    },
+  ],
 };

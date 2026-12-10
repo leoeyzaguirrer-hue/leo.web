@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Ítaca · Lab 09 (la fábrica del yo) · Dibujos de la parada «Entender».
+   Complementa itaca-tres.css (molde común). Prefijo .ie9-. Sin estilos en línea (CSP).
+   Colores de los objetos: los de la versión del alumno del experimento (triángulo verde, estrella naranja).
+   Dibujos 1, 2, 3 y 5: una vez, y el JS común los repite cada 10 s mientras se ven. Dibujo 4: en bucle.
+   ========================================================================== */
+.ie9 { --c9-verde: #23905a; --c9-verde-suave: #dcf3e6; --c9-naranja: #e07a10; --c9-naranja-suave: #ffe9d1; --c9-gris: #7b8794; --c9-gris-suave: #e6eaee; }
+.ie9 .ie-puertas { grid-template-columns: repeat(3, 1fr); }
+.ie9-lista { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.ie9-limites { margin: 0; padding: 14px 18px; border-left: 4px solid var(--t-amarillo); border-radius: 0 14px 14px 0; background: #fffbea; font-size: 15px; line-height: 1.55; color: var(--t-suave); }
+.ie9-limites strong { color: var(--t-hondo); }
+
+/* ---------- Comunes ---------- */
+.ie9-panel { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie9-panel--dorado { stroke: var(--t-amarillo); stroke-width: 3; }
+.ie9-persona circle { fill: #fff; stroke: var(--t-hondo); stroke-width: 2.6; }
+.ie9-persona path { fill: none; stroke: var(--t-hondo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ie9-globo rect { fill: var(--t-celeste); stroke: var(--t-azul); stroke-width: 1.5; }
+.ie9-globo--yo rect { fill: #fff3c4; stroke: #e0a400; }
+.ie9-globo__t { font-size: 16px; font-weight: 600; fill: var(--t-hondo); }
+.ie9-flecha { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; }
+.ie9-punta { fill: none; stroke: var(--t-azul); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ie9-flecha--a, .ie9-flecha--b, .ie9-punta--a, .ie9-punta--b { stroke: #e0a400; }
+.ie9-pie { fill: var(--t-azul); }
+.ie9-mesa rect { fill: #f3dcc0; stroke: #9a6a3a; stroke-width: 2.4; }
+.ie9-mesa path { fill: none; stroke: #9a6a3a; stroke-width: 3; stroke-linecap: round; }
+.ie9-pie--dorado { fill: var(--t-morado); }
+.ie9-alfiler { fill: var(--t-mal); stroke: #fff; stroke-width: 2; }
+.ie9-alfiler__ojo { fill: #fff; }
+.ie9-alfiler__sombra { fill: rgba(10, 61, 117, .18); }
+
+/* Aparecer y dibujar (se activan con .is-visto, que pone el JS común en la figura) */
+.ie9-esc, .ie9-tarde { opacity: 0; }
+.ie9-dibuja { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-visto .ie9-esc { animation: ie-aparece .6s ease forwards; }
+.is-visto .ie9-esc--1 { animation-delay: .2s; } .is-visto .ie9-esc--2 { animation-delay: 2.4s; }
+.is-visto .ie9-dibuja { animation: ie9-traza .9s ease forwards; }
+.is-visto .ie9-esc--1 .ie9-dibuja { animation-delay: .9s; } .is-visto .ie9-esc--2 .ie9-dibuja { animation-delay: 3.1s; }
+.is-visto .ie9-tarde { animation: ie-aparece .3s ease forwards; }
+.is-visto .ie9-esc--1 .ie9-tarde { animation-delay: 1.7s; } .is-visto .ie9-esc--2 .ie9-tarde { animation-delay: 3.9s; }
+@keyframes ie9-traza { to { stroke-dashoffset: 0; } }
+.ie9-pie { opacity: 0; }
+.is-visto .ie9-pie { animation: ie-aparece .5s ease 2s forwards; }
+.is-visto .ie9-pie--dorado { animation-delay: 4.3s; }
+
+/* ---------- Tramo 2: simple, invertida, doble ---------- */
+.ie9-fila__fondo { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie9-fila--doble .ie9-fila__fondo { stroke: var(--t-amarillo); stroke-width: 3; }
+.ie-svg text.ie9-fila__n, .ie-svg text.ie9-fila__s { text-anchor: start; }
+.ie9-fila__n { font-size: 17px; font-weight: 700; fill: var(--t-hondo); }
+.ie9-quien circle { fill: var(--t-celeste); stroke: var(--t-azul); stroke-width: 2; }
+.ie9-quien--tu circle { fill: #fff; stroke: var(--t-morado); }
+.ie9-quien__t { font-size: 16px; font-weight: 700; fill: var(--t-hondo); }
+.ie9-obj { stroke-width: 3; stroke-linejoin: round; }
+.ie9-obj--tri { fill: var(--c9-verde-suave); stroke: var(--c9-verde); }
+.ie9-obj--est { fill: var(--c9-naranja-suave); stroke: var(--c9-naranja); }
+.ie9-fila { opacity: 0; }
+.is-visto .ie9-fila { animation: ie-aparece .5s ease forwards; }
+.is-visto .ie9-fila--simple { animation-delay: .2s; } .is-visto .ie9-fila--inv { animation-delay: 1.4s; } .is-visto .ie9-fila--doble { animation-delay: 3.6s; }
+/* El triángulo (x 282) y la estrella (x 412) se cruzan: 130 de distancia. */
+.ie9-obj { transform-box: view-box; }
+.is-visto .ie9-fila--inv .ie9-obj--tri { animation: ie9-a-der 1s ease-in-out 2.2s forwards; }
+.is-visto .ie9-fila--inv .ie9-obj--est { animation: ie9-a-izq 1s ease-in-out 2.2s forwards; }
+.is-visto .ie9-fila--doble .ie9-obj--tri { animation: ie9-ida-vuelta-der 2.6s ease-in-out 4.4s forwards; }
+.is-visto .ie9-fila--doble .ie9-obj--est { animation: ie9-ida-vuelta-izq 2.6s ease-in-out 4.4s forwards; }
+@keyframes ie9-a-der { to { transform: translateX(130px); } }
+@keyframes ie9-a-izq { to { transform: translateX(-130px); } }
+@keyframes ie9-ida-vuelta-der { 0% { transform: none; } 40%, 60% { transform: translateX(130px); } 100% { transform: none; } }
+@keyframes ie9-ida-vuelta-izq { 0% { transform: none; } 40%, 60% { transform: translateX(-130px); } 100% { transform: none; } }
+
+/* ---------- Tramo 3: tres columnas; lo que se escribe en la tercera cae ---------- */
+.ie9-col rect { fill: #fff; stroke: var(--t-azul); stroke-width: 2; }
+.ie9-col--3 rect { stroke: var(--t-amarillo); stroke-width: 3; stroke-dasharray: 8 6; fill: #fffbea; }
+.ie9-col__cab { font-size: 15px; font-weight: 700; fill: var(--t-hondo); }
+.ie9-col__nom { fill: var(--t-azul); }
+.ie9-col--3 .ie9-col__nom { fill: var(--t-morado); }
+.ie9-tarjeta rect { fill: var(--t-celeste); stroke: var(--t-azul); stroke-width: 1.5; }
+.ie9-tarjeta--intento rect { fill: #fff; stroke: var(--t-mal); stroke-dasharray: 4 4; }
+.ie9-tarjeta__t { font-size: 14px; font-weight: 500; fill: var(--t-hondo); }
+.ie9-cae { opacity: 0; }
+.ie9-cae--1 { --dx: -174px; --dy: 50px; }
+.ie9-cae--2 { --dx: -348px; --dy: 50px; }
+.ie9-cae--3 { --dx: -348px; --dy: 100px; }
+.is-visto .ie9-cae { animation: ie9-cae 1.8s cubic-bezier(.5, 0, .3, 1) forwards; }
+.is-visto .ie9-cae--1 { animation-delay: .6s; } .is-visto .ie9-cae--2 { animation-delay: 2.4s; } .is-visto .ie9-cae--3 { animation-delay: 4.2s; }
+@keyframes ie9-cae {
+  0% { opacity: 0; transform: none; }
+  15%, 45% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+}
+.ie9-pin3 { opacity: 0; }
+.ie9-pin3__t { font-size: 15px; font-weight: 700; fill: var(--t-morado); }
+.is-visto .ie9-pin3 { animation: ie-aparece .6s ease 6.2s forwards; }
+
+/* ---------- Tramo 4: el alfiler quieto; los contenidos pasan (bucle de 12 s) ---------- */
+.ie9-halo { fill: rgba(253, 193, 20, .18); stroke: var(--t-amarillo); stroke-width: 2; stroke-dasharray: 6 6; }
+.is-visto .ie9-halo { animation: ie9-halo 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ie9-halo { 50% { transform: scale(1.06); } }
+.ie9-yoaqui { font-size: 18px; font-weight: 700; fill: var(--t-morado); }
+.ie9-pasa { opacity: 0; }
+.ie9-pasa rect { fill: #fff; stroke: var(--t-azul); stroke-width: 1.5; }
+.ie9-pasa--2 rect { fill: var(--c9-gris-suave); stroke: var(--c9-gris); }
+.ie9-pasa__t { font-size: 15px; font-weight: 500; fill: var(--t-hondo); }
+.is-visto .ie9-pasa { animation: ie9-pasa 12s ease infinite; }
+.is-visto .ie9-pasa--2 { animation-delay: 2s; } .is-visto .ie9-pasa--3 { animation-delay: 4s; }
+.is-visto .ie9-pasa--4 { animation-delay: 6s; } .is-visto .ie9-pasa--5 { animation-delay: 8s; } .is-visto .ie9-pasa--6 { animation-delay: 10s; }
+@keyframes ie9-pasa { 0% { opacity: 0; } 5%, 30% { opacity: 1; } 38%, 100% { opacity: 0; } }
+
+/* ---------- Tramo 5: coordinación y jerarquía ---------- */
+.ie9-coord__c { fill: var(--c9-gris-suave); stroke: var(--c9-gris); stroke-width: 3; }
+.ie9-coord__t { font-size: 22px; font-weight: 700; fill: #4c5763; }
+.ie9-func { fill: var(--t-mal); }
+.ie9-flecha--paso, .ie9-punta--paso { stroke: var(--t-hondo); }
+.ie9-jer__c { fill: #fff; stroke: var(--t-amarillo); stroke-width: 4; }
+.ie9-jer__rot { font-size: 16px; font-weight: 700; fill: var(--t-morado); }
+.ie9-parte rect { fill: var(--t-celeste); stroke: var(--t-azul); stroke-width: 1.5; }
+.ie9-parte--gris rect { fill: var(--c9-gris-suave); stroke: var(--c9-gris); }
+.ie9-parte__t { font-size: 14px; font-weight: 500; fill: var(--t-hondo); }
+.ie9-coord, .ie9-jer, .ie9-parte { opacity: 0; }
+.is-visto .ie9-coord { animation: ie-aparece .6s ease .2s forwards; }
+.is-visto .ie9-flecha--paso { animation: ie9-traza .6s ease 1.6s forwards; }
+.is-visto .ie9-punta--paso { animation: ie-aparece .3s ease 2.1s forwards; }
+.is-visto .ie9-jer { animation: ie-aparece .6s ease 2.3s forwards; }
+.is-visto .ie9-parte { animation: ie-aparece .5s ease forwards; }
+.is-visto .ie9-parte--1 { animation-delay: 3s; } .is-visto .ie9-parte--2 { animation-delay: 3.6s; }
+.is-visto .ie9-parte--3 { animation-delay: 4.2s; } .is-visto .ie9-parte--4 { animation-delay: 4.8s; }
+
+/* ---------- Sin movimiento o sin JavaScript: el estado final, quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ie9 .ie9-esc, .ie9 .ie9-tarde, .ie9 .ie9-pie, .ie9 .ie9-fila, .ie9 .ie9-pin3, .ie9 .ie9-coord, .ie9 .ie9-jer, .ie9 .ie9-parte, .ie9 .ie9-pasa { opacity: 1 !important; animation: none !important; }
+  .ie9 .ie9-dibuja { stroke-dashoffset: 0 !important; animation: none !important; }
+  .ie9 .ie9-cae { opacity: 1 !important; animation: none !important; transform: translate(var(--dx), var(--dy)); }
+  .ie9 .ie9-fila--inv .ie9-obj--tri { animation: none !important; transform: translateX(130px); }
+  .ie9 .ie9-fila--inv .ie9-obj--est { animation: none !important; transform: translateX(-130px); }
+}
+.ie9:not(.ie--js) .ie9-esc, .ie9:not(.ie--js) .ie9-tarde, .ie9:not(.ie--js) .ie9-pie, .ie9:not(.ie--js) .ie9-fila,
+.ie9:not(.ie--js) .ie9-pin3, .ie9:not(.ie--js) .ie9-coord, .ie9:not(.ie--js) .ie9-jer, .ie9:not(.ie--js) .ie9-parte, .ie9:not(.ie--js) .ie9-pasa { opacity: 1; }
+.ie9:not(.ie--js) .ie9-dibuja { stroke-dashoffset: 0; }
+.ie9:not(.ie--js) .ie9-cae { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+.ie9:not(.ie--js) .ie9-fila--inv .ie9-obj--tri { transform: translateX(130px); }
+.ie9:not(.ie--js) .ie9-fila--inv .ie9-obj--est { transform: translateX(-130px); }
+
+@media (max-width: 900px) { .ie9 .ie-puertas { grid-template-columns: 1fr; } }
+
+/* ---------- Celular (regla de docs/itaca/movil.md): rótulos más grandes ----------
+   Van aquí y no en itaca-movil.css porque al empaquetar, esta hoja queda después de itaca-movil.css
+   y sus tamaños de escritorio ganarían. */
+@media (max-width: 600px) {
+  .ie9-globo__t { font-size: 19px; }
+  .ie9-fila__n { font-size: 21px; }
+  .ie9-quien__t { font-size: 20px; }
+  .ie9-col__cab { font-size: 16px; } /* tres columnas en fila: crece poco */
+  .ie9-tarjeta__t { font-size: 14.5px; } /* tarjetas angostas */
+  .ie9-pin3__t { font-size: 18px; }
+  .ie9-yoaqui { font-size: 22px; }
+  .ie9-pasa__t { font-size: 18px; }
+  .ie9-coord__t { font-size: 25px; }
+  .ie9-jer__rot { font-size: 19px; }
+  .ie9-parte__t { font-size: 15px; }
+  .ie9-limites { font-size: 17px; }
+}

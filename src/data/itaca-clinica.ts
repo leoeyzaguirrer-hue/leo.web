@@ -296,4 +296,45 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'La misma frase, «tengo que ir», puede sostenerse por quien mira, por lo que pasa o por lo que vale. Antes de discutir si una regla es verdadera, conviene preguntar qué la sostiene.',
   },
+  '09': {
+    titulo: 'Tomás: «yo soy así»',
+    contexto:
+      'Tomás tiene 29 años y consulta por problemas con su pareja, Daniela. Revisa su teléfono a escondidas y después discuten. Es su cuarta sesión.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Tomás',
+    observa: [
+      { quien: 'c', texto: 'Es que yo soy así. Siempre he sido desconfiado.', gesto: 'se encoge de hombros' },
+      { quien: 't', texto: 'Ajá. Y justo antes de revisar el teléfono de Daniela, ¿qué notas?' },
+      { quien: 'c', texto: 'Un nudo en el estómago. Y la idea de que me está escondiendo algo.' },
+      { quien: 't', texto: 'Un nudo y una idea. ¿Los notas ahora, mientras me lo cuentas?' },
+      { quien: 'c', texto: 'Un poco, sí.' },
+      { quien: 't', texto: 'Te pregunto otra cosa. El Tomás de 15 años, ¿ya era desconfiado?' },
+      { quien: 'c', texto: 'A esa edad confiaba en todo el mundo. Hasta que mi papá se fue.', gesto: 'se queda pensando' },
+    ],
+    nota:
+      '«Soy desconfiado» es yo como contenido, y el terapeuta no lo discute. Primero invita al yo como proceso («¿qué notas?», «¿lo notas ahora?»). Después hace una pregunta deíctica: mirar desde otro ahora, el Tomás de 15 años. Desde ahí, lo que se mantiene no es el rasgo, sino el lugar desde el que Tomás mira, antes y hoy.',
+    tuTurno: [
+      {
+        pregunta: 'Dos semanas después, Tomás dice: «Volví a revisarle el teléfono. Ya te dije: soy así, no voy a cambiar». Elige la respuesta del terapeuta.',
+        opciones: [
+          { texto: '«No eres así. La semana pasada confiaste en ella.»', pista: 'Discutir el rasgo le da otro dato a la historia, y Tomás lo puede acomodar a «soy así». Busca una pregunta que cambie desde dónde mira.' },
+          { texto: '«Imagina al Tomás de 70 años mirando este momento. ¿Qué le diría al Tomás de hoy?»', ok: true },
+          { texto: '«Intenta no pensar en eso cuando aparezca.»', pista: 'Suprimir el pensamiento no cambia desde dónde responde Tomás. Y suele traerlo de vuelta.' },
+          { texto: '«Tú eres el observador, no tus pensamientos.»', pista: 'Le da otra frase sobre sí mismo. «Soy el observador» también es yo como contenido.' },
+        ],
+        bien: 'Es una pregunta deíctica: invierte ahora-entonces y yo-tú. Tomás mira «soy así» desde otro lugar, sin que nadie le discuta si es verdad.',
+      },
+      {
+        pregunta: 'Más adelante, Tomás cuenta: «Ya entendí: yo soy el observador, no mis pensamientos. Entonces no debería afectarme». ¿Qué está pasando?',
+        opciones: [
+          { texto: 'Llegó al yo como contexto.', pista: 'Mira la forma de la frase: «soy el observador» es una descripción de sí mismo, y además trae una regla.' },
+          { texto: '«Soy el observador» se volvió otra descripción de sí mismo, con su propia regla: es yo como contenido.', ok: true },
+          { texto: 'Está en yo como proceso.', pista: 'El proceso es notar lo que pasa mientras pasa («ahora noto el nudo»). Esto describe cómo es él.' },
+        ],
+        bien: 'Es la trampa de la tercera columna. Un buen paso sería volver al proceso: «Ahora, ¿qué notas?», incluido el enganche.',
+      },
+    ],
+    cierre:
+      'En consulta no hace falta discutir quién es la persona. Una pregunta que cambia el yo, el aquí o el ahora le deja mirar su historia desde otro lugar.',
+  },
 };
