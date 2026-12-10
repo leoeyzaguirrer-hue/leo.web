@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Ítaca · Lab 05 (claves relacionales y funcionales) · Dibujos de la parada «Entender».
+   Complementa itaca-tres.css (molde común). Prefijo .ie5-. Sin estilos en línea (CSP).
+   Colores: morado = clave relacional (Crel) · amarillo = clave funcional (Cfunc) · limón = lo que viaja.
+   Todo <text> lleva clase; sus tamaños de celular están en itaca-movil.css (docs/itaca/movil.md).
+   ========================================================================== */
+.ie5 { --ie5-limon: #f4d03f; --ie5-limon-borde: #b8930c; --ie5-crel: var(--t-morado); --ie5-cfunc: var(--t-amarillo); --ie5-cfunc-borde: #c99400; }
+.ie5 .ie-svg { max-height: 360px; }
+
+/* ---------- Tramo 1: tres caminos (bucle de 9 s) ---------- */
+.ie5-limon { fill: var(--ie5-limon); stroke: var(--ie5-limon-borde); stroke-width: 2; }
+.ie5-limon-punta { fill: var(--ie5-limon); stroke: var(--ie5-limon-borde); stroke-width: 2; stroke-linejoin: round; }
+.ie5-hoja { fill: #6fbf73; stroke: #3d8b40; stroke-width: 1.5; }
+.ie5-limon-g { transform-box: fill-box; transform-origin: center; }
+.is-visto .ie5-limon-g { animation: ie5-late 9s ease-in-out infinite; }
+.ie5-camino { fill: none; stroke: var(--t-linea); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; }
+.is-visto .ie5-camino { animation: ie-marcha 1s linear infinite reverse; }
+.ie5-puerta rect { fill: #fff; stroke: var(--t-azul); stroke-width: 2; }
+.ie5-puerta-t { font-size: 15px; font-weight: 600; fill: var(--t-hondo); }
+.is-visto .ie5-puerta--abre rect { animation: ie5-abre 9s ease infinite; }
+.ie5-gota { fill: var(--ie5-limon); stroke: var(--ie5-limon-borde); stroke-width: 2; opacity: 0; transform-box: fill-box; }
+.is-visto .ie5-gota--1 { animation: ie5-gota-1 9s ease infinite; }
+.is-visto .ie5-gota--2 { animation: ie5-gota-2 9s ease infinite; }
+.is-visto .ie5-gota--3 { animation: ie5-gota-3 9s ease infinite; }
+.ie5-papel { fill: #fff; stroke: var(--t-suave); stroke-width: 2; }
+.ie5-renglon { fill: none; stroke: var(--t-linea); stroke-width: 3; stroke-linecap: round; }
+.ie5-ovalo { fill: var(--ie5-limon); stroke: var(--ie5-limon-borde); stroke-width: 2; }
+.ie5-boca { fill: #e0607e; stroke: #9c2f4a; stroke-width: 2; stroke-linejoin: round; }
+.ie5-lengua { fill: #f39aae; }
+.ie5-saliva { fill: #8fd0f2; stroke: #3c8dbc; stroke-width: 1.2; transform-box: fill-box; }
+.ie5-llega-t { font-size: 13px; font-weight: 600; fill: var(--t-suave); }
+.ie5-llega-t--fuerte { fill: #9c2f4a; font-size: 15px; }
+.ie5-llega { opacity: .25; }
+.is-visto .ie5-llega--1 { animation: ie5-llega-1 9s ease infinite; }
+.is-visto .ie5-llega--2 { animation: ie5-llega-2 9s ease infinite; }
+.is-visto .ie5-llega--3 { animation: ie5-llega-3 9s ease infinite; }
+.is-visto .ie5-saliva--1 { animation: ie5-saliva 9s ease-in infinite; }
+.is-visto .ie5-saliva--2 { animation: ie5-saliva 9s ease-in .2s infinite; }
+@keyframes ie5-late { 0%, 4%, 34%, 38%, 60%, 64%, 100% { transform: scale(1); } 2%, 36%, 62% { transform: scale(1.06); } }
+@keyframes ie5-abre { 0%, 56% { fill: #fff; } 60%, 92% { fill: #fff3c4; } 100% { fill: #fff; } }
+@keyframes ie5-gota-1 { 0%, 4% { opacity: 0; transform: translateX(0); } 8% { opacity: 1; } 22% { opacity: .9; transform: translateX(44px); } 28%, 100% { opacity: 0; transform: translateX(52px); } }
+@keyframes ie5-gota-2 { 0%, 30% { opacity: 0; transform: translateX(0); } 34% { opacity: 1; } 50% { opacity: 1; transform: translateX(84px); } 54%, 100% { opacity: 0; transform: translateX(84px); } }
+@keyframes ie5-gota-3 { 0%, 58% { opacity: 0; transform: translateX(0); } 62% { opacity: 1; } 76% { opacity: 1; transform: translateX(84px); } 80%, 100% { opacity: 0; transform: translateX(84px); } }
+@keyframes ie5-llega-1 { 0%, 18% { opacity: .25; } 24%, 92% { opacity: .7; } 100% { opacity: .25; } }
+@keyframes ie5-llega-2 { 0%, 50% { opacity: .25; } 54%, 92% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes ie5-llega-3 { 0%, 76% { opacity: .25; } 80%, 94% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes ie5-saliva { 0%, 78% { opacity: 0; transform: translateY(0); } 82% { opacity: 1; } 94% { opacity: 1; transform: translateY(12px); } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Tramo 2: Crel y Cfunc en una frase (bucle de 10 s) ---------- */
+.ie5-ficha rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie5-ficha-t { font-size: 18px; font-weight: 600; fill: var(--t-hondo); }
+.ie5-ficha--crel rect { fill: #f3e6f2; stroke: var(--ie5-crel); stroke-width: 3; }
+.ie5-ficha--crel .ie5-ficha-t { fill: var(--ie5-crel); }
+.ie5-ficha--cfunc rect { fill: #fff6d6; stroke: var(--ie5-cfunc-borde); stroke-width: 3; }
+.ie5-etq { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.ie5-etq--crel { fill: var(--ie5-crel); }
+.ie5-etq--cfunc { fill: #8a6500; }
+.ie5-alt--2 { opacity: 0; }
+.is-visto .ie5-alt--1, .is-visto .ie5-objeto--1 { animation: ie5-uno 10s ease infinite; }
+.is-visto .ie5-alt--2, .is-visto .ie5-objeto--2 { animation: ie5-dos 10s ease infinite; }
+.ie5-objeto--2 { opacity: 0; }
+.ie5-escalon { fill: var(--ie5-crel); opacity: .85; }
+.ie5-escalon--alto { opacity: 1; }
+.ie5-persona circle { fill: #f2c9a5; stroke: var(--t-hondo); stroke-width: 2; }
+.ie5-persona path { fill: var(--t-azul); }
+.ie5-podio-t { font-size: 14px; font-weight: 600; fill: #fff; }
+.ie5-podio-t--oscuro { font-size: 13px; }
+.ie5-raqueta { fill: none; stroke: var(--t-azul); stroke-width: 4; }
+.ie5-raqueta-red { fill: none; stroke: var(--t-azul); stroke-width: 1; opacity: .5; }
+.ie5-mango { stroke: var(--t-hondo); stroke-width: 8; stroke-linecap: round; }
+.ie5-pelota { fill: #c6e04a; stroke: #7c9a12; stroke-width: 1.5; }
+.ie5-olla { fill: #9aa7b4; stroke: #56636f; stroke-width: 2; }
+.ie5-olla-borde { fill: none; stroke: #56636f; stroke-width: 4; stroke-linecap: round; }
+.ie5-vapor { fill: none; stroke: #9aa7b4; stroke-width: 2.5; stroke-linecap: round; }
+.is-visto .ie5-podio { animation: ie-aparece .6s ease forwards; }
+@keyframes ie5-uno { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ie5-dos { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Tramo 3: cinco claves alrededor de la frase (bucle de 10 s) ---------- */
+.ie5-centro rect { fill: var(--t-hondo); }
+.ie5-centro-t { fill: #fff; }
+.ie5-sat circle { fill: #fff; stroke: var(--t-linea); stroke-width: 3; }
+.ie5-sat-ico { font-size: 28px; font-weight: 700; fill: var(--t-azul); }
+.ie5-sat-dib { fill: none; stroke: var(--t-azul); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ie5-sat-t { font-size: 13px; font-weight: 600; fill: var(--t-suave); }
+.ie5-rayo { stroke: var(--ie5-cfunc); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 10; opacity: 0; }
+.is-visto .ie5-sat circle { animation: ie5-sat 10s ease infinite; }
+.is-visto .ie5-rayo { animation: ie5-rayo 10s ease infinite, ie-marcha 1s linear infinite; }
+.is-visto .ie5-sat--2 circle, .is-visto .ie5-rayo--2 { animation-delay: 2s; }
+.is-visto .ie5-sat--3 circle, .is-visto .ie5-rayo--3 { animation-delay: 4s; }
+.is-visto .ie5-sat--4 circle, .is-visto .ie5-rayo--4 { animation-delay: 6s; }
+.is-visto .ie5-sat--5 circle, .is-visto .ie5-rayo--5 { animation-delay: 8s; }
+.is-visto .ie5-rayo--2 { animation-delay: 2s, 0s; } .is-visto .ie5-rayo--3 { animation-delay: 4s, 0s; }
+.is-visto .ie5-rayo--4 { animation-delay: 6s, 0s; } .is-visto .ie5-rayo--5 { animation-delay: 8s, 0s; }
+@keyframes ie5-sat { 0% { fill: #fff; stroke: var(--t-linea); } 3%, 18% { fill: #fff3c4; stroke: var(--ie5-cfunc-borde); } 22%, 100% { fill: #fff; stroke: var(--t-linea); } }
+@keyframes ie5-rayo { 0% { opacity: 0; } 3%, 18% { opacity: 1; } 22%, 100% { opacity: 0; } }
+
+/* ---------- Tramo 4: tabla de cuatro casillas (una vez) ---------- */
+.ie5-cab { font-size: 14px; font-weight: 700; fill: var(--t-hondo); }
+.ie5-cab--cfunc { fill: #8a6500; }
+.ie5-cab--crel { fill: var(--ie5-crel); }
+.ie5-celda rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
+.ie5-celda--cfunc rect { fill: #fff6d6; stroke: var(--ie5-cfunc-borde); stroke-width: 3; }
+.ie5-celda--crel rect { fill: #f3e6f2; stroke: var(--ie5-crel); stroke-width: 3; }
+.ie5-celda-t { font-size: 14px; font-weight: 600; fill: var(--t-hondo); }
+.ie5-celda-t--suave { font-weight: 400; fill: var(--t-suave); }
+
+/* ---------- Tramo 5: el marco cambia, el contenido no (bucle de 12 s) ---------- */
+.ie5-frase rect { fill: var(--t-hondo); }
+.ie5-frase-t { font-size: 22px; font-weight: 700; fill: #fff; }
+.ie5-marco rect { fill: rgba(255, 255, 255, .7); stroke: var(--ie5-cfunc-borde); stroke-width: 3; stroke-dasharray: 10 6; }
+.ie5-marco-t { font-size: 15px; font-weight: 600; fill: #8a6500; font-style: italic; }
+.ie5-marco { opacity: 0; }
+.is-visto .ie5-marco--1 { animation: ie5-marco-1 12s ease infinite; }
+.is-visto .ie5-marco--2 { animation: ie5-marco-2 12s ease infinite; }
+.ie5-pesa-cab { font-size: 13px; font-weight: 700; letter-spacing: .04em; fill: var(--t-suave); }
+.ie5-pesa { transform-box: fill-box; transform-origin: bottom center; }
+.ie5-pesa path:first-child { fill: none; stroke: #3b4652; stroke-width: 8; stroke-linecap: round; }
+.ie5-pesa-cuerpo { fill: #3b4652; }
+.is-visto .ie5-pesa { animation: ie5-pesa 12s ease infinite; }
+.ie5-suelo { stroke: var(--t-linea); stroke-width: 3; stroke-linecap: round; }
+@keyframes ie5-marco-1 { 0%, 28% { opacity: 0; } 33%, 60% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes ie5-marco-2 { 0%, 62% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ie5-pesa { 0%, 28% { transform: scale(1); } 35%, 60% { transform: scale(.72); } 68%, 94% { transform: scale(.42); } 100% { transform: scale(1); } }
+
+/* ---------- Tus respuestas (cierre) ---------- */
+.ie5-tus { grid-column: 1 / -1; margin: 0; padding: 14px 16px 8px; border-radius: 20px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); }
+.ie5-tus__t { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #d6e8f7; }
+.ie5-tus__base { stroke: rgba(255, 255, 255, .35); stroke-width: 2; }
+.ie5-tus__barra { fill: var(--ie5-limon); transition: y 1s cubic-bezier(.2, .8, .2, 1), height 1s cubic-bezier(.2, .8, .2, 1); }
+.ie5-tus__g--opuesto .ie5-tus__barra { fill: #b7a3d6; }
+.ie5-tus__n { font-size: 15px; font-weight: 700; fill: #fff; }
+.ie5-tus__nom { font-size: 13px; font-weight: 700; fill: #fff; }
+.ie5-tus__rel { font-size: 12px; fill: #b9d3ea; }
+
+/* ---------- Movimiento reducido y sin JavaScript: estado final, quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ie5 .ie5-gota, .ie5 .ie5-rayo, .ie5 .ie5-marco--1 { opacity: 0 !important; animation: none !important; }
+  .ie5 .ie5-llega, .ie5 .ie5-marco--2, .ie5 .ie5-lengua { fill: #f39aae; }
+.ie5-saliva { opacity: 1 !important; animation: none !important; }
+  .ie5 .ie5-alt--1, .ie5 .ie5-objeto--1 { opacity: 1 !important; animation: none !important; }
+  .ie5 .ie5-alt--2, .ie5 .ie5-objeto--2 { opacity: 0 !important; animation: none !important; }
+  .ie5 .ie5-pesa { transform: scale(.42) !important; animation: none !important; }
+  .ie5 .ie5-camino, .ie5 .ie5-sat circle, .ie5 .ie5-limon-g, .ie5 .ie5-puerta--abre rect { animation: none !important; }
+}
+.ie5:not(.ie--js) .ie5-llega, .ie5:not(.ie--js) .ie5-marco--2 { opacity: 1; }
+.ie5:not(.ie--js) .ie5-pesa { transform: scale(.42); }
+
+/* ---------- Celular (regla de docs/itaca/movil.md) ----------
+   Va aquí y no en itaca-movil.css: esta hoja se carga después y la pisaría. */
+@media (max-width: 600px) {
+  .ie5-puerta-t { font-size: 18px; }
+  .ie5-llega-t { font-size: 17px; }
+  .ie5-llega-t--fuerte { font-size: 17px; }
+  .ie5-ficha-t { font-size: 20px; }
+  .ie5-etq { font-size: 16px; }
+  .ie5-podio-t { font-size: 16px; }
+  .ie5-podio-t--oscuro { font-size: 15px; }
+  .ie5-sat-t { font-size: 16px; }
+  .ie5-cab { font-size: 16px; }
+  .ie5-celda-t { font-size: 16px; }
+  .ie5-marco-t { font-size: 17px; }
+  .ie5-frase-t { font-size: 24px; }
+  .ie5-pesa-cab { font-size: 15px; }
+  .ie5-tus__t { font-size: 14px; }
+  .ie5-tus__nom { font-size: 15px; }
+  .ie5-tus__rel { font-size: 14px; }
+}

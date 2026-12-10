@@ -416,6 +416,107 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'Contacto: condicionamiento. Parecido: generalización, y más débil. Una relación «peor que»: transformación, y puede ser más fuerte que lo vivido.',
     },
   ],
+  '05': [
+    {
+      tipo: 'opcion',
+      enunciado: 'En la frase «Un ROSKI es un limón», ¿qué cumple la función de clave relacional (Crel)?',
+      opciones: [
+        { texto: 'ROSKI', pista: 'ROSKI es uno de los dos estímulos que se relacionan. Busca lo que dice qué tipo de relación hay entre ellos.' },
+        { texto: 'Limón', pista: 'Limón es el otro estímulo de la relación. ¿Qué palabra los une y dice cómo?' },
+        { texto: '«Es»', ok: true },
+        { texto: 'La consigna «imagina que lo muerdes»', pista: 'Esa consigna no cambia la relación entre ROSKI y limón: elige qué función viaja. Eso es otra clave.' },
+      ],
+      bien: '«Es» dice qué relación derivar: ROSKI y limón quedan en coordinación. La consigna de imaginar, en cambio, es una clave funcional.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Alguien te dice «Mi tía es un huracán» mientras ponen la mesa para el almuerzo familiar. ¿Qué cumple la función de clave funcional (Cfunc)?',
+      opciones: [
+        { texto: '«Es»', pista: '«Es» dice qué relación hay entre tu tía y un huracán. Esa es la clave relacional.' },
+        { texto: 'La palabra «huracán»', pista: '«Huracán» es uno de los estímulos relacionados. Busca lo que elige qué parte del huracán llega a tu tía.' },
+        { texto: 'La situación: el almuerzo familiar', ok: true },
+        { texto: 'La palabra «tía»', pista: '«Tía» es el otro estímulo de la relación. ¿Qué hace que esperes que llegue a toda velocidad y no que venga disfrazada de remolino?' },
+      ],
+      bien: 'En el almuerzo viaja lo de torbellino: que llegue rápido y lo revuelva todo. En una fiesta de disfraces, la misma frase hace viajar otra cosa: el disfraz de remolino.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Verdadero o falso: «Si dos estímulos están bien relacionados por coordinación, todas las funciones de uno pasan al otro».',
+      opciones: [
+        { texto: 'Verdadero.', pista: 'Piensa en ROSKI en la lista del supermercado: era «un limón», y aun así casi nada del limón llegó.' },
+        { texto: 'Falso.', ok: true },
+      ],
+      bien: 'La clave funcional elige qué funciones viajan. Si viajara todo siempre, no podrías decir «mi tía es un huracán» sin imaginarla con viento y lluvia.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Compara las dos frases de cada par. ¿Qué cambió: la clave relacional o la clave funcional?',
+      categorias: ['Crel', 'Cfunc'],
+      items: [
+        { texto: '«¿A qué sabe una manzana?» / «¿Cómo se ve una manzana?»', correcta: 'Cfunc' },
+        { texto: '«Mamá es más estricta que papá» / «Mamá es lo opuesto de papá»', correcta: 'Crel' },
+        { texto: '«Eres un genio», dicho por tu jefe tras resolver un problema / por tu hermano tras quemar la comida', correcta: 'Cfunc' },
+        { texto: 'Leer «limón» en una receta / imaginar que muerdes un limón', correcta: 'Cfunc' },
+      ],
+      pista: 'Pregúntate: ¿cambió la palabra que une a los estímulos («es», «más que», «opuesto de»)? Si la relación es la misma y cambia lo que provoca, es la clave funcional.',
+      bien: 'Solo en el par de mamá y papá cambia el tipo de relación (comparación u oposición). En los demás la relación es la misma y el contexto elige qué función viaja.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'En «Lucas es mejor que Pedro jugando al tenis», ¿qué hace cada parte de la frase?',
+      categorias: ['Crel', 'Cfunc'],
+      items: [
+        { texto: 'mejor que', correcta: 'Crel' },
+        { texto: 'jugando al tenis', correcta: 'Cfunc' },
+      ],
+      pista: 'Una parte dice qué relación hay entre Lucas y Pedro. La otra dice en qué aspecto se los compara.',
+      bien: '«Mejor que» establece la comparación. «Jugando al tenis» elige qué funciones entran en esa comparación: si dijeras «cocinando», la relación sería la misma y la comparación hablaría de otra cosa.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'En el experimento hiciste las tareas siempre en este orden: anotar en la lista, describir y, al final, imaginar. ¿Por qué?',
+      opciones: [
+        { texto: 'Para ir de la tarea más fácil a la más difícil.', pista: 'No es por la dificultad. Piensa en qué te habría pasado en la lista si ya hubieras imaginado el sabor.' },
+        { texto: 'Para que lo que provocó imaginar no se arrastrara a las tareas anteriores.', ok: true },
+        { texto: 'Porque la lista es la tarea más importante.', pista: 'La lista no es la más importante. Lo que importa es qué vino antes de cada tarea.' },
+        { texto: 'Da igual el orden: no cambia nada.', pista: 'Sí cambia. Lo que acaba de pasar también forma parte del contexto.' },
+      ],
+      bien: 'Lo que vino justo antes también funciona como clave funcional. Si hubieras imaginado primero, el sabor ya «encendido» podría aparecer también en la lista.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Una persona pasa de decir «Soy un fracaso» a decir «Estoy teniendo el pensamiento de que soy un fracaso». Según la RFT, ¿qué cambió?',
+      opciones: [
+        { texto: 'La red: «yo» ya no está relacionado con «fracaso».', pista: 'Mira la frase nueva: «soy un fracaso» sigue ahí, entera.' },
+        { texto: 'La clave funcional: la misma relación queda en un contexto en el que se mira como un pensamiento.', ok: true },
+        { texto: 'La clave relacional: «es» se cambió por «tengo».', pista: 'Dentro del pensamiento, la relación entre «yo» y «fracaso» no cambió. Lo nuevo es el marco desde el que se dice.' },
+        { texto: 'Nada: es solo otra forma de hablar.', pista: 'La relación no cambió, es cierto. Pero sí cambió algo, y suele notarse en cuánto pesa la frase.' },
+      ],
+      bien: 'El contenido es el mismo. Cambió el contexto en el que esa relación controla lo que haces: eso es un cambio de clave funcional, y es lo que se llama defusión.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Por qué discutir «no eres un fracaso, mira todo lo que lograste» puede no bajar el peso de esa frase?',
+      opciones: [
+        { texto: 'Porque los logros nunca convencen a nadie.', pista: 'A veces sí ayudan. La pregunta es qué pasa con la frase original cuando se discute.' },
+        { texto: 'Porque agrega relaciones nuevas sin quitar la original, y mantiene «fracaso» en el centro de la conversación.', ok: true },
+        { texto: 'Porque cambia la clave funcional y eso siempre empeora las cosas.', pista: 'Discutir no cambia la clave funcional: discute el contenido.' },
+        { texto: 'Porque la persona no quiere mejorar.', pista: 'No es una cuestión de voluntad. Piensa en qué pasa con la red cuando se discute una frase.' },
+      ],
+      bien: 'Las relaciones se agregan con facilidad y se borran con dificultad (lo viste en el laboratorio 01). Discutir suma «no soy un fracaso porque…», pero la frase original sigue ahí, y además se vuelve más importante.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Un consultante dice «Fracasar es ser inútil». ¿Qué cambia cada respuesta de la terapeuta?',
+      categorias: ['El contenido', 'El contexto'],
+      items: [
+        { texto: '«Fracasar se parece más a aprender»', correcta: 'El contenido' },
+        { texto: '«Fíjate: estás teniendo el pensamiento de que fracasar es ser inútil»', correcta: 'El contexto' },
+      ],
+      pista: '¿Cuál propone otra relación para «fracasar»? ¿Cuál deja la frase tal como está, pero la muestra desde otro lugar?',
+      bien: 'La primera propone otra relación (cambia el contenido). La segunda deja la frase intacta y la pone en un contexto de observación (cambia la clave funcional). Las dos pueden servir: son estrategias distintas.',
+    },
+  ],
   '06': [
     {
       tipo: 'opcion',
