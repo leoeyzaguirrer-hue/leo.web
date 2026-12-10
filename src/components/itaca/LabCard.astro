@@ -1,12 +1,13 @@
 ---
 // Tarjeta de laboratorio en la portada del espacio. Muestra la pregunta de apertura del lab (no el resumen técnico).
 // Estado inicial: Disponible si el experimento ya está en la web, Próximamente si no; /js/itaca.js lo actualiza con el progreso.
-import { tieneExperimento, type LabItaca } from '../../data/itaca';
+import { tieneExperimento, paginasDe, type LabItaca } from '../../data/itaca';
 import Ico from './Ico.astro';
 import Emblem from './Emblem.astro';
 interface Props { lab: LabItaca }
 const { lab } = Astro.props;
 const listo = tieneExperimento(lab.slug);
+const total = paginasDe(lab.slug).length;
 ---
 
 <article class:list={['il-lab', 'il-labv', !listo && 'il-lab--soon']} data-lab-card={lab.slug} data-numero={lab.numero} data-titulo={lab.titulo}>
@@ -20,7 +21,7 @@ const listo = tieneExperimento(lab.slug);
   </div>
   <p class="il-lab__sum">{lab.pregunta}</p>
   <div class="il-lab__foot">
-    <div class="il-lab__pages" role="img" aria-label="0 de 5 paradas vistas" data-dots><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="il-lab__pages" role="img" aria-label={`0 de ${total} paradas vistas`} data-dots data-total={total}>{Array.from({ length: total }, () => <i></i>)}</div>
     <a class="il-lab__go" href={`/itaca/${lab.slug}`}><span data-accion>{listo ? 'Empezar' : 'Ver de qué trata'}</span> <Ico name="arrow" small /></a>
   </div>
 </article>

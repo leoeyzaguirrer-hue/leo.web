@@ -1,0 +1,105 @@
+---
+// Parada «Aplicar» (3 paradas): preguntas autocorregibles, una por una. Comportamiento: public/js/itaca-aplicar.js.
+// Sin JavaScript se ven todas, cada una con su respuesta en un desplegable.
+import Ico from './Ico.astro';
+import type { LabItaca } from '../../data/itaca';
+import type { Pregunta } from '../../data/itaca-aplicar';
+interface Props { lab: LabItaca; preguntas: Pregunta[]; siguiente: string; textoSiguiente: string }
+const { lab, preguntas, siguiente, textoSiguiente } = Astro.props;
+const letras = 'abcdef';
+const respuesta = (p: Pregunta) =>
+  p.tipo === 'opcion' ? p.opciones.find((o) => o.ok)!.texto
+  : p.tipo === 'clasificar' ? p.items.map((it) => `${it.texto}: ${it.correcta}`).join(' · ')
+  : p.huecos.map((h) => h.correcta).join(' y ');
+const partes = (frase: string) => frase.split(/(\{\d+\})/);
+---
+
+<div class="ia" data-aplicar={lab.slug}>
+  <div class="ia-cabeza">
+    <div class="ia-cabeza__txt">
+      <p class="ie-kicker">Pon a prueba lo que entendiste</p>
+      <p>Las preguntas aparecen de a una. Si aciertas, sigues. Si no, te damos una pista y lo intentas de nuevo: equivocarse aquí también enseña.</p>
+    </div>
+    <div class="ia-prog" aria-hidden="true" data-ia-prog hidden>
+      <div class="ia-prog__seg">{preguntas.map(() => <i></i>)}</div>
+      <span class="ia-prog__n" data-ia-cont></span>
+    </div>
+  </div>
+
+  <ol class="ia-lista">
+    {preguntas.map((p, n) => (
+      <li class="ia-q" data-ia-q data-tipo={p.tipo}>
+        <p class="ia-q__n">Pregunta {n + 1} de {preguntas.length}</p>
+        <h2 class="ia-q__t">{p.enunciado}</h2>
+
+        {p.tipo === 'opcion' && (
+          <div class="ia-ops" role="group" aria-label="Opciones">
+            {p.opciones.map((o, k) => (
+              <button type="button" class="ia-op" data-ok={o.ok ? '1' : undefined} data-pista={o.pista}>
+                <span class="ia-op__l">{letras[k]}</span><span class="ia-op__t">{o.texto}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {p.tipo === 'clasificar' && (
+          <div class="ia-clas" data-pista={p.pista}>
+            {p.items.map((it) => (
+              <div class="ia-fila" data-correcta={it.correcta}>
+                <span class="ia-fila__e">{it.texto}</span>
+                <div class="ia-fila__ops" role="group" aria-label={`Propiedad de ${it.texto}`}>
+                  {p.categorias.map((c) => <button type="button" class="ia-chip" data-valor={c}>{c}</button>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {p.tipo === 'completar' && (
+          <div class="ia-comp" data-pista={p.pista}>
+            <p class="ia-frase">
+              {partes(p.frase).map((t) => {
+                const m = /^\{(\d+)\}$/.exec(t);
+                if (!m) return t;
+                const h = p.huecos[Number(m[1])];
+                return (
+                  <select class="ia-hueco" data-correcta={h.correcta} aria-label={`Hueco ${Number(m[1]) + 1}`}>
+                    <option value="">…</option>
+                    {h.opciones.map((o) => <option value={o}>{o}</option>)}
+                  </select>
+                );
+              })}
+            </p>
+            <button type="button" class="il-btn il-btn--primary ia-comprobar" data-ia-comprobar hidden>Comprobar</button>
+          </div>
+        )}
+
+        <div class="ia-fb ia-fb--mal" data-ia-mal role="status" hidden>
+          <span class="ia-fb__ico" aria-hidden="true">!</span>
+          <p><strong>Todavía no.</strong> <span data-ia-pista></span> Inténtalo otra vez.</p>
+        </div>
+        <div class="ia-fb ia-fb--bien" data-ia-bien role="status" hidden>
+          <span class="ia-fb__ico" aria-hidden="true"><Ico name="check" /></span>
+          <p><strong>¡Correcto!</strong> {p.bien}</p>
+          <button type="button" class="il-btn il-btn--primary ia-sig" data-ia-sig>{n + 1 < preguntas.length ? 'Siguiente pregunta' : 'Ver mi resultado'} <Ico name="arrow" /></button>
+        </div>
+
+        <details class="ia-sol" data-ia-sol>
+          <summary>Ver la respuesta</summary>
+          <p><strong>{respuesta(p)}.</strong> {p.bien}</p>
+        </details>
+      </li>
+    ))}
+  </ol>
+
+  <section class="ia-fin il-night" data-ia-fin hidden aria-labelledby="ia-fin-t" tabindex="-1">
+    <div class="ia-fin__hex" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="ie-kicker">Laboratorio {lab.numero} completado</p>
+    <h2 id="ia-fin-t" class="ia-fin__t">Respondiste las {preguntas.length} preguntas.</h2>
+    <p class="ia-fin__p" data-ia-resumen></p>
+    <div class="il-row ia-fin__acciones">
+      <a class="il-btn il-btn--primary" href={siguiente}>{textoSiguiente} <Ico name="arrow" /></a>
+      <button type="button" class="il-btn ia-repetir" data-ia-repetir>Hacerlas de nuevo</button>
+    </div>
+  </section>
+</div>

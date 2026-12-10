@@ -4,6 +4,9 @@
   'use strict';
   var CLAVE = 'itaca-progreso-v1';
   var TOTAL_PAGINAS = 5;
+  // Labs que ya pasaron a 3 paradas (src/data/itaca.ts → labsTresParadas). Mantener igual en los dos lados.
+  var TRES_PARADAS = ['01-equivalencia'];
+  function totalDe(slug) { return TRES_PARADAS.indexOf(slug) !== -1 ? 3 : TOTAL_PAGINAS; }
 
   function leer() {
     try { return JSON.parse(localStorage.getItem(CLAVE)) || { labs: {}, ultimo: '' }; } catch (e) { return { labs: {}, ultimo: '' }; }
@@ -26,7 +29,7 @@
     guardar(progreso);
   }
   function vistasDe(slug) { return (progreso.labs[slug] || []).length; }
-  function completo(slug) { return vistasDe(slug) >= TOTAL_PAGINAS; }
+  function completo(slug) { return vistasDe(slug) >= totalDe(slug); }
 
   // 2. Menú del lab: marcar páginas vistas.
   if (lab) {
@@ -54,7 +57,7 @@
       var puntos = card.querySelectorAll('[data-dots] i');
       puntos.forEach(function (p, k) { if (k < n) p.classList.add('is-seen'); });
       var dots = card.querySelector('[data-dots]');
-      if (dots) dots.setAttribute('aria-label', Math.min(n, TOTAL_PAGINAS) + ' de ' + TOTAL_PAGINAS + ' paradas vistas');
+      if (dots) dots.setAttribute('aria-label', Math.min(n, totalDe(slug)) + ' de ' + totalDe(slug) + ' paradas vistas');
       if (completo(slug)) {
         hechos++;
         chip.className = 'il-chip il-chip--done'; chip.textContent = 'Completado'; accion.textContent = 'Repasar';

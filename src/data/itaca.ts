@@ -22,6 +22,18 @@ export const paginasLab: PaginaLab[] = [
   { slug: 'sesion-clinica', titulo: 'En sesión clínica', texto: 'Cómo se ve este proceso con un consultante.', momento: 'despues' },
 ];
 
+/** Las 3 paradas nuevas (decisión de Leo, 10 dic 2026): se migran lab por lab. */
+export const paginasTres: PaginaLab[] = [
+  { slug: 'experimento', titulo: 'Experimento', texto: 'Lo vives antes de que te lo expliquen.', momento: 'clase' },
+  { slug: 'entender', titulo: 'Entender', texto: 'Qué acaba de pasar y la teoría que lo explica, con dibujos.', momento: 'despues' },
+  { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
+];
+/** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
+export const labsTresParadas = ['01-equivalencia'];
+export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
+/** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
+export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
+
 export interface LabItaca {
   numero: string;
   slug: string;
@@ -43,9 +55,9 @@ export const labsItaca: LabItaca[] = [
     numero: '01', slug: '01-equivalencia', titulo: 'Equivalencia de estímulos', corto: 'Equivalencia',
     resumen: 'La base experimental del lenguaje simbólico.', publicado: false,
     metas: [
-      'Qué es una clase de equivalencia y cómo se pone a prueba: reflexividad, simetría y transitividad.',
-      'Por qué al entrenar dos relaciones aparecen cuatro nuevas que nadie te enseñó.',
-      'Por qué este fenómeno es la base experimental del lenguaje simbólico.',
+      'Cómo se estudia la equivalencia: igualación a la muestra, formas de entrenar y pruebas sin consecuencias.',
+      'Qué es una clase de equivalencia: reflexividad, simetría, transitividad y equivalencia.',
+      'Por qué al entrenar dos relaciones aparecen cuatro nuevas, y qué tiene que ver eso con el lenguaje.',
     ],
     conceptos: ['Igualación a la muestra', 'Simetría', 'Transitividad', 'Equivalencia', 'Relación derivada'],
     pregunta: 'Si aprendes que VEK va con ZUG y que VEK va con MOL, ¿qué esperas de ZUG y MOL?',
@@ -190,7 +202,7 @@ export const etapaDe = (slug: string) => etapasItaca.find((e) => e.labs.some((l)
 
 /** Ícono (Ico.astro) de cada una de las 5 páginas, por slug. */
 export const iconoPagina: Record<string, 'flask' | 'bulb' | 'play' | 'list' | 'chat'> = {
-  experimento: 'flask', 'que-paso': 'bulb', teoria: 'play', practica: 'list', 'sesion-clinica': 'chat',
+  experimento: 'flask', 'que-paso': 'bulb', teoria: 'play', practica: 'list', 'sesion-clinica': 'chat', entender: 'bulb', aplicar: 'list',
 };
 
 export const labPorSlug = (slug: string) => labsItaca.find((l) => l.slug === slug);

@@ -4,7 +4,10 @@ import Itaca from '../../layouts/Itaca.astro';
 import Ico from '../../components/itaca/Ico.astro';
 import Emblem from '../../components/itaca/Emblem.astro';
 import Steps from '../../components/itaca/Steps.astro';
-import { labsItaca, labPorSlug, paginasLab, etapaDe, tieneExperimento, type LabItaca } from '../../data/itaca';
+import RutaTres from '../../components/itaca/RutaTres.astro';
+import HeroRed from '../../components/itaca/HeroRed.astro';
+import { labsItaca, labPorSlug, paginasDe, tieneTresParadas, etapaDe, tieneExperimento, type LabItaca } from '../../data/itaca';
+import '../../styles/itaca-tres.css';
 
 export function getStaticPaths() {
   return labsItaca.map((lab, i) => ({ params: { lab: lab.slug }, props: { lab, siguiente: labsItaca[i + 1], anterior: labsItaca[i - 1] } }));
@@ -13,11 +16,14 @@ interface Props { lab: LabItaca; siguiente?: LabItaca; anterior?: LabItaca }
 const { lab, siguiente, anterior } = Astro.props;
 const etapa = etapaDe(lab.slug);
 const listo = tieneExperimento(lab.slug);
+const tres = tieneTresParadas(lab.slug);
+const paginasLab = paginasDe(lab.slug);
+const nombreParadas = tres ? 'Tres paradas' : 'Cinco paradas';
 const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
 ---
 
 <Itaca title={`${lab.numero} · ${lab.titulo}`} description={lab.resumen} lab={lab.slug} pagina={0}>
-  <section class="il-night il-cover">
+  <section class:list={['il-night', 'il-cover', tres && 'il-cover--tres']}>
     <div class="il-cover__grid">
       <div class="il-cover__text">
         <p class="il-crumbs"><a href="/itaca">Laboratorios</a><span aria-hidden="true">/</span><span>Laboratorio {lab.numero}</span></p>
@@ -29,10 +35,17 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
           <a class:list={['il-btn', listo ? 'il-btn--secondary' : 'il-btn--primary']} href="#paginas">Ver las {paginasLab.length} paradas</a>
         </div>
       </div>
-      <div class="il-cover__art il-cover__art--vivo" aria-hidden="true">
-        <span class="il-cover__num">{lab.numero}</span>
-        <Emblem numero={lab.numero} size="xl" />
-      </div>
+      {tres ? (
+        <div class="il-cover__art il-cover__art--tres">
+          <span class="il-cover__num" aria-hidden="true">{lab.numero}</span>
+          <HeroRed />
+        </div>
+      ) : (
+        <div class="il-cover__art il-cover__art--vivo" aria-hidden="true">
+          <span class="il-cover__num">{lab.numero}</span>
+          <Emblem numero={lab.numero} size="xl" />
+        </div>
+      )}
     </div>
   </section>
 
@@ -58,16 +71,16 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
         <div class="il-section__head">
           <div>
             <p class="il-eyebrow">La ruta de este laboratorio</p>
-            <h2 class="il-h2">Cinco paradas</h2>
+            <h2 class="il-h2">{nombreParadas}</h2>
           </div>
         </div>
-        <Steps lab={lab} />
+        {tres ? <RutaTres lab={lab} paradas={paginasLab} /> : <Steps lab={lab} />}
       </div>
     </div>
   </section>
 
-  <section class="il-section il-section--alt">
-    <div class="il-brief">
+  <section class:list={['il-section', 'il-section--alt', tres && 'il-section--brief-tres']}>
+    <div class:list={['il-brief', tres && 'il-brief--tres']}>
       <div class="il-stack">
         <h2 class="il-h3">Qué te llevas</h2>
         <ol class="il-goals">{lab.metas.map((m) => <li>{m}</li>)}</ol>
@@ -75,7 +88,7 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
       <div class="il-stack">
         <h2 class="il-h3">Palabras nuevas</h2>
         <ul class="il-terms">{lab.conceptos.map((c) => <li><span>{c}</span></li>)}</ul>
-        <p class="il-terms__nota">Las vas a encontrar explicadas en la parada 3, con el glosario.</p>
+        <p class="il-terms__nota">{tres ? 'Las vas a encontrar explicadas en «Entender», con dibujos y un glosario.' : 'Las vas a encontrar explicadas en la parada 3, con el glosario.'}</p>
       </div>
     </div>
   </section>
@@ -88,7 +101,7 @@ const conecta = lab.conecta.map((c) => ({ ...c, lab: labPorSlug(c.slug)! }));
           <h2 class="il-h2">Relaciones derivadas entre laboratorios</h2>
         </div>
       </div>
-      <div class="il-related">
+      <div class:list={['il-related', tres && 'il-related--tres']}>
         <a class="il-related__item" href={`/itaca/${conecta[0].lab.slug}`}>
           <Emblem numero={conecta[0].lab.numero} size="sm" />
           <span><small>Lab {conecta[0].lab.numero}</small><strong>{conecta[0].lab.titulo}</strong><span>{conecta[0].porque}</span></span>
