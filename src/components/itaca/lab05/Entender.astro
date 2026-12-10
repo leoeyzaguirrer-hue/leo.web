@@ -1,0 +1,301 @@
+---
+// Lab 05 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos con dibujo animado y un cierre que abre.
+// Regla de Leo (escalera): este lab profundiza en las claves relacional (Crel) y funcional (Cfunc) y en la defusión
+// entendida como cambio de Cfunc. Retoma en una línea los labs 01 (las relaciones se agregan, no se borran) y 04 (las
+// funciones viajan). Solo nombra lo que viene: coherencia (lab 06) y yo como contexto (lab 09).
+// Fuentes de la biblioteca de Leo: Törneke (2010, pp. 85-86, 99-100, 147) y Villatte, Villatte y Hayes (2016, cap. 1),
+// más los estudios citados. Animaciones: public/js/itaca-entender.js (común) y public/js/itaca-entender-lab05.js
+// (tus barras del experimento). Estilos: itaca-tres.css (común) e itaca-tres-lab05.css (prefijo .ie5-). Sin estilos en línea (CSP).
+// Palabras y lugares: los de la versión del alumno del experimento (public/js/itaca-lab05-experimento.js).
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+---
+
+<div class="ie ie5" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">La misma frase. Una vez te hizo agua la boca; otra vez, nada.</h2>
+      <p>Leíste «Un ROSKI es un limón» e hiciste tres cosas con esa frase: anotar ROSKI en la lista del supermercado, describirlo e imaginar que lo mordías. La frase no cambió ni una letra. Aun así, lo más probable es que la boca se te hiciera agua <strong>solo al imaginarlo</strong>. Después, con la misma tarea de imaginar, «es» cambió por «<strong>lo opuesto de</strong>» (TAMBE), y el sabor dejó de ser ácido. Y «Mi tía es un huracán» te hizo esperar un torbellino en el almuerzo y un disfraz en la fiesta.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="1 frase, 3 respuestas distintas">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="1">1</span>
+        <span class="ie-cifra__l">frase</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="3">3</span>
+        <span class="ie-cifra__l">respuestas distintas</span>
+      </div>
+    </div>
+    <figure class="ie5-tus ie-anim" data-ie5-tus hidden>
+      <figcaption class="ie5-tus__t">Tus respuestas: cuánta agua se te hizo la boca (de 1 «nada» a 5 «mucho»)</figcaption>
+      <svg class="ie-svg ie5-tus__svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie5-tus-t">
+        <title id="ie5-tus-t" data-ie5-tus-desc>Cuánta agua se te hizo la boca en cada tarea.</title>
+        <line class="ie5-tus__base" x1="20" y1="150" x2="500" y2="150" />
+        {[
+          ['lista', 'ROSKI', 'en la lista'], ['describir', 'ROSKI', 'al describirlo'], ['imaginar', 'ROSKI', 'al imaginarlo'], ['opuesto', 'TAMBE', 'al imaginarlo'],
+        ].map(([fase, nombre, tarea], k) => (
+          <g class:list={['ie5-tus__g', `ie5-tus__g--${fase}`]}>
+            <rect class="ie5-tus__barra" data-fase={fase} x={58 + k * 116} y="150" width="56" height="0" rx="7" />
+            <text class="ie5-tus__n" data-fase-n={fase} x={86 + k * 116} y="142"></text>
+            <text class="ie5-tus__nom" x={86 + k * 116} y="170">{nombre}</text>
+            <text class="ie5-tus__rel" x={86 + k * 116} y="190">{tarea}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p>La <strong>clave relacional (Crel)</strong> decide <strong>qué relación</strong> derivas. La <strong>clave funcional (Cfunc)</strong> decide <strong>qué función</strong> viaja por esa relación.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>No viaja todo</a>
+    <a href="#ie-t2"><span>2</span>Dos claves</a>
+    <a href="#ie-t3"><span>3</span>Qué hace de Cfunc</a>
+    <a href="#ie-t4"><span>4</span>Funciones, no etiquetas</a>
+    <a href="#ie-t5"><span>5</span>Contenido y contexto</a>
+    <a href="#ie-t6"><span>6</span>Lo que viene</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · No viaja todo ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">¿Por qué no te comes la palabra «caramelo»?</h2>
+    <div class="ie-p">
+      <p>En el laboratorio 04 viste que las funciones viajan por las relaciones: si una figura «es igual a» otra que molesta, también molesta. A eso se le llama <T lab="05" id="transformacion">transformación de funciones</T>. Pero deja una pregunta incómoda: si la palabra «caramelo» y un caramelo de verdad están en coordinación, ¿por qué nadie lame la palabra escrita? ¿Por qué no salimos corriendo al leer «tigre»? (Villatte, Villatte y Hayes, 2016).</p>
+      <p>La respuesta es que <mark class="ie-m">no viaja todo</mark>. Un limón tiene muchas <T lab="05" id="funcion">funciones</T> posibles: color, forma, olor, sabor, peso, precio. Cuando una relación une otra cosa con el limón, el contexto elige <mark class="ie-m ie-m--dorada">cuáles de esas funciones pasan y cuáles se quedan</mark>. Que la conducta cambie según el contexto se llama <T lab="05" id="control-contextual">control contextual</T>.</p>
+      <p>Es lo que te pasó con ROSKI. En la lista del supermercado, casi nada del limón llegó a ROSKI. Al describirlo, llegaron el color y la forma. Al imaginar que lo mordías, llegó el sabor, y te llegó al cuerpo.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 270" role="img" aria-labelledby="ie5-f1">
+        <title id="ie5-f1">Un limón a la izquierda, con la etiqueta «ROSKI es un limón». Salen tres caminos: anotar, describir e imaginar. Por el de anotar, la gota se apaga a mitad de camino. Por el de describir, llega una forma amarilla y ovalada. Por el de imaginar, la gota llega hasta una boca y aparecen gotitas de saliva.</title>
+        <g class="ie5-limon-g">
+          <ellipse class="ie5-limon" cx="70" cy="128" rx="44" ry="32" />
+          <path class="ie5-limon-punta" d="M112 122 q10 6 0 12 M28 122 q-10 6 0 12" />
+          <path class="ie5-hoja" d="M70 96 q10 -22 30 -18 q-8 20 -30 18" />
+          <text x="70" y="186" class="ie-t-media">ROSKI</text>
+          <text x="70" y="208" class="ie5-llega-t">«es un limón»</text>
+        </g>
+        <!-- Tres caminos -->
+        <path class="ie5-camino" d="M120 128 C 160 128, 170 50, 210 50 H 400" />
+        <path class="ie5-camino" d="M120 128 H 400" />
+        <path class="ie5-camino" d="M120 128 C 160 128, 170 206, 210 206 H 400" />
+        <g class="ie5-puerta"><rect x="200" y="32" width="112" height="36" rx="18" /><text x="256" y="56" class="ie5-puerta-t">anotar</text></g>
+        <g class="ie5-puerta"><rect x="200" y="110" width="112" height="36" rx="18" /><text x="256" y="134" class="ie5-puerta-t">describir</text></g>
+        <g class="ie5-puerta ie5-puerta--abre"><rect x="200" y="188" width="112" height="36" rx="18" /><text x="256" y="212" class="ie5-puerta-t">imaginar</text></g>
+        <!-- Gotas que viajan -->
+        <circle class="ie5-gota ie5-gota--1" cx="330" cy="50" r="8" />
+        <circle class="ie5-gota ie5-gota--2" cx="330" cy="128" r="8" />
+        <circle class="ie5-gota ie5-gota--3" cx="330" cy="206" r="8" />
+        <!-- Llegadas -->
+        <g class="ie5-llega ie5-llega--1">
+          <rect class="ie5-papel" x="424" y="26" width="40" height="48" rx="5" />
+          <path class="ie5-renglon" d="M432 40 h24 M432 50 h24 M432 60 h16" />
+          <text x="444" y="96" class="ie5-llega-t">casi nada</text>
+        </g>
+        <g class="ie5-llega ie5-llega--2">
+          <ellipse class="ie5-ovalo" cx="444" cy="128" rx="22" ry="15" />
+          <text x="444" y="168" class="ie5-llega-t">color y forma</text>
+        </g>
+        <g class="ie5-llega ie5-llega--3">
+          <path class="ie5-boca" d="M416 198 q28 34 56 0 q-28 10 -56 0 z" /><path class="ie5-lengua" d="M432 210 q12 10 24 0 q-12 -4 -24 0 z" />
+          <path class="ie5-saliva ie5-saliva--1" d="M432 214 q-4 8 0 12 q4 -4 0 -12 z" />
+          <path class="ie5-saliva ie5-saliva--2" d="M452 214 q-4 8 0 12 q4 -4 0 -12 z" />
+          <text x="444" y="252" class="ie5-llega-t ie5-llega-t--fuerte">¡el sabor!</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> ROSKI es el mismo en los tres caminos. Lo que cambia es qué deja pasar cada tarea: por la lista no llega casi nada, al describir llega el color y la forma, y solo al imaginar llega el sabor hasta la boca.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Dos claves ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Dos claves con nombre: Crel y Cfunc</h2>
+    <div class="ie-p">
+      <p>La RFT distingue dos tipos de <T lab="05" id="claves">claves contextuales</T>. La <mark class="ie-m"><T lab="05" id="crel">clave relacional (Crel)</T></mark> decide <strong>qué relación</strong> derivas entre dos cosas: «es», «lo opuesto de», «mejor que». La <mark class="ie-m ie-m--dorada"><T lab="05" id="cfunc">clave funcional (Cfunc)</T></mark> decide <strong>qué funciones</strong> viajan por esa relación, entre todas las posibles (Hayes, Barnes-Holmes y Roche, 2001; Törneke, 2010).</p>
+      <p>Niklas Törneke (2010) lo explica con tres frases. «Imagina una manzana». «Imagina que te comes una manzana». «Imagina que te sientas sobre una manzana». En las tres, la palabra «manzana» está en coordinación con las manzanas de verdad: el Crel es el mismo. Pero cada frase trae funciones distintas: primero la forma y el color; después el sabor y el crujido; al final, lo dura y redonda que se siente debajo. Lo que cambió fue el Cfunc.</p>
+      <p>En una misma frase pueden aparecer las dos claves. En «Lucas es mejor que Pedro jugando al tenis», <strong>«mejor que»</strong> es el Crel: pone a Lucas y a Pedro en una comparación. <strong>«Jugando al tenis»</strong> es el Cfunc: elige en qué se los compara. Si lo cambias por «cocinando», la relación queda igual, pero habla de otra cosa (ejemplo adaptado de Törneke, 2010).</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 320" role="img" aria-labelledby="ie5-f2">
+        <title id="ie5-f2">La frase «Lucas es mejor que Pedro jugando al tenis» en fichas. «Mejor que» se marca como Crel, qué relación: Lucas sube a un escalón más alto que Pedro. «Jugando al tenis» se marca como Cfunc, qué función: aparece una raqueta. Después «jugando al tenis» cambia por «cocinando» y la raqueta por una olla, y los escalones no se mueven.</title>
+        <g class="ie5-ficha"><rect x="20" y="16" width="120" height="46" rx="14" /><text x="80" y="46" class="ie5-ficha-t">Lucas es</text></g>
+        <g class="ie5-ficha ie5-ficha--crel"><rect x="156" y="16" width="160" height="46" rx="14" /><text x="236" y="46" class="ie5-ficha-t">mejor que</text></g>
+        <g class="ie5-ficha"><rect x="332" y="16" width="120" height="46" rx="14" /><text x="392" y="46" class="ie5-ficha-t">Pedro</text></g>
+        <text x="236" y="86" class="ie5-etq ie5-etq--crel">Crel · qué relación</text>
+        <g class="ie5-ficha ie5-ficha--cfunc"><rect x="130" y="102" width="260" height="46" rx="14" />
+          <text x="260" y="132" class="ie5-ficha-t ie5-alt ie5-alt--1">jugando al tenis</text>
+          <text x="260" y="132" class="ie5-ficha-t ie5-alt ie5-alt--2">cocinando</text>
+        </g>
+        <text x="260" y="172" class="ie5-etq ie5-etq--cfunc">Cfunc · qué función</text>
+        <!-- Escalones: la relación -->
+        <g class="ie5-podio">
+          <rect class="ie5-escalon ie5-escalon--alto" x="120" y="246" width="110" height="60" rx="6" />
+          <rect class="ie5-escalon" x="240" y="276" width="110" height="30" rx="6" />
+          <g class="ie5-persona"><path d="M155 246 q0 -28 20 -28 q20 0 20 28 z" /><circle cx="175" cy="204" r="13" /></g>
+          <g class="ie5-persona"><path d="M275 276 q0 -28 20 -28 q20 0 20 28 z" /><circle cx="295" cy="234" r="13" /></g>
+          <text x="175" y="282" class="ie5-podio-t">Lucas</text>
+          <text x="295" y="298" class="ie5-podio-t ie5-podio-t--oscuro">Pedro</text>
+        </g>
+        <!-- Lo que se compara: la función -->
+        <g class="ie5-objeto ie5-objeto--1">
+          <ellipse class="ie5-raqueta" cx="430" cy="236" rx="26" ry="32" />
+          <path class="ie5-raqueta-red" d="M414 224 h32 M410 236 h40 M414 248 h32 M430 206 v60 M418 210 v52 M442 210 v52" />
+          <path class="ie5-mango" d="M430 268 v34" />
+          <circle class="ie5-pelota" cx="474" cy="212" r="9" />
+        </g>
+        <g class="ie5-objeto ie5-objeto--2">
+          <path class="ie5-olla" d="M398 240 h64 v34 q0 16 -16 16 h-32 q-16 0 -16 -16 z" />
+          <path class="ie5-olla-borde" d="M392 240 h76 M388 248 h8 M464 248 h8" />
+          <path class="ie5-vapor" d="M414 228 q-6 -10 0 -20 M430 228 q-6 -10 0 -20 M446 228 q-6 -10 0 -20" />
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> «mejor que» arma la relación: Lucas queda arriba y Pedro abajo. «Jugando al tenis» elige qué se compara. Cuando cambia a «cocinando», los escalones no se mueven: cambió el Cfunc, no el Crel.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Qué hace de Cfunc ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">¿Qué puede funcionar como clave funcional?</h2>
+    <div class="ie-p">
+      <p>Casi cualquier cosa del contexto. Algunas claves son palabras y otras no: ver tinta sobre un papel ya basta para que nadie intente lamer la palabra «caramelo» (Villatte et al., 2016).</p>
+      <ul class="ie-lista">
+        <li><strong>Una pregunta o una consigna.</strong> «¿A qué sabe una manzana?» trae el sabor; «¿cómo se ve una manzana?», el color (Villatte et al., 2016). En el experimento fueron anotar, describir e imaginar.</li>
+        <li><strong>El lugar o la situación.</strong> «Mi tía es un huracán» te hizo esperar un torbellino en el almuerzo y un disfraz en la fiesta.</li>
+        <li><strong>Quién lo dice.</strong> «Eres un desastre», dicho por un amigo que se ríe o por un padre enojado.</li>
+        <li><strong>El tono.</strong> <mark class="ie-m">Cantar un pensamiento triste</mark> no provoca lo mismo que decirlo en serio (Villatte et al., 2016).</li>
+        <li><strong>Lo que pasó justo antes.</strong> Por eso en el experimento imaginaste al final: si lo hubieras hecho primero, el sabor ya «encendido» podía colarse en la lista.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 320" role="img" aria-labelledby="ie5-f3">
+        <title id="ie5-f3">En el centro, la frase «Mi tía es un huracán». Alrededor, cinco claves que se encienden por turnos: una pregunta, el lugar, quién lo dice, el tono y lo que pasó antes. Cada vez que una se enciende, una línea la une con la frase.</title>
+        <line class="ie5-rayo ie5-rayo--1" x1="110" y1="62" x2="210" y2="140" />
+        <line class="ie5-rayo ie5-rayo--2" x1="410" y1="62" x2="310" y2="140" />
+        <line class="ie5-rayo ie5-rayo--3" x1="90" y1="248" x2="200" y2="176" />
+        <line class="ie5-rayo ie5-rayo--4" x1="260" y1="252" x2="260" y2="186" />
+        <line class="ie5-rayo ie5-rayo--5" x1="430" y1="248" x2="320" y2="176" />
+        <g class="ie5-centro"><rect x="140" y="128" width="240" height="56" rx="28" /><text x="260" y="162" class="ie-t-media ie5-centro-t">Mi tía es un huracán</text></g>
+        <g class="ie5-sat ie5-sat--1"><circle cx="110" cy="52" r="26" /><text x="110" y="62" class="ie5-sat-ico">?</text><text x="110" y="100" class="ie5-sat-t">una pregunta</text></g>
+        <g class="ie5-sat ie5-sat--2"><circle cx="410" cy="52" r="26" /><path class="ie5-sat-dib" d="M410 66 q-14 -14 -14 -22 a14 14 0 0 1 28 0 q0 8 -14 22 z M410 38 a5 5 0 1 0 0.1 0" /><text x="410" y="100" class="ie5-sat-t">el lugar</text></g>
+        <g class="ie5-sat ie5-sat--3"><circle cx="90" cy="258" r="26" /><path class="ie5-sat-dib" d="M90 244 a7 7 0 1 0 0.1 0 M78 272 q0 -12 12 -12 q12 0 12 12" /><text x="90" y="306" class="ie5-sat-t">quién lo dice</text></g>
+        <g class="ie5-sat ie5-sat--4"><circle cx="260" cy="262" r="26" /><path class="ie5-sat-dib" d="M266 248 v18 a6 6 0 1 1 -4 -6 v-16 l12 4" /><text x="260" y="310" class="ie5-sat-t">el tono</text></g>
+        <g class="ie5-sat ie5-sat--5"><circle cx="430" cy="258" r="26" /><path class="ie5-sat-dib" d="M430 258 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M430 250 v8 l6 4" /><text x="430" y="306" class="ie5-sat-t">lo de antes</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la frase del centro nunca cambia. Alrededor hay muchas claves posibles, y cada una que se enciende elige qué parte del huracán le llega a tu tía.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Funciones, no etiquetas ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Son funciones, no etiquetas</h2>
+    <div class="ie-p">
+      <p>Una advertencia importante: Crel y Cfunc no son tipos de palabras, como «sustantivo» o «verbo». Son <T lab="05" id="clase-funcional">clases funcionales</T>: se definen por <mark class="ie-m">lo que hacen en una situación concreta</mark>, no por su forma. La misma palabra puede ser Crel en una frase y Cfunc en otra, y a veces un mismo elemento cumple las dos funciones a la vez (Törneke, 2010).</p>
+      <p>Por eso, fuera del laboratorio, casi nunca se pueden separar con precisión: en una conversación real pasan demasiadas cosas al mismo tiempo. Lo útil no es clasificar cada palabra, sino entender la diferencia de fondo. <mark class="ie-m ie-m--dorada">Una clave cambia la red; la otra cambia lo que la red hace contigo</mark> (Törneke, 2010).</p>
+      <p>En el laboratorio sí se pueden separar, porque se mueve una sola cosa por vez. Hay estudios en los que una señal del contexto decide qué funciones se transfieren por un mismo grupo de estímulos (Perkins, Dougher y Greenway, 2007). Tu experimento también movió una cosa por vez, y queda ordenado así:</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 280" role="img" aria-labelledby="ie5-f4">
+        <title id="ie5-f4">Una tabla de dos por dos. Columnas: mismo Cfunc y otro Cfunc. Filas: mismo Crel y otro Crel. Mismo Crel y otro Cfunc: ROSKI en la lista, al describir y al imaginar, y la tía en el almuerzo y en la fiesta. Otro Crel y mismo Cfunc: ROSKI y TAMBE al imaginar. Las otras dos casillas: la frase sola, nada cambia; y cambian las dos.</title>
+        <text x="216" y="30" class="ie5-cab">mismo Cfunc</text>
+        <text x="416" y="30" class="ie5-cab ie5-cab--cfunc">otro Cfunc</text>
+        <text x="62" y="104" class="ie5-cab">mismo</text><text x="62" y="126" class="ie5-cab">Crel</text>
+        <text x="62" y="214" class="ie5-cab ie5-cab--crel">otro</text><text x="62" y="236" class="ie5-cab ie5-cab--crel">Crel</text>
+        <g class="ie5-celda ie5-celda--vacia ie-aparece ie-d1"><rect x="120" y="46" width="192" height="106" rx="14" /><text x="216" y="94" class="ie5-celda-t">la frase sola</text><text x="216" y="118" class="ie5-celda-t ie5-celda-t--suave">(nada cambia)</text></g>
+        <g class="ie5-celda ie5-celda--cfunc ie-aparece ie-d2"><rect x="320" y="46" width="192" height="106" rx="14" /><text x="416" y="74" class="ie5-celda-t">ROSKI: lista,</text><text x="416" y="96" class="ie5-celda-t">color y mordida</text><text x="416" y="124" class="ie5-celda-t">tía: almuerzo</text><text x="416" y="144" class="ie5-celda-t">y fiesta</text></g>
+        <g class="ie5-celda ie5-celda--crel ie-aparece ie-d3"><rect x="120" y="160" width="192" height="106" rx="14" /><text x="216" y="206" class="ie5-celda-t">ROSKI y TAMBE</text><text x="216" y="230" class="ie5-celda-t">al imaginar</text></g>
+        <g class="ie5-celda ie5-celda--vacia ie-aparece ie-d4"><rect x="320" y="160" width="192" height="106" rx="14" /><text x="416" y="206" class="ie5-celda-t ie5-celda-t--suave">cambian</text><text x="416" y="230" class="ie5-celda-t ie5-celda-t--suave">las dos</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> en la casilla amarilla, la relación fue siempre la misma y cambió lo que pedía el contexto: cambió el Cfunc. En la morada, la tarea fue la misma y cambió «es» por «lo opuesto de»: cambió el Crel.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Contenido y contexto ============ -->
+  <section class="ie-tramo" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Cambiar el contexto, no el contenido</h2>
+    <div class="ie-p">
+      <p>Aquí está la razón por la que esta diferencia importa en consulta. Según Törneke (2010), muchas veces es <mark class="ie-m">más fácil cambiar lo que hace una frase cambiando su Cfunc</mark> que cambiando la relación que contiene.</p>
+      <p>Haz la prueba. Elige una palabra, por ejemplo el nombre de la ciudad donde naciste, y repítela en voz alta, rápido, durante unos 30 segundos. A casi todos les pasa lo mismo: por momentos, la palabra pierde su significado y queda solo un sonido. La relación entre la palabra y la ciudad no se borró. Cambió el contexto, y con él, qué funciones viajan (Törneke, 2010). Masuda, Hayes, Sackett y Twohig (2004) usaron esta técnica con palabras negativas sobre uno mismo: después de repetirlas, molestaban menos y resultaban menos creíbles.</p>
+      <p>Lo mismo pasa con los pensamientos difíciles. Cuando alguien piensa «soy un fracaso» y responde a esa frase como si fuera exactamente lo que dice, se habla de <T lab="05" id="fusion">fusión</T>. Una opción es cambiar el <T lab="05" id="contenido">contenido</T>: discutir la frase o buscar pruebas en contra, como hace la <T lab="05" id="reestructuracion">reestructuración cognitiva</T>. Pero en el laboratorio 01 viste que las relaciones se agregan con facilidad y se borran con dificultad. Discutir «soy un fracaso» suma «no soy un fracaso porque…», y la frase original sigue ahí.</p>
+      <p>La otra opción es cambiar el <T lab="05" id="contexto">contexto</T>: «Estoy teniendo el pensamiento de que soy un fracaso». La relación queda intacta; cambia lo que la frase hace contigo. Eso es la <mark class="ie-m ie-m--dorada"><T lab="05" id="defusion">defusión</T></mark> vista desde la RFT: un cambio de clave funcional (Blackledge, 2007). Las dos estrategias se pueden combinar. Lo importante es saber cuál estás usando y para qué.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 280" role="img" aria-labelledby="ie5-f5">
+        <title id="ie5-f5">Las palabras «soy un fracaso» en el centro, siempre iguales. Primero solas, y una pesa grande al lado. Después aparece un marco alrededor que dice «estoy pensando que…» y la pesa se achica. Al final el marco dice «estoy teniendo el pensamiento de que…» y la pesa queda pequeña.</title>
+        <g class="ie5-marco ie5-marco--1"><rect x="40" y="70" width="320" height="140" rx="20" /><text x="200" y="104" class="ie5-marco-t">Estoy pensando que…</text></g>
+        <g class="ie5-marco ie5-marco--2"><rect x="24" y="54" width="352" height="172" rx="24" /><text x="200" y="88" class="ie5-marco-t">Estoy teniendo el pensamiento de que…</text></g>
+        <g class="ie5-frase"><rect x="80" y="122" width="240" height="60" rx="16" /><text x="200" y="160" class="ie5-frase-t">soy un fracaso</text></g>
+        <text x="200" y="256" class="ie5-llega-t">el contenido no cambia</text>
+        <!-- Pesa -->
+        <g class="ie5-pesa-g">
+          <text x="450" y="80" class="ie5-pesa-cab">cuánto pesa</text>
+          <g class="ie5-pesa"><path d="M430 112 q0 -16 20 -16 q20 0 20 16" /><path class="ie5-pesa-cuerpo" d="M412 116 h76 l10 104 h-96 z" /></g>
+          <line class="ie5-suelo" x1="392" y1="222" x2="508" y2="222" />
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> las palabras «soy un fracaso» no cambian nunca: el contenido es el mismo. Lo que cambia es el marco que las rodea, el contexto. Y con el marco, cambia cuánto pesan.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 6 · Lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t6" aria-labelledby="ie-t6-t">
+    <p class="ie-tramo__n">6</p>
+    <h2 class="ie-tramo__t" id="ie-t6-t">Lo que viene: ¿por qué cuesta tanto soltar una frase?</h2>
+    <div class="ie-p">
+      <p>Si cambiar el contexto le quita peso a una frase, ¿por qué «soy un fracaso» vuelve una y otra vez, aunque no ayude? Una parte de la respuesta es que esa frase <mark class="ie-m">encaja</mark> con muchas otras cosas que la persona piensa de sí misma. A eso se le llama coherencia, y lo verás en el laboratorio 06.</p>
+      <p>Y la pregunta de <em>desde dónde</em> se mira un pensamiento te llevará, más adelante, al yo como contexto, en el laboratorio 09.</p>
+    </div>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/06-coherencia"><small>Lab 06</small><strong>Coherencia</strong><span>Por qué cuesta soltar una frase que no ayuda</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/09-fabrica-yo"><small>Lab 09</small><strong>La fábrica del yo</strong><span>Desde dónde miras tus pensamientos</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Lo que una frase hace contigo depende de dos claves: la que decide qué relación (Crel) y la que decide qué función viaja (Cfunc). La red no se borra con facilidad, pero el contexto sí se puede cambiar.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Blackledge, J. T. (2007). Disrupting verbal processes: Cognitive defusion in acceptance and commitment therapy and other mindfulness-based psychotherapies. <em>The Psychological Record, 57</em>(4), 555–576.</li>
+      <li>Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (Eds.). (2001). <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em>. Kluwer Academic/Plenum.</li>
+      <li>Masuda, A., Hayes, S. C., Sackett, C. F., &amp; Twohig, M. P. (2004). Cognitive defusion and self-relevant negative thoughts: Examining the impact of a ninety year old technique. <em>Behaviour Research and Therapy, 42</em>(4), 477–485.</li>
+      <li>Perkins, D. R., Dougher, M. J., &amp; Greenway, D. E. (2007). Contextual control by function and form of transfer of functions. <em>Journal of the Experimental Analysis of Behavior, 88</em>(1), 87–102.</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. New Harbinger.</li>
+      <li>Villatte, M., Villatte, J. L., &amp; Hayes, S. C. (2016). <em>Mastering the clinical conversation: Language as intervention</em>. Guilford Press.</li>
+    </ul>
+  </section>
+</div>

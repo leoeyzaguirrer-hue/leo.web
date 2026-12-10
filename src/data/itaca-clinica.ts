@@ -157,6 +157,47 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'En consulta no solo importa qué dice la persona, sino con qué clave lo relaciona. Escuchar el marco ayuda a elegir la pregunta.',
   },
+  '05': {
+    titulo: 'Andrea: «soy una inútil»',
+    contexto:
+      'Andrea tiene 34 años y lleva tres meses buscando trabajo. Ayer tuvo otra entrevista. Es su cuarta sesión.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Andrea',
+    observa: [
+      { quien: 'c', texto: 'Me fue mal otra vez. Soy una inútil.' },
+      { quien: 't', texto: 'Otra entrevista que no salió como querías. Eso duele, y tiene sentido que duela.' },
+      { quien: 'c', texto: 'No es que duela. Es que es verdad: soy una inútil.', gesto: 'cruza los brazos' },
+      { quien: 't', texto: 'No voy a discutirte si lo eres o no. ¿Probamos algo? Di la misma frase, pero empezando por «mi mente me está diciendo que…».' },
+      { quien: 'c', texto: 'Mi mente me está diciendo que… soy una inútil.' },
+      { quien: 't', texto: '¿Qué notas al decirla así?' },
+      { quien: 'c', texto: 'Es raro. Dice lo mismo, pero ya no me aplasta tanto.', gesto: 'suelta un poco los brazos' },
+    ],
+    nota:
+      'La terapeuta no toca el contenido: no dice que Andrea no sea inútil ni le busca pruebas de lo contrario. Primero valida. Después cambia el contexto de la frase: «mi mente me está diciendo que…». La relación «yo es inútil» sigue ahí, entera, igual que ROSKI siguió siendo un limón en la lista del supermercado. Lo que cambia es qué función viaja: la frase pasa a ser algo que Andrea mira, y pesa menos. Es un cambio de clave funcional.',
+    tuTurno: [
+      {
+        pregunta: 'Ahora otro consultante, Julián, dice: «Si me pongo nervioso, es que soy débil». Elige cómo sigue la terapeuta para cambiar el contexto de la frase, sin discutir su contenido.',
+        frase: 'Entiendo que esa frase pese. {0}',
+        opciones: [
+          { texto: 'No eres débil: todo el mundo se pone nervioso.', pista: 'Esa respuesta discute el contenido. Agrega una relación nueva, pero deja «nervioso = débil» en el centro de la conversación.' },
+          { texto: '¿Qué pruebas tienes de que eres débil?', pista: 'Buscar pruebas también es discutir el contenido: pregunta si la frase es verdadera. Busca la que la deja igual y cambia desde dónde se mira.' },
+          { texto: '¿Probamos decirla como si la leyeras en un cartel: «Mi mente dice: si me pongo nervioso, es que soy débil»?', ok: true },
+        ],
+        bien: 'La frase queda intacta y cambia el contexto en el que aparece. Es lo mismo que hizo con Andrea: un cambio de clave funcional.',
+      },
+      {
+        pregunta: '¿Por qué la terapeuta dice primero «entiendo que esa frase pese»?',
+        opciones: [
+          { texto: 'Para que Julián no se sienta tomado a la ligera antes de proponerle mirar la frase de otra forma.', ok: true },
+          { texto: 'Para darle la razón: si pesa, es que es verdad.', pista: 'Validar lo que siente no es decir que la frase sea cierta. Piensa en cómo se viviría el ejercicio sin esa primera parte.' },
+          { texto: 'Porque así cambia la clave relacional.', pista: 'Esa frase no cambia ninguna relación. Su función es otra: cuidar el vínculo.' },
+        ],
+        bien: 'Sin validar primero, cambiar el contexto de una frase dolorosa puede vivirse como burla o como «no me toman en serio». La defusión va después de reconocer lo que la persona siente.',
+      },
+    ],
+    cierre:
+      'No siempre hace falta cambiar lo que una persona piensa para cambiar lo que ese pensamiento hace con ella. A veces basta con cambiar el contexto en el que aparece.',
+  },
   '06': {
     titulo: 'Ignacio: «fue suerte»',
     contexto:
