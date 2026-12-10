@@ -606,9 +606,9 @@ la tercera propiedad: cómo viajan las funciones."
 :::glosario
 - **Marco relacional:** patrón aprendido de responder relacionalmente bajo una clave, con implicación mutua, implicación
   combinatoria y transformación de funciones.
-- **Implicación mutua (vinculación mutua):** si A se relaciona con B, B se relaciona con A de una forma que se deriva de
+- **Implicación mutua (en algunos textos, vinculación mutua):** si A se relaciona con B, B se relaciona con A de una forma que se deriva de
   la primera. Incluye la simetría como caso particular.
-- **Implicación combinatoria (vinculación combinatoria):** dos o más relaciones se combinan y producen una nueva. Incluye
+- **Implicación combinatoria (en algunos textos, vinculación combinatoria):** dos o más relaciones se combinan y producen una nueva. Incluye
   la transitividad y la equivalencia como casos particulares.
 - **Transformación de funciones:** las funciones de un estímulo cambian las de otro según el tipo de relación que los une.
 - **Transferencia de funciones:** el caso en que la función pasa sin cambios, como en una clase de equivalencia.
@@ -619,7 +619,7 @@ la tercera propiedad: cómo viajan las funciones."
 - **Marco de distinción:** "distinto de", "no es". La combinación suele quedar indeterminada.
 - **Marco de oposición:** "lo opuesto de", "lo contrario de". Opuesto de opuesto es igual.
 - **Marco de comparación:** "más que", "menos que", "mejor que", "peor que". La implicación mutua invierte la dirección.
-- **Marco jerárquico:** "es parte de", "es un tipo de". Se estudia en el lab 08.
+- **Marco de jerarquía:** "es parte de", "es un tipo de". Se estudia en el lab 08.
 - **Marcos temporales y condicionales:** "antes / después", "si… entonces". Se estudian en el lab 07.
 - **Marcos deícticos:** "yo / tú", "aquí / allí", "ahora / entonces". Se estudian en el lab 09.
 - **Clave relacional (Crel):** el estímulo que indica qué relación derivar (lab 02).
@@ -701,7 +701,7 @@ están en juego?
 
 **Respuesta comentada:**
 Que TAKU dé puntos, como GLIP. Hay dos propiedades: la implicación combinatoria (opuesto de opuesto → TAKU igual a GLIP) y
-la transformación de funciones (la función de dar puntos pasa a TAKU según esa relación de igualdad, y a SORN invertida).
+la transformación de funciones (la función de dar puntos pasa a TAKU según esa relación de coordinación, y a SORN invertida).
 Nadie dijo nada sobre los puntos de TAKU ni de SORN.
 :::
 
@@ -745,7 +745,7 @@ implicación mutua de cada frase, la relación entre X y Z, y qué pasa con la f
 3. **Oposición:** Y opuesto de X, Z opuesto de Y · X igual a Z · Y da tristeza (lo opuesto), Z da alegría.
 4. **Distinción:** Y distinto de X, Z distinto de Y · X y Z: no se sabe · de Y solo sabemos que no es como X; de Z, nada.
 
-La comparación de la función es la parte más abierta: depende del contexto funcional (lab 05). Lo importante es ver que
+La comparación de la función es la parte más abierta: depende de la clave funcional (lab 05). Lo importante es ver que
 **la misma función de partida da resultados distintos según el marco**.
 :::
 
@@ -848,7 +848,7 @@ formularas como una distinción ("hacemos cosas distintas") en lugar de una comp
 
 :::puente
 - **Lab 04 · Transformación de funciones:** la tercera propiedad, a fondo.
-- **Lab 05 · Contexto relacional y funcional:** qué selecciona la relación (Crel) y qué selecciona la función que viaja
+- **Lab 05 · Claves relacionales y funcionales:** qué selecciona la relación (Crel) y qué selecciona la función que viaja
   (Cfunc).
 - **Lab 07 · Reglas** (marcos temporales y condicionales), **lab 08 · Valores y jerarquía** y **lab 09 · La fábrica del
   yo** (marcos deícticos): las familias que hoy solo vimos en el mapa.

@@ -1284,7 +1284,7 @@
       parte: 'Cierre',
       nombre: 'Adelanto: ¿por qué no viaja todo?',
       fase: 'adelanto',
-      notas: 'Un gancho hacia el laboratorio 05 (contexto funcional, Cfunc): por qué viajan unas funciones y no otras. La clase responde y marcas; después, "Mi jefe es un león. ¿Tu jefe tiene melena?". No se comenta.',
+      notas: 'Un gancho hacia el laboratorio 05 (clave funcional, Cfunc): por qué viajan unas funciones y no otras. La clase responde y marcas; después, "Mi jefe es un león. ¿Tu jefe tiene melena?". No se comenta.',
       async ejecutar() {
         const opciones = [...barajar([{ id: 'si', texto: 'Sí' }, { id: 'no', texto: 'No' }]), { id: 'ns', texto: 'No se puede saber' }];
         const botones = opciones.map((o, i) => botonOpcion(el('span', { text: o.texto }), i));

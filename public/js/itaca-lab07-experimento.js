@@ -1107,8 +1107,8 @@
           el(
             'div',
             { class: 'dos7' },
-            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Formativo' }), rt(`«${duracion(SEG_POR_10)} cada 10 puntos» **creó** un valor que los puntos no tenían.`, 'p', '')),
-            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Motivador' }), rt(t('«Piensen en el café» **aumentó** el valor de una consecuencia que ya existía.', '«Piensa en tu pausa» **aumentó** el valor de una consecuencia que ya existía.'), 'p', '')),
+            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Augmenting formativo' }), rt(`«${duracion(SEG_POR_10)} cada 10 puntos» **creó** un valor que los puntos no tenían.`, 'p', '')),
+            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Augmenting motivador' }), rt(t('«Piensen en el café» **aumentó** el valor de una consecuencia que ya existía.', '«Piensa en tu pausa» **aumentó** el valor de una consecuencia que ya existía.'), 'p', '')),
           ),
         );
         await esperarAvance('→ y una cosa más');

@@ -50,7 +50,7 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega tres usos
 :::ficha
 - **Duración en clase:** 35 a 40 minutos aprox. (experimento: 20 a 25 min · "Qué acaba de pasar": 15 min)
 - **Duración después de clase:** 60 minutos aprox. (teoría y video: 20 min · práctica: 20 min · sesión clínica y lecturas: 20 min)
-- **Requisitos:** laboratorios 03 (clases relacionales), 04 (transformación de funciones) y 05 (contexto relacional y funcional).
+- **Requisitos:** laboratorios 03 (clases relacionales), 04 (transformación de funciones) y 05 (claves relacionales y funcionales).
 - **Necesitas:** un computador o un teléfono.
 :::
 
@@ -415,7 +415,7 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
 5. **No existe la opción de reorganizar.** Las tres experiencias se reinterpretan solas, y en el nivel 2 las otras
    opciones se marcan como incorrectas ("Esa interpretación no ayuda a mantener la red"). Se obliga a elegir la respuesta
    coherente con la red, que es justo lo que el lab quiere observar, no imponer.
-6. **El "yo narrativo" como "arquitecto" que "observa y justifica"** introduce un agente interno y adelanta temas de los
+6. **El "yo narrativo" del original (en Ítaca, yo como contenido) como "arquitecto" que "observa y justifica"** introduce un agente interno y adelanta temas de los
    labs 07 (reglas) y 09 (el yo como historia). Aquí la regla queda como puente al lab 07.
 7. **Preguntas con una sola respuesta obvia** ("La red se defendió para seguir siendo la misma") y retroalimentación
    "Correcto / No exactamente". Además, el JS usa `style.display` (estilos en línea, no permitidos por la CSP).
@@ -824,7 +824,7 @@ hiciste con eso?
 :::
 
 :::puente
-- **Lab 05 · Contexto relacional y funcional:** por qué discutir el contenido agrega relaciones sin quitar la original.
+- **Lab 05 · Claves relacionales y funcionales:** por qué discutir el contenido agrega relaciones sin quitar la original.
 - **Lab 07 · Reglas:** cómo la coherencia mantiene reglas que ya no funcionan.
 - **Lab 08 · Valores:** darle peso a algo que importa más que tener razón.
 - **Lab 09 · La fábrica del yo:** la historia sobre uno mismo, y por qué la defendemos.

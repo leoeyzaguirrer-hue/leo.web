@@ -20,8 +20,8 @@
 > continente" (Foody et al., 2014). El lab sigue ese orden: deícticos → tres sentidos → yo como contexto → paso 2.
 >
 > **Lugar en la serie:** el lab 03 anunció que los deícticos eran otra familia de marcos; el lab 05 mostró la defusión
-> como cambio de contexto funcional y dejó pendiente "por qué funciona"; el lab 06 mostró cómo se defiende la historia
-> sobre uno mismo y dejó el "yo narrativo" para aquí; el lab 08 enseñó la jerarquía. Este lab junta todo: **el yo es
+> como cambio de clave funcional y dejó pendiente "por qué funciona"; el lab 06 mostró cómo se defiende la historia
+> sobre uno mismo y dejó el yo como contenido para aquí; el lab 08 enseñó la jerarquía. Este lab junta todo: **el yo es
 > algo que se hace con marcos deícticos, y la jerarquía entre el yo y sus contenidos es la base de la defusión.**
 >
 > **La idea que ordena el lab:** «yo», «aquí» y «ahora» no nombran a nadie fijo; señalan desde dónde se habla. En todas
@@ -69,7 +69,7 @@ Al terminar este laboratorio podrás:
 3. Distinguir los **tres sentidos del yo** (como contenido, como proceso y como contexto) en frases concretas, y explicar
    por qué el yo como contexto no tiene una frase propia.
 4. Explicar, con la diferencia entre **coordinación** y **jerarquía**, por qué "tengo el pensamiento de que soy inútil"
-   cambia la función de "soy inútil" (la defusión del lab 05) y por qué el yo narrativo se vuelve rígido (lab 06).
+   cambia la función de "soy inútil" (la defusión del lab 05) y por qué el yo como contenido se vuelve rígido (lab 06).
 :::
 
 :::conceptos
@@ -316,7 +316,7 @@ Intenten llenarla. Todo lo que escriban ahí se cae a una de las otras dos.
    profesora".
 2. **Yo como proceso** (o conocimiento continuo de uno mismo): lo que noto que hago, siento o pienso, mientras ocurre.
    "Ahora noto hambre".
-3. **Yo como contexto** (o yo como perspectiva): el lugar desde el que se dicen las otras dos. No tiene frase propia:
+3. **Yo como contexto**: el lugar desde el que se dicen las otras dos. No tiene frase propia:
    solo yo-aquí-ahora.
 Debajo, el dibujo de la diapositiva de Leo: "Yo notando" en el centro, y alrededor acciones, recuerdos, imágenes,
 sensaciones, emociones y pensamientos. Las tarjetas de las columnas 1 y 2 vuelan a ese anillo; el centro queda con el
@@ -400,7 +400,7 @@ relacionarse con uno mismo (Luciano et al., 2011; Foody et al., 2013; Luciano, 2
 :::
 
 :::red Coordinación y jerarquía con el yo
-- **Coordinación:** YO = INÚTIL. Una relación de igualdad: las funciones viajan a todo el yo.
+- **Coordinación:** YO = INÚTIL. Una relación de coordinación: las funciones viajan a todo el yo.
 - **Jerarquía:** YO · AQUÍ · AHORA ⊃ "el pensamiento 'soy inútil'". Una relación de inclusión: el pensamiento es un
   elemento entre otros.
 :::
@@ -435,8 +435,8 @@ en la 2, validar y no profundizar en clase.
 2. "Estoy pensando que soy un fracaso." → el círculo empieza a separarse.
 3. "**Estoy** (yo, aquí, ahora) **teniendo** (jerarquía: el pensamiento es algo que tengo) **el pensamiento de que soy
    un fracaso**." → el marco con el círculo adentro.
-Texto final: "En el lab 05 vimos que la defusión cambia el contexto funcional. Ahora vemos **cómo**: con un marco
-deíctico (yo-aquí-ahora) y uno jerárquico (tengo, contiene)".
+Texto final: "En el lab 05 vimos que la defusión cambia la clave funcional. Ahora vemos **cómo**: con un marco
+deíctico (yo-aquí-ahora) y uno de jerarquía (tengo, contiene)".
 **Nota para Leo:** este es el puente con el análisis de la defusión de Luciano et al. (2011): las intervenciones de
 defusión enmarcan jerárquicamente los contenidos respecto del yo-aquí-ahora.
 :::
@@ -577,7 +577,7 @@ En «Teoría y video» verás cómo se aprenden estos marcos desde la infancia y
   invertidas.
 - **2004 · McHugh, Barnes-Holmes y Barnes-Holmes.** Aplican el protocolo a personas de distintas edades: las preguntas
   invertidas y dobles se responden bien más tarde en el desarrollo que las simples.
-- **2011 · Luciano y colaboradores.** Analizan la defusión de ACT como marcos deícticos y jerárquicos: el yo-aquí-ahora
+- **2011 · Luciano y colaboradores.** Analizan la defusión de ACT como marcos deícticos y de jerarquía: el yo-aquí-ahora
   "contiene" los pensamientos.
 - **2012 · McHugh y Stewart.** *The self and perspective taking*: revisión de la investigación sobre el yo desde la RFT
   y sus aplicaciones (en la biblioteca de Leo).
@@ -591,7 +591,7 @@ En «Teoría y video» verás cómo se aprenden estos marcos desde la infancia y
 :::comparacion Los tres sentidos del yo
 | | Yo como contenido | Yo como proceso | Yo como contexto |
 |---|---|---|---|
-| **Otros nombres** | Yo conceptualizado, yo narrativo | Conocimiento continuo de uno mismo | Yo como perspectiva, yo observador |
+| **Otros nombres** | Yo conceptualizado | Conocimiento continuo de uno mismo | — |
 | **Qué se hace** | Describirse con rasgos, roles e historias | Describir lo que se hace, siente o piensa mientras ocurre | Responder desde yo-aquí-ahora |
 | **Marco principal** | Coordinación y coherencia ("yo = X") | Deícticos aplicados a la conducta en curso | Deícticos; jerarquía con los contenidos |
 | **Frase típica** | "Soy ansioso" | "Ahora noto que se me acelera el corazón" | No tiene: es desde donde se dicen las otras |
@@ -641,7 +641,7 @@ que tienen en común los ejercicios de defusión de ACT: enmarcar los contenidos
 al. (2013) lo pusieron a prueba comparando jerarquía con distinción. [verificar: diseño y resultado]
 :::
 
-:::teoria El yo narrativo y la coherencia
+:::teoria El yo como contenido y la coherencia
 El lab 06 mostró que la historia sobre uno mismo se mantiene porque encaja: cada experiencia nueva se acomoda a "soy
 inútil". Esa historia es el **yo como contenido** en su versión más organizada: una red coherente de descripciones de uno
 mismo, en coordinación con el yo.
@@ -716,7 +716,6 @@ contiene muchos lugares. Es una parte, no el todo. Eso es la defusión, vista de
 - **Yo como contenido (yo conceptualizado):** las descripciones de uno mismo (rasgos, roles, historias).
 - **Yo como proceso:** describir lo que uno hace, siente o piensa mientras ocurre.
 - **Yo como contexto:** la constante yo-aquí-ahora desde la que se dan las otras dos. No tiene frase propia.
-- **Yo narrativo:** el yo como contenido organizado en una historia coherente (lab 06).
 - **Fusión:** el contenido controla la conducta como si fuera todo lo que uno es (coordinación del yo con el contenido).
 - **Defusión:** enmarcar los contenidos en jerarquía con el yo-aquí-ahora, para que controlen menos la conducta.
 :::
@@ -786,7 +785,7 @@ sin engancharme"), funciona igual que cualquier otro yo como contenido. El yo co
 
 **Respuesta comentada:**
 En "soy inútil", "yo" está en **coordinación** con "inútil": las funciones de "inútil" pasan a todo el yo. En "estoy
-teniendo el pensamiento de que soy inútil", hay un marco **deíctico** ("estoy": yo, aquí, ahora) y uno **jerárquico**
+teniendo el pensamiento de que soy inútil", hay un marco **deíctico** ("estoy": yo, aquí, ahora) y uno de **jerarquía**
 ("teniendo": el pensamiento es algo que el yo contiene). La frase original sigue ahí, pero como una parte, no como el
 todo.
 :::
@@ -917,8 +916,8 @@ cada una?
 
 :::puente
 - **Lab 03 · Clases relacionales:** los deícticos como otra familia de marcos.
-- **Lab 05 · Contextos:** la defusión como cambio de contexto funcional, ahora explicada con deícticos y jerarquía.
-- **Lab 06 · Coherencia:** el yo narrativo y por qué se defiende.
+- **Lab 05 · Claves relacionales y funcionales:** la defusión como cambio de clave funcional, ahora explicada con deícticos y jerarquía.
+- **Lab 06 · Coherencia:** el yo como contenido y por qué se defiende.
 - **Lab 08 · Valores y jerarquía:** la asimetría de la jerarquía, aplicada al yo y sus contenidos.
 - **Cierre clínico:** la Matrix, con el "tú que nota" en el centro.
 :::

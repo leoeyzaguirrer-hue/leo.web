@@ -61,7 +61,7 @@ Sistema de diseño en Claude Design: "Ítaca · Laboratorios RFT" (tokens, compo
 | 02 | La clave relacional "es" | `laboratorio-crel-es` |
 | 03 | Formación de clases relacionales | `laboratorio-rft` |
 | 04 | Transformación de funciones | `laboratorio-transformacion` + `transformacion-experimento` (unir) |
-| 05 | Contexto relacional y funcional | `laboratorio-contextos` |
+| 05 | Claves relacionales y funcionales | `laboratorio-contextos` |
 | 06 | Coherencia | `laboratorio-coherencia` |
 | 07 | Reglas: pliance, tracking, augmenting | `laboratorio-reglas` + `nivel2-clinico` |
 | 08 | Valores y jerarquía | `valores` |

@@ -650,7 +650,7 @@ próxima página, tienes preguntas para repasar."
 - **Transformación de funciones:** las funciones de un estímulo pasan a otros relacionados con él, según el tipo de
   relación.
 - **Entrenamiento con múltiples ejemplares (MET):** historia de aprendizaje con muchos casos distintos de una misma
-  relación, en distintas direcciones, que da lugar a la respuesta relacional generalizada.
+  relación, en distintas direcciones, que da lugar al responder relacional arbitrariamente aplicable.
 - **Operante generalizada:** forma de responder que, tras muchos ejemplos, se aplica a estímulos nuevos sin entrenamiento
   directo.
 - **Nombrar (*naming*):** en la teoría de Horne y Lowe, la relación bidireccional entre escuchar un nombre y decirlo.
@@ -834,7 +834,7 @@ algo sale mal en cualquier ámbito, "eso" y "yo" quedan coordinados ("ves, otra 
 - Discutir si Tomás "es o no es" un fracaso mantiene la misma clave: la conversación sigue siendo sobre qué **es** él.
 - Desde ACT, en lugar de cambiar el contenido, se trabaja sobre el contexto de la frase. Por ejemplo: "estoy teniendo el
   pensamiento de que soy un fracaso" agrega una clave distinta (la de observar un pensamiento) y cambia qué funciones se
-  transforman. Esto se desarrolla en los labs 05 (contexto funcional) y 09 (el yo).
+  transforman. Esto se desarrolla en los labs 05 (clave funcional) y 09 (el yo).
 - Validar: la reacción de Tomás tiene sentido dada la red; no es "exagerada".
 :::
 
@@ -875,7 +875,7 @@ mirar antes de salir corriendo) puede pasar a la ansiedad. Es el mismo proceso q
 
 :::advertencia Límites del modelo
 - La clave «es» explica **cómo** una frase relaciona a la persona con una categoría, pero no por qué esa frase tiene tanto
-  peso en esa persona y no en otra. Eso depende de su historia y del contexto funcional (lab 05).
+  peso en esa persona y no en otra. Eso depende de su historia y de la clave funcional (lab 05).
 - No toda frase con «es» es un problema. "Soy psicóloga" o "es mi hermano" también son coordinaciones. El análisis se hace
   sobre la función de la frase en la vida de la persona, no sobre la gramática.
 - Cambiar la palabra («soy» por «me siento») no cambia la red por sí solo. Lo que importa es el contexto que se construye
@@ -891,7 +891,7 @@ notes, a ti? ¿Y qué cambia si la dices como "a veces hago…" en lugar de "soy
 - **Lab 03 · Formación de clases relacionales:** otras claves además de «es» (opuesto, más que, distinto) y cómo cambian
   la red.
 - **Lab 04 · Transformación de funciones:** por qué el DAX "se come" y el yo "da vergüenza".
-- **Lab 05 · Contexto relacional y funcional:** por qué "mi jefe es un león" no lleva a pensar que tiene melena.
+- **Lab 05 · Claves relacionales y funcionales:** por qué "mi jefe es un león" no lleva a pensar que tiene melena.
 :::
 
 ### Lecturas y referencias

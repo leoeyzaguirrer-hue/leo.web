@@ -486,7 +486,7 @@ Así funciona buena parte del lenguaje: derivamos mucho a partir de poco. En «T
 - **1982 · Sidman y Tailby, la definición formal.** Proponen que una clase de equivalencia existe solo si se demuestran reflexividad, simetría y transitividad, y ordenan las pruebas necesarias para comprobarlo. Desde entonces es el paradigma estándar de investigación.
 - **1986 · Devany, Hayes y Nelson, el vínculo con el lenguaje.** Niños con desarrollo típico y niños con retraso del desarrollo que tenían lenguaje formaron clases de equivalencia; niños con retraso del desarrollo sin lenguaje funcional no lo hicieron. La equivalencia parecía ir de la mano del lenguaje.
 - **1990 en adelante · Tres explicaciones.** Sidman propone que la equivalencia es un resultado básico de la contingencia de reforzamiento. Horne y Lowe (1996) la explican por la conducta de nombrar. Hayes y colaboradores proponen la Teoría del Marco Relacional (RFT).
-- **2001 · Hayes, Barnes-Holmes y Roche publican *Relational Frame Theory*.** La equivalencia pasa a ser un caso particular de una familia más amplia de respuestas relacionales aprendidas.
+- **2001 · Hayes, Barnes-Holmes y Roche publican *Relational Frame Theory*.** La equivalencia pasa a ser un caso particular de una familia más amplia de formas de responder relacional arbitrariamente aplicable.
 :::
 
 :::comparacion Tres maneras de explicar la equivalencia
@@ -585,7 +585,7 @@ Para el análisis de conducta, la equivalencia fue la puerta de entrada al lengu
 - **Implicación combinatoria (*combinatorial entailment*):** término de la RFT para la derivación que combina dos o más relaciones; incluye la transitividad y la equivalencia.
 - **Marco de coordinación:** en la RFT, el patrón relacional "es igual a" o "es lo mismo que". La equivalencia es un caso de este marco.
 - **Transformación de funciones:** cambio en las funciones de un estímulo debido a su relación con otro estímulo que tiene esas funciones.
-- **Entrenamiento con múltiples ejemplares:** historia de aprendizaje con muchos casos distintos de una misma relación, que según la RFT da origen a la respuesta relacional generalizada.
+- **Entrenamiento con múltiples ejemplares:** historia de aprendizaje con muchos casos distintos de una misma relación, que según la RFT da origen al responder relacional arbitrariamente aplicable.
 :::
 
 ---
@@ -653,7 +653,7 @@ Para hablar de clase de equivalencia deben cumplirse todas las propiedades. Si f
 ¿Cuál es la diferencia principal entre la explicación de Sidman y la de la RFT?
 
 **Respuesta comentada:**
-Para Sidman, la equivalencia es un resultado básico de las contingencias de reforzamiento: no se aprende como tal, sino que viene dada con ellas. Para la RFT, la equivalencia es un caso de **respuesta relacional aprendida**: una conducta operante generalizada que se adquiere con una larga historia de entrenamiento con múltiples ejemplares en la comunidad verbal. Esto tiene una consecuencia práctica: si es una conducta aprendida, se puede evaluar, entrenar y modificar. Además, la RFT amplía el análisis a muchas otras relaciones (oposición, comparación, jerarquía…), no solo a la de "igual a".
+Para Sidman, la equivalencia es un resultado básico de las contingencias de reforzamiento: no se aprende como tal, sino que viene dada con ellas. Para la RFT, la equivalencia es un caso de **responder relacional arbitrariamente aplicable**: una conducta operante generalizada que se adquiere con una larga historia de entrenamiento con múltiples ejemplares en la comunidad verbal. Esto tiene una consecuencia práctica: si es una conducta aprendida, se puede evaluar, entrenar y modificar. Además, la RFT amplía el análisis a muchas otras relaciones (oposición, comparación, jerarquía…), no solo a la de "igual a".
 :::
 
 :::pregunta 7

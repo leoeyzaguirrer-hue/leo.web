@@ -490,7 +490,7 @@ En «Teoría y video» verás qué dice la investigación sobre el marco de jera
 - **2009 · Wilson y DuFrene.** Definen los valores como consecuencias elegidas y construidas verbalmente, de patrones de
   actividad que no se terminan, cuyo refuerzo está en la propia actividad.
 - **2011 · Luciano y colaboradores.** Un estudio con adolescentes compara intervenciones de defusión con y sin marco
-  jerárquico (yo que contiene los pensamientos), conectadas con los valores.
+  de jerarquía (yo que contiene los pensamientos), conectadas con los valores.
 - **2012 · Gil, Luciano, Ruiz y Valdivia-Salas.** Primera demostración experimental de transformación de funciones a
   través de relaciones jerárquicas (frío, pesado, dulce) en una red de estímulos arbitrarios. Es la base de la parte 1 de
   este lab. (La tesis de Enrique Gil, de 2011, está en la biblioteca de Leo.)
@@ -639,7 +639,7 @@ nueve."
 
 :::glosario
 - **Marco de jerarquía:** responder a un estímulo como perteneciente a otro o incluido en otro ("es un tipo de", "es parte
-  de"). También: marco de inclusión o de pertenencia.
+  de").
 - **Clase y miembro:** la jerarquía de "es un tipo de" (un LUSO es un tipo de VORK).
 - **Todo y parte:** la jerarquía de "es parte de" (una rueda es parte de un auto).
 - **Implicación mutua asimétrica:** la relación vuelve como otra relación ("pertenece a" → "contiene").
