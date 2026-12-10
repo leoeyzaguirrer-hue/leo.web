@@ -339,6 +339,12 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
   `src/styles/itaca-tres-lab07.css`, todos en bucle); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Andrés,
   «si no voy, estoy tranquilo»: Observa + Tu turno con «tengo que ir a la cena del domingo») en `itaca-clinica.ts`.
   Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab07-plan.md.
+- Lab 08: hecho. Entender en `src/components/itaca/lab08/Entender.astro` (cinco tramos: un «es» que solo baja, cómo se
+  estudia la jerarquía, qué es un valor, tres rasgos de un valor, cuando en la cima hay un «debo»; dibujos con prefijo
+  `ie8-` en `src/styles/itaca-tres-lab08.css`; usa los nombres de la versión alumno: FASU, NOLK, WEMA, YOTI y «vivir con
+  honestidad»); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Andrés, «no fui, soy un desastre de padre»:
+  Observa + Tu turno con Tomás, meta vs valor) en `itaca-clinica.ts`. Plan aprobado:
+  /mnt/project-files/itaca/tres-paradas/lab08-plan.md.
 - Para migrar otro lab: sumar su slug a `labsTresParadas` (src/data/itaca.ts) y a `TRES_PARADAS` (public/js/itaca.js),
   crear su `Entender.astro`, sus preguntas en `itaca-aplicar.ts` y las redirecciones de sus páginas viejas en vercel.json.
 - La versión docente y la guía docente (`docs/itaca/contenido/NN-*.md`) no cambian.

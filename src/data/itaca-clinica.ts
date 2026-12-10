@@ -296,4 +296,45 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'La misma frase, «tengo que ir», puede sostenerse por quien mira, por lo que pasa o por lo que vale. Antes de discutir si una regla es verdadera, conviene preguntar qué la sostiene.',
   },
+  '08': {
+    titulo: 'Andrés: «no fui, soy un desastre de padre»',
+    contexto:
+      'Andrés tiene 38 años y un hijo de 8. El viernes había una presentación en el colegio y él se quedó en una reunión de trabajo que se alargó.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Andrés',
+    observa: [
+      { quien: 'c', texto: 'No fui. Soy un desastre de padre. Siempre llego tarde a todo lo que importa.', gesto: 'mira el suelo' },
+      { quien: 't', texto: 'No fuiste a la presentación del viernes. Y te duele.' },
+      { quien: 'c', texto: 'Claro que me duele. Él me buscaba entre la gente.' },
+      { quien: 't', texto: 'Ese dolor, ¿qué dice de lo que te importa con tu hijo?' },
+      { quien: 'c', texto: 'Que quiero estar presente para él. Que me vea ahí.', gesto: 'silencio' },
+      { quien: 't', texto: 'Eso sigue en pie, aunque el viernes no fuiste. ¿Cuál podría ser la próxima forma de estar presente?' },
+      { quien: 'c', texto: 'Podría pedirle que me muestre lo que presentó. Hoy, en la cena.' },
+    ],
+    nota:
+      'Una acción que falló (no ir el viernes) subió hasta la cima y hasta el yo: «soy un desastre de padre». Es tratar la jerarquía como si fuera coordinación. La terapeuta no discute si es buen o mal padre: devuelve la falla a su nivel (una acción), usa el dolor como pista del valor («estar presente») y busca la próxima acción que le pertenece.',
+    tuTurno: [
+      {
+        pregunta: 'Tomás terminó la tesis después de seis años y dice: «Era lo que quería, y ahora me siento vacío». ¿Cómo sigue la terapeuta?',
+        opciones: [
+          { texto: '«Ponte una meta nueva cuanto antes, así no te quedas parado.»', pista: 'Cambia una meta por otra. Cuando se cumpla, el vacío puede volver.' },
+          { texto: '«Deberías estar feliz: lo lograste.»', pista: 'Agrega un «debería» y discute lo que siente. No busca qué hay arriba de la tesis.' },
+          { texto: '«¿Qué te importaba de hacerla? ¿Qué te hacía levantarte esos seis años?»', ok: true },
+          { texto: '«Es normal, ya se te va a pasar.»', pista: 'Valida, pero deja la tesis como cima. No pregunta a qué pertenecía.' },
+        ],
+        bien: 'La tesis era una meta en el lugar de un valor: al tacharla no quedó nada arriba. Preguntar a qué pertenecía busca la cima que sigue abierta, como «aprender cosas nuevas».',
+      },
+      {
+        pregunta: 'Tomás responde: «Me gustaba entender cómo funcionan las cosas, y que otros lo usaran». ¿Qué es eso, en la pirámide?',
+        opciones: [
+          { texto: 'Otra meta, como la tesis.', pista: '¿Se puede marcar como hecho y tachar? ¿Cuándo terminaría de entender cosas?' },
+          { texto: 'Un valor: algo que no se termina, del que la tesis era un miembro.', ok: true },
+          { texto: 'Una regla que le dieron sus profesores.', pista: 'No habla de nadie que lo mire o lo apruebe. Habla de lo que le importaba hacer.' },
+        ],
+        bien: 'Si la tesis pasa a ser un miembro de «aprender y que sirva a otros», la pirámide no se acabó: hay más acciones que le pertenecen.',
+      },
+    ],
+    cierre:
+      'Cuando algo falla o se termina, conviene preguntar en qué nivel está. Una acción falla; una meta se tacha; el valor sigue ahí para la próxima acción.',
+  },
 };
