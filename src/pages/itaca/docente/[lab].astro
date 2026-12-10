@@ -11,7 +11,7 @@ import { diapositivas } from '../../../lib/itaca-contenido';
 import '../../../styles/itaca-contenido.css';
 
 export function getStaticPaths() {
-  // Los labs con experimento propio tienen su propia página de presentación.
+  // Los labs con experimento propio (01 a 04, 06, 08...) tienen su propia página de presentación (docente/lab-NN.astro).
   return labsItaca
     .filter((lab) => !tieneExperimento(lab.slug) && diapositivas(lab.numero).length)
     .map((lab) => ({ params: { lab: `lab-${lab.numero}` }, props: { lab } }));
