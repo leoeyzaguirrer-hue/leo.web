@@ -157,4 +157,44 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
     cierre:
       'En consulta no solo importa qué dice la persona, sino con qué clave lo relaciona. Escuchar el marco ayuda a elegir la pregunta.',
   },
+  '06': {
+    titulo: 'Ignacio: «fue suerte»',
+    contexto:
+      'Ignacio tiene 34 años. Hace un mes aprobó un examen difícil para un ascenso. Desde entonces trabaja hasta tarde y revisa todo tres veces. Es su tercera sesión.',
+    terapeuta: 'Terapeuta',
+    consultante: 'Ignacio',
+    observa: [
+      { quien: 'c', texto: 'Aprobé de pura suerte. Si no me esfuerzo el doble, se van a dar cuenta de que no sirvo.' },
+      { quien: 't', texto: 'Pero aprobaste un examen difícil. Eso demuestra que no eres un inútil.' },
+      { quien: 'c', texto: 'Lo dices porque es tu trabajo.', gesto: 'sonríe sin ganas' },
+      { quien: 't', texto: 'Puede ser. Déjame preguntarte otra cosa: cuando aparece «se van a dar cuenta», ¿qué haces después?' },
+      { quien: 'c', texto: 'Me quedo hasta tarde. Reviso cada informe tres veces.' },
+      { quien: 't', texto: '¿Y eso a qué te ayuda?' },
+      { quien: 'c', texto: 'Por un rato me calmo. Pero estoy agotado, y ya casi no veo a mi hija.', gesto: 'se queda en silencio' },
+    ],
+    nota:
+      'Cuando la terapeuta discute («eso demuestra que no eres un inútil»), le da a Ignacio otra experiencia que no encaja, y él la reinterpreta en el acto: «lo dices porque es tu trabajo». Es lo mismo que hizo con el examen («fue suerte»). Entonces la terapeuta deja de discutir si la frase es verdadera y pregunta qué hace Ignacio cuando aparece, y para qué le sirve. Así aparece algo que la discusión tapaba: el costo de mantener todo en su lugar.',
+    tuTurno: [
+      {
+        pregunta: 'Una semana después, Ignacio cuenta: «Mi jefa me felicitó en la reunión, pero lo dijo porque había gente mirando». Elige la respuesta de la terapeuta.',
+        opciones: [
+          { texto: '«Seguro lo dijo en serio. Tienes que creerle.»', pista: 'Es otro dato que discutir. Ignacio ya mostró qué hace con los datos que no encajan: los reinterpreta.' },
+          { texto: '«Tiene sentido que lo pienses. No te preocupes.»', pista: 'Validar está bien, pero aquí se queda ahí: no mira qué hace Ignacio con ese pensamiento ni qué le cuesta.' },
+          { texto: '«Cuando aparece ese pensamiento, ¿qué haces después? ¿Eso te acerca a lo que te importa?»', ok: true },
+        ],
+        bien: 'No discute si la frase encaja ni si es verdadera. Cambia la pregunta de «¿es verdad?» a «¿te sirve?»: eso es mirar la funcionalidad.',
+      },
+      {
+        pregunta: '¿Por qué discutirle a Ignacio que no es inútil suele servir poco?',
+        opciones: [
+          { texto: 'Porque Ignacio no quiere mejorar.', pista: 'No se trata de voluntad. Piensa en qué hace cualquiera con una experiencia que no encaja con lo que cree.' },
+          { texto: 'Porque el argumento es otra experiencia que no encaja, y lo más probable es que la descarte o la reinterprete.', ok: true },
+          { texto: 'Porque los terapeutas nunca deben dar su opinión.', pista: 'No es una regla sobre opinar. Es lo que pasa con la coherencia: lo que no encaja se acomoda.' },
+        ],
+        bien: 'Es lo que viste en el experimento: lo que no encaja se descarta o se reinterpreta, y la red queda igual o más grande. Por eso conviene cambiar la pregunta en lugar de ganar la discusión.',
+      },
+    ],
+    cierre:
+      'En consulta, «tener razón» puede pesar más que vivir mejor. No hace falta ganarle a la historia de la persona: basta con preguntar si le sirve, y darle peso a lo que le importa.',
+  },
 };

@@ -416,4 +416,104 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       bien: 'Contacto: condicionamiento. Parecido: generalización, y más débil. Una relación «peor que»: transformación, y puede ser más fuerte que lo vivido.',
     },
   ],
+  '06': [
+    {
+      tipo: 'opcion',
+      enunciado: 'En la tarea de las cajas nadie te dio una regla ni te dijo si acertabas, y casi todos usan una regla igual. ¿Qué lo explica mejor, según la RFT?',
+      opciones: [
+        { texto: 'Que la tarea era obvia.', pista: '«Obvia» es justo lo que hay que explicar: los dibujos se podían ordenar de varias formas.' },
+        { texto: 'Que durante años dar sentido fue premiado, y hoy tener sentido refuerza por sí solo.', ok: true },
+        { texto: 'Que la pantalla daba pistas en secreto.', pista: 'La pantalla solo decía «Registrado», respondieras lo que respondieras.' },
+        { texto: 'Que las personas no soportan elegir al azar porque es más lento.', pista: 'No es por la velocidad. Piensa en qué consecuencia tiene que algo encaje.' },
+      ],
+      bien: 'Tener sentido se volvió un reforzador generalizado: después de años de correcciones y «muy bien», encajar pesa aunque nadie lo premie en ese momento.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Verdadero o falso? «Si un conjunto de frases sobre uno mismo es coherente, entonces es verdadero.»',
+      opciones: [
+        { texto: 'Verdadero.', pista: 'Coherente solo quiere decir que las frases encajan entre sí. Piensa en «soy aburrida · nadie me escucha · sobro en todas partes».' },
+        { texto: 'Falso.', ok: true },
+      ],
+      bien: 'Las frases de Renata encajan muy bien entre sí, y eso no las hace verdaderas ni útiles. Coherente no es lo mismo que verdadero.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Ignacio cree «nadie me quiere». Un compañero lo elogia con sinceridad e Ignacio piensa: «Lo dice porque no me conoce de verdad». ¿Qué hizo Ignacio con el elogio?',
+      opciones: [
+        { texto: 'Descartarlo', pista: 'El elogio no quedó afuera: Ignacio lo tomó en cuenta, pero le dio otro sentido.' },
+        { texto: 'Reinterpretarlo', ok: true },
+        { texto: 'Reorganizar lo que cree', pista: 'Si hubiera reorganizado, pensaría algo como «quizás alguien sí me valora». Su creencia quedó igual.' },
+      ],
+      bien: 'El elogio entra, pero con un sentido que encaja: «si me conocieran, no me elogiarían». Y la red gana una relación más.',
+    },
+    {
+      tipo: 'clasificar',
+      enunciado: 'Una persona cree «nadie me quiere de verdad». Clasifica qué hace con cada experiencia.',
+      categorias: ['Descartar', 'Reinterpretar', 'Reorganizar'],
+      items: [
+        { texto: 'Su amiga le organiza una fiesta sorpresa: «Lo hizo porque le di pena».', correcta: 'Reinterpretar' },
+        { texto: 'Su hermano la llama para su cumpleaños: «No cuenta, es su obligación».', correcta: 'Descartar' },
+        { texto: 'Su pareja le dice que la quiere: «Puede ser que algunas personas sí me quieran».', correcta: 'Reorganizar' },
+        { texto: 'Un compañero la invita a almorzar: «Seguro necesita algo de mí».', correcta: 'Reinterpretar' },
+      ],
+      pista: 'Pregúntate en cada caso: ¿la experiencia queda afuera («no cuenta»), entra con otro sentido («lo hizo por…») o cambia lo que cree?',
+      bien: '«No cuenta» deja la experiencia afuera. «Lo hizo por pena» y «necesita algo» la dejan entrar con un sentido que encaja. Solo «algunas personas sí me quieren» cambia la creencia.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Qué mostró la elección entre las dos puertas que la tarea de las cajas no podía mostrar?',
+      opciones: [
+        { texto: 'Que damos sentido aunque nadie nos corrija.', pista: 'Eso ya lo mostraban las cajas. Las puertas agregan una elección: ¿qué se ve cuando puedes elegir?' },
+        { texto: 'Que dar sentido tiene valor propio, y compite con otras consecuencias.', ok: true },
+        { texto: 'Que las personas siempre prefieren ganar más puntos.', pista: 'Con el mismo pago, la mayoría eligió la puerta con sentido. Los puntos pesaron solo cuando subieron.' },
+        { texto: 'Que la coherencia siempre gana.', pista: 'Cuando la otra puerta pagó más, muchas personas cambiaron. La coherencia pesa, pero no siempre gana.' },
+      ],
+      bien: 'Si con el mismo pago se elige el sentido, el sentido tiene valor por sí mismo. Y si la elección cambia cuando la otra opción paga más, es una consecuencia que compite con otras.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Ignacio cree «soy inútil» y «siempre fallo». Un día no sale ni bien ni mal. ¿Cuál lectura es la más probable para él?',
+      opciones: [
+        { texto: '«Esto demuestra que estoy mejorando.»', pista: 'Es posible, pero no encaja con «siempre fallo». Piensa en hacia dónde se ordena lo ambiguo.' },
+        { texto: '«Esto es solo la calma antes del fracaso.»', ok: true },
+        { texto: '«Hoy fue un día como cualquiera.»', pista: 'Sería una lectura neutra. Pero lo ambiguo suele leerse con las frases que ya tenemos.' },
+      ],
+      bien: 'Es lo mismo que hiciste con los dibujos: ante algo poco claro, damos un sentido que encaje con nuestra historia. Para Ignacio, eso es «siempre fallo».',
+    },
+    {
+      tipo: 'completar',
+      enunciado: 'Ordena el ciclo de una red que se confirma sola.',
+      frase: 'Primero: {0} Después: {1} Entonces: {2} Al final: {3}',
+      huecos: [
+        { opciones: ['«No se puede confiar en la gente»', 'No cuenta nada de sí a nadie', 'Los demás se alejan', '«¿Ves? No se podía confiar»'], correcta: '«No se puede confiar en la gente»' },
+        { opciones: ['«No se puede confiar en la gente»', 'No cuenta nada de sí a nadie', 'Los demás se alejan', '«¿Ves? No se podía confiar»'], correcta: 'No cuenta nada de sí a nadie' },
+        { opciones: ['«No se puede confiar en la gente»', 'No cuenta nada de sí a nadie', 'Los demás se alejan', '«¿Ves? No se podía confiar»'], correcta: 'Los demás se alejan' },
+        { opciones: ['«No se puede confiar en la gente»', 'No cuenta nada de sí a nadie', 'Los demás se alejan', '«¿Ves? No se podía confiar»'], correcta: '«¿Ves? No se podía confiar»' },
+      ],
+      pista: 'Empieza por la creencia. Después viene lo que la persona hace, lo que eso produce en los demás y, al final, cómo lo lee.',
+      bien: 'La creencia guía lo que hace, lo que hace produce una experiencia, y esa experiencia confirma la creencia. Todo encaja, y por eso cuesta verlo desde adentro.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: '¿Qué concluyen Bordieri y su equipo (2016) sobre si la coherencia es un reforzador?',
+      opciones: [
+        { texto: 'Que está demostrado sin duda.', pista: 'Los autores son más cautos. Mira cómo describen sus propios resultados.' },
+        { texto: 'Que sus resultados lo sugieren, pero todavía no lo prueban del todo.', ok: true },
+        { texto: 'Que la idea quedó refutada.', pista: 'No: la mayoría dio sentido sin consecuencias y prefirió el contexto con sentido. Eso apoya la idea.' },
+        { texto: 'Que solo pasa en niños.', pista: 'Estudiaron universitarios. Y los adultos son más consistentes que los niños, no menos.' },
+      ],
+      bien: 'La evidencia es sugerente, no definitiva. Por eso conviene decir que la coherencia como reforzador es una propuesta de la RFT con apoyo, no un hecho cerrado.',
+    },
+    {
+      tipo: 'opcion',
+      enunciado: 'Alguien dice: «Las frases de Renata se defienden solas de todo lo bueno». ¿Por qué esa forma de hablar puede confundir?',
+      opciones: [
+        { texto: 'Porque las frases no hacen nada: quien descarta o reinterpreta es Renata, porque que las cosas encajen ha sido reforzado.', ok: true },
+        { texto: 'Porque en realidad Renata no tiene esas frases.', pista: 'Sí las tiene. El problema está en a quién se le atribuye lo que pasa.' },
+        { texto: 'Porque las frases sí se defienden, pero solo a veces.', pista: 'Una frase no puede defenderse: no es un agente. Busca quién hace algo.' },
+      ],
+      bien: 'Poner la causa en la persona y en su historia importa: lo que se aprendió por sus consecuencias puede cambiar si cambian las consecuencias.',
+    },
+  ],
 };
