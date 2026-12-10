@@ -184,6 +184,24 @@ Avance del lab 07 · contenido en [`contenido/07-reglas.md`](contenido/07-reglas
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
 - [ ] 🎥 Grabar el video
 
+Avance del lab 09 · contenido en [`contenido/09-fabrica-yo.md`](contenido/09-fabrica-yo.md):
+
+- [x] 💻 Revisar el experimento original (`fabrica-yo` + `fabrica-yo-fases2-6`): 9 fallos, entre ellos que las preguntas
+      deícticas no tienen inversiones, que "yo soy mi pensamiento" se marca como error y el medidor inventado de
+      "claridad del yo"
+- [x] 🎥 Leo eligió el diseño (9 dic): opción C en tres actos
+- [x] 💻 Rediseño en 17 pasos: la palabra que cambia de dueño (juego de perspectiva simple, invertida y doble, McHugh et
+      al. 2004); tres maneras de decir yo (la tercera columna que no se llena); el alfiler "usted está aquí", "soy
+      inútil" en coordinación y en jerarquía (Ignacio, lab 06), la misma frase desde tres lugares y el puente al paso 2
+- [x] 💻 Cruzado con las diapositivas del selfing (págs. 161 a 178 y 101 a 110)
+- [x] 💻 Teoría, glosario, guion del video (4 min aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas
+      y lecturas (APA), con marcas [verificar]
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
+- [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-09` y versión del alumno en
+      `/itaca/09-fabrica-yo/experimento` (otros estímulos: triángulo verde y estrella naranja, bancos, Renata)
+- [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
+- [ ] 🎥 Grabar el video
+
 ## Fase 4 · Cierre
 
 - [ ] 💻 Prueba en móvil, con teclado y de contraste en todo el espacio
@@ -238,3 +256,13 @@ Esta estructura se confirma al diseñar la plantilla en Claude Design.
   `ITACA_CLAVE_DOCENTE`.
 - Nota: los archivos CSS y JS compilados (`/_astro/...`) no quedan protegidos. Los textos y la teoría van en el
   HTML, que sí lo está.
+
+## Rediseño «red viva» (9 dic 2026)
+
+- Estilos nuevos en `src/styles/itaca-vivo.css` (se carga después de `itaca.css` e `itaca-marca.css`; no cambia colores ni tipografías).
+- Portada: tarjeta «Continuar», mapa que muestra la pregunta de cada lab, tres etapas (`etapasItaca` en `src/data/itaca.ts`, nombres en borrador) y cinco paradas.
+- Estado real de cada lab: añadir el slug a `labsConExperimento` en `src/data/itaca.ts` cuando se publique su experimento (pasa de «Próximamente» a «Disponible» y su parada 1 a «Lista»).
+- Portada de lab: «primera intuición» (texto libre, guardado solo en el navegador) y ruta de cinco paradas.
+- Presentación docente en una sola pantalla: cargar `/js/itaca-escenario.js` DESPUÉS del motor en cada `docente/lab-NN.astro`. Esconde la barra de arriba (baja al acercar el mouse), simplifica el pie, ajusta la letra para que cada paso quepa sin bajar y pide pantalla completa al avanzar. No toca el motor: es el patrón para los labs siguientes.
+- Movimiento en los experimentos: las entradas son iguales para todas las opciones y ocurren antes de responder (no dan pistas). Con «reducir movimiento» todo queda quieto.
+- Pendiente (necesita tocar los motores, no se hizo): red que se dibuja en vivo durante todo el experimento y contador «enseñadas · aparecieron solas».

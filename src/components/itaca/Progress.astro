@@ -1,12 +1,27 @@
 ---
-// Progreso del alumno en los 9 labs. Sin datos muestra 0 de 9; /js/itaca.js lo completa desde el navegador.
+// Tarjeta «Continuar»: dónde va el alumno y qué sigue. Sin datos invita a empezar por el 01;
+// /js/itaca.js la completa con el progreso guardado en el navegador.
 import { labsItaca } from '../../data/itaca';
+import Emblem from './Emblem.astro';
+import Ico from './Ico.astro';
+const primero = labsItaca[0];
 ---
 
-<div class="il-progress" data-progreso>
-  <div class="il-progress__head"><span>Tu recorrido</span><strong data-prog-count>0 de 9</strong></div>
+<div class="il-cont" data-progreso>
+  <div class="il-cont__head">
+    <span class="il-cont__emb">
+      {labsItaca.map((l, i) => <span data-cont-emb={l.slug} hidden={i > 0}><Emblem numero={l.numero} size="sm" /></span>)}
+    </span>
+    <div>
+      <p class="il-cont__sobre" data-prog-meta>Empieza por el laboratorio {primero.numero}</p>
+      <p class="il-cont__titulo" data-cont-titulo>{primero.titulo}</p>
+    </div>
+  </div>
   <div class="il-progress__bar" role="img" aria-label="0 laboratorios completados de 9" data-prog-bar>
     {labsItaca.map((l) => <i data-seg={l.slug}></i>)}
   </div>
-  <p class="il-progress__meta" data-prog-meta>Empieza por el 01 · {labsItaca[0].titulo}</p>
+  <div class="il-cont__foot">
+    <span class="il-cont__cuenta"><strong data-prog-count>0 de 9</strong> laboratorios completados</span>
+    <a class="il-btn il-btn--primary" href={`/itaca/${primero.slug}`} data-continuar><span data-continuar-texto>Empezar</span> <Ico name="arrow" /></a>
+  </div>
 </div>

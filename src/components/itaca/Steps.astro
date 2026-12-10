@@ -1,15 +1,47 @@
 ---
-import { paginasLab } from '../../data/itaca';
+// Las 5 paradas de un laboratorio, en dos grupos: en clase y después. Sin `lab` es la explicación general (portada del
+// espacio, sin enlaces). Con `lab` es la ruta de ese laboratorio: cada parada enlaza a su página y dice si ya está lista.
+import { paginasLab, iconoPagina, tieneExperimento, type LabItaca } from '../../data/itaca';
+import Ico from './Ico.astro';
+interface Props { lab?: LabItaca }
+const { lab } = Astro.props;
+const todas = paginasLab.map((p, i) => ({ ...p, i }));
+const grupos = [
+  { rotulo: 'En clase · juntos', clase: true, paginas: todas.filter((p) => p.momento === 'clase') },
+  { rotulo: 'Después · a tu ritmo', clase: false, paginas: todas.filter((p) => p.momento === 'despues') },
+];
+const lista = (slug: string) => !!lab && slug === 'experimento' && tieneExperimento(lab.slug);
 ---
 
-<ol class="il-steps">
+<div class="il-ruta" id={lab ? 'paginas' : undefined}>
   {
-    paginasLab.map((p) => (
-      <li class:list={['il-step', p.momento === 'clase' && 'il-step--class']}>
-        <p class="il-step__title">{p.titulo}</p>
-        <p class="il-step__text">{p.texto}</p>
-        {p.momento === 'clase' ? <span class="il-chip il-chip--class">En clase</span> : <span class="il-chip il-chip--after">Después</span>}
-      </li>
+    grupos.map((g) => (
+      <div class:list={['il-ruta__grupo', g.clase && 'il-ruta__grupo--clase']}>
+        <p class="il-ruta__rotulo">{g.rotulo}</p>
+        <ol class="il-ruta__lista">
+          {g.paginas.map((p) => (
+            <li>
+              {lab ? (
+                <a class:list={['il-parada', lista(p.slug) && 'il-parada--lista']} href={`/itaca/${lab.slug}/${p.slug}`} data-pag={p.i + 1}>
+                  <span class="il-parada__top">
+                    <span class="il-parada__ico"><Ico name={iconoPagina[p.slug]} /></span>
+                    {lista(p.slug) ? <span class="il-chip il-chip--current">Lista</span> : <span class="il-chip il-chip--soon">Próximamente</span>}
+                  </span>
+                  <strong class="il-parada__titulo">{p.i + 1}. {p.titulo}</strong>
+                  <span class="il-parada__texto">{p.texto}</span>
+                  <span class="il-parada__vista"><Ico name="check" small />Ya la viste</span>
+                </a>
+              ) : (
+                <div class="il-parada">
+                  <span class="il-parada__top"><span class="il-parada__ico"><Ico name={iconoPagina[p.slug]} /></span></span>
+                  <strong class="il-parada__titulo">{p.i + 1}. {p.titulo}</strong>
+                  <span class="il-parada__texto">{p.texto}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
     ))
   }
-</ol>
+</div>

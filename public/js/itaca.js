@@ -31,7 +31,7 @@
   // 2. Menú del lab: marcar páginas vistas.
   if (lab) {
     var vistasLab = progreso.labs[lab] || [];
-    document.querySelectorAll('.il-menu__item[data-pag]').forEach(function (a) {
+    document.querySelectorAll('.il-menu__item[data-pag], .il-parada[data-pag], .il-pasosm a[data-pag]').forEach(function (a) {
       var n = parseInt(a.getAttribute('data-pag'), 10);
       if (vistasLab.indexOf(n) !== -1 && a.getAttribute('aria-current') !== 'page') a.classList.add('is-seen');
     });
@@ -54,7 +54,7 @@
       var puntos = card.querySelectorAll('[data-dots] i');
       puntos.forEach(function (p, k) { if (k < n) p.classList.add('is-seen'); });
       var dots = card.querySelector('[data-dots]');
-      if (dots) dots.setAttribute('aria-label', Math.min(n, TOTAL_PAGINAS) + ' de ' + TOTAL_PAGINAS + ' páginas vistas');
+      if (dots) dots.setAttribute('aria-label', Math.min(n, TOTAL_PAGINAS) + ' de ' + TOTAL_PAGINAS + ' paradas vistas');
       if (completo(slug)) {
         hechos++;
         chip.className = 'il-chip il-chip--done'; chip.textContent = 'Completado'; accion.textContent = 'Repasar';
@@ -97,17 +97,71 @@
     }
     var cardActual = actual && document.querySelector('[data-lab-card="' + actual + '"]');
     var meta = document.querySelector('[data-prog-meta]');
+    var tituloCont = document.querySelector('[data-cont-titulo]');
     var boton = document.querySelector('[data-continuar]');
     if (cardActual) {
-      var numero = cardActual.querySelector('.il-lab__num').textContent;
-      var titulo = cardActual.querySelector('.il-lab__title').textContent;
-      if (meta) meta.textContent = 'Vas por el ' + numero + ' · ' + titulo;
+      var numero = cardActual.getAttribute('data-numero');
+      if (meta) meta.textContent = 'Vas por el laboratorio ' + numero;
+      if (tituloCont) tituloCont.textContent = cardActual.getAttribute('data-titulo');
+      document.querySelectorAll('[data-cont-emb]').forEach(function (e) { e.hidden = e.getAttribute('data-cont-emb') !== actual; });
       if (boton) {
         boton.setAttribute('href', '/itaca/' + actual);
-        boton.querySelector('[data-continuar-texto]').textContent = 'Continuar con el ' + numero;
+        boton.querySelector('[data-continuar-texto]').textContent = 'Continuar';
       }
-    } else if (hechos === tarjetas.length && meta) {
-      meta.textContent = 'Completaste los nueve laboratorios.';
+    } else if (hechos === tarjetas.length) {
+      if (meta) meta.textContent = 'Recorrido completo';
+      if (tituloCont) tituloCont.textContent = 'Completaste los nueve laboratorios.';
+      if (boton) boton.querySelector('[data-continuar-texto]').textContent = 'Repasar desde el 01';
     }
+
+    // Mapa: al pasar, enfocar o tocar un nodo se muestra la pregunta de ese laboratorio.
+    // El primer toque solo muestra la pregunta; tocar de nuevo el mismo nodo (o «Abrir») lleva al laboratorio.
+    var mapa = document.querySelector('[data-mapa]');
+    if (mapa) {
+      var nodos = mapa.querySelectorAll('[data-map-nodo]');
+      var elegido = '';
+      var elegir = function (a) {
+        elegido = a.getAttribute('data-map-nodo');
+        nodos.forEach(function (n) { n.classList.toggle('is-sel', n === a); });
+        mapa.querySelector('[data-map-num]').textContent = a.getAttribute('data-numero');
+        mapa.querySelector('[data-map-titulo]').textContent = a.getAttribute('data-titulo');
+        mapa.querySelector('[data-map-pregunta]').textContent = a.getAttribute('data-pregunta');
+        mapa.querySelector('[data-map-link]').setAttribute('href', a.getAttribute('href'));
+      };
+      var porToque = false;
+      nodos.forEach(function (a) {
+        a.addEventListener('pointerdown', function (e) { porToque = e.pointerType !== 'mouse'; });
+        a.addEventListener('mouseenter', function () { if (!porToque) elegir(a); });
+        a.addEventListener('focus', function () { if (!porToque) elegir(a); });
+        a.addEventListener('click', function (e) {
+          if (porToque && elegido !== a.getAttribute('data-map-nodo')) { e.preventDefault(); elegir(a); }
+          porToque = false;
+        });
+      });
+      var inicial = mapa.querySelector('[data-map-nodo="' + (actual || nodos[0].getAttribute('data-map-nodo')) + '"]');
+      if (inicial) elegir(inicial);
+    }
+  }
+
+  // 4. Portada de un laboratorio: la primera intuición del alumno, guardada solo en su navegador.
+  var intu = document.querySelector('[data-intuicion]');
+  if (intu) {
+    var CLAVE_INTU = 'itaca-intuicion-v1';
+    var leerIntu = function () { try { return JSON.parse(localStorage.getItem(CLAVE_INTU)) || {}; } catch (e) { return {}; } };
+    var slugIntu = intu.getAttribute('data-intuicion');
+    var form = intu.querySelector('[data-intu-form]');
+    var campo = form.querySelector('textarea');
+    var ok = intu.querySelector('[data-intu-ok]');
+    var guardada = leerIntu()[slugIntu] || '';
+    form.hidden = false;
+    if (guardada) { campo.value = guardada; form.querySelector('label').textContent = 'Esto pensaste antes de empezar'; }
+    campo.addEventListener('input', function () { ok.hidden = true; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var todas = leerIntu();
+      var texto = campo.value.trim();
+      if (texto) todas[slugIntu] = texto; else delete todas[slugIntu];
+      try { localStorage.setItem(CLAVE_INTU, JSON.stringify(todas)); ok.hidden = false; } catch (err) { /* almacenamiento no disponible */ }
+    });
   }
 })();
