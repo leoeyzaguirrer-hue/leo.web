@@ -64,3 +64,8 @@
 .il-pres__indice button[aria-current="step"] { border-color: var(--plum); font-weight: 700; }
 .il-pres__contador { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: 12px; color: var(--ink-muted); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .il-pres__barra { transition: none; } }
+
+/* Texto de cuerpo en Cocogoose ligera (como los experimentos: itaca-lab01.css); negrita solo donde el .md la marca. */
+.il-contenido, .il-pres__cuerpo, .il-pres__extras, .il-pres__notas { font-weight: 300; }
+.il-contenido strong, .il-pres strong, .il-contenido th, .il-bloque__titulo { font-weight: 600; }
+.il-contenido h3, .il-contenido h4, .il-pres__titulo { font-weight: 600; }

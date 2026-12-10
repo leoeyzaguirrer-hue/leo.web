@@ -82,6 +82,10 @@
     raiz.classList.toggle('is-barra', cerca);
   });
 
+  // Al salir el mouse de la ventana, o al avanzar con el teclado o el control remoto, la barra se esconde.
+  document.documentElement.addEventListener('mouseleave', function () { raiz.classList.remove('is-barra'); });
+  document.addEventListener('keydown', function () { raiz.classList.remove('is-barra'); }, true);
+
   var espera;
   window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { ajustar(diapos[actual]); }, 120); });
   document.addEventListener('fullscreenchange', function () { setTimeout(function () { ajustar(diapos[actual]); }, 80); });
