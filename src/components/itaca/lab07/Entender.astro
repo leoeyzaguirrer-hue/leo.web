@@ -1,0 +1,321 @@
+---
+// Lab 07 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en seis tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en las reglas (pliance, tracking, augmenting formativo y motivador) y en
+// los marcos «si… entonces» y «antes / después» que el lab 03 dejó para aquí. Retoma con otra mirada la transformación
+// de funciones (lab 04) y la coherencia (lab 06), una línea cada una. Valores (lab 08) y yo (lab 09) solo se nombran.
+// Fuentes de la biblioteca de Leo: Törneke (2010, cap. 6), Törneke, Luciano y Valdivia-Salas (2008), Villatte, Villatte
+// y Hayes (2016) y los estudios citados. Animaciones: public/js/itaca-entender.js (común); todos los dibujos van en
+// bucle. Estilos: src/styles/itaca-tres.css (común) e itaca-tres-lab07.css (lo propio). Sin estilos en línea (CSP).
+// Botones: los de la versión del alumno del experimento (azul = el de la regla, amarillo = el otro).
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+// Tramo 3: diez ensayos por fila. a = azul, b = amarillo; cero = no dio puntos (el pago cambió en el ensayo 5).
+const filaRegla = ['a', 'a', 'a', 'a', 'a0', 'a0', 'a', 'a0', 'b', 'b'];
+const filaProbando = ['b0', 'a', 'a', 'a', 'a0', 'b', 'b', 'b', 'b', 'b'];
+const xEnsayo = (k: number) => 40 + k * 48;
+---
+
+<div class="ie ie7" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Seguiste casi la misma regla tres veces. Cada vez la sostenía algo distinto.</h2>
+      <p>En la primera ronda, «aprieta el azul» te hizo ganar rápido, pero probablemente tardaste en notar que, desde el ensayo 5, pagaba el amarillo. En la segunda, lo que importaba era <strong>quién miraba</strong>: Ana apretaba el azul cuando su jefa la veía. En la tercera, una frase convirtió los puntos en segundos de pausa, y los mismos puntos empezaron a <strong>importarte más</strong>.</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="1 regla; 3 razones distintas para seguirla">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n" data-ie-cuenta="1">1</span>
+        <span class="ie-cifra__l">regla</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="3">3</span>
+        <span class="ie-cifra__l">razones para seguirla</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p>Hay tres razones para seguir una regla: por lo que te da quien mira (<strong>pliance</strong>), porque coincide con cómo funciona el mundo (<strong>tracking</strong>) o porque las palabras cambian cuánto vale una consecuencia (<strong>augmenting</strong>).</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>Qué es una regla</a>
+    <a href="#ie-t2"><span>2</span>Entender no es seguir</a>
+    <a href="#ie-t3"><span>3</span>Dejar de mirar</a>
+    <a href="#ie-t4"><span>4</span>Tres razones</a>
+    <a href="#ie-t5"><span>5</span>Formativo y motivador</a>
+    <a href="#ie-t6"><span>6</span>Cuándo atrapan</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Qué es una regla ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">Qué es una regla</h2>
+    <div class="ie-p">
+      <p>Hay dos maneras de aprender qué botón apretar. Una es <mark class="ie-m">probar y ver qué pasa</mark>: apretar uno, después el otro, y quedarte con el que da puntos. A eso se le llama <T lab="07" id="moldeada">conducta moldeada por las contingencias</T>. La otra es que alguien te diga «aprieta el azul y ganas 10 puntos». Ahí actúas <mark class="ie-m">antes de haber probado</mark>: es <T lab="07" id="gobernada">conducta gobernada por reglas</T>. Skinner (1966) fue quien separó estas dos formas de aprender.</p>
+      <p>Para la RFT, una <T lab="07" id="regla">regla</T> es una red de relaciones. En el laboratorio 03 viste que hay muchas familias de marcos, y que dos quedaban pendientes para aquí: el <mark class="ie-m ie-m--dorada"><T lab="07" id="condicional">marco condicional</T></mark> («si… entonces») y el <mark class="ie-m ie-m--dorada">temporal</mark> («antes / después»). Con ellos, la frase une una conducta (apretar el azul) con una <T lab="07" id="consecuencia">consecuencia</T> que todavía no pasó (los puntos). Y con un marco de coordinación, la palabra «azul» queda unida al botón de la pantalla.</p>
+      <p>Por esa red, el botón azul empieza a funcionar como «el que da puntos» <strong>sin que lo hayas apretado nunca</strong>. Es la transformación de funciones del laboratorio 04, vista desde otro lado. Así aprendemos que el fuego quema sin quemarnos.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie7-f1">
+        <title id="ie7-f1">La regla se arma por partes: «aprietas el azul», la relación «si… entonces» y «ganas 10 puntos». La palabra «azul» se une al botón, y el botón azul se enciende con +10 antes de que nadie lo apriete.</title>
+        <g class="ie7-en ie7-en--1">
+          <rect class="ie7-chip ie7-chip--azul" x="10" y="40" width="210" height="48" rx="24" />
+          <text x="115" y="70" class="ie7-chip-t">aprietas el azul</text>
+        </g>
+        <g class="ie7-en ie7-en--2">
+          <path class="ie7-flecha" d="M226 64 H292 M282 56 l10 8 l-10 8" />
+          <text x="260" y="26" class="ie7-rel">si… entonces</text>
+          <text x="260" y="108" class="ie-t-chica">antes → después</text>
+        </g>
+        <g class="ie7-en ie7-en--3">
+          <rect class="ie7-chip ie7-chip--puntos" x="300" y="40" width="210" height="48" rx="24" />
+          <text x="405" y="70" class="ie7-chip-t">ganas 10 puntos</text>
+        </g>
+        <g class="ie7-en ie7-en--4">
+          <path class="ie7-coord" d="M105 92 V146" />
+          <text x="114" y="134" class="ie7-rel ie7-izq">«azul» es este botón</text>
+        </g>
+        <circle class="ie7-halo" cx="105" cy="192" r="36" />
+        <g class="ie7-boton ie7-boton--azul ie7-se-enciende">
+          <circle cx="105" cy="192" r="36" />
+          <text x="105" y="198" class="ie7-boton-t">AZUL</text>
+        </g>
+        <text x="172" y="184" class="ie7-mas10">+10</text>
+        <g class="ie7-boton ie7-boton--amarillo">
+          <circle cx="410" cy="192" r="36" />
+          <text x="410" y="197" class="ie7-boton-t ie7-boton-t--osc">AMARILLO</text>
+        </g>
+        <text x="105" y="244" class="ie-t-chica">nadie lo ha apretado</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la frase se arma con «si… entonces» y «antes / después», y la palabra «azul» se une al botón. Antes de apretarlo, el botón ya «da puntos» para ti.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · Entender no es seguir ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">Entender una regla no es seguirla</h2>
+    <div class="ie-p">
+      <p>Puedes entender perfectamente «aprieta el azul» y no hacerlo. <mark class="ie-m">Entender es relacionar</mark>: armar la red de la frase. Seguirla es otra conducta, y depende de otras cosas. Törneke (2010) describe cuatro razones frecuentes para no seguir una regla que se entiende:</p>
+      <ul class="ie-lista">
+        <li><strong>No sabes hacerlo.</strong> «Da en el centro del blanco y ganas» no sirve si no sabes usar el arco.</li>
+        <li><strong>No le crees a quien la dice.</strong> Seguirías un consejo de salud de una investigadora, pero quizás no el de un horóscopo.</li>
+        <li><strong>Seguirla nunca te trajo nada.</strong> Una niña puede seguir las reglas de sus padres y no las de su hermana, si solo las de sus padres tuvieron consecuencias.</li>
+        <li><strong>No encaja con lo que ya sabes.</strong> «Fuma mucho y vivirás más» choca con el resto de tu red. Es la coherencia del laboratorio 06.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie7-f2">
+        <title id="ie7-f2">Una tarjeta con la regla «aprieta el azul: ganas 10». Debajo, cuatro preguntas se iluminan una a una: ¿sé hacerlo?, ¿le creo?, ¿me sirvió antes?, ¿encaja con lo que sé?</title>
+        <rect class="ie7-tarjeta" x="110" y="12" width="300" height="50" rx="14" />
+        <text x="260" y="43" class="ie-t-media">«Aprieta el azul: ganas 10»</text>
+        <path class="ie7-rama" d="M200 62 V84 H135 V96 M320 62 V84 H385 V96 M200 62 V160 H135 V170 M320 62 V160 H385 V170" />
+        {[
+          ['¿Sé hacerlo?', 'falta la conducta', 20, 96],
+          ['¿Le creo?', 'quien la dice no es creíble', 270, 96],
+          ['¿Me sirvió antes?', 'nadie reforzó seguirla', 20, 170],
+          ['¿Encaja con lo que sé?', 'choca con la red (lab 06)', 270, 170],
+        ].map(([t, s, x, y], k) => (
+          <g class:list={['ie7-traba', `ie7-traba--${k + 1}`]}>
+            <rect x={x} y={y} width="230" height="62" rx="16" />
+            <text x={(x as number) + 115} y={(y as number) + 27} class="ie7-traba-t">{t}</text>
+            <text x={(x as number) + 115} y={(y as number) + 48} class="ie-t-chica">{s}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la misma frase puede quedarse en «la entiendo» por cualquiera de estas cuatro trabas. Para seguirla, además de entenderla, tiene que haber algo que la sostenga.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · El precio: dejar de mirar ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">El precio: dejar de mirar</h2>
+    <div class="ie-p">
+      <p>Las reglas son enormemente útiles: te ahorran probar. Pero ese ahorro tiene un costo. Desde los años 70 se hicieron experimentos muy parecidos a tu ronda 1: personas apretaban un botón para ganar puntos. A unas se les daba una instrucción («aprieta solo cuando la luz esté encendida»); otras tenían que descubrirlo probando. Quienes tenían la instrucción <mark class="ie-m">empezaban a ganar antes</mark>. Pero cuando el programa cambiaba sin aviso, seguían haciendo lo que decía la instrucción, mientras que quienes habían aprendido probando <mark class="ie-m ie-m--dorada">se ajustaban al cambio</mark> (Matthews et al., 1977; Hayes et al., 1986).</p>
+      <p>A esto se le llama <T lab="07" id="insensibilidad">insensibilidad a las contingencias</T>: la regla manda más que lo que realmente pasa (las <T lab="07" id="contingencias">contingencias</T>). En tu ronda 1 pasaba algo más: solo veías los puntos del botón que apretabas. Como en la vida: <strong>si nunca pruebas el otro camino, no sabes que cambió</strong>.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 -26 520 276" role="img" aria-labelledby="ie7-f3">
+        <title id="ie7-f3">Dos filas de diez ensayos. Desde el ensayo 5 paga el amarillo. Quien sigue la regla aprieta el azul hasta el ensayo 8, aunque ya no da puntos. Quien aprendió probando pasa al amarillo en el ensayo 6.</title>
+        {filaRegla.map((_, k) => <text x={xEnsayo(k)} y="22" class="ie-t-chica">{k + 1}</text>)}
+        <text x="18" y="56" class="ie-t-media ie7-izq">Con la regla</text>
+        <text x="18" y="146" class="ie-t-media ie7-izq">Probando</text>
+        <path class="ie7-cambio" d="M208 30 V200" />
+        <text x="208" y="226" class="ie7-rel">aquí cambió el pago</text>
+        {filaRegla.map((v, k) => (
+          <circle class:list={['ie7-ens', `ie7-k${k + 1}`, v.startsWith('a') ? 'ie7-ens--azul' : 'ie7-ens--amarillo', v.endsWith('0') && 'ie7-ens--cero']} cx={xEnsayo(k)} cy="88" r="15" />
+        ))}
+        {filaProbando.map((v, k) => (
+          <circle class:list={['ie7-ens', `ie7-k${k + 1}`, v.startsWith('a') ? 'ie7-ens--azul' : 'ie7-ens--amarillo', v.endsWith('0') && 'ie7-ens--cero']} cx={xEnsayo(k)} cy="178" r="15" />
+        ))}
+        <g class="ie7-ley">
+          <circle class="ie7-ens--azul" cx="340" cy="236" r="7" /><text x="352" y="241" class="ie-t-chica ie7-izq">dio puntos</text>
+          <circle class="ie7-ens--azul ie7-ens--cero" cx="462" cy="236" r="7" /><text x="474" y="241" class="ie-t-chica ie7-izq">nada</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> con la regla se gana desde el primer ensayo, pero cuando el pago cambia se sigue apretando el azul vacío. Quien venía probando nota el cambio antes. La regla ahorra mirar, y por eso puede tapar lo que cambió.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Tres razones ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Tres razones para seguir la misma regla</h2>
+    <div class="ie-p">
+      <p>Zettle y Hayes (1982) propusieron distinguir tres formas de seguir reglas, según <mark class="ie-m">qué consecuencia sostiene</mark> a quien la sigue (Hayes, Barnes-Holmes y Roche, 2001; Törneke, 2010):</p>
+      <ul class="ie-lista">
+        <li><strong><T lab="07" id="pliance">Pliance</T>.</strong> La sigues por lo que te da quien la dijo, o la gente, por haberla cumplido: su aprobación, evitar un reto. Es Ana apretando el azul mientras su jefa la mira.</li>
+        <li><strong><T lab="07" id="tracking">Tracking</T>.</strong> La sigues porque coincide con cómo funciona el mundo, la haya dicho quien la haya dicho. Es tu ronda 1 mientras el azul pagaba.</li>
+        <li><strong><T lab="07" id="augmenting">Augmenting</T>.</strong> La sigues porque las palabras cambian cuánto vale una consecuencia. Es tu ronda 3: los puntos pasaron a valer segundos de pausa.</li>
+      </ul>
+      <p>Lo más importante: <mark class="ie-m ie-m--dorada">son funciones, no tipos de frase</mark>. La misma regla puede ser cualquiera de las tres. Por eso se distinguen cambiando algo y mirando qué pasa. A la regla misma se la llama, según el caso, <T lab="07" id="ply-track">ply, track o augmental</T>.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 280" role="img" aria-labelledby="ie7-f4">
+        <title id="ie7-f4">El botón azul arriba, con tres caminos. Pliance: un ojo; la prueba es quitar a quien mira. Tracking: un marcador; la prueba es cambiar el mundo. Augmenting: una lupa; la prueba es cambiar solo las palabras.</title>
+        <path class="ie7-via ie7-via--1" d="M240 62 L90 112" />
+        <path class="ie7-via ie7-via--2" d="M260 70 V112" />
+        <path class="ie7-via ie7-via--3" d="M280 62 L430 112" />
+        <g class="ie7-boton ie7-boton--azul"><circle cx="260" cy="38" r="28" /><text x="260" y="44" class="ie7-boton-t ie7-boton-t--chico">AZUL</text></g>
+        <g class="ie7-col ie7-col--1">
+          <rect x="10" y="112" width="160" height="160" rx="18" />
+          <g class="ie7-ojo"><path d="M60 156 Q90 128 120 156 Q90 184 60 156 Z" /><circle cx="90" cy="156" r="10" /></g>
+          <text x="90" y="208" class="ie-t-media">Pliance</text>
+          <text x="90" y="232" class="ie-t-chica">¿quién mira?</text>
+          <text x="90" y="254" class="ie-t-chica">→ quita a quien mira</text>
+        </g>
+        <g class="ie7-col ie7-col--2">
+          <rect x="180" y="112" width="160" height="160" rx="18" />
+          <g class="ie7-marcador"><rect x="226" y="136" width="68" height="40" rx="8" /><text x="260" y="163" class="ie7-marcador-t">+10</text></g>
+          <text x="260" y="208" class="ie-t-media">Tracking</text>
+          <text x="260" y="232" class="ie-t-chica">¿qué paga el mundo?</text>
+          <text x="260" y="254" class="ie-t-chica">→ cambia el mundo</text>
+        </g>
+        <g class="ie7-col ie7-col--3">
+          <rect x="350" y="112" width="160" height="160" rx="18" />
+          <g class="ie7-lupa"><circle cx="422" cy="152" r="20" /><path d="M436 166 l16 16" /><text x="422" y="158" class="ie7-lupa-t">10</text></g>
+          <text x="430" y="208" class="ie-t-media">Augmenting</text>
+          <text x="430" y="232" class="ie-t-chica">¿cuánto vale para ti?</text>
+          <text x="430" y="254" class="ie-t-chica">→ cambia las palabras</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> mirando el botón no sabes por qué alguien lo aprieta. Tienes que cambiar algo: quién mira, qué paga el mundo o qué dicen las palabras. Lo que hace caer la conducta te dice qué la sostenía.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Formativo y motivador ============ -->
+  <section class="ie-tramo" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Augmenting formativo y augmenting motivador</h2>
+    <div class="ie-p">
+      <p>En la ronda 3 escuchaste dos frases, y cada una hizo algo distinto (Törneke, 2010):</p>
+      <ul class="ie-lista">
+        <li><strong><T lab="07" id="formativo">Augmenting formativo</T>.</strong> «Cada 10 puntos que ganes son segundos de pausa.» Los puntos no valían nada; la frase los coordinó con la pausa y <mark class="ie-m">les creó un valor</mark> que no tenían.</li>
+        <li><strong><T lab="07" id="motivador">Augmenting motivador</T>.</strong> «Piensa en tu pausa.» La pausa ya te importaba. La frase no agregó nada: <mark class="ie-m ie-m--dorada">la hizo más presente</mark> por un rato, como cuando alguien te recuerda que mañana es tu cumpleaños.</li>
+      </ul>
+      <p>El augmenting no funciona solo. Cambia cuánto vale una consecuencia, pero la conducta llega a ella por otro camino: por pliance o por tracking. En la ronda 3, la frase hizo que los puntos importaran, y el botón que pagaba te los dio. Gracias al augmenting podemos actuar por consecuencias <strong>lejanas o abstractas</strong>, que nunca tocamos con la mano.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie7-f5">
+        <title id="ie7-f5">Dos paneles. Formativo: un punto gris recibe la frase «son segundos de pausa» y se llena de color. Motivador: un reloj de pausa que ya tenía color recibe la frase «piensa en tu pausa» y brilla más.</title>
+        <rect class="ie7-panel" x="10" y="10" width="240" height="230" rx="20" />
+        <rect class="ie7-panel" x="270" y="10" width="240" height="230" rx="20" />
+        <text x="130" y="42" class="ie-t-media">Formativo</text>
+        <text x="390" y="42" class="ie-t-media">Motivador</text>
+        <g class="ie7-moneda ie7-moneda--crea"><circle cx="130" cy="108" r="36" /><text x="130" y="114" class="ie7-moneda-t">punto</text></g>
+        <g class="ie7-moneda ie7-moneda--aviva"><circle cx="390" cy="108" r="36" /><path class="ie7-reloj" d="M390 86 V108 L406 118" /></g>
+        <g class="ie7-dice ie7-dice--1"><rect x="34" y="158" width="192" height="36" rx="18" /><text x="130" y="182" class="ie7-dice-t">«son segundos de pausa»</text></g>
+        <g class="ie7-dice ie7-dice--2"><rect x="294" y="158" width="192" height="36" rx="18" /><text x="390" y="182" class="ie7-dice-t">«piensa en tu pausa»</text></g>
+        <text x="130" y="222" class="ie7-efecto">crea un valor</text>
+        <text x="390" y="222" class="ie7-efecto">aviva un valor</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> a la izquierda, algo que no valía nada empieza a valer porque una frase lo unió con algo que importa. A la derecha, algo que ya importaba brilla más por un momento.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 6 · Cómo se aprenden y cuándo atrapan ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t6" aria-labelledby="ie-t6-t">
+    <p class="ie-tramo__n">6</p>
+    <h2 class="ie-tramo__t" id="ie-t6-t">Cómo se aprenden y cuándo atrapan</h2>
+    <div class="ie-p">
+      <p><strong>El pliance se aprende primero.</strong> Un niño deja de tocar la computadora de su madre porque ella le dice «no la toques» y eso trae consecuencias. Sobre esa base se aprende el tracking: un amigo te dice «vamos a este restaurante» y vas por cortesía (pliance); la comida es buenísima, y la próxima vez vas porque quieres comer bien (tracking). Que el pliance pueda <mark class="ie-m">convertirse en tracking</mark> es parte de crecer (Törneke et al., 2008; Villatte et al., 2016).</p>
+      <p>Cada una puede volverse una trampa (Törneke et al., 2008):</p>
+      <ul class="ie-lista">
+        <li><strong>Pliance que se vuelve todo.</strong> Hacer casi todo por la aprobación de otros es el <T lab="07" id="pliance-generalizado">pliance generalizado</T>: cuesta aprender de lo que pasa de verdad. Hacer siempre lo contrario, el <T lab="07" id="contrapliance">contrapliance</T>, es la misma trampa al revés.</li>
+        <li><strong>Tracking de corto plazo.</strong> «Si me quedo en casa, estoy tranquila» es cierta esa noche. En un año, la vida se achica y salir cuesta más. La regla <mark class="ie-m ie-m--dorada">acierta en el plazo que mira y falla en el que no mira</mark>.</li>
+        <li><strong>Augmenting que infla un valor.</strong> Cuando las palabras hacen que «sentirse bien» o «tener razón» valgan más que todo, la persona sigue reglas que no le funcionan.</li>
+      </ul>
+      <p>Muchas de estas reglas son <T lab="07" id="autorregla">autorreglas</T>: frases que uno se dice a sí mismo. Y queda una pregunta abierta: si nadie mira y no da puntos, <strong>¿por qué alguien haría algo que le cuesta?</strong> Esa es la puerta del laboratorio 08, sobre los valores.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie7-f6">
+        <title id="ie7-f6">Una balanza. Primero pesa el plato «esta noche», con «alivio». Después caen en el plato «en un año» «menos amigos» y «más miedo a salir», y la balanza se inclina hacia ese lado.</title>
+        <path class="ie7-pie" d="M260 228 L240 244 H280 Z M260 228 V120" />
+        <g class="ie7-viga">
+          <path class="ie7-barra" d="M90 120 H430" />
+          <circle class="ie7-eje" cx="260" cy="120" r="6" />
+          <path class="ie7-cuerda" d="M90 120 L60 170 M90 120 L120 170 M430 120 L400 170 M430 120 L460 170" />
+          <path class="ie7-plato" d="M50 170 H130 Q90 192 50 170 Z M390 170 H470 Q430 192 390 170 Z" />
+          <g class="ie7-carga ie7-carga--alivio"><rect x="56" y="140" width="68" height="28" rx="14" /><text x="90" y="159" class="ie7-carga-t">alivio</text></g>
+          <g class="ie7-carga ie7-carga--1"><rect x="380" y="140" width="100" height="28" rx="14" /><text x="430" y="159" class="ie7-carga-t">menos amigos</text></g>
+          <g class="ie7-carga ie7-carga--2"><rect x="380" y="108" width="100" height="28" rx="14" /><text x="430" y="127" class="ie7-carga-t">más miedo</text></g>
+        </g>
+        <text x="90" y="40" class="ie-t-media">esta noche</text>
+        <text x="430" y="40" class="ie-t-media">en un año</text>
+        <text x="260" y="40" class="ie-t-chica">«si me quedo, estoy tranquila»</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> la regla pesa lo que pasa esta noche, y ahí acierta. Lo que se acumula en el plato del año no está en la regla, y por eso no la cambia.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/06-coherencia"><small>Lab 06</small><strong>Coherencia</strong><span>Por qué cuesta soltar una regla que encaja</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/08-valores"><small>Lab 08</small><strong>Valores</strong><span>Hacer lo que cuesta cuando nadie mira</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Las reglas nos dejan aprender sin pasar por todo, y también nos pueden hacer dejar de mirar. Lo que distingue pliance, tracking y augmenting no es la frase, sino qué la sostiene. Por eso, ante una regla, la pregunta útil no es si es verdadera, sino qué consecuencia la mantiene y qué deja de ver quien la sigue.</p>
+    <p class="ie7-limite">Un aviso: en la vida, una conducta suele estar sostenida por más de una de estas razones a la vez, y la investigación que las compara directamente todavía es escasa (Kissi et al., 2017). Sirven para hacer preguntas, no para poner etiquetas.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Hayes, S. C., Barnes-Holmes, D., &amp; Roche, B. (Eds.). (2001). <em>Relational frame theory: A post-Skinnerian account of human language and cognition</em>. Kluwer Academic/Plenum.</li>
+      <li>Hayes, S. C., Brownstein, A. J., Zettle, R. D., Rosenfarb, I., &amp; Korn, Z. (1986). Rule-governed behavior and sensitivity to changing consequences of responding. <em>Journal of the Experimental Analysis of Behavior, 45</em>(3), 237–256.</li>
+      <li>Kissi, A., Hughes, S., Mertens, G., Barnes-Holmes, D., De Houwer, J., &amp; Crombez, G. (2017). A systematic review of pliance, tracking, and augmenting. <em>Behavior Modification, 41</em>(5), 683–707.</li>
+      <li>Matthews, B. A., Shimoff, E., Catania, A. C., &amp; Sagvolden, T. (1977). Uninstructed human responding: Sensitivity to ratio and interval contingencies. <em>Journal of the Experimental Analysis of Behavior, 27</em>(3), 453–467.</li>
+      <li>Skinner, B. F. (1966). An operant analysis of problem solving. En B. Kleinmuntz (Ed.), <em>Problem solving: Research, method, and theory</em> (pp. 133–171). Wiley.</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. New Harbinger.</li>
+      <li>Törneke, N., Luciano, C., &amp; Valdivia-Salas, S. (2008). Rule-governed behavior and psychological problems. <em>International Journal of Psychology and Psychological Therapy, 8</em>(2), 141–156.</li>
+      <li>Villatte, M., Villatte, J. L., &amp; Hayes, S. C. (2016). <em>Mastering the clinical conversation: Language as intervention</em>. Guilford Press.</li>
+      <li>Zettle, R. D., &amp; Hayes, S. C. (1982). Rule-governed behavior: A potential theoretical framework for cognitive-behavioral therapy. En P. C. Kendall (Ed.), <em>Advances in cognitive-behavioral research and therapy</em> (Vol. 1, pp. 73–118). Academic Press.</li>
+    </ul>
+  </section>
+</div>
