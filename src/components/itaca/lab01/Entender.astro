@@ -5,9 +5,12 @@
 // Fuentes: García y Benjumea (2002) y Törneke (2010), de la biblioteca de Leo. Animaciones: public/js/itaca-entender.js
 // añade .is-visto al entrar en pantalla; estilos en src/styles/itaca-tres.css (sin estilos en línea por la CSP).
 import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
 import type { LabItaca } from '../../../data/itaca';
 interface Props { lab: LabItaca }
 const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
 ---
 
 <div class="ie" data-entender={lab.slug}>
@@ -52,10 +55,11 @@ const { lab } = Astro.props;
   <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
     <p class="ie-tramo__n">1</p>
     <h2 class="ie-tramo__t" id="ie-t1-t">Lo que vio Sidman</h2>
-    <p>
-      En 1971, Murray Sidman trabajaba en un hospital de Massachusetts con un joven de 17 años con una discapacidad intelectual severa. El joven ya sabía relacionar <mark class="ie-m">palabras habladas con dibujos</mark>. Sidman le enseñó una sola cosa más: relacionar <mark class="ie-m">palabras habladas con palabras escritas</mark>.
-      Sin ningún entrenamiento extra, el joven empezó a relacionar <mark class="ie-m ie-m--dorada">las palabras escritas con los dibujos</mark>, en las dos direcciones, y a leerlas en voz alta. Con 20 palabras, a partir de 40 relaciones entrenadas aparecieron 40 nuevas (García y Benjumea, 2002).
-    </p>
+    <div class="ie-p">
+      <p>En 1971, el psicólogo Murray Sidman trabajaba en un hospital de Massachusetts con un joven de 17 años que tenía una discapacidad intelectual severa y no sabía leer. El joven ya sabía hacer una cosa: si escuchaba una palabra, por ejemplo «gato», señalaba <mark class="ie-m">el dibujo de un gato</mark>. Sidman le enseñó solo una cosa más: al escuchar «gato», señalar <mark class="ie-m">la palabra escrita GATO</mark>.</p>
+      <p>Entonces pasó algo que nadie le había enseñado. Al ver escrita la palabra GATO, el joven señalaba <mark class="ie-m ie-m--dorada">el dibujo del gato</mark>, y al ver el dibujo elegía la palabra escrita. Hasta podía leerla en voz alta. Había empezado a leer entendiendo lo que leía. Sidman trabajó con 20 palabras: le enseñó 40 relaciones y aparecieron otras 40 que nadie le enseñó (García y Benjumea, 2002).</p>
+      <p>A las relaciones que se enseñan directamente las llamamos <T id="relacion-entrenada">relaciones entrenadas</T>. A las que aparecen sin que nadie las enseñe, <T id="relacion-derivada">relaciones derivadas</T>. Todo este laboratorio trata sobre las segundas.</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 300" role="img" aria-labelledby="ie-f1">
         <title id="ie-f1">Triángulo: palabra hablada, dibujo y palabra escrita. Dos lados se aprendieron; el tercero apareció solo.</title>
@@ -72,7 +76,7 @@ const { lab } = Astro.props;
         <text x="372" y="138" class="ie-rotulo ie-rotulo--ense ie-aparece ie-d1">se le enseñó</text>
         <text x="260" y="232" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">¡apareció sola!</text>
       </svg>
-      <figcaption><strong>Esto significa:</strong> se enseñaron dos lados del triángulo y el tercero apareció sin enseñarse. Eso no lo predecía ninguna teoría del aprendizaje de la época: lo que no se reforzó no debía aparecer (Törneke, 2010).</figcaption>
+      <figcaption><strong>Esto significa:</strong> Sidman enseñó los dos lados azules del triángulo, y el lado amarillo apareció solo. Para las teorías del aprendizaje de esa época era una sorpresa: se pensaba que una conducta solo aparece si antes se practicó y se premió (Törneke, 2010).</figcaption>
     </figure>
   </section>
 
@@ -80,10 +84,11 @@ const { lab } = Astro.props;
   <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
     <p class="ie-tramo__n">2</p>
     <h2 class="ie-tramo__t" id="ie-t2-t">Cómo se estudia la equivalencia</h2>
-    <p>
-      El procedimiento se llama <mark class="ie-m">igualación a la muestra</mark>. Arriba aparece un estímulo, la <strong>muestra</strong>. Abajo hay varias <strong>comparaciones</strong>. Eliges una y te dicen si acertaste. Lo que se aprende es una <mark class="ie-m">discriminación condicional</mark>: cuál comparación es la correcta <em>depende</em> de qué muestra hay arriba. Es lo que hiciste en el experimento.
-    </p>
-    <figure class="ie-fig ie-anim">
+    <div class="ie-p">
+      <p>Para estudiar esto en el laboratorio se usa una tarea llamada <mark class="ie-m"><T id="igualacion">igualación a la muestra</T></mark>. Funciona como un juego de parejas. Arriba, en la pantalla, aparece un <T id="estimulo">estímulo</T> (una figura, una sílaba o una palabra): es la <T id="muestra">muestra</T>. Abajo aparecen varias opciones: son las <T id="comparaciones">comparaciones</T>. La persona elige la opción que, según ella, «va con» la muestra. Mientras está aprendiendo, le dicen si acertó.</p>
+      <p>Con la práctica, la persona aprende algo muy preciso: cuál opción es la correcta <em>depende</em> de cuál muestra hay arriba. Si arriba están los tres círculos, la correcta es TAV; si arriba hay otra figura, la correcta es otra sílaba. A esto se le llama <mark class="ie-m"><T id="discriminacion">discriminación condicional</T></mark>: elegir bien con la condición de qué muestra aparece. Es justo lo que hiciste en el experimento.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
       <svg class="ie-svg" viewBox="0 0 520 250" role="img" aria-labelledby="ie-f2a">
         <title id="ie-f2a">Una pantalla de igualación a la muestra: una figura arriba, tres sílabas abajo, se elige una y aparece un visto.</title>
         <rect class="ie-pantalla" x="40" y="10" width="440" height="230" rx="22" />
@@ -96,12 +101,18 @@ const { lab } = Astro.props;
         <g class="ie-visto"><circle cx="184" cy="140" r="15" /><path d="M176 140 l6 6 l10 -11" /></g>
         <circle class="ie-dedo" cx="0" cy="0" r="11" />
       </svg>
-      <figcaption><strong>Esto significa:</strong> con esta figura arriba, la correcta es TAV. Con otra figura arriba, la correcta sería otra sílaba. La respuesta depende de la muestra.</figcaption>
+      <figcaption><strong>Esto significa:</strong> arriba está la muestra (los tres círculos) y abajo las tres comparaciones. Con esta muestra, la correcta es TAV. Si cambiara la muestra, cambiaría la respuesta correcta.</figcaption>
     </figure>
 
-    <p>
-      Hay varias formas de armar el entrenamiento (García y Benjumea, 2002). En la <mark class="ie-m">lineal</mark> se enseña A→B y después B→C. En la de <mark class="ie-m">uno a muchos</mark> la misma muestra va con varias comparaciones: A→B y A→C. Así lo hizo Sidman en 1971: la palabra hablada era la muestra compartida. En la de <mark class="ie-m">muchos a uno</mark> es al revés: varias muestras comparten la misma comparación, B→A y C→A. El estímulo que comparten se llama <strong>nodo</strong>.
-    </p>
+    <div class="ie-p">
+      <p>Las parejas se pueden enseñar en distinto orden. A cada forma de ordenarlas se le llama <T id="estructura">estructura de entrenamiento</T> (García y Benjumea, 2002). Para describirlas usamos letras: A, B y C son grupos de estímulos, y una flecha A→B quiere decir «con A como muestra, se enseña a elegir B».</p>
+      <ul class="ie-lista">
+        <li><strong><T id="lineal">Lineal</T>:</strong> se enseña en cadena, primero A→B y después B→C.</li>
+        <li><strong><T id="uno-a-muchos">Uno a muchos</T>:</strong> una misma muestra se une con varias comparaciones, A→B y A→C. Así trabajó Sidman: la palabra hablada era la muestra, tanto para el dibujo como para la palabra escrita.</li>
+        <li><strong><T id="muchos-a-uno">Muchos a uno</T>:</strong> al revés, varias muestras se unen con la misma comparación, B→A y C→A.</li>
+      </ul>
+      <p>En las tres hay un estímulo que hace de puente entre los otros dos. Ese puente se llama <mark class="ie-m"><T id="nodo">nodo</T></mark>.</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 540 230" role="img" aria-labelledby="ie-f2b">
         <title id="ie-f2b">Tres formas de entrenar: lineal, uno a muchos y muchos a uno. El nodo compartido se ilumina.</title>
@@ -134,12 +145,13 @@ const { lab } = Astro.props;
           <text x="455" y="200" class="ie-t-media">Muchos a uno</text>
         </g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> la flecha va de la muestra a la comparación. En amarillo, el nodo: el estímulo que une a los otros dos.</figcaption>
+      <figcaption><strong>Esto significa:</strong> cada flecha va de la muestra a la comparación que se enseñó. En amarillo está el nodo, el estímulo que hace de puente.</figcaption>
     </figure>
 
-    <p>
-      Después del entrenamiento viene la <mark class="ie-m">prueba</mark>: combinaciones nuevas, <mark class="ie-m ie-m--dorada">sin decirte si acertaste</mark>. Si en la prueba te dijeran «correcto», podrías aprender esa relación por ensayo y error, y ya no sabríamos si la derivaste. Por eso en el experimento los resultados se mostraban recién al final de cada ronda.
-    </p>
+    <div class="ie-p">
+      <p>Cuando la persona ya aprendió las parejas, viene la <mark class="ie-m"><T id="prueba">prueba</T></mark>. Ahora aparecen combinaciones que nunca se enseñaron, y esta vez <mark class="ie-m ie-m--dorada">nadie dice si la respuesta es correcta</mark>.</p>
+      <p>¿Por qué ese silencio? Imagina que en la prueba apareciera «¡Correcto!» después de cada respuesta. La persona podría ir probando hasta dar con la opción buena, y aprenderla ahí mismo. Entonces no sabríamos si esa relación apareció sola o si la acaba de aprender. Sin ningún aviso, en cambio, cada acierto muestra que la relación la sacó la propia persona a partir de lo que ya sabía. Por eso en el experimento los resultados aparecían solo al final de cada ronda.</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 200" role="img" aria-labelledby="ie-f2c">
         <title id="ie-f2c">Dos pantallas: en el entrenamiento aparece «¡Correcto!»; en la prueba no aparece nada.</title>
@@ -156,7 +168,7 @@ const { lab } = Astro.props;
           <g class="ie-mini__fb ie-mini__fb--nada"><rect x="320" y="118" width="130" height="34" rx="17" /><text x="385" y="140">…</text></g>
         </g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> en la prueba nadie te ayuda. Si aciertas igual, la relación la derivaste tú.</figcaption>
+      <figcaption><strong>Esto significa:</strong> mientras aprendes, la pantalla te avisa si acertaste. En la prueba no te dice nada. Si igual aciertas, la relación la sacaste tú.</figcaption>
     </figure>
   </section>
 
@@ -164,10 +176,16 @@ const { lab } = Astro.props;
   <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
     <p class="ie-tramo__n">3</p>
     <h2 class="ie-tramo__t" id="ie-t3-t">Las cuatro propiedades</h2>
-    <p>
-      Sidman y Tailby (1982) definieron cuándo hay de verdad una clase. Se entrena A→B y B→C, y en la prueba se buscan cuatro cosas. <mark class="ie-m">Reflexividad</mark>: cada estímulo va consigo mismo (A→A). <mark class="ie-m">Simetría</mark>: la relación al revés (B→A). <mark class="ie-m">Transitividad</mark>: combinar dos relaciones y saltarse el nodo (A→C). Y la prueba más exigente, la de <mark class="ie-m ie-m--dorada">equivalencia</mark>: combinar y dar vuelta a la vez (C→A).
-    </p>
-    <figure class="ie-fig ie-anim">
+    <div class="ie-p">
+      <p>Sidman y Tailby (1982) propusieron cómo comprobar que varios estímulos forman de verdad un grupo. Supongamos que se enseñó A→B y B→C. En la prueba se buscan cuatro tipos de relaciones nuevas:</p>
+      <ul class="ie-lista">
+        <li><strong><T id="reflexividad">Reflexividad</T>:</strong> cada estímulo se reconoce consigo mismo. Con A arriba, se elige A.</li>
+        <li><strong><T id="simetria">Simetría</T>:</strong> una relación aprendida, pero al revés. Se aprendió A→B; ahora, con B arriba, se elige A.</li>
+        <li><strong><T id="transitividad">Transitividad</T>:</strong> se juntan dos relaciones y se salta el estímulo del medio. De A→B y B→C sale A→C.</li>
+        <li><strong><T id="equivalencia">Equivalencia</T>:</strong> las dos cosas a la vez, juntar y dar vuelta. De A→B y B→C sale C→A. Es <mark class="ie-m ie-m--dorada">la prueba más exigente</mark>.</li>
+      </ul>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
       <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie-f3">
         <title id="ie-f3">Red A, B, C con dos flechas entrenadas. Se encienden por turno la reflexividad, la simetría, la transitividad y la equivalencia.</title>
         <defs>
@@ -188,11 +206,12 @@ const { lab } = Astro.props;
         <g class="ie-slot ie-s3"><text x="260" y="246" class="ie-etq">Transitividad · A→C</text></g>
         <g class="ie-slot ie-s4"><text x="260" y="246" class="ie-etq">Equivalencia · C→A</text></g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> las flechas azules se entrenaron. Las amarillas nadie las enseñó: aparecen en la prueba.</figcaption>
+      <figcaption><strong>Esto significa:</strong> las flechas azules son las que se enseñaron. Las amarillas, que se encienden una por una, son las cuatro pruebas: nadie las enseñó.</figcaption>
     </figure>
-    <p>
-      La reflexividad la tiene que cumplir cada estímulo, la simetría cada pareja y la transitividad cada trío. La simetría parece ser la base de las otras dos: lo que se entrenó en una dirección empieza a funcionar <mark class="ie-m">en las dos</mark> (García y Benjumea, 2002). Cuando se cumplen todas, los estímulos forman una <mark class="ie-m ie-m--dorada">clase de equivalencia</mark>: cualquiera puede ocupar el lugar de los otros.
-    </p>
+    <div class="ie-p">
+      <p>Fíjate en a quién le toca cumplir cada una: la reflexividad, a cada estímulo por separado; la simetría, a cada pareja; la transitividad, a cada trío. De las cuatro, la simetría parece la más básica, porque muestra que algo aprendido en una sola dirección ahora funciona <mark class="ie-m">en las dos</mark> (García y Benjumea, 2002).</p>
+      <p>Cuando se cumplen todas, los estímulos forman una <mark class="ie-m ie-m--dorada"><T id="clase">clase de equivalencia</T></mark>: un grupo en el que cualquiera puede ocupar el lugar de los demás.</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 180" role="img" aria-labelledby="ie-f3b">
         <title id="ie-f3b">Tres estímulos sueltos se juntan dentro de un mismo círculo: una clase.</title>
@@ -201,7 +220,7 @@ const { lab } = Astro.props;
         <g class="ie-junta ie-junta--2"><circle cx="260" cy="90" r="24" class="ie-bolon" /><text x="260" y="97">B</text></g>
         <g class="ie-junta ie-junta--3"><circle cx="318" cy="90" r="24" class="ie-bolon" /><text x="318" y="97">C</text></g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> ya no son tres parejas sueltas. Es un grupo donde todos van con todos.</figcaption>
+      <figcaption><strong>Esto significa:</strong> ya no son parejas sueltas. Es un solo grupo, una clase, donde todos van con todos.</figcaption>
     </figure>
   </section>
 
@@ -209,9 +228,10 @@ const { lab } = Astro.props;
   <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
     <p class="ie-tramo__n">4</p>
     <h2 class="ie-tramo__t" id="ie-t4-t">Crece multiplicando</h2>
-    <p>
-      Haz la cuenta con una clase lineal. Con 3 miembros entrenas 2 relaciones y aparecen 4. Con 4 miembros, entrenas 3 y aparecen 9. Con 10, entrenas 9 y aparecen 81. <mark class="ie-m">Lo entrenado crece de uno en uno</mark>; <mark class="ie-m ie-m--dorada">lo derivado, al cuadrado</mark>. Si una clase tiene <em>n</em> miembros, entrenas <em>n</em> − 1 relaciones y aparecen (<em>n</em> − 1)² sin contar la reflexividad.
-    </p>
+    <div class="ie-p">
+      <p>Hagamos la cuenta con una cadena lineal. Con 3 estímulos (A, B y C) se enseñan 2 relaciones y aparecen 4 nuevas. Con 4 estímulos se enseñan 3 y aparecen 9. Con 10 estímulos se enseñan 9 y aparecen 81.</p>
+      <p><mark class="ie-m">Lo enseñado crece de uno en uno</mark>; <mark class="ie-m ie-m--dorada">lo derivado crece al cuadrado</mark>. La regla general es esta: con <em>n</em> estímulos se enseñan <em>n</em> − 1 relaciones y aparecen (<em>n</em> − 1)² nuevas, sin contar la reflexividad.</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie-f4">
         <title id="ie-f4">Barras: con 3 miembros, 2 entrenadas y 4 derivadas; con 4, 3 y 9; con 10, 9 y 81.</title>
@@ -225,11 +245,12 @@ const { lab } = Astro.props;
         <g class="ie-ley"><rect x="40" y="20" width="14" height="14" rx="3" class="ie-barra--e" /><text x="60" y="32">entrenadas</text>
           <rect x="40" y="42" width="14" height="14" rx="3" class="ie-barra--d" /><text x="60" y="54">derivadas</text></g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> cada estímulo nuevo se conecta con todos los que ya estaban. Por eso en el experimento, al sumar un grupo, las relaciones derivadas se dispararon.</figcaption>
+      <figcaption><strong>Esto significa:</strong> cada estímulo nuevo se conecta con todos los que ya estaban, no solo con uno. Por eso en el experimento, al sumar un grupo, las relaciones nuevas se dispararon.</figcaption>
     </figure>
-    <p>
-      Esto se parece mucho al lenguaje. Un niño no necesita que le enseñen cada combinación entre palabras, objetos e imágenes: aprende unas pocas y deriva el resto. Además, el lenguaje va <mark class="ie-m">en las dos direcciones</mark>: si aprendes a decir «manzana» ante una manzana, también la buscas cuando oyes «manzana». Devany, Hayes y Nelson (1986) encontraron que niños con lenguaje formaban clases de equivalencia y niños sin lenguaje funcional no. Los humanos lo hacen desde alrededor de los dos años, y en otras especies no se ha demostrado de forma convincente (Törneke, 2010).
-    </p>
+    <div class="ie-p">
+      <p>¿Por qué importa esto? Porque se parece mucho a cómo aprendemos a hablar. A un niño no le enseñan cada combinación posible entre palabras, objetos e imágenes: aprende unas pocas y el resto aparece. Además, el lenguaje funciona <mark class="ie-m">en las dos direcciones</mark>. Si aprendes a decir «manzana» cuando ves una manzana, también buscas una manzana cuando alguien dice «manzana», aunque nadie te haya enseñado ese camino de vuelta.</p>
+      <p>La investigación apoya esta conexión. Devany, Hayes y Nelson (1986) compararon niños con y sin lenguaje: los que tenían lenguaje formaron clases de equivalencia, y los que no tenían lenguaje funcional no lo lograron. Los humanos lo muestran desde alrededor de los dos años, y en otras especies no se ha podido demostrar de forma convincente (Törneke, 2010).</p>
+    </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 190" role="img" aria-labelledby="ie-f4b">
         <title id="ie-f4b">La palabra «manzana» y una manzana: la flecha de ida se aprendió, la de vuelta apareció sola.</title>
@@ -242,7 +263,7 @@ const { lab } = Astro.props;
         <text x="290" y="40" class="ie-rotulo ie-rotulo--ense">aprendiste</text>
         <text x="290" y="170" class="ie-rotulo ie-rotulo--deriv ie-aparece ie-d2">nadie te lo enseñó</text>
       </svg>
-      <figcaption><strong>Esto significa:</strong> la palabra te lleva a la cosa y la cosa a la palabra. Esa ida y vuelta es la equivalencia en la vida diaria.</figcaption>
+      <figcaption><strong>Esto significa:</strong> aprendiste el camino de ida (de la palabra a la cosa). El de vuelta (de la cosa a la palabra) apareció solo. Esa ida y vuelta es la equivalencia en la vida diaria.</figcaption>
     </figure>
   </section>
 
@@ -250,10 +271,11 @@ const { lab } = Astro.props;
   <section class="ie-tramo ie-tramo--abre" id="ie-t5" aria-labelledby="ie-t5-t">
     <p class="ie-tramo__n">5</p>
     <h2 class="ie-tramo__t" id="ie-t5-t">Lo que viene</h2>
-    <p>
-      En todo el experimento la relación fue siempre la misma: <mark class="ie-m">«va con»</mark>, «es igual a». Más adelante le pondremos nombre: <strong>marco de coordinación</strong>. Y queda una pregunta abierta: si uno de los estímulos de la clase empieza a significar algo (alegría, miedo), ¿qué pasa con los demás?
-    </p>
-    <figure class="ie-fig ie-anim">
+    <div class="ie-p">
+      <p>En todo el experimento la relación entre los estímulos fue siempre la misma: <mark class="ie-m">«va con»</mark>, «es lo mismo que». En el laboratorio 02 verás que esa forma de relacionar tiene nombre propio, <T id="coordinacion">marco de coordinación</T>, y que una palabra muy común la pone en marcha.</p>
+      <p>Y queda una pregunta abierta para más adelante: si uno de los estímulos del grupo empieza a significar algo, como alegría o miedo, ¿qué les pasa a los demás?</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
       <svg class="ie-svg" viewBox="0 0 520 170" role="img" aria-labelledby="ie-f5">
         <title id="ie-f5">Una red de cuatro estímulos; uno se enciende en amarillo y aparece un signo de pregunta sobre los demás.</title>
         <line class="ie-red" x1="80" y1="90" x2="200" y2="50" /><line class="ie-red" x1="200" y1="50" x2="320" y2="120" /><line class="ie-red" x1="320" y1="120" x2="440" y2="70" /><line class="ie-red" x1="80" y1="90" x2="320" y2="120" />
@@ -264,7 +286,7 @@ const { lab } = Astro.props;
         <g class="ie-bola ie-bola--g"><circle cx="440" cy="70" r="22" /><text x="440" y="77">D</text></g>
         <text x="380" y="30" class="ie-pregunta">?</text>
       </svg>
-      <figcaption><strong>Esto significa:</strong> la red no solo une estímulos. Puede que también lleve lo que sentimos de un lugar a otro. Eso lo vas a vivir en otro laboratorio.</figcaption>
+      <figcaption><strong>Esto significa:</strong> a uno de los estímulos le pasa algo (se enciende en amarillo). La pregunta es si eso se contagia a los otros. Lo vas a vivir en otro laboratorio.</figcaption>
     </figure>
     <div class="ie-puertas">
       <a class="ie-puerta" href="/itaca/02-clave-es"><small>Lab 02</small><strong>La clave relacional «es»</strong><span>La palabra que nombra la equivalencia</span><Ico name="arrow" /></a>
@@ -277,21 +299,15 @@ const { lab } = Astro.props;
     <p>Con la equivalencia, el análisis de conducta pudo producir en el laboratorio, medir y explicar algo que parecía solo «mental»: que unas pocas experiencias se convierten en muchas relaciones nuevas.</p>
   </aside>
 
-  <details class="ie-glosario">
-    <summary>Glosario de este laboratorio</summary>
-    <dl>
-      <dt>Igualación a la muestra</dt><dd>Procedimiento en el que, ante una muestra, se elige una de varias comparaciones.</dd>
-      <dt>Discriminación condicional</dt><dd>Responder a un estímulo según cuál otro está presente («si esta figura, elegir TAV»).</dd>
-      <dt>Relación entrenada</dt><dd>La que se aprende directamente, con consecuencias.</dd>
-      <dt>Relación derivada</dt><dd>La que aparece de forma consistente sin haberse entrenado.</dd>
-      <dt>Lineal · uno a muchos · muchos a uno</dt><dd>Formas de entrenar: en serie (A→B, B→C), con una muestra compartida (A→B, A→C) o con una comparación compartida (B→A, C→A).</dd>
-      <dt>Nodo</dt><dd>El estímulo que une a otros dos en la red entrenada.</dd>
-      <dt>Prueba sin consecuencias</dt><dd>Ensayos en los que no se dice si acertaste, para no enseñar lo que se quiere evaluar.</dd>
-      <dt>Reflexividad</dt><dd>Cada estímulo con sí mismo (A→A).</dd>
-      <dt>Simetría</dt><dd>Una relación entrenada, al revés (de A→B a B→A).</dd>
-      <dt>Transitividad</dt><dd>Dos relaciones combinadas (de A→B y B→C a A→C).</dd>
-      <dt>Equivalencia</dt><dd>Combinadas y al revés a la vez (C→A).</dd>
-      <dt>Clase de equivalencia</dt><dd>Estímulos que cumplen todas esas propiedades entre sí; cualquiera puede ocupar el lugar de otro.</dd>
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
     </dl>
   </details>
 

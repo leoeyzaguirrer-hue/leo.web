@@ -157,9 +157,6 @@
 .ie-clave .ie-kicker { color: var(--t-amarillo); }
 .ie-glosario { border-radius: 18px; background: #fff; border: 1px solid var(--t-linea); }
 .ie-glosario summary { padding: 16px 20px; font-weight: 600; cursor: pointer; color: var(--t-hondo); }
-.ie-glosario dl { margin: 0; padding: 0 20px 18px; display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; font-size: 15px; }
-.ie-glosario dt { font-weight: 600; color: var(--t-azul); }
-.ie-glosario dd { margin: 0; }
 .ie-refs { font-size: 14px; line-height: 1.55; color: var(--t-suave); }
 .ie-refs__t { margin: 0 0 8px; font: 600 15px/1.2 var(--font-sans); color: var(--t-hondo); }
 .ie-refs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
@@ -270,8 +267,6 @@
   .ie-indice { border-radius: 20px; }
   .ie-indice a { font-size: 12px; }
   .ie-puertas { grid-template-columns: 1fr; }
-  .ie-glosario dl { grid-template-columns: 1fr; gap: 2px; }
-  .ie-glosario dd { margin-bottom: 8px; }
   .ia-sig { grid-column: 1 / -1; }
 }
 
@@ -374,3 +369,45 @@
 .is-visto .ie-mini__fb--ok { animation: ie-pulso 2.6s ease-in-out infinite; }
 .is-visto .ie-mini__fb--nada text { animation: ie-latido 1.6s ease-in-out infinite; }
 @keyframes ie-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+/* ---------------- Ajustes de Leo (10 dic): términos, redacción, repetir, glosario ---------------- */
+.ie-p { display: grid; gap: 14px; }
+.ie-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ie-lista li { position: relative; padding: 12px 16px 12px 44px; border-radius: 14px; background: var(--t-celeste); line-height: 1.6; }
+.ie-lista li::before { content: ""; position: absolute; left: 16px; top: 21px; width: 12px; height: 12px; border-radius: 4px; background: var(--t-amarillo); transform: rotate(45deg); }
+
+/* Palabra con definición */
+.ie-term { color: inherit; text-decoration: underline dotted var(--t-azul); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; border-radius: 4px; transition: background .2s; }
+.ie-term:hover, .ie-term:focus-visible, .ie-term.is-abierto { background: rgba(4, 85, 164, .1); outline: none; }
+.ie-term::after { content: "?"; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 3px; border-radius: 50%; background: var(--t-azul); color: #fff; font: 700 10px/1 Poppins, sans-serif; vertical-align: 2px; }
+.ie-tip { position: fixed; z-index: 60; width: min(320px, calc(100vw - 24px)); padding: 14px 16px; border-radius: 16px; background: var(--t-hondo); color: #fff; box-shadow: 0 18px 40px rgba(10, 61, 117, .35); font-size: 15px; line-height: 1.5; font-weight: 300; animation: ia-entra .18s ease; }
+.ie-tip[hidden] { display: none; }
+.ie-tip__t { display: block; margin-bottom: 4px; font-weight: 600; color: var(--t-amarillo); }
+.ie-tip__ir { display: block; margin-top: 8px; color: #d6e8f7; font-size: 13px; }
+.ie-tip::before { content: ""; position: absolute; left: var(--flecha, 24px); width: 12px; height: 12px; background: var(--t-hondo); transform: rotate(45deg); }
+.ie-tip--abajo::before { top: -6px; } .ie-tip--arriba::before { bottom: -6px; }
+
+/* Repetir animación */
+.ie-fig { position: relative; }
+.ie-repetir { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--t-linea); border-radius: 999px; background: rgba(255, 255, 255, .9); color: var(--t-azul); font: 600 12px/1 var(--font-sans); cursor: pointer; opacity: .75; transition: opacity .2s, transform .2s; }
+.ie-repetir:hover, .ie-repetir:focus-visible { opacity: 1; transform: rotate(-4deg); }
+.ie-repetir span { display: inline-block; font-size: 15px; }
+.ie-repetir:hover span { animation: ie-gira .8s linear; }
+
+/* Glosario en tarjetas */
+.ie-glosario summary { display: grid; gap: 4px; list-style: none; }
+.ie-glosario summary::-webkit-details-marker { display: none; }
+.ie-glosario summary span::after { content: " ▾"; color: var(--t-azul); }
+.ie-glosario[open] summary span::after { content: " ▴"; }
+.ie-glosario summary small { font-weight: 300; font-size: 13px; color: var(--t-suave); }
+.ie-glosario .ie-glosario__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0 20px 20px; margin: 0; }
+.ie-gcard { display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--t-celeste); border: 1px solid var(--t-linea); scroll-margin-top: 90px; transition: box-shadow .3s, border-color .3s; }
+.ie-gcard dt { padding-bottom: 8px; border-bottom: 2px solid var(--t-amarillo); font-weight: 600; color: var(--t-hondo); font-size: 16px; }
+.ie-gcard dd { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.ie-gcard.is-destacada { border-color: var(--t-azul); box-shadow: 0 0 0 4px rgba(253, 193, 20, .5); }
+@media (max-width: 720px) { .ie-glosario .ie-glosario__lista { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .ie-indice { position: static; flex-wrap: nowrap; overflow-x: auto; border-radius: 999px; scrollbar-width: none; }
+  .ie-indice a { flex: none; }
+  .ie-fig { padding-top: 54px; }
+}
