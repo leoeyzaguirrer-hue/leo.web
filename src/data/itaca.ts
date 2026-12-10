@@ -177,7 +177,7 @@ export const labsItaca: LabItaca[] = [
 ];
 
 /** Labs cuyo experimento ya está en la web (página 1). Añadir aquí el slug cuando se publique el siguiente. */
-export const labsConExperimento = ['01-equivalencia', '02-clave-es', '03-clases-relacionales'];
+export const labsConExperimento = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '06-coherencia'];
 export const tieneExperimento = (slug: string) => labsConExperimento.includes(slug);
 
 /** Las tres etapas del recorrido (salen de la frase de portada: relaciona, transforma y organiza). BORRADOR: Leo debe validar nombres y textos. */
