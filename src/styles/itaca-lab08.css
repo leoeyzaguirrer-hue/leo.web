@@ -1,0 +1,304 @@
+/* Laboratorio 08 · Valores y jerarquía. Se suma a itaca-lab01.css (estructura de la escena, barra de pasos, diapositivas,
+   ensayos) y a itaca-lab02.css (frases, resumen). Aquí va solo lo propio de este laboratorio: las frases sobre los ZIMA,
+   el árbol que se dibuja (paso 8), la pirámide del valor (pasos 10 a 15), la escala de 1 a 5, las barras, las casillas y
+   las dos pirámides pequeñas. Todo va bajo [data-lab08] para no tocar a los otros laboratorios. Sin estilos en línea (CSP).
+   Movimiento: lo que entra lo hace igual para todas las opciones y antes de responder (no da pistas); las flechas se
+   dibujan al aparecer. Con «reducir movimiento» todo queda quieto (bloque final). */
+
+[data-lab08] {
+  --verde8: #1f8a4c;
+  --verde8-suave: #e3f4ea;
+  --rojo8: #c0392b;
+  --rojo8-suave: #fbe7e4;
+  --amarillo8: #fff3c4;
+  --amarillo8-borde: #c79a00;
+}
+
+/* ---------- Diapositivas ---------- */
+[data-lab08] .diapo8--ancha { max-width: 74em; }
+[data-lab08] .diapo8--grande .diapo-titulo { font-size: 2.3em; max-width: 22em; margin-inline: auto; }
+[data-lab08] .silencio8 { color: var(--ink-muted); }
+[data-lab08] .diapo--portada .piram8-vacia { margin-top: 1.4em; }
+
+/* ---------- Opciones: compactas, al costado, escala ---------- */
+[data-lab08] .opciones--compactas { gap: 1em; margin-top: 1.2em; }
+[data-lab08] .opciones--compactas .opcion--texto { min-width: 7em; height: 3.4em; font-size: 1em; }
+[data-lab08] .opciones--lado { gap: 0.7em; margin-top: 0.9em; flex-wrap: nowrap; }
+[data-lab08] .opciones--lado .opcion--texto { flex: 1 1 0; min-width: 0; width: auto; height: auto; min-height: 3.4em; padding: 0.5em 0.7em; font-size: 0.95em; line-height: 1.2; white-space: normal; }
+[data-lab08] .opciones--cuatro { flex-wrap: wrap; }
+[data-lab08] .opciones--cuatro .opcion--texto { flex: 1 1 calc(50% - 0.7em); }
+[data-lab08] .opciones--escala { gap: 0.8em; margin-top: 1.3em; }
+[data-lab08] .opcion--escala { display: grid; grid-template-rows: auto auto; place-items: center; gap: 0.15em; width: 6.2em; min-width: 0; height: 5.4em; padding: 0.4em; }
+[data-lab08] .escala8__num { font-size: 1.9em; line-height: 1; font-weight: 700; color: var(--plum); font-family: Poppins, system-ui, sans-serif; }
+[data-lab08] .escala8__txt { font-size: 0.78em; font-weight: 600; color: var(--ink-muted); }
+[data-lab08] .opcion--escala.opcion--elegida .escala8__txt { color: var(--plum-strong); }
+[data-lab08] .opciones--escala-lado { gap: 0.5em; flex-wrap: nowrap; }
+[data-lab08] .opciones--escala-lado .opcion--escala { flex: 1 1 0; width: auto; height: 4.8em; }
+[data-lab08] .escala8__pregunta { margin: 1em 0 0; font-size: 1.35em; font-weight: 700; color: var(--ink); text-wrap: balance; }
+[data-lab08] .escala8__pregunta strong { color: var(--plum); }
+
+/* ---------- Paso 3: el mismo «es», dos veces ---------- */
+[data-lab08] .col8 { margin-top: 0.6em; text-align: center; }
+[data-lab08] .col8__col { align-content: start; justify-items: center; padding: 1.1em 1em; }
+[data-lab08] .col8__frase { margin: 0; font-size: 2em; font-weight: 700; color: var(--ink); }
+[data-lab08] .col8__frase strong { color: var(--plum); }
+[data-lab08] .col8__sub { margin: 0; font-size: 0.9em; color: var(--ink-muted); }
+[data-lab08] .col8__resp { display: grid; gap: 0.3em; justify-items: center; min-height: 3.6em; }
+[data-lab08] .col8__resp:not(:empty) { animation: il-subir 0.4s ease-out backwards; }
+[data-lab08] .col8__preg { margin: 0; font-size: 1em; color: var(--ink-muted); }
+[data-lab08] .col8__elegida { padding: 0.2em 1em; border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); font-size: 1.1em; }
+[data-lab08] .zona8 { display: grid; justify-items: center; min-height: 0; margin-top: 0.8em; }
+[data-lab08] .zona8__preg { margin: 0; font-size: 1.5em; }
+[data-lab08] .zona8__preg--chica { font-size: 1.05em; font-weight: 600; color: var(--ink-muted); }
+[data-lab08] .cierre8 { margin-top: 0.8em; transition: opacity 0.4s; }
+[data-lab08] .cierre8--chico { font-size: 1.2em; }
+
+/* ---------- Pasos 4 a 7: las frases ---------- */
+[data-lab08] .frases8 { display: grid; gap: 0.55em; justify-items: center; list-style: none; margin: 1em 0 0; padding: 0; }
+[data-lab08] .frases8__frase { margin: 0; font-size: 1.7em; color: var(--ink); transition: opacity 0.4s, transform 0.4s; }
+[data-lab08] .frases8__frase.oculto { transform: translateY(0.6em); }
+[data-lab08] .frases8__frase strong, [data-lab08] .marco8 strong, [data-lab08] .ensayo8--nombres .ensayo-texto-pregunta strong { display: inline-block; padding: 0 0.45em; border: 2px solid var(--ink); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font-weight: 700; letter-spacing: 0.06em; line-height: 1.35; }
+[data-lab08] .marco8 { display: grid; gap: 0.6em; justify-items: center; margin-top: 0.9em; }
+[data-lab08] .marco8__frases { display: grid; grid-template-columns: repeat(2, auto); gap: 0.45em 0.6em; list-style: none; margin: 0; padding: 0; }
+[data-lab08] .marco8__frase { margin: 0; padding: 0.2em 0.9em; font-size: 0.9em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--ink); }
+[data-lab08] .marco8__frase strong { padding: 0 0.35em; border-width: 1.5px; }
+[data-lab08] .marco8__nueva { margin: 0.2em 0 0; padding: 0.4em 1.2em; font-size: 1.15em; border-radius: var(--radius-pill); background: var(--amarillo8); border: 2px solid var(--pink); color: #3f2e00; animation: il-pop 0.45s ease-out backwards; }
+[data-lab08] .marco8__nueva strong { padding: 0; border: 0; background: none; letter-spacing: 0; }
+[data-lab08] .ensayo8 .ensayo-texto-pregunta { font-size: 1.7em; text-wrap: balance; }
+
+/* ---------- Dos columnas: figura y texto ---------- */
+[data-lab08] .dos8 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6em; align-items: center; margin-top: 0.6em; text-align: left; }
+[data-lab08] .dos8--res { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+[data-lab08] .figura8 { margin: 0; min-width: 0; }
+[data-lab08] .figura8 svg { display: block; width: 100%; height: auto; max-height: min(31em, 68vh); margin-inline: auto; }
+[data-lab08] .lado8 { display: grid; align-content: center; min-height: 12em; }
+[data-lab08] .lado8__bloque { display: grid; gap: 0.7em; animation: il-subir 0.4s ease-out backwards; }
+[data-lab08] .lado8__bloque > * { margin: 0; }
+[data-lab08] .lado8__titular { font-size: 1.35em; line-height: 1.35; color: var(--ink); }
+[data-lab08] .lado8__titular strong, [data-lab08] .lado8__frase strong, [data-lab08] .lado8__linea strong { color: var(--plum); }
+[data-lab08] .lado8__rotulo { font-size: 0.8em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum); }
+[data-lab08] .lado8__rotulo--der { color: var(--orchid); }
+[data-lab08] .lado8__rotulo--verde { color: var(--verde8); }
+[data-lab08] .lado8__rotulo--gris { color: var(--ink-muted); }
+[data-lab08] .lado8__frase { font-size: 1.4em; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+[data-lab08] .lado8__frase--falla { padding: 0.6em 0.9em; border-left: 0.25em solid var(--rojo8); background: var(--rojo8-suave); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 1.25em; }
+[data-lab08] .lado8__nota { font-size: 1.05em; line-height: 1.45; color: var(--ink-muted); }
+[data-lab08] .lado8__preg { font-size: 1.35em; text-align: left; }
+[data-lab08] .lista8 { display: grid; gap: 0.3em; list-style: none; margin: 0; padding: 0; font-size: 0.85em; }
+[data-lab08] .lista8 li { display: flex; justify-content: space-between; gap: 0.8em; padding: 0.3em 0.8em; border-radius: var(--radius-sm); background: var(--surface-alt); }
+[data-lab08] .lista8 strong { flex: none; color: var(--plum); }
+[data-lab08] .respondio8 { display: flex; align-items: baseline; gap: 0.6em; font-size: 0.95em; color: var(--ink-muted); }
+[data-lab08] .respondio8 strong { padding: 0.15em 0.9em; border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); }
+
+/* ---------- Tarjetas de acción ---------- */
+[data-lab08] .tarjeta8 { padding: 0.8em 1.1em; border: 2px solid var(--amarillo8-borde); border-radius: var(--radius-md); background: var(--amarillo8); color: #3f2e00; box-shadow: var(--shadow-card); }
+[data-lab08] .tarjeta8 p { margin: 0; font-size: 1.2em; line-height: 1.4; font-weight: 600; }
+[data-lab08] .tarjeta8--grande { max-width: 28em; margin: 1.1em auto 0; padding: 1.4em 1.8em; animation: il-pop 0.5s ease-out backwards; }
+[data-lab08] .tarjeta8--grande p { font-size: 1.6em; }
+[data-lab08] .tarjeta8--chica p { font-size: 1em; }
+[data-lab08] .tarjeta8--nueva { border-style: dashed; background: #ffffff; }
+[data-lab08] .tarjeta8__rotulo { font-size: 0.7em !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amarillo8-borde); }
+
+/* ---------- Pausa de cinco segundos (paso 10) ---------- */
+[data-lab08] .respira8 { width: min(24em, 80%); height: 0.5em; margin: 1.6em auto 0; border-radius: var(--radius-pill); background: var(--plum-soft); overflow: hidden; }
+[data-lab08] .respira8__barra { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--plum); transform-origin: left center; animation: respira8 5s linear both; }
+@keyframes respira8 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Flechas (árbol y pirámide) ---------- */
+[data-lab08] .oculto-red { opacity: 0; }
+[data-lab08] .arbol8 *, [data-lab08] .piram8 * { transition: opacity 0.5s; }
+[data-lab08] .p8-flecha { fill: none; stroke-width: 4; stroke-linecap: round; }
+[data-lab08] .p8-flecha--gruesa { stroke-width: 6; }
+[data-lab08] .p8-flecha--ens { stroke: var(--plum); }
+[data-lab08] .p8-flecha--der { stroke: var(--orchid); }
+[data-lab08] .p8-flecha--verde { stroke: var(--verde8); }
+[data-lab08] .p8-flecha--roja { stroke: var(--rojo8); }
+[data-lab08] .p8-flecha--gris { stroke: var(--ink-muted); }
+[data-lab08] .p8-flecha--punteada { stroke-dasharray: 0.02 0.025; }
+[data-lab08] .p8-punta--ens { fill: var(--plum); }
+[data-lab08] .p8-punta--der { fill: var(--orchid); }
+[data-lab08] .p8-punta--verde { fill: var(--verde8); }
+[data-lab08] .p8-punta--roja { fill: var(--rojo8); }
+[data-lab08] .p8-punta--gris { fill: var(--ink-muted); }
+/* Al aparecer, la flecha se dibuja desde su origen. */
+[data-lab08] .p8-flecha:not(.oculto-red):not(.p8-flecha--punteada) { stroke-dasharray: 1; animation: dibujar8 0.9s ease-out both; }
+[data-lab08] .p8-flecha--punteada:not(.oculto-red) { animation: aparecer8 0.6s ease-out both; }
+[data-lab08] .p8-flecha--d1 { animation-delay: 0.15s !important; }
+[data-lab08] .p8-flecha--d2 { animation-delay: 0.5s !important; }
+[data-lab08] .p8-flecha--d3 { animation-delay: 0.65s !important; }
+@keyframes dibujar8 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aparecer8 { from { opacity: 0; } to { opacity: 1; } }
+[data-lab08] .p8-atenuado { opacity: 0.18 !important; }
+
+/* ---------- El árbol ---------- */
+[data-lab08] .arbol8 { width: 100%; height: auto; overflow: visible; }
+[data-lab08] .arbol8__rama { stroke: var(--line-strong); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; animation: dibujar8 0.6s ease-out both; }
+[data-lab08] .arbol8__rama--2 { animation-delay: 0.1s; }
+[data-lab08] .arbol8__rama--3 { animation-delay: 0.3s; }
+[data-lab08] .arbol8__rama--4 { animation-delay: 0.4s; }
+[data-lab08] .arbol8__rama.oculto-red { animation: none; }
+[data-lab08] .arbol8__caja { stroke-width: 3; }
+[data-lab08] .arbol8__nodo { transform-box: fill-box; transform-origin: center; animation: il-pop 0.45s ease-out backwards; }
+[data-lab08] .arbol8__nodo--arriba .arbol8__caja { fill: var(--plum); stroke: var(--plum-strong); }
+[data-lab08] .arbol8__nodo--arriba .arbol8__palabra { fill: #ffffff; }
+[data-lab08] .arbol8__nodo--medio .arbol8__caja { fill: var(--plum-soft); stroke: var(--plum); }
+[data-lab08] .arbol8__nodo--abajo .arbol8__caja { fill: var(--amarillo8); stroke: var(--amarillo8-borde); }
+[data-lab08] .arbol8__palabra { fill: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: 0.08em; }
+[data-lab08] .arbol8__rotulo { font-size: 17px; font-weight: 700; }
+[data-lab08] .arbol8__rotulo--ens { fill: var(--plum); }
+[data-lab08] .arbol8__rotulo--der { fill: var(--orchid); }
+[data-lab08] .arbol8__rotulo--gris { fill: var(--ink-muted); }
+[data-lab08] .arbol8__func-fondo--verde { fill: var(--verde8); }
+[data-lab08] .arbol8__func-texto { fill: #ffffff; font-size: 16px; font-weight: 700; }
+[data-lab08] .arbol8__duda-fondo { fill: #ffffff; stroke: var(--ink-muted); stroke-width: 2.5; }
+[data-lab08] .arbol8__duda-texto { fill: var(--ink-muted); font-size: 22px; font-weight: 700; }
+[data-lab08] .arbol8__chip rect { stroke-width: 2; }
+[data-lab08] .arbol8__chip text { font-size: 15px; font-weight: 700; }
+[data-lab08] .arbol8__chip--der rect { fill: #f3e6f2; stroke: var(--orchid); }
+[data-lab08] .arbol8__chip--der text { fill: var(--orchid); }
+[data-lab08] .arbol8__chip--verde rect { fill: var(--verde8-suave); stroke: var(--verde8); }
+[data-lab08] .arbol8__chip--verde text { fill: var(--verde8); }
+[data-lab08] .arbol8__chip--gris rect { fill: #ffffff; stroke: var(--ink-muted); stroke-dasharray: 4 4; }
+[data-lab08] .arbol8__chip--gris text { fill: var(--ink-muted); }
+[data-lab08] .arbol8--mini .arbol8__nodo { animation: none; }
+[data-lab08] .arbol8--mini .arbol8__rama { animation: none; stroke-dasharray: none; }
+
+/* ---------- Coordinación y jerarquía (paso 8) ---------- */
+[data-lab08] .tabla8 { display: grid; gap: 0.5em; margin-top: 0.6em; text-align: left; }
+[data-lab08] .tabla8__fila { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 0.9em; align-items: center; padding: 0.55em 1em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 1.1em; transition: opacity 0.4s, transform 0.4s; }
+[data-lab08] .tabla8__fila.oculto { transform: translateY(0.5em); }
+[data-lab08] .tabla8__fila strong { color: var(--plum); }
+[data-lab08] .tabla8__fila--cabecera { background: none; border: 0; padding-block: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+[data-lab08] .tabla8__nombre { margin-top: 0.8em !important; transition: opacity 0.4s; }
+[data-lab08] .cifra8 { margin: 0.6em 0 0; font-size: 1.25em; color: var(--ink); transition: opacity 0.4s; }
+[data-lab08] .cifra8 strong { font-size: 1.6em; color: var(--plum); }
+
+/* ---------- La pirámide del valor ---------- */
+[data-lab08] .piram8 { width: 100%; height: auto; overflow: visible; }
+[data-lab08] .piram8__fondo { fill: var(--plum-soft); opacity: 0.55; }
+[data-lab08] .piram8__valor rect { fill: var(--plum); stroke: var(--plum-strong); stroke-width: 3; }
+[data-lab08] .piram8__valor-texto { fill: #ffffff; font-size: 25px; font-weight: 700; }
+[data-lab08] .piram8__valor-texto--chica { font-size: 21px; }
+[data-lab08] .piram8__dir rect { fill: #ffffff; stroke: var(--plum); stroke-width: 3; }
+[data-lab08] .piram8__dir-texto { fill: var(--plum-strong); font-size: 19px; font-weight: 700; }
+[data-lab08] .piram8__dir { transition: opacity 0.5s; }
+[data-lab08] .piram8__dir--gris { opacity: 0.38; }
+[data-lab08] .piram8__dir--gris rect { stroke: var(--line-strong); stroke-dasharray: 6 6; }
+[data-lab08] .piram8__lazo { stroke: var(--plum); stroke-width: 3; stroke-linecap: round; }
+[data-lab08] .piram8__lazo--otro { stroke: var(--line-strong); }
+[data-lab08] .piram8__lazo:not(.oculto-red):not(.piram8__lazo--chica) { stroke-dasharray: 1; animation: dibujar8 0.5s ease-out both; }
+[data-lab08] .piram8__acc rect { fill: var(--amarillo8); stroke: var(--amarillo8-borde); stroke-width: 2.5; }
+[data-lab08] .piram8__acc--nueva rect { fill: #ffffff; stroke-dasharray: 7 5; }
+[data-lab08] .piram8__acc-texto { fill: #3f2e00; font-size: 17px; font-weight: 600; }
+[data-lab08] .piram8__acc--tachada { opacity: 0.6; }
+[data-lab08] .piram8__tachado line { stroke: var(--rojo8); stroke-width: 6; stroke-linecap: round; }
+[data-lab08] .piram8__tachado:not(.oculto-red) line { stroke-dasharray: 1; animation: dibujar8 0.5s ease-out both; }
+/* Al aparecer, cada parte de la pirámide cae a su lugar. */
+[data-lab08] .piram8__valor:not(.oculto-red), [data-lab08] .piram8__dir:not(.oculto-red), [data-lab08] .piram8__acc:not(.oculto-red) { transform-box: fill-box; transform-origin: center; animation: caer8 0.45s ease-out backwards; }
+@keyframes caer8 { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Dos pirámides pequeñas (paso 15) */
+[data-lab08] .cimas8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2em; margin-top: 0.8em; }
+[data-lab08] .cima8 { display: grid; gap: 0.5em; justify-items: center; margin: 0; transition: opacity 0.4s; }
+[data-lab08] .cima8 .piram8 { max-width: 19em; max-height: min(15em, 36vh); }
+[data-lab08] .cima8__pie { margin: 0; font-size: 1.05em; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+[data-lab08] .cima8__pie strong { color: var(--plum); }
+[data-lab08] .cima8 .piram8__cima, [data-lab08] .cima8 .piram8__lazo--chica, [data-lab08] .cima8 .piram8__acc { transition: opacity 1.2s, transform 1.2s; transform-box: fill-box; transform-origin: center; }
+[data-lab08] .cima8--se-va .piram8__cima { opacity: 0; transform: translateY(-18px) scale(0.92); }
+[data-lab08] .cima8--se-va .piram8__lazo--chica { opacity: 0.15; }
+[data-lab08] .cima8--se-va .piram8__acc { opacity: 0.45; }
+[data-lab08] .cima8--queda .piram8__cima rect { animation: latir8 1.8s ease-in-out 0.4s 2; }
+@keyframes latir8 { 0%, 100% { stroke-width: 3; } 50% { stroke-width: 9; stroke: var(--pink); } }
+[data-lab08] .piram8__lazo--chica { stroke: var(--plum); stroke-width: 3; }
+
+/* Pirámide vacía (portada y cierre) */
+[data-lab08] .piram8-vacia { display: block; width: min(20em, 70%); height: auto; margin: 0.8em auto 0; }
+[data-lab08] .piram8-vacia--chica { width: min(13em, 50%); }
+[data-lab08] .piram8-vacia__fondo { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 6 8; opacity: 0.5; }
+[data-lab08] .piram8-vacia__caja { fill: none; stroke: currentColor; stroke-width: 2.5; opacity: 0.6; animation: caer8 0.5s ease-out backwards; transform-box: fill-box; }
+[data-lab08] .piram8-vacia__caja--2 { animation-delay: 0.25s; }
+[data-lab08] .piram8-vacia__caja--3 { animation-delay: 0.5s; }
+[data-lab08] .piram8-vacia { color: var(--line-strong); }
+[data-lab08] .diapo--portada .piram8-vacia { color: var(--plum); }
+
+/* ---------- Resultados de la pirámide (paso 11) ---------- */
+[data-lab08] .res8 { display: grid; gap: 0.9em; align-content: start; }
+[data-lab08] .barras8 { display: grid; gap: 0.5em; }
+[data-lab08] .barras8__fila { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 6.5em; gap: 0.7em; align-items: center; }
+[data-lab08] .barras8__rotulo { font-size: 0.85em; font-weight: 600; color: var(--ink); }
+[data-lab08] .barras8__pista { height: 1.5em; border-radius: 0.4em; background: var(--surface-alt); border: 1px solid var(--line); overflow: hidden; }
+[data-lab08] .barras8__barra { display: block; height: 100%; width: calc(var(--valor, 0) * 100%); border-radius: 0.35em; transform-origin: left center; animation: crecer8 0.9s ease-out both; }
+[data-lab08] .barras8__barra--sola { background: var(--line-strong); }
+[data-lab08] .barras8__barra--dentro { background: var(--plum); animation-delay: 0.3s; }
+[data-lab08] .barras8__valor { font-size: 0.85em; font-weight: 700; color: var(--plum-strong); }
+[data-lab08] .barras8__eje { display: grid; grid-template-columns: repeat(5, 1fr); text-align: right; margin-left: calc(9.5em / 0.7 + 1em); margin-right: calc(6.5em / 0.7 + 1em); font-size: 0.7em; color: var(--ink-muted); font-family: Poppins, system-ui, sans-serif; }
+@keyframes crecer8 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-lab08] .res8__mini { display: grid; grid-template-columns: 9em 1fr; gap: 0.8em; align-items: center; }
+[data-lab08] .res8__mini svg { width: 100%; height: auto; }
+[data-lab08] .res8__mini-pie { margin: 0; font-size: 0.85em; color: var(--ink-muted); }
+[data-lab08] .lineas8 { display: grid; gap: 0.5em; }
+[data-lab08] .lado8__linea { margin: 0; font-size: 1.1em; line-height: 1.4; color: var(--ink); transition: opacity 0.4s, transform 0.4s; }
+[data-lab08] .lado8__linea.oculto { transform: translateY(0.4em); }
+
+/* ---------- Paso 13: el recuerdo y lo que dice mucha gente ---------- */
+[data-lab08] .recuerdo8 { padding: 0.6em 0.9em; border: 2px dashed var(--line-strong); border-radius: var(--radius-md); background: var(--surface-alt); }
+[data-lab08] .recuerdo8 p { margin: 0; }
+[data-lab08] .recuerdo8__rotulo { font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+[data-lab08] .recuerdo8__texto { font-size: 1em; line-height: 1.4; }
+[data-lab08] .recuerdo8__texto strong { color: var(--plum); }
+[data-lab08] .bocadillo8 { position: relative; margin: 0.2em 0 0; padding: 0.7em 1em; border-radius: 1em 1em 1em 0.2em; background: var(--rojo8); color: #ffffff; font-size: 1.2em; font-weight: 600; line-height: 1.35; animation: il-pop 0.45s ease-out backwards; }
+[data-lab08] .bocadillo8--chico { font-size: 0.95em; animation: none; }
+
+/* ---------- Paso 14: la meta y el valor ---------- */
+[data-lab08] .metas8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em; margin-top: 0.6em; text-align: left; }
+[data-lab08] .meta8 { display: grid; gap: 0.5em; padding: 1em 1.2em; border: 2px solid var(--amarillo8-borde); border-radius: var(--radius-md); background: var(--amarillo8); animation: il-subir 0.4s ease-out backwards; }
+[data-lab08] .meta8--valor { border-color: var(--plum); background: var(--plum-soft); animation-delay: 0.1s; }
+[data-lab08] .meta8 > p { margin: 0; }
+[data-lab08] .meta8__rotulo { font-size: 0.75em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+[data-lab08] .meta8__fila { display: flex; align-items: center; gap: 0.8em; }
+[data-lab08] .meta8__texto { margin: 0; font-size: 1.3em; font-weight: 600; line-height: 1.3; color: var(--ink); transition: color 0.3s; }
+[data-lab08] .meta8--hecha .meta8__texto { text-decoration: line-through; text-decoration-thickness: 0.12em; color: var(--ink-muted); }
+[data-lab08] .meta8__estado { justify-self: start; padding: 0.15em 0.8em; border-radius: var(--radius-pill); background: #ffffff; font-size: 0.8em; font-weight: 700; color: var(--ink-muted); }
+[data-lab08] .meta8--hecha .meta8__estado { background: var(--verde8); color: #ffffff; }
+[data-lab08] .casilla8 { flex: none; display: grid; place-items: center; width: 2.2em; height: 2.2em; padding: 0; border: 0.15em solid var(--ink); border-radius: 0.4em; background: #ffffff; color: transparent; cursor: pointer; }
+[data-lab08] .casilla8 .il-ico { width: 1.5em; height: 1.5em; stroke-width: 3.2; }
+[data-lab08] .casilla8--marcada { background: var(--verde8); border-color: var(--verde8); color: #ffffff; animation: il-pop 0.35s ease-out; }
+[data-lab08] .casilla8--bloqueada { border-style: dashed; border-color: var(--plum); cursor: not-allowed; }
+[data-lab08] .casilla8--niega { animation: sacudir 0.45s; }
+
+/* ---------- Paso 16: dos frases ---------- */
+[data-lab08] .dosfrases8 { display: grid; gap: 0.7em; justify-items: center; margin: 1.1em 0 0.4em; }
+[data-lab08] .dosfrases8__f { display: flex; align-items: center; gap: 0.7em; margin: 0; padding: 0.5em 1.3em; border-radius: var(--radius-pill); background: var(--surface-alt); border: 1px solid var(--line); font-size: 1.5em; font-weight: 600; color: var(--ink); animation: il-subir 0.4s ease-out backwards; }
+[data-lab08] .dosfrases8__f + .dosfrases8__f { animation-delay: 0.1s; }
+[data-lab08] .dosfrases8__n { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--plum); color: var(--on-plum); font-size: 0.7em; font-family: Poppins, system-ui, sans-serif; }
+
+/* ---------- Resumen del alumno ---------- */
+[data-lab08] .diapo8--resumen { max-width: 52em; }
+[data-lab08] .diapo8--resumen .barras8 { margin: 0.6em 0 1.1em; text-align: left; }
+
+@media (max-width: 900px) {
+  [data-lab08] .dos8, [data-lab08] .dos8--res { grid-template-columns: 1fr; }
+  [data-lab08] .lado8 { min-height: 0; }
+  [data-lab08] .metas8, [data-lab08] .cimas8 { grid-template-columns: 1fr; }
+  [data-lab08] .tabla8__fila { grid-template-columns: 1fr; gap: 0.3em; }
+  [data-lab08] .tabla8__fila--cabecera { display: none; }
+  [data-lab08] .marco8__frases { grid-template-columns: 1fr; }
+  [data-lab08] .opciones--escala { gap: 0.4em; }
+  [data-lab08] .opcion--escala { width: 3.8em; height: 4.6em; }
+  [data-lab08] .escala8__txt { font-size: 0.6em; }
+  [data-lab08] .opciones--lado { flex-wrap: wrap; }
+  [data-lab08] .col8__frase { font-size: 1.5em; }
+  [data-lab08] .frases8__frase { font-size: 1.3em; }
+  [data-lab08] .barras8__fila { grid-template-columns: 1fr; gap: 0.2em; }
+  [data-lab08] .barras8__eje { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lab08] *, [data-lab08] *::before { animation: none !important; transition: none !important; }
+  [data-lab08] .p8-flecha, [data-lab08] .arbol8__rama, [data-lab08] .piram8__lazo, [data-lab08] .piram8__tachado line { stroke-dashoffset: 0; }
+}
+
+/* El árbol del paso 8 ocupa más ancho que el texto que lo acompaña. */
+[data-lab08] .dos8--arbol { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.2em; }
+[data-lab08] .dos8--arbol .lado8__frase { font-size: 1.25em; }
+[data-lab08] .cimas8[hidden] { display: none; }
+[data-lab08] .opciones--escala-lado .escala8__txt { font-size: 0.66em; }
