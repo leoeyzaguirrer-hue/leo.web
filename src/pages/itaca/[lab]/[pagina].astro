@@ -20,6 +20,7 @@ import '../../../styles/itaca-contenido.css';
 import '../../../styles/itaca-tres.css';
 import '../../../styles/itaca-tres-lab04.css';
 import '../../../styles/itaca-tres-lab05.css';
+import '../../../styles/itaca-tres-lab06.css';
 import '../../../styles/itaca-clinica.css';
 import '../../../styles/itaca-movil.css';
 import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
@@ -29,6 +30,7 @@ import Entender02 from '../../../components/itaca/lab02/Entender.astro';
 import Entender03 from '../../../components/itaca/lab03/Entender.astro';
 import Entender04 from '../../../components/itaca/lab04/Entender.astro';
 import Entender05 from '../../../components/itaca/lab05/Entender.astro';
+import Entender06 from '../../../components/itaca/lab06/Entender.astro';
 import Aplicar from '../../../components/itaca/Aplicar.astro';
 import { preguntasAplicar } from '../../../data/itaca-aplicar';
 import EscenaClinica from '../../../components/itaca/EscenaClinica.astro';
@@ -122,6 +124,8 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           <Entender04 lab={lab} />
         ) : esEntender && lab.numero === '05' ? (
           <Entender05 lab={lab} />
+        ) : esEntender && lab.numero === '06' ? (
+          <Entender06 lab={lab} />
         ) : esAplicar && preguntas.length ? (
           <>
             <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} escena={!!escena} />

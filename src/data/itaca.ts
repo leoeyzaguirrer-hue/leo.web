@@ -29,7 +29,7 @@ export const paginasTres: PaginaLab[] = [
   { slug: 'aplicar', titulo: 'Aplicar', texto: 'Preguntas que se corrigen solas, una por una.', momento: 'despues' },
 ];
 /** Labs que ya pasaron a las 3 paradas. Añadir el slug cuando se migre el siguiente. */
-export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '05-contextos'];
+export const labsTresParadas = ['01-equivalencia', '02-clave-es', '03-clases-relacionales', '04-transformacion', '05-contextos', '06-coherencia'];
 export const tieneTresParadas = (slug: string) => labsTresParadas.includes(slug);
 /** Paradas de un laboratorio: 3 si ya se migró, 5 si no. */
 export const paginasDe = (slug: string): PaginaLab[] => (tieneTresParadas(slug) ? paginasTres : paginasLab);
@@ -130,11 +130,11 @@ export const labsItaca: LabItaca[] = [
     numero: '06', slug: '06-coherencia', titulo: 'Coherencia', corto: 'Coherencia',
     resumen: 'Por qué la coherencia sostiene al lenguaje (y a veces nos atrapa).', publicado: false,
     metas: [
-      'Por qué la coherencia funciona como reforzador del responder relacional.',
-      'Cómo nos ayuda a aprender y a usar el lenguaje.',
-      'Cuándo nos atrapa: defender una historia aunque nos haga daño.',
+      'Por qué buscamos que las cosas tengan sentido aunque nadie nos corrija.',
+      'Qué muestran los estudios: la coherencia se prefiere, pero compite con otras consecuencias.',
+      'Cómo una historia que hace daño se mantiene: descartar, reinterpretar o reorganizar.',
     ],
-    conceptos: ['Coherencia', 'Red relacional', 'Reforzamiento', 'Fusión'],
+    conceptos: ['Coherencia', 'Dar sentido', 'Reforzador generalizado', 'Descartar, reinterpretar, reorganizar', 'Funcionalidad'],
     pregunta: '¿Te ha pasado sostener una explicación sobre ti solo porque «encaja»?',
     conecta: [
       { slug: '05-contextos', porque: 'El contexto que sostiene la red' },
