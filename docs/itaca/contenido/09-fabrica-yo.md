@@ -539,91 +539,27 @@ propio responder" y el cierre "¿desde dónde respondes?". Se corrigen estos fal
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la clase se dividió en la doble inversión
-Es el resultado esperado. En las preguntas simples basta con mirar la escena. En las invertidas hay que ponerse en otro
-lugar; en la doble, dos veces, y las dos inversiones se anulan. Lo que costó no fue el contenido (un cuadrado, una silla):
-fue **cambiar el punto desde el que se responde**. Eso es la toma de perspectiva, y es una conducta que se aprende.
+### Qué hiciste
+
+Respondiste preguntas sobre una escena desde tu lugar, después desde el lugar de otro y después con dos inversiones a la
+vez. Lo difícil no era el contenido (un cuadrado, una silla), sino cambiar el punto desde el que respondías. Y al intentar
+llenar la tercera columna, todo lo que escribías se volvía otro contenido: solo quedaba el lugar desde el que escribías.
+
+### Cómo se llama
+
+:::definicion Marcos deícticos y yo como contexto
+Relaciones que se definen desde quien habla: yo-tú, aquí-allí, ahora-entonces. El yo como contexto es lo que queda
+constante en todas ellas: no es un quién, es un desde dónde.
 :::
 
-:::resultado Si la clase no se dividió en nada
-Los adultos llevan décadas respondiendo preguntas deícticas, y muchos aciertan la doble inversión. Igual sirve
-preguntarse **cómo** llegaron: casi todos cuentan que "se movieron" de lugar, uno a la vez. Los niños pequeños no pueden
-hacerlo todavía: en los estudios del desarrollo, las inversiones se responden bien más tarde que las preguntas simples
-(McHugh et al., 2004). [verificar: edades]
+### Por qué importa
+
+:::ejemplo En consulta
+No es lo mismo responder desde «soy inútil» que desde «estoy notando el pensamiento de que soy inútil»: el pensamiento
+es el mismo, pero pesa distinto según desde dónde se responde.
 :::
 
-:::resultado Si en la tercera columna alguien escribió "desde aquí, ahora"
-Lo dijo bien, y fíjense que no dijo nada sobre sí mismo: no es una descripción ni algo que se nota. Solo señala. Por eso
-la tercera columna no se llena: el yo como contexto no es un contenido más, es el lugar desde el que se arman las otras
-dos.
-:::
-
-### Lo que aprendieron sin darse cuenta
-
-:::definicion Marcos deícticos
-Relaciones que se definen **desde la perspectiva del que habla**: yo-tú (persona), aquí-allí (lugar) y ahora-entonces
-(tiempo). A diferencia de "es", "más que" o "lo opuesto de", no tienen una forma física de referencia: «yo» no se puede
-señalar, porque cambia de dueño cada vez que alguien lo dice. Se aprenden con muchas preguntas, en las dos direcciones
-("¿qué haces tú?", "¿qué hago yo?").
-:::
-
-:::definicion Toma de perspectiva
-Responder desde otro yo, otro aquí u otro ahora: "si yo fuera tú", "si ahora fuera entonces". Las preguntas invertidas y
-doblemente invertidas del experimento la ponen a prueba.
-:::
-
-:::definicion Los tres sentidos del yo
-- **Yo como contenido:** relacionarse con uno mismo como una lista de descripciones (rasgos, roles, historias): "soy
-  ansioso". Es, sobre todo, coordinación entre "yo" y otras palabras.
-- **Yo como proceso:** describir lo que uno hace, siente o piensa mientras ocurre: "ahora noto que se me acelera el
-  corazón".
-- **Yo como contexto:** la constante yo-aquí-ahora desde la que se dan las otras dos. No tiene frase propia.
-:::
-
-:::red Lo que pasó, explicado
-- **Acto 1:** las respuestas correctas dependían de la posición, no de los objetos. Cada inversión obligó a responder
-  desde otro lugar.
-- **Acto 2:** las dos primeras columnas se llenaron con contenido y proceso. Todo lo que se intentó poner en la tercera
-  se volvió otro contenido u otro proceso. Lo que queda es el punto desde el que se escribe.
-- **Acto 3:** el alfiler apareció en todos los planos; la perspectiva se repitió en todas las edades; "soy inútil" se
-  dibujó en coordinación (yo = inútil) y en jerarquía (yo contiene el pensamiento); y "soy un desastre" pesó distinto
-  según desde dónde se respondía.
-:::
-
-### Por qué no es un "observador interno"
-
-:::teoria
-Es fácil, y muy común, hablar del yo como contexto como si fuera alguien adentro de nosotros que mira: "el observador",
-"el yo profundo", "el cielo donde pasan las nubes". Esas imágenes sirven en terapia, pero tienen un riesgo: si el yo como
-contexto es **alguien**, entonces es una cosa más que se puede describir ("soy el observador"), y vuelve a la columna 1.
-
-Las diapositivas lo dicen bien: es una **posición** de observador, "estable y flexible", un "locus" (Barnes-Holmes).
-La palabra importante es *posición*. La RFT lo dice de una forma más sobria todavía: el yo como contexto es lo que queda **constante en todas las respuestas
-deícticas**. Cada vez que alguien responde "yo", "aquí", "ahora", el contenido cambia (lo que hago, dónde, cuándo) y la
-perspectiva no. Esa constante no la vemos, igual que el alfiler no es un lugar del mapa. Pero se puede practicar: cada vez
-que se responde desde ahí, se responde a los contenidos como contenidos.
-:::
-
-:::ejemplo En la vida cotidiana
-Un mensaje que dice "llego en 10 minutos, estoy aquí al lado". Si lo lees una hora después, "aquí" y "10 minutos" ya no te
-dicen dónde ni cuándo: dependen de desde dónde y cuándo se escribió. Las palabras deícticas solo tienen sentido desde el
-punto del que las dice. El yo también.
-:::
-
-:::reflexion
-Piensa en algo que "eras" hace diez años y ya no eres (un gusto, un miedo, una idea sobre ti). ¿Quién notó el cambio?
-:::
-
-:::idea-clave
-«Yo», «aquí» y «ahora» no nombran algo: señalan desde dónde. El yo como contenido es lo que digo que soy; el yo como
-proceso, lo que noto mientras ocurre; el yo como contexto, el lugar desde el que digo y noto. No es un quién: es un desde
-dónde.
-:::
-
-:::puente
-En el **cierre clínico** del curso (la Matrix y los 3 pasos de ACT-RFT), el centro de la cruz es justo esto: el
-"tú que nota" lo de dentro, lo de fuera, lo que importa y lo que hace.
-:::
+En «Teoría y video» verás cómo se aprenden estos marcos desde la infancia y cómo forman los tres sentidos del yo.
 
 ---
 

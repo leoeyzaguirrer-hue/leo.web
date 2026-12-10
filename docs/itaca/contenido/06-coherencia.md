@@ -455,89 +455,28 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si casi todos usaron una regla para los dibujos
-Nadie les dio una regla, nadie les dijo si acertaban, y aun así ordenaron los dibujos con una, y la mantuvieron. No
-eligieron al azar: **dieron sentido**. Es lo que encontraron Bordieri et al. (2016) con 81 personas: 80 usaron alguna
-regla. Para un hablante adulto, que algo tenga sentido es tan importante que lo busca aunque no lo pida nadie.
-:::
+### Qué hiciste
 
-:::resultado Si en la parte 2 algunos eligieron la puerta naranja desde el principio
-Es una buena observación: la coherencia no manda en todos igual. En los estudios, la preferencia por el contexto con
-sentido aparece en muchas personas, no en todas. Lo importante es el **cambio**: ¿se movió la elección cuando la puerta
-naranja pagó más? La coherencia es una consecuencia que pesa, y como toda consecuencia, compite con otras.
-:::
+Ordenaste dibujos sin que nadie te diera una regla ni te dijera si acertabas, y aun así lo más probable es que usaras
+una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, seguramente preferiste la que
+tenía sentido, al menos hasta que la otra pagó más. Y viste cómo Ignacio descartaba o reinterpretaba lo que no encajaba
+con su red.
 
-:::resultado Si con Ignacio la clase eligió reorganizar
-Con un consultante inventado, en una pantalla, reorganizar cuesta poco. Piensa en una frase sobre ti que te acompañe hace
-años y en la última vez que pasó algo que no encajaba con ella. ¿La reorganizaste con la misma facilidad? Cuanto más
-grande y antigua es una red, y más cosas sostiene, más relaciones habría que mover.
-:::
-
-### Qué es la coherencia
+### Cómo se llama
 
 :::definicion Coherencia
-Responder de forma que **encaje** con las relaciones ya aprendidas. "TAVO es más grande que SEPA" encaja con "TAVO > MIRK"
-y "MIRK > SEPA"; "SEPA es más grande que TAVO" no. También es coherente ordenar los dibujos con la misma regla de
-principio a fin. Para la RFT, la coherencia es una de las consecuencias que mantienen el responder relacional en los
-hablantes adultos.
+Responder de forma que **encaje** con lo que ya sabes. Después de años de que la comunidad lo refuerce, que algo tenga
+sentido se vuelve una consecuencia que pesa por sí sola.
 :::
 
-:::definicion Coherencia como reforzador generalizado
-Durante el aprendizaje del lenguaje, la comunidad refuerza una y otra vez que lo que decimos tenga sentido. Con el tiempo,
-**que algo tenga sentido** se vuelve un reforzador generalizado: ya no hace falta que alguien lo diga. Como escribe
-Törneke (2010), el lenguaje "tiene que ser coherente": una palabra no puede significar una cosa y después otra sin que
-la conversación se rompa.
-:::
-
-:::definicion Descartar, reinterpretar, reorganizar
-Las tres formas de responder a una experiencia que no encaja. **Descartar:** no entra a la red ("fue suerte").
-**Reinterpretar:** entra con un sentido que encaja ("lo dicen porque no me conocen"). **Reorganizar:** la red cambia
-("quizás no soy tan inútil"). Las dos primeras mantienen la red, y además la agrandan.
-:::
-
-:::red Lo que pasó, explicado
-- **Parte 1:** una tarea ambigua (los dibujos) y una red simple (TAVO, MIRK, SEPA), sin ninguna corrección. La clase dio
-  sentido y respondió de forma coherente. La consecuencia que mantuvo esas respuestas no estaba en la pantalla: era que
-  encajaran.
-- **Parte 2:** dos contextos, uno con sentido y otro al azar. Con el mismo pago, la clase prefirió el que tenía sentido;
-  cuando el otro pagó más, algunos cambiaron. La coherencia pesa, y compite.
-- **Parte 3:** la red de Ignacio recibió experiencias positivas y una ambigua. La clase predijo que Ignacio las
-  descartaría o reinterpretaría, y que lo ambiguo se ordenaría hacia lo que ya había.
-:::
-
-### Por qué cuesta tanto soltar una frase
-
-:::teoria
-En los labs 03 y 04 vimos cómo se forma una red y cómo viajan las funciones por ella; en el 05, qué contexto decide qué
-relación y qué función. Este lab muestra **qué la mantiene**: cada experiencia nueva se pone en relación con lo que ya
-está. Si encaja, es reforzante. Si no encaja, hay tres salidas, y dos de ellas dejan la red igual.
-
-Esto es muy útil. Sin coherencia no podríamos aprender sin que alguien nos corrija todo el tiempo, ni entendernos, ni
-notar un error. Pero lo que se refuerza es **encajar**, no acertar con el mundo ni vivir mejor. "Soy inútil" puede ser
-tan coherente como "TAVO es más grande que SEPA". Por eso la respuesta al lab 05 es: cuesta soltar una frase que no
-ayuda porque encaja con todo lo demás, y que encaje se siente bien.
-:::
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-Alguien que cree que "a mi jefe le caigo mal" ve que el jefe lo saluda con una sonrisa. "Lo hace porque hay gente
-mirando" (reinterpretar). Al día siguiente, el jefe no lo saluda. "Ves, se lo dije". Cualquier dato termina encajando.
+Quien piensa «a mi jefe le caigo mal» ve que el jefe le sonríe y se dice «lo hace porque hay gente mirando»: cualquier
+dato termina encajando, también en una red que hace daño.
 :::
 
-:::reflexion
-Piensa en algo bueno que te pasó y que te costó creer. ¿Qué te dijiste? ¿Lo descartaste, lo reinterpretaste o cambió algo
-de lo que pensabas sobre ti?
-:::
-
-:::idea-clave
-Buscamos que las cosas tengan sentido aunque nadie nos lo pida, porque durante años eso fue reforzado. Por eso una red que
-hace daño se mantiene con lo mismo que nos permite aprender. Pero la coherencia es una consecuencia más: cuando otra
-cosa pesa más, la elección puede cambiar.
-:::
-
-:::puente
-En el **laboratorio 07 · Reglas** verás cómo esta misma coherencia hace que sigamos reglas que ya no funcionan, como "no
-hay que confiar cuando algo parece tranquilo".
-:::
+En «Teoría y video» verás de dónde viene esta idea y qué muestran los estudios.
 
 ---
 

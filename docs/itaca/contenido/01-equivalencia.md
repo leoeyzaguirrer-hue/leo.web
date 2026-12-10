@@ -440,96 +440,40 @@ estructura (mostrar, practicar, al revés, equivalencia) y se corrigen estos fal
 - **Accesibilidad:** las opciones son botones accesibles con teclado (teclas 1, 2 y 3); las figuras tienen un nombre accesible que no revela su clase. Las animaciones se apagan con `prefers-reduced-motion`.
 - **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
 - **Docente: no se guarda nada** en el navegador (las respuestas son de la clase). **Alumno: se guarda el paso y las respuestas** solo en su navegador (localStorage), para poder pausar y retomar.
-- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 2. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. La versión del alumno todavía no guarda sus resultados ni muestra un resumen personal (aciertos por tipo, tiempos): queda para después del diseño.
+- **Pendiente:** la reflexividad (A → A) no se prueba, para mantener el experimento simple; se explica en la página 3. La fase "cuando no emerge" queda para más adelante, porque con tres opciones se podría acertar por descarte. La versión del alumno todavía no guarda sus resultados ni muestra un resumen personal (aciertos por tipo, tiempos): queda para después del diseño.
 :::
 
 ---
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la clase acertó la mayoría de las relaciones nuevas
-Respondieron bien a relaciones que nadie les enseñó. Les mostramos que la onda es igual a ZOF, y que ZOF es igual al rombo. Nunca dijimos nada del rombo y la onda juntos. Y sin embargo, cuando apareció el rombo, eligieron la onda. Eso que acaban de hacer tiene nombre: **equivalencia de estímulos**.
-:::
+### Qué hiciste
 
-:::resultado Si la clase falló varias
-Que fallaran algunas no significa que "no tengan la capacidad". Las relaciones derivadas dependen de que las entrenadas estén bien establecidas: si un par entrenado era inestable, todo lo que se derivaba de él también lo fue. En los estudios de equivalencia esto pasa, y lo primero que se revisa es la historia de entrenamiento. Piensen en la práctica: ¿necesitaron muchas rondas en algún grupo?
-:::
-
-### Lo que hiciste: igualación a la muestra
-
-:::definicion Igualación a la muestra (*matching-to-sample*)
-Procedimiento en el que se presenta un estímulo **muestra** y varios estímulos de **comparación**. Se refuerza elegir una comparación determinada según cuál sea la muestra.
-:::
-
-:::definicion Discriminación condicional
-Responder a un estímulo dependiendo de otro. Elegir VEK no era correcto en sí mismo: era correcto **solo si** la muestra era A1. Cada par que entrenaste es una discriminación condicional del tipo "si A1, entonces VEK".
-:::
-
-En los pasos de "mostrar" y "practicar" aprendiste nueve discriminaciones condicionales: primero las viste y después las practicaste con retroalimentación hasta acertarlas todas. Ese es el único aprendizaje directo que hubo en todo el experimento.
-
-### Lo que apareció sin entrenamiento
-
-En las rondas al revés, en la ronda de la equivalencia y en la ronda final respondiste a relaciones que nunca se mostraron ni se practicaron, y sin saber si acertabas hasta el final de la ronda. A esas las llamamos **relaciones derivadas** (o emergentes). Murray Sidman describió cuatro tipos, tomando prestadas las propiedades de las relaciones de equivalencia en matemáticas:
-
-:::definicion Reflexividad
-Cada estímulo se relaciona consigo mismo: si la muestra es A1, eliges A1. Es la propiedad más básica; en este experimento no se probó para mantenerlo simple.
-:::
-
-:::definicion Simetría
-Si aprendiste "si A, entonces B", respondes también "si B, entonces A". En el experimento: las rondas al revés (B → A, C → B) y D → C en la ronda final.
-:::
-
-:::definicion Transitividad
-Si aprendiste "si A, entonces B" y "si B, entonces C", respondes "si A, entonces C". En el experimento: A → C en la ronda de la equivalencia, y B → D y A → D en la ronda final.
-:::
-
-:::definicion Equivalencia (prueba combinada)
-La transitividad en dirección inversa: "si C, entonces A". Para responderla hacen falta a la vez la simetría y la transitividad. Por eso se considera la prueba más exigente. En el experimento: C → A en la ronda de la equivalencia, y D → B y D → A en la ronda final.
-:::
-
-:::red Tu red, explicada
-La red de la clase 1 al final del experimento:
-
-- Flechas que te enseñamos (azules): espiral → VEK, VEK → asterisco, asterisco → PIM.
-- Flechas que nunca te enseñamos (naranjas, si se acertaron): VEK → espiral, asterisco → VEK, PIM → asterisco (simetría) · espiral → asterisco, VEK → PIM, espiral → PIM (transitividad) · asterisco → espiral, PIM → VEK, PIM → espiral (equivalencia).
-- Cada nodo, además, consigo mismo (reflexividad), aunque eso no se probó.
-
-Cuando se cumplen las cuatro propiedades, los cuatro estímulos forman una **clase de equivalencia**: cualquiera puede ocupar el lugar de cualquier otro en el procedimiento.
-:::
-
-### Por qué esto es sorprendente
-
-:::teoria
-Desde un análisis de conducta clásico, esperaríamos que una persona responda bien solo a lo que fue reforzado. Si nunca se reforzó elegir A1 ante C1, no hay una historia directa que explique esa respuesta. Pero los seres humanos con lenguaje la dan de forma consistente.
-
-Lo segundo sorprendente es la proporción. Te enseñamos 9 combinaciones y aparecieron 27 que nadie enseñó (más 12 de reflexividad, que no probamos). Si agregáramos un quinto miembro a cada clase, con 3 entrenamientos más aparecerían 21 derivadas nuevas. La red no crece sumando: **crece multiplicando**.
-:::
+Aprendiste solo nueve parejas de figuras y sílabas, y las practicaste hasta acertarlas. Después respondiste a
+combinaciones que nunca viste: al revés, saltándote un paso y las dos cosas a la vez. Si acertaste la mayoría, respondiste
+bien a relaciones que nadie te enseñó. Si fallaste varias, mira la práctica: cuando un par aprendido queda inestable, lo
+que se deriva de él también.
 
 :::cifra
-**Con *n* miembros por clase entrenados en serie: *n* − 1 relaciones entrenadas → (*n* − 1)² derivadas.**
+**9 relaciones aprendidas → 27 que nadie te enseñó.**
 :::
+
+### Cómo se llama
+
+:::definicion Equivalencia de estímulos
+Cuando unas pocas relaciones aprendidas hacen que varios estímulos funcionen como intercambiables, y respondes a
+relaciones nuevas entre ellos sin haberlas aprendido.
+:::
+
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-Un niño aprende que el perro de la casa se llama "Toby" (objeto → palabra). Luego aprende que "Toby" se escribe *T-O-B-Y* (palabra hablada → palabra escrita). Sin más enseñanza, cuando ve escrito *TOBY* busca al perro con la mirada. Nadie le enseñó a relacionar la palabra escrita con el perro: lo derivó.
+Un niño aprende que su perro se llama «Toby» y que «Toby» se escribe *T-O-B-Y*. Cuando ve escrito TOBY, busca al perro con
+la mirada, aunque nadie le enseñó esa relación.
 :::
 
-### Y si la red no se forma
-
-:::teoria
-Si en el experimento hubiéramos omitido una combinación (por ejemplo, ZOF = rombo), no habría nada que derivar entre la onda y el rombo: la respuesta sería al azar. Esto es importante: la equivalencia no es un "poder mental" que funciona en el vacío. Depende de una historia concreta de entrenamiento y de que las discriminaciones condicionales estén bien establecidas. Si alguien no deriva una relación, lo primero que se analiza es esa historia, no un supuesto déficit interno.
-:::
-
-:::reflexion
-Antes de la primera ronda al revés, Leo preguntó qué creían que pasaría. ¿Qué pensaste tú? ¿Coincidió con lo que pasó? Si pensaste "responderemos al azar", ¿qué te hizo pensarlo? ¿Qué tendría que pasar en una persona para que realmente respondiera al azar?
-:::
-
-:::idea-clave
-Nadie te enseñó que el asterisco es igual a la espiral. Lo derivaste. La mayor parte de lo que sabemos a través del lenguaje funciona así: no lo aprendimos directamente, lo derivamos de unas pocas relaciones aprendidas.
-:::
-
-:::puente
-En el **laboratorio 04 · Transformación de funciones** verás qué pasa cuando uno de los estímulos de la red adquiere una función, como provocar miedo o ser agradable: esa función se extiende a los demás miembros de la clase.
-:::
+Así funciona buena parte del lenguaje: derivamos mucho a partir de poco. En «Teoría y video» verás de dónde viene esta idea
+(Sidman) y por qué la RFT la amplió.
 
 ---
 

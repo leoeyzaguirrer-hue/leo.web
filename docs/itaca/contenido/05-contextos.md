@@ -379,83 +379,28 @@ de llegar a la clínica, y se corrigen estos fallos:
 
 ## 2 · Qué acaba de pasar (en clase)
 
-:::resultado Si la salivación subió solo al imaginar
-La frase fue la misma las tres veces: "Un KIBO es un limón". En la lista no pasó nada; al describirlo apareció el color;
-al imaginarlo, se les hizo agua la boca. No cambió la relación: cambió lo que se les pidió hacer con ella. A eso lo
-llamamos **contexto funcional**.
+### Qué hiciste
+
+Leíste la misma frase, «Un KIBO es un limón», e hiciste tres cosas distintas con ella: anotarla en una lista, describir
+un KIBO e imaginar que lo muerdes. Probablemente la boca se te hizo agua solo al imaginarlo. Después, con la misma tarea de
+imaginar, «es» cambió por «lo opuesto de», y el sabor cambió. Y «mi jefe es un león» te trajo la fiereza en una reunión y
+la melena en una fiesta.
+
+### Cómo se llama
+
+:::definicion Contexto relacional y contexto funcional
+El contexto relacional (Crel) decide **qué relación** derivas; el contexto funcional (Cfunc) decide **qué función** viaja
+por esa relación.
 :::
 
-:::resultado Si la salivación también subió en la lista o en la descripción
-Puede pasar: la palabra "limón" tiene tanta historia que a algunos les basta leerla para salivar un poco, sobre todo
-después de hablar de limones en el paso 2. Lo importante es la **diferencia**: ¿subió más al imaginarlo? Si subió igual en
-los tres, es un buen ejemplo de que el contexto funcional no es solo la consigna: también es todo lo que vino antes.
-:::
-
-:::resultado Si con DUFE la clase eligió "no se puede saber"
-"Lo opuesto de un limón" no es tan claro como "lo opuesto de caliente". La oposición funciona mejor cuando hay una
-dimensión con dos polos evidentes. Que la clase dudara muestra algo importante: el Crel dice qué relación derivar, pero
-el resultado también depende de lo que ya sabemos de los estímulos.
-:::
-
-### Los dos contextos
-
-:::definicion Contexto relacional (Crel)
-El aspecto del contexto que indica **qué relación** derivar entre estímulos: "es", "lo opuesto de", "más que". Cambiar
-el Crel cambia la red. En el experimento: KIBO "es" un limón y DUFE "es lo opuesto de" un limón produjeron sabores
-distintos con la misma tarea de imaginar.
-:::
-
-:::definicion Contexto funcional (Cfunc)
-El aspecto del contexto que indica **qué función** de los estímulos se transforma a través de la red. Cambiar el Cfunc no
-toca la red: cambia qué viaja por ella. En el experimento: con la misma frase sobre KIBO, la lista no transformó casi
-nada, la descripción transformó el color y la forma, e imaginar transformó el sabor.
-:::
-
-:::definicion Control contextual
-Que una conducta (derivar una relación, responder con una función) ocurra o no según el contexto. Para la RFT, tanto
-el responder relacional como la transformación de funciones están bajo control contextual: no ocurren "siempre", sino en
-los contextos en los que se aprendieron.
-:::
-
-:::red Lo que pasó, explicado
-- **Parte 1:** una red fija, KIBO = limón. Tres Cfunc distintos (anotar, describir, imaginar) seleccionaron tres funciones
-  distintas del limón para KIBO: ninguna, las visuales, las gustativas.
-- **Parte 2:** el mismo Cfunc (imaginar), dos Crel distintos (es, lo opuesto de). Cambió la red, y con ella el sabor.
-- **Parte 3:** una red fija, jefe = león. Dos Cfunc (una reunión, una fiesta) seleccionaron la fiereza o la melena.
-:::
-
-### Por qué no viaja todo
-
-:::teoria
-En el lab 04 vimos que una relación hace viajar las funciones. Si viajara todo, el lenguaje sería inútil: cada vez que
-alguien dijera "mi jefe es un león" tendríamos que imaginarle melena, garras y cola. No pasa porque el contexto
-**selecciona**: de todas las funciones que tiene un león, solo viajan las que el contexto hace relevantes.
-
-Esto también explica la pregunta del paso 2. La palabra "limón" en una receta y en tu boca imaginada es la misma, con la
-misma red. Lo que cambia es el Cfunc: en la receta, el contexto es de planificar (cuánto, cuándo); al imaginar, es de
-sentir. Por eso una palabra no "significa" siempre lo mismo: su función depende de dónde aparece.
-:::
+### Por qué importa
 
 :::ejemplo En la vida cotidiana
-"Esa película es una bomba." Si te lo dice un amigo saliendo del cine, viaja lo explosivo como algo bueno: la película es
-emocionante. Si te lo dice alguien en el aeropuerto, mirando un bolso olvidado, la misma frase te paraliza. La relación es
-la misma; el contexto decide qué función viaja.
+«Esa película es una bomba» te entusiasma a la salida del cine y te paraliza en un aeropuerto: la relación es la misma,
+el contexto decide qué viaja.
 :::
 
-:::reflexion
-Piensa en una frase que alguien te dijo una vez y te dolió, y que en otro momento, dicha por otra persona o en otro
-lugar, no te habría afectado. ¿Qué cambió: la relación o el contexto?
-:::
-
-:::idea-clave
-El Crel decide **qué relación** se deriva. El Cfunc decide **qué función** viaja por esa relación. Los dos son contexto:
-no están en las palabras ni en la persona. Y lo que es contexto se puede cambiar.
-:::
-
-:::puente
-En el **laboratorio 06 · Coherencia** verás por qué algunas redes se mantienen aunque no ayuden: porque encajan con todo
-lo demás.
-:::
+En «Teoría y video» verás estos dos contextos con más detalle, y por qué lo que es contexto se puede cambiar.
 
 ---
 
