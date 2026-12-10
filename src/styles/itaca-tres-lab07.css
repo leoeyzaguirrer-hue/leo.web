@@ -128,3 +128,20 @@
   .ie7 *, .ie7 *::before { animation: none !important; }
   .ie7-halo { opacity: 0 !important; }
 }
+
+/* Celular (docs/itaca/movil.md). Va aquí y no en itaca-movil.css: en el build esta hoja carga después y la pisaría. */
+@media (max-width: 600px) {
+  .ie7-rel { font-size: 16px; }
+  .ie7-chip-t { font-size: 18px; }
+  .ie7-boton-t { font-size: 16px; }
+  .ie7-boton-t--osc { font-size: 12px; }
+  .ie7-boton-t--chico { font-size: 13px; }
+  .ie7-mas10 { font-size: 30px; }
+  .ie7-traba-t { font-size: 17px; }
+  .ie7-marcador-t { font-size: 22px; }
+  .ie7-moneda-t { font-size: 17px; }
+  .ie7-dice-t { font-size: 16px; }
+  .ie7-efecto { font-size: 18px; }
+  .ie7-carga-t { font-size: 15px; }
+  .ie7-limite { font-size: 16px; }
+}
