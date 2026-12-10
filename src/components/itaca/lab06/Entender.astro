@@ -1,0 +1,299 @@
+---
+// Lab 06 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos, cada uno con su dibujo animado.
+// Regla de Leo (escalera): este lab profundiza en la coherencia. Retoma con otra mirada lo de labs anteriores (derivar,
+// lab 01-03; función, lab 04) y solo nombra lo de labs posteriores (reglas = 07; valores = 08; el yo = 09).
+// Fuentes de la biblioteca de Leo: Bordieri, Kellum, Wilson y Whiteman (2016), Törneke (2010, pp. 84-85) y Villatte,
+// Villatte y Hayes (2016, cap. 2), más los estudios que cita Bordieri. Plan aprobado: itaca/tres-paradas/lab06-plan.md.
+// Nombres y colores: los de la versión del alumno del experimento (BOLU · KRESA · FINDO, verde y morado, Renata).
+// Animaciones: public/js/itaca-entender.js (común). Estilos: itaca-tres.css (común) e itaca-tres-lab06.css (prefijo ie6-).
+import Ico from '../Ico.astro';
+import T from '../Termino.astro';
+import { glosarios } from '../../../data/itaca-glosario';
+import type { LabItaca } from '../../../data/itaca';
+interface Props { lab: LabItaca }
+const { lab } = Astro.props;
+const glosario = Object.entries(glosarios[lab.numero] ?? {});
+// Dibujos del experimento (caja de 40 × 40), como en public/js/itaca-lab06-experimento.js.
+const en = (x: number, y: number, s = 1) => `translate(${x - 20 * s} ${y - 20 * s}) scale(${s})`;
+// Seis dibujos en el orden del experimento, con la caja donde caen (por forma) y su lugar final.
+const dibujos = [
+  { forma: 'circulo', color: 1, x: 64 },
+  { forma: 'linea', color: 2, x: 294 },
+  { forma: 'triangulo', color: 1, x: 388 },
+  { forma: 'circulo', color: 2, x: 132 },
+  { forma: 'linea', color: 1, x: 226 },
+  { forma: 'triangulo', color: 2, x: 456 },
+];
+---
+
+<div class="ie ie6" data-entender={lab.slug}>
+  <!-- ============ Cierre: qué acaba de pasar ============ -->
+  <section class="ie-cierre il-night" aria-labelledby="ie-cierre-t">
+    <div class="ie-cierre__txt">
+      <p class="ie-kicker">Qué acaba de pasar</p>
+      <h2 id="ie-cierre-t" class="ie-cierre__t">Nadie te dijo si acertabas. Aun así, buscaste que todo encajara.</h2>
+      <p>Pusiste seis dibujos en tres cajas sin que nadie te diera una regla, y lo más probable es que usaras una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, seguramente elegiste la que tenía sentido, al menos hasta que la otra pagó más. Y viste cómo Renata <strong>descartaba</strong> o <strong>reinterpretaba</strong> lo que no encajaba con «soy aburrida».</p>
+      <div class="ie-intu" data-ie-intu hidden>
+        <p class="ie-intu__r">Antes de empezar escribiste</p>
+        <p class="ie-intu__q" data-ie-intu-texto></p>
+        <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
+      </div>
+    </div>
+    <div class="ie-cifra ie-anim" aria-label="Cero veces te dijeron correcto; en un estudio, 80 de 81 personas usaron una regla igual">
+      <div class="ie-cifra__col">
+        <span class="ie-cifra__n">0</span>
+        <span class="ie-cifra__l">veces te dijeron «correcto»</span>
+      </div>
+      <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
+      <div class="ie-cifra__col ie-cifra__col--dorada">
+        <span class="ie-cifra__n" data-ie-cuenta="80">80</span>
+        <span class="ie-cifra__l">de 81 personas usaron una regla igual</span>
+      </div>
+    </div>
+    <div class="ie-def">
+      <p class="ie-def__t">Cómo se llama</p>
+      <p><strong>Coherencia:</strong> responder de forma que <strong>encaje</strong> con lo que ya aprendiste. Después de años de que otras personas lo premien, que algo tenga sentido se vuelve una consecuencia que pesa por sí sola.</p>
+    </div>
+  </section>
+
+  <nav class="ie-indice" aria-label="Tramos de la teoría">
+    <a href="#ie-t1"><span>1</span>Sin que nadie corrija</a>
+    <a href="#ie-t2"><span>2</span>De dónde sale</a>
+    <a href="#ie-t3"><span>3</span>Sentido o puntos</a>
+    <a href="#ie-t4"><span>4</span>Lo que no encaja</a>
+    <a href="#ie-t5"><span>5</span>Las dos caras</a>
+  </nav>
+
+  <!-- ============ Tramo 1 · Dar sentido sin que nadie corrija ============ -->
+  <section class="ie-tramo" id="ie-t1" aria-labelledby="ie-t1-t">
+    <p class="ie-tramo__n">1</p>
+    <h2 class="ie-tramo__t" id="ie-t1-t">Dar sentido sin que nadie corrija</h2>
+    <div class="ie-p">
+      <p>En los laboratorios 01 y 03, la pantalla te decía «correcto» o «incorrecto». Eso es <T lab="06" id="retroalimentacion">retroalimentación</T>: información sobre si respondiste bien. En este experimento la quitamos. Ordenaste los dibujos en BOLU, KRESA y FINDO, y la pantalla solo decía «Registrado». Era una <T lab="06" id="tarea-ambigua">tarea ambigua</T>: no tenía una respuesta correcta, porque los dibujos se podían ordenar por forma, por color o de cualquier otra manera.</p>
+      <p>Aun así, lo más probable es que no eligieras al azar. Usaste una regla, por ejemplo «cada forma en su caja», y la mantuviste hasta el final. A eso se le llama <mark class="ie-m"><T lab="06" id="dar-sentido">dar sentido</T></mark>: ordenar algo poco claro de una forma que encaje, aunque nadie te lo pida.</p>
+      <p>Michael Bordieri y su equipo lo estudiaron con 81 universitarios. Primero les enseñaron relaciones entre estímulos, como en el laboratorio 01. Después les dieron una tarea ambigua, sin ninguna consecuencia: nadie les decía si acertaban. El 73 % respondió de forma consistente y de acuerdo con lo que había aprendido antes, y <mark class="ie-m ie-m--dorada">80 de las 81 personas dijeron haber usado una regla</mark>. Solo una dijo haber elegido al azar (Bordieri et al., 2016).</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 290" role="img" aria-labelledby="ie6-f1">
+        <title id="ie6-f1">Seis dibujos caen uno por uno en las cajas BOLU, KRESA y FINDO. Después de cada uno, la pantalla dice solo «Registrado». Al final, cada caja tiene una sola forma: los círculos en BOLU, las líneas en KRESA y los triángulos en FINDO.</title>
+        <rect class="ie6-llegada" x="214" y="12" width="92" height="76" rx="18" />
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <g class:list={['ie6-reg', `ie6-reg--${k + 1}`]}>
+            <rect x="200" y="100" width="120" height="32" rx="16" />
+            <text x="260" y="121" class="ie6-reg__t">Registrado</text>
+          </g>
+        ))}
+        {['BOLU', 'KRESA', 'FINDO'].map((n, k) => (
+          <g class="ie6-caja">
+            <rect x={24 + k * 162} y="150" width="148" height="104" rx="18" />
+            <text x={98 + k * 162} y="176" class="ie6-caja__n">{n}</text>
+          </g>
+        ))}
+        {dibujos.map((d, k) => (
+          <g class:list={['ie6-cae', `ie6-cae--${k + 1}`]}>
+            <g class:list={['ie6-dib', `ie6-dib--c${d.color}`]} transform={en(d.x, 220, 0.95)}>
+              {d.forma === 'circulo' && <circle cx="20" cy="20" r="12.5" />}
+              {d.forma === 'linea' && <path class="ie6-dib__linea" d="M8 32 L32 8" />}
+              {d.forma === 'triangulo' && <path d="M20 6.5 L33.5 31 H6.5 Z" />}
+            </g>
+          </g>
+        ))}
+        <text x="260" y="282" class="ie-t-media ie6-regla">una regla que nadie te dio</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> nadie te dijo «bien» ni «mal», y las cajas igual terminaron ordenadas. Buscar que las cosas encajen no necesitó a nadie que lo premiara en ese momento.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 2 · De dónde sale ============ -->
+  <section class="ie-tramo" id="ie-t2" aria-labelledby="ie-t2-t">
+    <p class="ie-tramo__n">2</p>
+    <h2 class="ie-tramo__t" id="ie-t2-t">De dónde sale esa búsqueda</h2>
+    <div class="ie-p">
+      <p>El lenguaje solo sirve si es coherente. La palabra «barco» no puede significar una cosa hoy y otra mañana, y si alguien dice que el perro maúlla, algo no funciona. Por eso, desde que empezamos a hablar, las personas que nos rodean corrigen lo que no encaja y celebran lo que sí: «no, el perro ladra»; «¡muy bien!».</p>
+      <p>Esas correcciones y esos «muy bien» son <T lab="06" id="reforzador">reforzadores</T>: consecuencias que hacen más probable lo que las produjo. Después de miles de veces, ocurre algo importante: que algo <em>tenga sentido</em> empieza a reforzar por sí mismo, aunque ya no haya nadie que lo celebre. Para la RFT, la coherencia se vuelve un <mark class="ie-m ie-m--dorada"><T lab="06" id="reforzador-generalizado">reforzador generalizado</T></mark> en los adultos que hablan (Törneke, 2010).</p>
+      <p>Hay una pista de que esto se aprende: cuando se cambian las relaciones que alguien ya había aprendido, los niños pequeños las pierden con más facilidad que los adultos. Para los adultos, responder de forma consistente es un hábito mucho más firme, porque tienen muchos más años de historia (Pilgrim et al., 1995).</p>
+    </div>
+    <figure class="ie-fig ie-anim">
+      <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie6-f2">
+        <title id="ie6-f2">Tres escenas. Un niño dice «el perro maúlla» y un adulto responde «no, ladra», con una cruz. El niño dice «el perro ladra» y el adulto responde «¡muy bien!», con un visto. Años después, la misma persona, ya adulta y sola, piensa «¿perro que maúlla? No encaja».</title>
+        <!-- Escena 1 -->
+        <g class="ie6-esc ie6-esc--1">
+          <rect class="ie6-panel" x="6" y="8" width="160" height="226" rx="18" />
+          <g class="ie6-globo ie6-globo--nino"><rect x="14" y="22" width="134" height="34" rx="12" /><text x="81" y="44" class="ie6-globo__t">el perro maúlla</text></g>
+          <g class="ie6-globo ie6-globo--adulto ie6-tarde"><rect x="44" y="70" width="112" height="34" rx="12" /><text x="100" y="92" class="ie6-globo__t">no, ladra</text></g>
+          <g class="ie6-sello ie6-sello--mal ie6-tarde"><circle cx="146" cy="72" r="12" /><path d="M141 67 l10 10 M151 67 l-10 10" /></g>
+          <g class="ie6-persona"><circle cx="46" cy="162" r="11" /><path d="M46 173 v30 M46 183 l-12 8 M46 183 l12 -6 M46 203 l-8 20 M46 203 l8 20" /></g>
+          <g class="ie6-persona"><circle cx="122" cy="140" r="14" /><path d="M122 154 v44 M122 168 l-16 10 M122 168 l16 10 M122 198 l-10 26 M122 198 l10 26" /></g>
+          <text x="86" y="252" class="ie-t-chica">de chico</text>
+        </g>
+        <!-- Escena 2 -->
+        <g class="ie6-esc ie6-esc--2">
+          <rect class="ie6-panel" x="180" y="8" width="160" height="226" rx="18" />
+          <g class="ie6-globo ie6-globo--nino"><rect x="188" y="22" width="134" height="34" rx="12" /><text x="255" y="44" class="ie6-globo__t">el perro ladra</text></g>
+          <g class="ie6-globo ie6-globo--adulto ie6-tarde"><rect x="218" y="70" width="112" height="34" rx="12" /><text x="274" y="92" class="ie6-globo__t">¡muy bien!</text></g>
+          <g class="ie6-sello ie6-sello--ok ie6-tarde"><circle cx="320" cy="72" r="12" /><path d="M314 72 l4 5 l8 -9" /></g>
+          <g class="ie6-persona"><circle cx="220" cy="162" r="11" /><path d="M220 173 v30 M220 183 l-12 8 M220 183 l12 -6 M220 203 l-8 20 M220 203 l8 20" /></g>
+          <g class="ie6-persona"><circle cx="296" cy="140" r="14" /><path d="M296 154 v44 M296 168 l-16 10 M296 168 l16 10 M296 198 l-10 26 M296 198 l10 26" /></g>
+          <text x="260" y="252" class="ie-t-chica">de chico</text>
+        </g>
+        <!-- Escena 3 -->
+        <g class="ie6-esc ie6-esc--3">
+          <rect class="ie6-panel ie6-panel--dorado" x="354" y="8" width="160" height="226" rx="18" />
+          <g class="ie6-piensa">
+            <rect x="358" y="20" width="152" height="64" rx="22" />
+            <circle cx="420" cy="96" r="6" /><circle cx="428" cy="110" r="4" />
+            <text x="434" y="46" class="ie6-globo__t">¿perro que maúlla?</text>
+            <text x="434" y="70" class="ie6-globo__t ie6-globo__t--fuerte">No encaja.</text>
+          </g>
+          <g class="ie6-persona"><circle cx="434" cy="136" r="14" /><path d="M434 150 v46 M434 164 l-16 10 M434 164 l16 10 M434 196 l-10 26 M434 196 l10 26" /></g>
+          <text x="434" y="252" class="ie-t-chica">años después</text>
+        </g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> al principio, alguien corregía lo que no encajaba y celebraba lo que sí. Años después ya no hace falta: notar que algo «no encaja» incomoda solo, y que encaje se siente bien.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 3 · Se prefiere, pero compite ============ -->
+  <section class="ie-tramo" id="ie-t3" aria-labelledby="ie-t3-t">
+    <p class="ie-tramo__n">3</p>
+    <h2 class="ie-tramo__t" id="ie-t3-t">Sentido o puntos: se prefiere, pero compite</h2>
+    <div class="ie-p">
+      <p>Que ordenes los dibujos con una regla muestra que buscas sentido. Pero no prueba que el sentido <em>refuerce</em>: podría ser solo una costumbre. Para saberlo, los investigadores usan una <T lab="06" id="preferencia">prueba de preferencia</T>: ofrecen dos opciones y miran cuál elige la persona. Es lo que hiciste con las dos puertas.</p>
+      <p>Cuando las dos puertas pagaban lo mismo, la mayoría elige la que tiene sentido. En un estudio de Wray y su equipo, 11 de 17 personas eligieron la tarea que se podía resolver, y solo 2 la que no (Wray et al., 2012). Pero cuando llegar a la tarea con sentido empezó a costar más, muchas personas cambiaron de opción (Bordieri et al., 2016). Es decir: <mark class="ie-m">la coherencia pesa, pero compite con otras consecuencias</mark>.</p>
+      <p>Una precisión honesta: los propios autores dicen que estos resultados <mark class="ie-m ie-m--dorada">sugieren</mark> que la coherencia es un reforzador, pero que todavía no lo prueban del todo. Es la propuesta de la RFT, con apoyo de los estudios, no un hecho cerrado.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 270" role="img" aria-labelledby="ie6-f3">
+        <title id="ie6-f3">Una balanza. A la izquierda, la puerta azul, con sentido. A la derecha, monedas de la puerta naranja. Con 1 moneda, la balanza se inclina hacia el sentido. Con 2, casi se equilibra. Con 5, se inclina hacia los puntos.</title>
+        <text x="130" y="28" class="ie-t-media">con sentido</text>
+        <text x="390" y="28" class="ie-t-media">puntos</text>
+        <g class="ie6-paga">
+          <text x="390" y="50" class="ie-t-chica ie6-paga--1">paga 1 punto</text>
+          <text x="390" y="50" class="ie-t-chica ie6-paga--2">paga 2 puntos</text>
+          <text x="390" y="50" class="ie-t-chica ie6-paga--5">paga 5 puntos</text>
+        </g>
+        <path class="ie6-poste" d="M260 96 V236 M210 240 H310" />
+        <circle class="ie6-eje" cx="260" cy="96" r="7" />
+        <g class="ie6-brazo"><path d="M110 96 H410" /></g>
+        <g class="ie6-plato ie6-plato--izq">
+          <path class="ie6-cuerda" d="M110 96 L82 150 M110 96 L138 150" />
+          <path class="ie6-plato__base" d="M70 150 H150 q-6 16 -40 16 q-34 0 -40 -16 z" />
+          <g class="ie6-puerta"><rect x="94" y="104" width="32" height="44" rx="6" /><circle cx="119" cy="128" r="2.4" /></g>
+        </g>
+        <g class="ie6-plato ie6-plato--der">
+          <path class="ie6-cuerda" d="M410 96 L382 150 M410 96 L438 150" />
+          <path class="ie6-plato__base" d="M370 150 H450 q-6 16 -40 16 q-34 0 -40 -16 z" />
+          <g class="ie6-moneda ie6-moneda--a"><circle cx="410" cy="138" r="10" /><text x="410" y="143" class="ie6-moneda__t">1</text></g>
+          <g class="ie6-moneda ie6-moneda--b"><circle cx="392" cy="138" r="10" /><text x="392" y="143" class="ie6-moneda__t">1</text></g>
+          <g class="ie6-moneda ie6-moneda--c"><circle cx="428" cy="138" r="10" /><text x="428" y="143" class="ie6-moneda__t">1</text></g>
+          <g class="ie6-moneda ie6-moneda--c"><circle cx="401" cy="120" r="10" /><text x="401" y="125" class="ie6-moneda__t">1</text></g>
+          <g class="ie6-moneda ie6-moneda--c"><circle cx="419" cy="120" r="10" /><text x="419" y="125" class="ie6-moneda__t">1</text></g>
+        </g>
+        <text x="260" y="264" class="ie-t-media ie6-cambian">cuando cuesta más, muchos cambian</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> con el mismo pago, gana el sentido. A medida que la otra opción paga más, la balanza se mueve. La coherencia es una consecuencia más, y otras consecuencias pueden pesar más que ella.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 4 · Cuando llega algo que no encaja ============ -->
+  <section class="ie-tramo" id="ie-t4" aria-labelledby="ie-t4-t">
+    <p class="ie-tramo__n">4</p>
+    <h2 class="ie-tramo__t" id="ie-t4-t">Cuando llega algo que no encaja</h2>
+    <div class="ie-p">
+      <p>Renata tenía tres frases que se sostenían entre sí: «soy aburrida», «nadie me escucha» y «sobro en todas partes». Cuando llegó algo que no encajaba con ellas, como una invitación a cenar, había tres caminos:</p>
+      <ul class="ie-lista">
+        <li><strong><T lab="06" id="descartar">Descartar</T>:</strong> la experiencia no entra. «No significa nada, invitaron a todos».</li>
+        <li><strong><T lab="06" id="reinterpretar">Reinterpretar</T>:</strong> la experiencia entra, pero con un sentido que encaja. «Me invitaron por lástima». Lo que Renata cree queda igual, y además <mark class="ie-m">gana una relación más que lo sostiene</mark>.</li>
+        <li><strong><T lab="06" id="reorganizar">Reorganizar</T>:</strong> la experiencia cambia lo que Renata cree. «Quizás sí quieren que esté». Es el camino menos elegido.</li>
+      </ul>
+      <p>En el laboratorio 04 viste que lo que algo provoca en ti depende de sus relaciones. Aquí se ve de otra forma: al reinterpretar, la invitación deja de ser una buena noticia y pasa a confirmar «sobro en todas partes». Lo que cambió no fue la invitación, sino cómo quedó relacionada.</p>
+      <p>Y lo ambiguo también se ordena. Cuando algo no es ni bueno ni malo, como «hoy en la reunión nadie comentó lo que dije», lo leemos con las frases que ya teníamos. Es lo mismo que hiciste con los dibujos: <mark class="ie-m ie-m--dorada">ante lo poco claro, damos el sentido que encaja con nuestra historia</mark> (Quinones y Hayes, 2014; Villatte et al., 2016).</p>
+      <p>Un detalle de lenguaje: a veces se dice que «la red se defiende». Es una forma de hablar. Las frases no hacen nada; quien descarta, reinterpreta o reorganiza es la persona, y lo hace porque que las cosas encajen ha sido reforzado durante toda su vida.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 540 300" role="img" aria-labelledby="ie6-f4">
+        <title id="ie6-f4">Tres experiencias llegan a las frases de Renata. La primera rebota y queda afuera: descartar. La segunda cambia su texto a «fue por educación» y entra como una frase más: reinterpretar. La tercera entra y agrieta «soy aburrida»: reorganizar.</title>
+        <g class="ie6-red">
+          <rect class="ie6-red__marco" x="330" y="14" width="200" height="272" rx="26" />
+          <g class="ie6-nodo ie6-nodo--grieta"><rect x="350" y="40" width="160" height="40" rx="20" /><text x="430" y="66" class="ie6-nodo__t">SOY ABURRIDA</text>
+            <path class="ie6-grieta" d="M414 40 l8 10 l-6 8 l10 10 l-4 12" pathLength="1" /></g>
+          <g class="ie6-nodo"><rect x="350" y="112" width="160" height="40" rx="20" /><text x="430" y="138" class="ie6-nodo__t">NADIE ME ESCUCHA</text></g>
+          <g class="ie6-nodo"><rect x="350" y="184" width="160" height="52" rx="22" /><text x="430" y="206" class="ie6-nodo__t">SOBRO EN</text><text x="430" y="226" class="ie6-nodo__t">TODAS PARTES</text></g>
+          <path class="ie6-red__lazo" d="M430 80 V112 M430 152 V184" />
+          <g class="ie6-nuevo"><rect x="364" y="248" width="132" height="28" rx="14" /><text x="430" y="267" class="ie6-nuevo__t">«por educación»</text></g>
+        </g>
+        <!-- Fila 1 · descartar -->
+        <text x="14" y="40" class="ie6-estr">1 · Descartar</text>
+        <g class="ie6-ficha ie6-ficha--1"><rect x="14" y="50" width="190" height="40" rx="12" /><text x="109" y="76" class="ie6-ficha__t">Me invitaron a cenar</text></g>
+        <g class="ie6-veredicto ie6-veredicto--1"><text x="236" y="40" class="ie6-veredicto__t">✗ no entra</text></g>
+        <!-- Fila 2 · reinterpretar -->
+        <text x="14" y="134" class="ie6-estr">2 · Reinterpretar</text>
+        <g class="ie6-ficha ie6-ficha--2"><rect x="14" y="144" width="190" height="40" rx="12" />
+          <text x="109" y="170" class="ie6-ficha__t ie6-ficha__t--antes">Se rieron con mi chiste</text>
+          <text x="109" y="170" class="ie6-ficha__t ie6-ficha__t--despues">Fue por educación</text></g>
+        <!-- Fila 3 · reorganizar -->
+        <text x="14" y="228" class="ie6-estr">3 · Reorganizar</text>
+        <g class="ie6-ficha ie6-ficha--3"><rect x="14" y="238" width="190" height="40" rx="12" /><text x="109" y="264" class="ie6-ficha__t">Me pidieron consejo</text></g>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> lo que se descarta se queda afuera. Lo que se reinterpreta entra disfrazado y agranda la red. Solo lo que se deja entrar tal cual puede agrietar una frase.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Tramo 5 · Las dos caras, y lo que viene ============ -->
+  <section class="ie-tramo ie-tramo--abre" id="ie-t5" aria-labelledby="ie-t5-t">
+    <p class="ie-tramo__n">5</p>
+    <h2 class="ie-tramo__t" id="ie-t5-t">Las dos caras de la coherencia</h2>
+    <div class="ie-p">
+      <p>Algunas frases llevan a actuar de una forma que produce justo lo que la frase dice. Alguien que cree «no se puede confiar en la gente» mantiene a todos lejos; los demás responden con distancia o con roces, y eso «demuestra» que no se podía confiar (Villatte et al., 2016). Con Renata pasa lo mismo: «soy aburrida» → se queda callada → nadie le habla → «¿ves?, nadie me escucha». Es una <mark class="ie-m"><T lab="06" id="red-confirma">red que se confirma sola</T></mark>.</p>
+      <p>Pero la coherencia no es el problema. Sin ella no habría lenguaje: nos deja entender, aprender sin que nadie nos corrija y notar cuando algo está mal. Villatte y sus colegas la comparan con una autopista que nos lleva rápido de una idea a otra. El problema aparece cuando <mark class="ie-m ie-m--dorada">que algo encaje es lo único que guía lo que hacemos</mark>. En terapia de aceptación y compromiso a eso se le llama <T lab="06" id="tener-razon">tener razón</T>: preferir que la historia encaje antes que hacer lo que haría funcionar la vida.</p>
+      <p>Por eso, en consulta, la pregunta cambia de «¿es verdad?» a «¿te sirve?»: es la <T lab="06" id="funcionalidad">funcionalidad</T>. Y hay otra forma de coherencia, la <T lab="06" id="coherencia-funcional">coherencia funcional</T>: que lo que haces encaje con lo que te importa. Lo vas a ver en los laboratorios que siguen. El 07 muestra cómo una regla puede seguirse solo porque encaja; el 08, cómo algo puede importar más que tener razón; y el 09, cómo cuidamos así la historia que contamos sobre nosotros mismos.</p>
+    </div>
+    <figure class="ie-fig ie-anim" data-ie-bucle>
+      <svg class="ie-svg" viewBox="0 0 520 320" role="img" aria-labelledby="ie6-f5">
+        <title id="ie6-f5">Un círculo de cuatro pasos que se iluminan por turnos: «soy aburrida», se queda callada, nadie le habla, «¿ves?, nadie me escucha», y vuelve a empezar. En el centro dice «encaja». Abajo: coherente no es lo mismo que verdadero ni que útil.</title>
+        <path class="ie6-ciclo__via" d="M260 48 A 160 104 0 0 1 420 152 A 160 104 0 0 1 260 256 A 160 104 0 0 1 100 152 A 160 104 0 0 1 260 48" />
+        <text x="260" y="148" class="ie6-ciclo__centro">encaja</text>
+        <text x="260" y="170" class="ie-t-chica">y vuelve a empezar</text>
+        <g class="ie6-ciclo__n ie6-ciclo__n--1"><rect x="180" y="26" width="160" height="44" rx="22" /><text x="260" y="54" class="ie6-ciclo__t">«soy aburrida»</text></g>
+        <g class="ie6-ciclo__n ie6-ciclo__n--2"><rect x="346" y="130" width="160" height="44" rx="22" /><text x="426" y="158" class="ie6-ciclo__t">se queda callada</text></g>
+        <g class="ie6-ciclo__n ie6-ciclo__n--3"><rect x="180" y="234" width="160" height="44" rx="22" /><text x="260" y="262" class="ie6-ciclo__t">nadie le habla</text></g>
+        <g class="ie6-ciclo__n ie6-ciclo__n--4"><rect x="8" y="120" width="172" height="64" rx="22" /><text x="94" y="146" class="ie6-ciclo__t">«¿ves?, nadie</text><text x="94" y="168" class="ie6-ciclo__t">me escucha»</text></g>
+        <text x="260" y="310" class="ie6-lema">coherente ≠ verdadero ≠ útil</text>
+      </svg>
+      <figcaption><strong>Esto significa:</strong> cada paso lleva al siguiente y el último confirma el primero. Todo encaja, y por eso es difícil de ver desde adentro. Que encaje no lo hace verdadero, ni útil para Renata.</figcaption>
+    </figure>
+    <div class="ie-puertas">
+      <a class="ie-puerta" href="/itaca/07-reglas"><small>Lab 07</small><strong>Reglas: pliance, tracking y augmenting</strong><span>Cuando seguimos una regla porque encaja</span><Ico name="arrow" /></a>
+      <a class="ie-puerta" href="/itaca/08-valores"><small>Lab 08</small><strong>Valores y jerarquía</strong><span>Algo que importa más que tener razón</span><Ico name="arrow" /></a>
+    </div>
+  </section>
+
+  <aside class="ie-clave">
+    <p class="ie-kicker">Idea clave</p>
+    <p>Buscamos que las cosas tengan sentido aunque nadie nos lo pida, porque durante años eso fue premiado. Esa búsqueda nos deja aprender y entendernos, y también mantiene frases que hacen daño. En consulta no se discute si encajan: se pregunta si sirven.</p>
+  </aside>
+
+  <details class="ie-glosario" id="glosario" data-ie-glosario>
+    <summary><span>Glosario de este laboratorio</span><small>{glosario.length} palabras · toca una palabra subrayada en el texto para ver su definición</small></summary>
+    <dl class="ie-glosario__lista">
+      {glosario.map(([id, e]) => (
+        <div class="ie-gcard" id={`g-${id}`}>
+          <dt>{e.termino}</dt>
+          <dd>{e.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+
+  <section class="ie-refs" aria-labelledby="ie-refs-t">
+    <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
+    <ul>
+      <li>Bordieri, M. J., Kellum, K. K., Wilson, K. G., &amp; Whiteman, K. C. (2016). Basic properties of coherence: Testing a core assumption of relational frame theory. <em>The Psychological Record, 66</em>(1), 83–98. https://doi.org/10.1007/s40732-015-0154-z</li>
+      <li>Pilgrim, C., Chambers, L., &amp; Galizio, M. (1995). Reversal of baseline relations and stimulus equivalence: II. Children. <em>Journal of the Experimental Analysis of Behavior, 63</em>, 239–254. https://doi.org/10.1901/jeab.1995.63-239</li>
+      <li>Quinones, J. L., &amp; Hayes, S. C. (2014). Relational coherence in ambiguous and unambiguous relational networks. <em>Journal of the Experimental Analysis of Behavior, 101</em>, 76–93. https://doi.org/10.1002/jeab.67</li>
+      <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. New Harbinger.</li>
+      <li>Villatte, M., Villatte, J. L., &amp; Hayes, S. C. (2016). <em>Mastering the clinical conversation: Language as intervention</em>. Guilford Press.</li>
+      <li>Wray, A. M., Dougher, M. J., Hamilton, D. A., &amp; Guinther, P. M. (2012). Examining the reinforcing properties of making sense: A preliminary investigation. <em>The Psychological Record, 62</em>, 599–622.</li>
+    </ul>
+  </section>
+</div>

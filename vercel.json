@@ -53,6 +53,16 @@
       "permanent": false
     },
     {
+      "source": "/itaca/06-coherencia/:pagina(que-paso|teoria)",
+      "destination": "/itaca/06-coherencia/entender",
+      "permanent": false
+    },
+    {
+      "source": "/itaca/06-coherencia/:pagina(practica|sesion-clinica)",
+      "destination": "/itaca/06-coherencia/aplicar",
+      "permanent": false
+    },
+    {
       "source": "/itaca/prototipo-01",
       "destination": "/itaca/01-equivalencia/experimento",
       "permanent": true
