@@ -314,3 +314,7 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
 - Para migrar otro lab: sumar su slug a `labsTresParadas` (src/data/itaca.ts) y a `TRES_PARADAS` (public/js/itaca.js),
   crear su `Entender.astro`, sus preguntas en `itaca-aplicar.ts` y las redirecciones de sus páginas viejas en vercel.json.
 - La versión docente y la guía docente (`docs/itaca/contenido/NN-*.md`) no cambian.
+- Criterios del molde (Leo, 10 dic, tras ver el lab 01): redacción para alguien que empieza (sumar oraciones si hace falta,
+  no dar términos por supuestos); cada término técnico del texto va con `<T id="...">` (src/components/itaca/Termino.astro)
+  y muestra su definición al pasar el mouse o tocar; el glosario sale de la misma lista (`src/data/itaca-glosario.ts`) y
+  se ve en tarjetas; los dibujos se repiten solos cada 10 s mientras se ven y tienen botón «Ver de nuevo».

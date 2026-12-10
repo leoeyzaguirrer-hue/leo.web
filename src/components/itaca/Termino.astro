@@ -1,0 +1,10 @@
+---
+// Palabra técnica dentro del texto: al pasar el mouse, enfocarla o tocarla muestra su definición del glosario
+// (public/js/itaca-entender.js). Sin JavaScript es un enlace a la tarjeta del glosario.
+import { glosarios } from '../../data/itaca-glosario';
+interface Props { id: string; lab?: string }
+const { id, lab = '01' } = Astro.props;
+const e = glosarios[lab]?.[id];
+if (!e) throw new Error(`Glosario del lab ${lab}: falta el término «${id}»`);
+---
+<a class="ie-term" href={`#g-${id}`} data-termino={e.termino} data-def={e.def}><slot /></a>
