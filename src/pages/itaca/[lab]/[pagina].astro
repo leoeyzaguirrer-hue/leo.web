@@ -1,6 +1,6 @@
 ---
 // Página interior de un laboratorio (/itaca/<lab>/<pagina>): menú + contenido.
-// El contenido de cada página se está preparando (docs/itaca/TAREAS.md, Fase 3).
+// El contenido sale de docs/itaca/contenido/NN-*.md (src/lib/itaca-contenido.ts); sin archivo, queda el aviso "se está preparando".
 // Diseño: sistema "Ítaca · Laboratorios RFT" → PaginaLab y LabMenu.
 import Itaca from '../../../layouts/Itaca.astro';
 import Ico from '../../../components/itaca/Ico.astro';
@@ -10,6 +10,8 @@ import { labsItaca, paginasLab, iconoPagina, tieneExperimento, type LabItaca, ty
 import '../../../styles/itaca-lab01.css';
 import '../../../styles/itaca-lab02.css';
 import '../../../styles/itaca-lab03.css';
+import '../../../styles/itaca-contenido.css';
+import { paginaContenido, bloqueAHtml, BLOQUES_DOCENTE } from '../../../lib/itaca-contenido';
 
 export function getStaticPaths() {
   return labsItaca.flatMap((lab, li) =>
@@ -33,6 +35,14 @@ const esExperimento02 = lab.slug === '02-clave-es' && pagina.slug === 'experimen
 // Y el del Lab 03 (clases relacionales). Motor: public/js/itaca-lab03-experimento.js
 const esExperimento03 = lab.slug === '03-clases-relacionales' && pagina.slug === 'experimento';
 const esExperimento = esExperimento01 || esExperimento02 || esExperimento03;
+// Contenido escrito del laboratorio (docs/itaca/contenido/NN-*.md), leído por src/lib/itaca-contenido.ts.
+// Página 1 sin experimento propio: solo los bloques para el alumno (no la guía de pasos del docente).
+const contenido = paginaContenido(lab.numero, i + 1);
+const SOLO_GUIA_PASOS = new Set(['fase']);
+const bloquesAlumno = (contenido?.bloques ?? []).filter((b) =>
+  !BLOQUES_DOCENTE.has(b.tipo) && (i === 0 ? b.tipo !== '' && !SOLO_GUIA_PASOS.has(b.tipo) : true),
+);
+const htmlContenido = bloquesAlumno.map(bloqueAHtml).join('\n');
 const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratorio ${siguienteLab.numero}` : 'Volver al mapa';
 ---
 
@@ -63,6 +73,16 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
               <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
             </div>
             <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · 1, 2, 3 para elegir · P pausa · F pantalla completa · R para empezar de nuevo.</p>
+          </>
+        ) : htmlContenido ? (
+          <>
+            {i === 0 && (
+              <div class="il-wip il-wip--experimento">
+                <Emblem numero={lab.numero} size="sm" />
+                <p>El experimento interactivo de este laboratorio se está construyendo. Mientras tanto, aquí tienes lo que lo acompaña.</p>
+              </div>
+            )}
+            <div class="il-contenido" set:html={htmlContenido} />
           </>
         ) : (
           <div class="il-wip il-wip--vivo">
