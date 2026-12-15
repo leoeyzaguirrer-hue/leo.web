@@ -1,13 +1,20 @@
-// Escenario del docente (/itaca/docente/lab-NN): la presentación ocupa toda la ventana y nunca hay que bajar.
+// Escenario de los experimentos: cada paso se ve entero, sin bajar. Vale para el docente y para el alumno.
 // Va DESPUÉS del motor del laboratorio y no cambia nada de su funcionamiento: solo acomoda lo que el motor ya dibujó.
-//   · La barra de arriba (título, Índice, Notas, pasos) queda escondida y baja al acercar el mouse al borde superior.
-//   · El contenido de cada paso se achica solo lo necesario para caber entero en la pantalla.
-//   · Al avanzar por primera vez se pide pantalla completa (F o Esc para salir; no se vuelve a pedir).
-// Patrón para los laboratorios siguientes: basta con cargar este archivo después del motor en la página docente.
+//   · La barra de arriba (título, botones, pasos) queda escondida y baja al acercar el mouse al borde superior.
+//   · El contenido de cada paso se achica solo lo necesario para caber entero en la escena.
+//   · El pie (contador y Siguiente) queda chico y discreto.
+// Docente (/itaca/docente/lab-NN): la escena ocupa toda la ventana y al avanzar por primera vez se pide pantalla completa.
+// Alumno (/itaca/NN-slug/experimento): la escena mide el alto de la ventana dentro de la página y, al avanzar, se
+// acomoda para verse entera. En celular (sin mouse o hasta 600 px) no se activa: ahí manda docs/itaca/movil.md.
+// Patrón para los laboratorios siguientes: basta con cargar este archivo después del motor.
 (function () {
   'use strict';
   var escena = document.querySelector('.il-body--docente .escena');
-  if (!escena) return;
+  var docente = !!escena;
+  if (!escena) {
+    escena = document.querySelector('.escena[data-modo="alumno"]');
+    if (!escena || !window.matchMedia('(min-width: 601px) and (hover: hover)').matches) return;
+  }
 
   function iniciar() {
     var barra = escena.querySelector('.esc-barra');
@@ -23,14 +30,15 @@
     techo.appendChild(barra);
     if (pasos) techo.appendChild(pasos);
     var acciones = barra.querySelector('.esc-acciones');
-    if (acciones) {
+    if (acciones && docente) {
       var salir = document.createElement('a');
       salir.className = 'esc-btn';
       salir.href = '/itaca/docente';
       salir.textContent = 'Zona docente';
       acciones.appendChild(salir);
     }
-    document.body.classList.add('il-body--escenario');
+    if (docente) document.body.classList.add('il-body--escenario');
+    else escena.classList.add('escena--ajustada');
 
     function mostrar(v) { escena.classList.toggle('esc--techo', v); }
     escena.addEventListener('mousemove', function (e) {
@@ -75,14 +83,24 @@
     document.addEventListener('fullscreenchange', programar);
     programar();
 
-    // Pantalla completa al avanzar por primera vez (hace falta un gesto de quien presenta).
+    // Docente: pantalla completa al avanzar por primera vez (hace falta un gesto de quien presenta).
+    // Alumno: al avanzar, si la escena no se ve entera en la ventana, la página se mueve hasta mostrarla.
     var pedida = false;
     function pedir() {
+      if (!docente) { encuadrar(); return; }
       if (pedida) return;
       pedida = true;
       if (!document.fullscreenElement && escena.requestFullscreen) {
         var p = escena.requestFullscreen();
         if (p && p.catch) p.catch(function () { /* el navegador no la permitió: se sigue en la ventana */ });
+      }
+    }
+    function encuadrar() {
+      if (document.fullscreenElement) return;
+      var r = escena.getBoundingClientRect();
+      if (r.top < -1 || r.bottom > window.innerHeight + 1) {
+        var abajo = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        escena.scrollIntoView({ block: r.height > window.innerHeight ? 'start' : 'center', behavior: abajo });
       }
     }
     document.addEventListener('keydown', function (e) {

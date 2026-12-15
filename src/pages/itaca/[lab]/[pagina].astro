@@ -186,6 +186,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
   {esExperimento07 && <script is:inline src="/js/itaca-lab07-experimento.js" defer></script>}
   {esExperimento08 && <script is:inline src="/js/itaca-lab08-experimento.js" defer></script>}
   {esExperimento09 && <script is:inline src="/js/itaca-lab09-experimento.js" defer></script>}
+  {esExperimento && <script is:inline src="/js/itaca-escenario.js" defer></script>}
 
   <nav class="il-mbar" slot="after" aria-label={`Páginas del laboratorio ${lab.numero}`}>
     <a class="il-mbar__btn il-mbar__btn--prev" href={hrefAnterior} aria-label={anterior ? `Página anterior: ${anterior.titulo}` : 'Portada del laboratorio'}><Ico name="arrow" /></a>
