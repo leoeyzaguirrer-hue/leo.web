@@ -206,7 +206,7 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       items: [
         { texto: '«Mi hermano es igual a mi papá»', correcta: 'Coordinación' },
         { texto: '«Esta casa es más grande que la anterior»', correcta: 'Otra relación' },
-        { texto: '«O sea, que soy un desastre»', correcta: 'Coordinación' },
+        { texto: '«Fracasar es lo mismo que ser inútil»', correcta: 'Coordinación' },
         { texto: '«Lo contrario de valiente es cobarde»', correcta: 'Otra relación' },
       ],
       pista: 'Pregúntate si la frase dice que dos cosas son lo mismo. «Más grande que» y «lo contrario de» relacionan de otra forma, aunque lleven «es».',
@@ -341,14 +341,14 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
     },
     {
       tipo: 'opcion',
-      enunciado: 'PISK molestó más que GROL. ¿Por qué eso no se puede explicar por generalización?',
+      enunciado: 'A mucha gente PISK le molesta más que GROL. ¿Por qué eso no se puede explicar por generalización?',
       opciones: [
         { texto: 'Porque PISK era más grande que GROL.', pista: 'Todas las figuras eran del mismo tamaño, justamente para descartar eso.' },
-        { texto: 'Porque no se parecían, y la generalización nunca da una respuesta más fuerte que la del original.', ok: true },
+        { texto: 'Porque PISK no se parece a GROL, y la generalización va por parecido: lo esperable es que responda menos que ante el original, no más.', ok: true },
         { texto: 'Porque PISK también sonó.', pista: 'PISK nunca sonó. Solo GROL.' },
-        { texto: 'Sí es generalización: PISK se parecía a GROL.', pista: 'Mira las figuras: eran distintas a propósito. Y aunque se parecieran, la generalización da respuestas más débiles, no más fuertes.' },
+        { texto: 'Sí es generalización: PISK se parecía a GROL.', pista: 'Mira las figuras: eran distintas a propósito. Y aunque se parecieran, lo esperable por generalización son respuestas más débiles, no más fuertes.' },
       ],
-      bien: 'Sin parecido no hay nada que generalizar, y la generalización siempre se debilita. Que PISK moleste más solo se explica por la relación «más que».',
+      bien: 'Sin parecido no hay nada que generalizar, y la generalización suele debilitarse. Que PISK moleste más solo se explica por la relación «más que».',
     },
     {
       tipo: 'opcion',
@@ -765,7 +765,7 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
     },
     {
       tipo: 'opcion',
-      enunciado: 'En el experimento, decir que el error del informe fue tuyo te dio más ganas cuando lo viste dentro de la pirámide. ¿Qué lo explica, según la RFT?',
+      enunciado: 'A muchas personas, decir que el error del informe fue suyo les da más ganas cuando lo ven dentro de la pirámide. ¿Qué lo explica, según la RFT?',
       opciones: [
         { texto: 'Que la acción se volvió más agradable.', pista: 'Decir que un error fue tuyo sigue siendo incómodo. Lo que cambió no fue la acción.' },
         { texto: 'Que apareció un premio por hacerla.', pista: 'No hubo premio nuevo ni nadie que mirara.' },
@@ -791,10 +791,10 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
     },
     {
       tipo: 'clasificar',
-      enunciado: 'Bruno dice: «Odio mi trabajo, pero me sirve para que mi hija tenga las oportunidades que yo no tuve». Arma su pirámide: pon cada parte en su nivel.',
+      enunciado: 'Bruno dice: «Odio mi trabajo, pero me sirve para cuidar el futuro de mi hija». Arma su pirámide: pon cada parte en su nivel.',
       categorias: ['Valor (cima)', 'Dirección', 'Acción'],
       items: [
-        { texto: 'Darle oportunidades a mi hija', correcta: 'Valor (cima)' },
+        { texto: 'Cuidar el futuro de mi hija', correcta: 'Valor (cima)' },
         { texto: 'Sostener a mi familia', correcta: 'Dirección' },
         { texto: 'Aguantar una reunión larga', correcta: 'Acción' },
         { texto: 'Terminar el informe del viernes', correcta: 'Acción' },
@@ -857,7 +857,7 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
     },
     {
       tipo: 'clasificar',
-      enunciado: 'Escena: hoy estoy en la cocina; ayer estaba en el jardín. Tú estás conmigo. Clasifica cada pregunta según su nivel.',
+      enunciado: 'Escena: hoy estamos los dos en la cocina; ayer estábamos los dos en el jardín. Clasifica cada pregunta según su nivel.',
       categorias: ['Simple', 'Invertida', 'Doble invertida'],
       items: [
         { texto: '«¿Dónde estoy yo ahora?»', correcta: 'Simple' },

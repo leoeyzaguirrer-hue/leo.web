@@ -181,7 +181,7 @@ Si una relación hace viajar las funciones, ¿por qué no viaja todo?
 
 :::fase Paso 5 · Contexto 1: la lista del supermercado
 **Qué se ve:** una lista del supermercado dibujada: "pan, leche, arroz, …". Texto: "Agreguen KIBO a la lista. ¿Lo
-anotarían antes o después del arroz?". Opciones: Antes · Después · Da igual (solo para que la clase haga la tarea).
+anotarían antes o después del arroz?". Opciones: Antes · Después · Da igual (en pantalla: "No importa el orden: es solo para que usen la palabra").
 Después, la escala: "¿Cuánta agua se les hizo la boca?" **1** Nada · **2** Poco · **3** Algo · **4** Bastante ·
 **5** Mucho.
 **Nota para Leo:** tono neutro y rápido, como quien hace una lista de verdad.

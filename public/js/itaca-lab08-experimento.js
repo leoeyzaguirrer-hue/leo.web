@@ -44,7 +44,7 @@
         masDeUna: [0, 2],
         pregValor: '¿es una forma de vivir con honestidad?',
         falla: 'Por miedo, dejaste que culparan a otro del error.',
-        pregFalla: '¿Dejó de importarte vivir con honestidad?',
+        pregFalla: 'Lo que falló fue una acción. ¿Esa falla sube hasta el valor y borra que te importe vivir con honestidad?',
         roja: 'Me callé. Soy un mentiroso. En verdad no me importa la honestidad.',
         meta: 'Decirle a tu equipo, el lunes, que el error del informe fue tuyo.',
         pregMeta: '¿Cuándo terminas de vivir con honestidad?',
@@ -69,7 +69,7 @@
         masDeUna: [1, 2],
         pregValor: '¿es una forma de contribuir al bienestar de otros?',
         falla: 'El jueves te quedaste dormido y no fuiste a la cita.',
-        pregFalla: '¿Dejó de importarte contribuir al bienestar de otros?',
+        pregFalla: 'Lo que falló fue una acción. ¿Esa falla sube hasta el valor y borra que les importe contribuir al bienestar de otros?',
         roja: 'No fui. Soy un desastre. En verdad no me importa nadie.',
         meta: 'Acompañar a mamá a la cita del jueves.',
         pregMeta: '¿Cuándo terminan de contribuir al bienestar de otros?',
@@ -926,7 +926,7 @@
         });
         const preguntas = [
           { texto: 'Entonces, ¿Pancho es Toby?', cont: resp1, esperado: 'Sí' },
-          { texto: 'Entonces, ¿un perro es Toby?', cont: resp2, esperado: 'No' },
+          { texto: 'Entonces, ¿todos los perros son Toby?', cont: resp2, esperado: 'No' },
         ];
         for (const p of preguntas) {
           await esperarAvance('→ la pregunta');
@@ -1130,15 +1130,20 @@
         p.gris(true);
         const mini = crearArbol({ mini: true });
         mini.mostrar('baja');
+        const sola = Number(registroDe('p9')[0]?.eleccion) || 0;
+        const dentro = Number(registroDe('p10')[0]?.eleccion) || 0;
+        const subio = !(sola && dentro) || dentro > sola;
         const lineas = [
           'Las dos horas de espera fueron las mismas.',
           t('En el paso 10 la acción pasó a **pertenecer** a algo que les importa.', 'En el paso 10 la acción pasó a **pertenecer** a algo que te importa.'),
-          `Lo que vale el valor **bajó** hasta la acción, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`,
+          subio
+            ? `Lo que vale el valor **bajó** hasta la acción, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`
+            : t(`A la clase no le cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`, `A ti no te cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`),
           'Y el valor no se ganó con puntos: es una consecuencia **construida con palabras**. Eso es el **augmenting** del lab 07, organizado en una jerarquía.',
         ].map((x) => rt(ALUMNO && x.startsWith('Las dos horas') ? 'La acción fue la misma las dos veces.' : x, 'p', 'lado8__linea oculto'));
         diapo({
           etiqueta: 'Qué pasó',
-          titulo: 'La acción cambió de valor',
+          titulo: subio ? 'La acción cambió de valor' : '¿Cambió el valor de la acción?',
           extra: el('div', { class: 'dos8 dos8--res' }, el('div', { class: 'res8' }, barras(), el('div', { class: 'res8__mini' }, mini.svg, el('p', { class: 'res8__mini-pie', text: `El árbol de los ${E.Z}` })), el('div', { class: 'lineas8' }, lineas)), el('figure', { class: 'figura8' }, p.svg)),
           clase: 'diapo--red diapo8--ancha',
         });
@@ -1161,7 +1166,7 @@
         const texto = el('div', { class: 'lado8__cuerpo' });
         diapo({ etiqueta: 'Desde abajo', extra: el('div', { class: 'dos8 dos8--piram' }, el('figure', { class: 'figura8' }, p.svg), lado(texto)), clase: 'diapo--red diapo8--ancha' });
         const tarjeta = el('div', { class: 'tarjeta8 tarjeta8--nueva' }, el('p', { class: 'tarjeta8__rotulo', text: 'Una acción nueva' }), el('p', { text: E.nueva }));
-        const q1 = cambiar(texto, tarjeta, el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: '¿A qué dirección pertenece?' }));
+        const q1 = cambiar(texto, tarjeta, el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: '¿A qué dirección pertenece?' }), el('p', { class: 'lado8__nota', text: 'No hay una sola respuesta: elige la que te parezca.' }));
         const OPS = [...E.dirs.map((d, i) => ({ id: String(i), texto: d })), { id: 'mas', texto: 'A más de una' }];
         const r1 = await preguntar({ cont: q1, opciones: OPS, clase: 'opciones--lado opciones--cuatro' });
         registrar({ fase: 'p12', tipo: 'ubicar', pregunta: `¿A qué dirección pertenece? ${E.nueva}`, r: r1 });
