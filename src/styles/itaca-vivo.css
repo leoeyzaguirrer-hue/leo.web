@@ -192,6 +192,18 @@ a.il-parada:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift);
 .il-body--escenario .esc-icono { width: 2.1em; height: 2.1em; }
 .il-body--escenario .esc-siguiente { margin-left: auto; min-height: 2.4em; padding: 0 1.3em; font-size: 0.85em; }
 
+/* ---------- Escenario del alumno: cada paso entero en la pantalla, sin bajar (lo activa /js/itaca-escenario.js) ----------
+   Solo en escritorio (con mouse y más de 600 px). La barra de arriba se esconde como en la del docente; el pie queda chico. */
+.escena.escena--ajustada { height: clamp(480px, calc(100vh - 24px), 980px); height: clamp(480px, calc(100dvh - 24px), 980px); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; scroll-margin: 12px; }
+.escena.escena--ajustada:fullscreen { height: 100vh; height: 100dvh; }
+.escena--ajustada .esc-lienzo { padding: 1.2em 2em 0.4em; }
+.escena--ajustada .esc-indice { inset: 1em 1em 4em auto; }
+.escena--ajustada .esc-pie { padding: 0.3em 1em 0.5em; border-top: 0; background: transparent; }
+.escena--ajustada .esc-pista { display: none; }
+.escena--ajustada .esc-contador { font-size: 0.65em; font-weight: 500; }
+.escena--ajustada .esc-icono { width: 2.1em; height: 2.1em; }
+.escena--ajustada .esc-siguiente { margin-left: auto; min-height: 2.4em; padding: 0 1.3em; font-size: 0.85em; }
+
 /* ---------- Movimiento reducido: todo quieto ---------- */
 @media (prefers-reduced-motion: reduce) {
   .il-net__edge--derived, .il-net__halo, .il-labv .il-emb .d, .il-cover__art--vivo .il-emb, .il-cover__art--vivo .il-emb .d, .il-cover__art--vivo .il-emb .a,
