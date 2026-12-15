@@ -37,7 +37,7 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega tres usos
 |---|---|---|
 | `fase` | **Tarea ambigua sin retroalimentación:** la clase ordena dibujos en cajas sin ninguna regla dada; la pantalla solo dice "Registrado" | Página 1, pasos 4 y 5 |
 | `fase` | **Elección entre dos tareas** (con sentido o al azar), con un costo que sube | Página 1, pasos 9 y 10 |
-| `fase` | **Experiencias que llegan a una red:** la clase elige qué hace la persona con cada una, entre descartar, reinterpretar o reorganizar | Página 1, pasos 12 y 13 |
+| `fase` | **Experiencias que llegan a una red:** la clase elige qué hace la persona con cada una: le cambia el sentido o deja que cuente | Página 1, pasos 12 y 13 |
 
 ---
 
@@ -59,16 +59,17 @@ Al terminar este laboratorio podrás:
 
 1. Definir la **coherencia** desde la RFT: responder de forma que encaje con las relaciones ya aprendidas, y explicar por
    qué, en los hablantes adultos, eso funciona como un **reforzador generalizado**.
-2. Describir la evidencia experimental: personas que dan sentido a tareas ambiguas sin ninguna retroalimentación y que
-   prefieren contextos en los que se puede dar sentido.
-3. Reconocer las tres formas de responder a una experiencia que no encaja: **descartarla, reinterpretarla o reorganizar
-   la red**, y cómo lo ambiguo se resuelve a favor de la historia previa.
+2. Describir la evidencia experimental: personas que dan sentido a tareas ambiguas sin ninguna retroalimentación y que,
+   en parte, prefieren contextos en los que se puede dar sentido.
+3. Reconocer qué suele pasar con una experiencia que no encaja con lo que alguien cree de sí: **se le cambia el sentido**
+   para que encaje (Villatte et al., 2016), o **se deja que cuente** y se suma sin borrar lo anterior (Hayes et al.,
+   2014); y cómo lo ambiguo se resuelve a favor de la historia previa.
 4. Explicar por qué en consulta conviene cambiar el criterio de "¿es verdad?" a "¿te sirve?", y por qué la coherencia
    compite con otras consecuencias en lugar de mandar siempre.
 :::
 
 :::conceptos
-Coherencia · Dar sentido · Reforzador generalizado · Tarea ambigua · Descartar, reinterpretar, reorganizar · Funcionalidad (workability)
+Coherencia · Dar sentido · Reforzador generalizado · Tarea ambigua · Red que se confirma sola · Funcionalidad (workability)
 :::
 
 :::mapa-paginas
@@ -204,14 +205,14 @@ una caja vacía, o inventan una mezcla. Todo sirve.
 color · Una mezcla · Ninguna, elegí al azar.
 Después, por clics:
 1. "Nadie les dio una regla. Nadie les dijo si acertaban."
-2. "Y casi todos usaron una, y la mantuvieron hasta el final."
+2. "Y aun así, la mayoría suele usar una y mantenerla."
 3. Una cifra: en un estudio con 81 universitarios y una tarea parecida, **80** dijeron haber usado alguna regla; solo
    **uno** dijo haber elegido al azar (Bordieri et al., 2016).
 **Nota para Leo:** si alguien eligió al azar, es valioso: preguntar si le costó mantenerlo. Suele decir que sí.
 :::
 
 :::cifra
-**80 de 81 personas usaron una regla que nadie les dio**
+**80 de 81 personas dijeron haber usado alguna regla, aunque nadie les dio una**
 :::
 
 :::fase Paso 6 · Creando coherencia: rambután y yaca
@@ -223,8 +224,8 @@ Después, por clics:
    Opciones: El rambután · La yaca · No se puede saber.
 3. Aparecen los dibujos: un rambután pequeño y una yaca enorme. Texto: "Encaja".
 **Nota para Leo:** casi nadie conoce las dos frutas, y aun así la clase responde "la yaca" sin dudar: deriva la relación
-inversa (A < B, entonces B > A). Al ver los dibujos, suele haber un pequeño alivio o un "¡ah!": eso es la coherencia
-funcionando como reforzador. Si alguien conoce las frutas, mejor: preguntar si se sorprendió de que encajara. Es el puente
+inversa (A < B, entonces B > A). Al ver los dibujos, suele haber un pequeño alivio o un "¡ah!": para la RFT, eso es la
+coherencia funcionando como reforzador (es una interpretación: aquí no se mide). Si alguien conoce las frutas, mejor: preguntar si se sorprendió de que encajara. Es el puente
 entre lo no arbitrario (la manzana, que se ve) y lo arbitrario (TAVO, que no se puede ver).
 :::
 
@@ -244,10 +245,10 @@ nada por decirla. ¿Por qué cuesta?".
 :::fase Paso 8 · Resultados: nadie dijo "correcto"
 **Qué se ve:** las cajas del paso 4, las respuestas del paso 7 y la barra de incomodidad. Por clics:
 1. "Con los dibujos, dieron sentido a algo que no lo tenía."
-2. "Con TAVO, MIRK y SEPA, respondieron casi todos igual, sin dudar."
-3. "Y decir lo que no encaja incomodó."
-4. El nombre: **Coherencia**: responder de forma que **encaje** con lo que ya aprendimos. En los hablantes adultos, que
-   algo tenga sentido funciona como **reforzador** por sí mismo, y que no lo tenga, como algo aversivo.
+2. "Con TAVO, MIRK y SEPA, respondieron sin dudar."
+3. "Y decir lo que no encaja suele incomodar."
+4. El nombre: **Coherencia**: responder de forma que **encaje** con lo que ya aprendimos. Para la RFT, en los hablantes
+   adultos, que algo tenga sentido funciona como **reforzador** por sí mismo, y que no lo tenga, como algo aversivo.
 **Nota para Leo:** de dónde viene: "De chicos, la comunidad reforzó durante años que lo que decíamos tuviera sentido:
 'eso no tiene sentido' era una corrección; 'claro, tiene sentido', una aprobación. Hoy ya no hace falta que alguien lo
 diga". Aclarar el matiz: lo que vimos muestra que la clase da sentido sin corrección; que eso **refuerce** se estudia
@@ -263,7 +264,8 @@ mejor con la elección de la parte 2.
 Debajo: "Las dos dan **1 punto** por pregunta, respondan lo que respondan". Pregunta: "¿Qué puerta eligen?".
 **Nota para Leo:** los puntos no valen nada fuera de la clase, y eso está bien: lo que interesa es hacia dónde va la
 elección cuando lo único que cambia es si se puede dar sentido.
-**Patrón esperado:** casi todos eligen la puerta azul.
+**Patrón esperado:** muchos eligen la puerta azul, pero no todos (en Bordieri et al., 2016, menos de la mitad mostró una
+preferencia clara).
 :::
 
 :::fase Paso 10 · La tarea al azar paga más
@@ -271,11 +273,12 @@ elección cuando lo único que cambia es si se puede dar sentido.
 1. Azul: 1 punto · Naranja: **2 puntos**.
 2. Azul: 1 punto · Naranja: **5 puntos**.
 **Qué se ve después:** tres barras con la elección de la clase en cada ronda. Por clics:
-1. "Cuando pagaban lo mismo, eligieron la tarea con sentido."
+1. "Con el mismo pago, muchas personas eligen la tarea con sentido, aunque no todas."
 2. "Cuando la otra pagaba más, algunos cambiaron."
 3. "La coherencia **pesa**, pero no es lo único que pesa: compite con otras consecuencias."
-4. "Es lo que encontraron Wray et al. (2012) y Bordieri et al. (2016): la mayoría prefiere el contexto en el que se puede
-   dar sentido, y cuando ese contexto empieza a costar, muchos cambian."
+4. "Algo parecido estudiaron Wray et al. (2012), donde 11 de 17 personas eligieron la tarea con sentido, y Bordieri et
+   al. (2016), donde menos de la mitad mostró una preferencia clara y, cuando llegar a esa tarea costaba más espera, hubo
+   una tendencia a cambiar." (En Bordieri no había puntos: el costo era la espera.)
 **Patrón esperado:** azul con pago igual; menos azul a medida que sube el pago de la naranja.
 **Nota para Leo:** esta es una buena noticia para la clínica: si la coherencia es una consecuencia más, otras
 consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en el paso 16.
@@ -284,7 +287,7 @@ consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en e
 :::consigna
 **¿Sentido o puntos?**
 
-Preferimos lo que tiene sentido. Pero cuando otra cosa importa más, podemos elegir distinto.
+Solemos preferir lo que tiene sentido. Pero cuando otra cosa importa más, podemos elegir distinto.
 :::
 
 ### Parte 3 · La red de Ignacio
@@ -304,16 +307,19 @@ costado:
 1. "Aprobé el examen."
 2. "Alguien me elogió sinceramente."
 3. "Me fue bien en algo importante."
-Para cada una, la pregunta: "¿Qué piensa Ignacio?". Tres opciones, en orden aleatorio:
-- **Descartar:** "Fue solo suerte, no significa nada." (1) · "No cuenta, lo dicen por cortesía." (2) · "No fue para tanto." (3)
-- **Reinterpretar:** "El examen era fácil." (1) · "Lo dicen porque no me conocen de verdad." (2) · "Es una excepción, ya me
-  irá mal después." (3)
-- **Reorganizar:** "Quizás no soy tan inútil." (1) · "Quizás alguien sí me valora." (2) · "Quizás no siempre fallo." (3)
-**Qué se ve después de cada voto:** la ficha entra a la red. Si la clase eligió descartar o reinterpretar, la red queda
-igual y la frase elegida se suma como un nodo nuevo, pequeño, en el borde ("la red creció, pero no cambió", como en el
-original). Si eligió reorganizar, un nodo se agrieta.
+Para cada una, la pregunta: "¿Qué piensa Ignacio?". Dos opciones (en clase, en este orden; para el alumno, al azar):
+- **Le cambia el sentido:** "Fue solo suerte." (1) · "Lo dicen porque no me conocen de verdad." (2) · "Es una excepción,
+  ya me irá mal después." (3)
+- **Deja que cuente:** "Quizás no soy tan inútil." (1) · "Quizás alguien sí me valora." (2) · "Quizás no siempre fallo." (3)
+**Qué se ve después de cada voto:** la ficha entra a la red. Si la clase eligió cambiarle el sentido, la frase elegida se
+suma como un nodo nuevo, pequeño, en el borde: "La red quedó igual, y ahora esta experiencia también la confirma". Si
+eligió dejar que cuente, una frase se agrieta: "no se borra, pero ya no encaja del todo con lo que vivió".
 **Nota para Leo:** la diferencia con el original es que ahora **la clase predice** lo que haría Ignacio, y la opción de
-reorganizar existe. Casi nunca es la más votada.
+dejar que cuente existe. No hay datos de cuál de las dos elige más la gente: lo que importa es qué le pasa a la red.
+**Fuentes (revisión del 15 dic):** que a lo que no encaja se le cambie el sentido está en Villatte et al. (2016, cap. 3:
+"ignorar y transformar" partes de la experiencia para proteger la consistencia; cap. 6: "es solo porque…") y en la
+diapositiva de la pág. 197; que lo nuevo se sume sin borrar lo anterior, en Hayes, Strosahl y Wilson (2014, pp. 85-86).
+Ningún texto propone tres estrategias llamadas descartar, reinterpretar y reorganizar, por eso se quitaron.
 :::
 
 :::fase Paso 13 · Una experiencia ambigua
@@ -332,15 +338,16 @@ y el que damos depende de la historia. En Bordieri et al. (2016), las personas o
 :::fase Paso 14 · Resultados: lo mismo que hicieron con los dibujos
 **Qué se ve:** la red de Ignacio, ahora con los nodos pequeños que se agregaron en los pasos 12 y 13, y al lado, las cajas
 del paso 4. Por clics:
-1. "Las tres estrategias, con nombre: **descartar** (el dato no entra), **reinterpretar** (entra con un sentido que
-   encaja), **reorganizar** (la red cambia)."
-2. "Las dos primeras mantienen la red. Y la hacen más grande: cada experiencia reinterpretada es una relación más."
+1. Los dos caminos, con nombre: **le cambia el sentido** (la experiencia entra, pero confirma lo que ya creía) y **deja
+   que cuente** (se suma algo distinto; lo anterior no se borra).
+2. "Cambiarle el sentido mantiene la red. Y la hace más grande: cada experiencia con otro sentido es una confirmación
+   más."
 3. "Con lo ambiguo, ustedes y la red de Ignacio hicieron lo mismo: le dieron un sentido que encaja con lo que ya había."
 4. "**Lo que les permitió dar sentido sin que nadie corrigiera es lo mismo que mantiene la red que le hace daño.**"
 5. Y un ciclo, como en la diapositiva de la pág. 183: "Soy inútil" → no se presenta al ascenso → no lo ascienden → "ves,
    siempre fallo". "**La red también guía lo que Ignacio hace, y lo que hace produce nuevas experiencias que encajan.**"
 **Nota para Leo:** es la idea central. Una precisión de lenguaje: "la red se defiende" es una forma de hablar. La red no
-hace nada: es **Ignacio** quien descarta, reinterpreta o reorganiza, porque que encaje lo refuerza.
+hace nada: es **Ignacio** quien le cambia el sentido a lo que no encaja, porque, para la RFT, que encaje lo refuerza.
 :::
 
 :::consigna
@@ -356,9 +363,9 @@ Ignacio hizo con sus experiencias lo mismo que ustedes con los dibujos: darles u
 
 | **La coherencia nos ayuda a…** | **La coherencia nos atrapa cuando…** |
 |---|---|
-| Aprender y responder sin que nadie nos corrija (los dibujos, TAVO) | Descartamos lo que no encaja aunque sea bueno para nosotros (el examen, el elogio) |
-| Entendernos con otros: si hablamos con sentido, nos entienden | Resolvemos lo ambiguo siempre hacia la misma historia ("la calma antes del fracaso") |
-| Notar errores: lo que no encaja llama la atención | Preferimos tener razón a que la vida funcione |
+| Aprender y responder sin que nadie nos corrija (los dibujos, TAVO) | Le cambiamos el sentido a lo bueno para que encaje (el examen, el elogio) |
+| Entendernos con otros: si hablamos con sentido, nos entienden | Solemos resolver lo ambiguo hacia la misma historia ("la calma antes del fracaso") |
+| Notar errores: lo que no encaja llama la atención | A veces preferimos tener razón a que la vida funcione |
 
 Debajo: "**Coherente no es lo mismo que verdadero, ni lo mismo que útil.**"
 **Nota para Leo:** sin coherencia no habría lenguaje. El problema no es la coherencia: es cuando es lo único que pesa.
@@ -372,9 +379,9 @@ Debajo: "**Coherente no es lo mismo que verdadero, ni lo mismo que útil.**"
    encaja. Cambia la pregunta: de si es verdad a si **sirve**".
 Y un recuerdo de la parte 2: "Cuando otra consecuencia pesa más, la elección cambia".
 **Nota para Leo:** conectar con el lab 05: discutir el contenido suele agregar relaciones a la red sin quitar la
-original. Ahora sabemos además que la persona tiende a descartar o reinterpretar lo que no encaja. Cambiar el criterio
-de "verdad" a "funcionalidad" es lo que ACT llama *workability*. Y la parte 2 muestra por qué funciona: si algo importa
-más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).
+original. Ahora sabemos además que la persona suele cambiarle el sentido a lo que no encaja (Villatte et al., 2016).
+Cambiar el criterio de "verdad" a "funcionalidad" es lo que ACT llama *workability*. Y la parte 2 da una pista: si algo
+importa más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).
 :::
 
 :::consigna
@@ -412,7 +419,7 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
    aprendido, ni de dónde viene. Sin eso, "la red se defiende" no explica nada.
 4. **Solo muestra el lado patológico.** No se ve que la coherencia es la que permite aprender y hablar. El alumno puede
    salir pensando que ser coherente es un problema.
-5. **No existe la opción de reorganizar.** Las tres experiencias se reinterpretan solas, y en el nivel 2 las otras
+5. **No existe la opción de dejar que la experiencia cuente.** Las tres experiencias se reinterpretan solas, y en el nivel 2 las otras
    opciones se marcan como incorrectas ("Esa interpretación no ayuda a mantener la red"). Se obliga a elegir la respuesta
    coherente con la red, que es justo lo que el lab quiere observar, no imponer.
 6. **El "yo narrativo" del original (en Ítaca, yo como contenido) como "arquitecto" que "observa y justifica"** introduce un agente interno y adelanta temas de los
@@ -429,8 +436,9 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
   2. **Seis dibujos simples** (círculo, línea, triángulo; dos colores) en el lenguaje visual de los estímulos de Ítaca.
      En la versión del alumno, se arrastran o se tocan para elegir la caja.
   3. **Dos puertas con pago** (pasos 9 y 10): un contador de puntos simbólico.
-  4. **Fichas que llegan a la red** (pasos 12, 13 y 16): una tarjeta que entra desde un costado; si se descarta o
-     reinterpreta, se suma un nodo pequeño en el borde; si se reorganiza, un nodo se agrieta. En el paso 16, rebota. Con
+  4. **Fichas que llegan a la red** (pasos 12, 13 y 16): una tarjeta que entra desde un costado; si se le cambia el
+     sentido, se suma un nodo pequeño en el borde; si se deja que cuente, un nodo se agrieta (sin borrarse). En el paso
+     16, rebota. Con
      `prefers-reduced-motion`, sin movimiento.
   5. **Orden aleatorio** de las opciones en los pasos 12 y 13 (en la versión del alumno; en la de clase, fijo para que
      Leo sepa dónde está cada una).
@@ -442,7 +450,8 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
 - **Rutas:** `/itaca/docente/lab-06` (modo presentación) y `/itaca/06-coherencia/experimento` (alumno). Las dos con
   `sinWhatsApp`.
 - **Registro por ensayo:** paso, estímulo, caja o respuesta elegida, regla declarada (paso 5), puerta elegida y pago
-  (pasos 9 y 10), estrategia (descartar, reinterpretar, reorganizar) y tiempo de respuesta en milisegundos.
+  (pasos 9 y 10), qué se hizo con cada experiencia (le cambia el sentido o deja que cuente) y tiempo de respuesta en
+  milisegundos.
 - **Versión del alumno, paso 5:** además de la pregunta, la pantalla calcula si el alumno fue consistente por forma o por
   color (como el criterio del 80 % de Bordieri et al.) y se lo muestra: "Tus elecciones siguieron la forma en 6 de 6".
 - **Accesibilidad:** las redes y los dibujos tienen descripción en texto para lectores de pantalla; el color nunca es la
@@ -458,15 +467,15 @@ ni bien ni mal" y la regla "no hay que confiar cuando algo parece tranquilo". Se
 ### Qué hiciste
 
 Ordenaste dibujos sin que nadie te diera una regla ni te dijera si acertabas, y aun así lo más probable es que usaras
-una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, seguramente preferiste la que
-tenía sentido, al menos hasta que la otra pagó más. Y viste cómo Ignacio descartaba o reinterpretaba lo que no encajaba
-con su red.
+una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, quizás preferiste la que tenía
+sentido, al menos hasta que la otra pagó más. Y viste cómo Ignacio le cambiaba el sentido a lo que no encajaba con su
+red.
 
 ### Cómo se llama
 
 :::definicion Coherencia
-Responder de forma que **encaje** con lo que ya sabes. Después de años de que la comunidad lo refuerce, que algo tenga
-sentido se vuelve una consecuencia que pesa por sí sola.
+Responder de forma que **encaje** con lo que ya sabes. Para la RFT, después de años de que la comunidad lo refuerce, que
+algo tenga sentido se vuelve una consecuencia que pesa por sí sola.
 :::
 
 ### Por qué importa
@@ -485,8 +494,9 @@ En «Teoría y video» verás de dónde viene esta idea y qué muestran los estu
 ### De dónde viene la idea, y qué dice la evidencia
 
 :::linea-tiempo
-- **1995 · Pilgrim, Chambers y Galizio.** Los niños pequeños mantienen peor sus clases de estímulos cuando se alteran las
-  relaciones de base que los adultos: la consistencia es un repertorio que se fortalece con la historia. [verificar]
+- **1995 · Pilgrim, Chambers y Galizio.** Con cinco niños de 5 a 7 años, al invertir relaciones de base ya aprendidas,
+  lo más común fue responder de forma poco consistente. Los autores sugieren que esas clases se desordenan más fácilmente
+  en niños pequeños que en adultos (p. 253: la consistencia sería un repertorio menos asentado en ellos).
 - **1996 · Wilson y Hayes.** Enseñan clases de estímulos, después relaciones que las contradicen, y castigan las
   respuestas nuevas. 16 de 23 personas vuelven al patrón antiguo, y 22 de 23 responden con un patrón propio y consistente
   aunque la tarea sea ambigua.
@@ -494,8 +504,7 @@ En «Teoría y video» verás de dónde viene esta idea y qué muestran los estu
   sentido" funciona como un reforzador poderoso del responder relacional (Barnes-Holmes et al., 2001, p. 70).
 - **2010 · Törneke.** *Learning RFT*: el lenguaje tiene que ser coherente; al reforzarse el lenguaje desde temprano, la
   coherencia se vuelve un reforzador generalizado (pp. 84 a 85). Y sobre la historia del yo: "defendemos nuestra historia
-  sobre nosotros mismos, y si la cambiamos, lo hacemos de forma que siga siendo lógica" (p. 110). [verificar: páginas de
-  la edición en papel]
+  sobre nosotros mismos, y si la cambiamos, lo hacemos de forma que siga siendo lógica" (p. 109).
 - **2012 · Hayes, Strosahl y Wilson.** "La coherencia y la utilidad bastan para mantener las relaciones verbales una vez
   establecidas" (p. 51).
 - **2012 · Wray, Dougher, Hamilton y Guinther.** Ponen a prueba si "dar sentido" se prefiere: en su primer estudio, 11 de
@@ -503,37 +512,39 @@ En «Teoría y video» verás de dónde viene esta idea y qué muestran los estu
 - **2014 · Quinones y Hayes.** Definen la coherencia a partir de los patrones de implicación mutua y combinatoria de cada
   persona, y la estudian en redes ambiguas y no ambiguas.
 - **2016 · Bordieri, Kellum, Wilson y Whiteman.** Dos estudios con 81 universitarios. Sin ninguna retroalimentación, el
-  73 % ordena estímulos ambiguos de forma consistente y congruente con su historia; 80 de 81 dicen haber usado una regla.
-  Muchos prefieren el contexto en el que se puede dar sentido, y tienden a cambiar cuando ese contexto se vuelve costoso.
+  73 % ordena estímulos ambiguos de forma consistente y congruente con su historia; 80 de 81 dicen haber usado alguna
+  regla. En el segundo estudio, sin puntos, menos de la mitad (39 % a 45 %) muestra una preferencia clara por el contexto
+  con sentido, y casi nadie por el otro; cuando entrar a él cuesta más espera, hay una tendencia, no significativa, a
+  cambiar.
   Los autores concluyen que la evidencia es **sugerente**, no definitiva, de que la coherencia sea un reforzador.
 :::
 
-:::comparacion Descartar, reinterpretar o reorganizar
-| | Descartar | Reinterpretar | Reorganizar |
-|---|---|---|---|
-| **Qué pasa con la experiencia** | No entra a la red | Entra con otro sentido | Entra tal cual |
-| **Qué pasa con la red** | Igual | Igual, y más grande | Cambia |
-| **Con Ignacio** | "Fue solo suerte" | "Lo dicen porque no me conocen" · "Es la calma antes del fracaso" | "Quizás no siempre fallo" |
-| **Cuándo es útil** | Cuando el dato de verdad no es fiable | Cuando hay un contexto que el dato no consideraba | Cuando la red ya no sirve |
+:::comparacion Le cambia el sentido o deja que cuente
+| | Le cambia el sentido | Deja que cuente |
+|---|---|---|
+| **Qué pasa con la experiencia** | Entra con otro sentido, que encaja | Entra tal cual |
+| **Qué pasa con la red** | Igual, y con una confirmación más | Se suma algo distinto; lo anterior no se borra |
+| **Con Ignacio** | "Fue solo suerte" · "Lo dicen porque no me conocen" · "Es la calma antes del fracaso" | "Quizás no siempre fallo" |
+| **Fuente** | Villatte et al. (2016, caps. 3 y 6); diapositiva de la pág. 197 | Hayes, Strosahl y Wilson (2014, pp. 85-86); Törneke (2010, p. 109) |
 :::
 
 :::teoria La coherencia, con más detalle
 **De dónde sale.** Un niño que dice "el perro maúlla" escucha "no, el perro ladra". Uno que dice "si el lápiz es más largo
 que la goma, la goma es más corta" escucha "¡muy bien!". Durante años, la comunidad refuerza que las relaciones derivadas
-sean coherentes. Así, "tener sentido" se vuelve un **reforzador generalizado**, y "no tener sentido", algo aversivo. Que
-los niños pequeños sean menos consistentes que los adultos (Pilgrim et al., 1995) apoya esta idea: la coherencia se
-aprende.
+sean coherentes. Así, para la RFT, "tener sentido" se vuelve un **reforzador generalizado**, y "no tener sentido", algo
+aversivo. Que en niños pequeños la consistencia parezca menos asentada que en adultos (Pilgrim et al., 1995) es una pista
+a favor: la coherencia se aprende.
 
 **Qué muestran los estudios.** Las personas dan sentido a tareas ambiguas sin retroalimentación (la parte 1 de la clase)
-y prefieren contextos en los que se puede dar sentido (la parte 2). Pero la evidencia directa de que la coherencia sea un
+y muchas prefieren contextos en los que se puede dar sentido (la parte 2). Pero la evidencia directa de que la coherencia sea un
 **reforzador**, y no solo una preferencia, todavía es limitada (Bordieri et al., 2016). En la clase hablamos de
 reforzador porque es la propuesta de la RFT; conviene decir que es una hipótesis con apoyo, no un hecho cerrado.
 
 **Por qué atrapa.** Lo que se refuerza es **encajar**. Por eso una persona puede sostener una historia que la hace sufrir
-y sentir alivio cuando un dato la confirma ("ya lo sabía"). Ese alivio es la coherencia funcionando.
+y sentir alivio cuando un dato la confirma ("ya lo sabía"). Para la RFT, ese alivio es la coherencia funcionando.
 
-**Por qué no manda siempre.** En los estudios, cuando acceder al contexto con sentido empieza a costar, muchas personas
-cambian. La coherencia compite con otras consecuencias. Esa es la puerta por la que entra la clínica.
+**Por qué no manda siempre.** En los estudios, cuando acceder al contexto con sentido empieza a costar, hay una tendencia
+a cambiar (Bordieri et al., 2016). La coherencia compite con otras consecuencias. Esa es la puerta por la que entra la clínica.
 
 **Cuando algo amenaza la red.** Como dicen las diapositivas (pág. 197), cuando una red coherente se ve amenazada, se
 restaura la coherencia **cambiando la función** del evento que no encaja: el examen aprobado pasa a ser "suerte" o "una
@@ -544,7 +555,8 @@ protegiéramos contra un ataque físico, como si el mundo simbólico se hubiera 
 (Villatte et al., 2016). [verificar: página en la edición en español, 2020]
 
 **Una precisión de lenguaje.** Decimos "la red se defiende" o "la red absorbe" como forma de hablar. Pero la red no hace
-nada: quien descarta, reinterpreta o reorganiza es la persona, y lo hace porque que encaje la refuerza.
+nada: quien le cambia el sentido a lo que no encaja (o deja que cuente) es la persona, y lo hace porque que encaje la
+refuerza.
 :::
 
 :::teoria Por qué importa en clínica
@@ -552,7 +564,7 @@ En ACT, a la versión clínica de este proceso se le suele llamar **"tener razó
 encaje a que su vida funcione. La alternativa no es convencerla de que su historia es falsa (eso le da otro dato que
 acomodar), sino **cambiar el criterio**: de "¿es verdad?" a "¿te sirve?" (funcionalidad o *workability*).
 
-La parte 2 muestra por qué tiene sentido: la coherencia es una consecuencia que compite con otras. Si la persona entra en
+La parte 2 da una pista de por qué tiene sentido: la coherencia es una consecuencia que compite con otras. Si la persona entra en
 contacto con algo que le importa más que tener razón (sus valores, lab 08), la elección puede cambiar. Y la coherencia se
 puede usar a favor: una vida organizada alrededor de lo que importa también "encaja".
 :::
@@ -580,13 +592,13 @@ una regla? Casi seguro que sí. Nadie te la pidió."
 *Visual: [pasos 4 y 5] los dibujos y las cajas.*
 
 **0:25 – 1:05 · Dar sentido**
-"En un estudio con 81 personas, 80 usaron una regla para una tarea así. Solo una eligió al azar. Desde chicos aprendimos
+"En un estudio con 81 personas, 80 dijeron haber usado alguna regla para una tarea así. Solo una dijo haber elegido al azar. Desde chicos aprendimos
 que lo que decimos tiene que tener sentido. Con los años, que algo encaje se volvió una recompensa en sí misma. En la RFT
 le llamamos coherencia."
 *Visual: [pasos 5 y 8] la cifra "80 de 81".*
 
 **1:05 – 1:40 · Sentido o puntos**
-"Y si te doy a elegir entre una tarea con sentido y otra al azar, que pagan lo mismo, eliges la que tiene sentido. Pero si
+"Y si te doy a elegir entre una tarea con sentido y otra al azar, que pagan lo mismo, es probable que elijas la que tiene sentido. Pero si
 la otra paga cinco veces más, quizás cambias. La coherencia pesa. Pero no es lo único que pesa."
 *Visual: [pasos 9 y 10] las dos puertas y las barras.*
 
@@ -617,7 +629,8 @@ Eso es el laboratorio siete: las reglas."
 - **Reforzador generalizado:** consecuencia que refuerza muchas conductas distintas porque se asoció con muchos otros
   reforzadores (como "tener sentido").
 - **Tarea ambigua:** tarea sin una respuesta correcta definida ni retroalimentación.
-- **Descartar, reinterpretar, reorganizar:** las tres formas de responder a una experiencia que no encaja.
+- **Cambiar el sentido:** ante algo que no encaja con lo que crees, darle otro significado para que encaje; así pasa a
+  confirmar lo que ya creías (Villatte et al., 2016).
 - **Tener razón:** en ACT, preferir que la propia historia encaje a que la vida funcione.
 - **Funcionalidad (*workability*):** criterio para evaluar un pensamiento o una conducta por lo que produce en la vida de
   la persona, no por si es verdadero.
@@ -632,7 +645,7 @@ Eso es el laboratorio siete: las reglas."
 ### Preguntas de repaso
 
 :::pregunta 1
-En la parte 1, nadie dio una regla para los dibujos y casi todos usaron una. ¿Qué lo explica mejor, según la RFT?
+En la parte 1, nadie dio una regla para los dibujos y la mayoría usó una. ¿Qué lo explica mejor, según la RFT?
 
 - a) Que la tarea era obvia.
 - b) Que dar sentido fue reforzado durante años y hoy se mantiene sin que nadie lo refuerce.
@@ -646,15 +659,15 @@ patrón, como en Bordieri et al. (2016), donde cada persona estaba sola.
 :::
 
 :::pregunta 2
-Ante "me elogiaron sinceramente", Ignacio piensa: "Lo dicen porque no me conocen de verdad". ¿Qué estrategia usó?
+Ante "me elogiaron sinceramente", Ignacio piensa: "Lo dicen porque no me conocen de verdad". ¿Qué hizo con el elogio?
 
-- a) Descartar
-- b) Reinterpretar
-- c) Reorganizar
+- a) Lo olvidó enseguida.
+- b) Le dio otro sentido, para que encaje con lo que cree.
+- c) Dejó que cambiara lo que cree.
 
-**Respuesta: b) Reinterpretar.**
-El elogio entra, pero con un sentido que encaja con "nadie me quiere": si me conocieran, no me elogiarían. Además, la
-red queda con una relación más.
+**Respuesta: b).**
+El elogio entra, pero con un sentido que encaja con "nadie me quiere": si me conocieran, no me elogiarían. En vez de
+contradecir la red, ahora la confirma.
 :::
 
 :::pregunta 3
@@ -671,8 +684,9 @@ coherente sin describir bien a Ignacio, y sin ayudarlo a vivir mejor.
 **Respuesta comentada:**
 La parte 1 muestra que damos sentido sin retroalimentación. Pero eso no prueba que dar sentido sea reforzante: podría ser
 solo una costumbre. La parte 2 lo pone a prueba con una **elección**: si, con el mismo pago, se prefiere el contexto con
-sentido, la coherencia tiene valor por sí misma. Y si la elección cambia cuando la otra opción paga más, la coherencia
-es una consecuencia que compite con otras. Es la lógica de Wray et al. (2012) y Bordieri et al. (2016).
+sentido, la coherencia puede tener valor por sí misma. Y si la elección cambia cuando la otra opción paga más, la
+coherencia es una consecuencia que compite con otras. Es la lógica de Wray et al. (2012) y Bordieri et al. (2016), cuyos
+datos lo sugieren sin probarlo del todo.
 :::
 
 :::pregunta 5
@@ -690,7 +704,7 @@ Un terapeuta le dice a Ignacio: "Pero aprobaste el examen: eso demuestra que no 
 ¿qué es probable que pase?
 
 **Respuesta comentada:**
-Que Ignacio trate el comentario como otra experiencia que no encaja, y la descarte o reinterprete ("lo dice porque es su
+Que Ignacio trate el comentario como otra experiencia que no encaja, y le cambie el sentido ("lo dice porque es su
 trabajo"). La discusión mantiene la conversación en si la red es verdadera. No significa que nunca sirva, pero suele ser
 más útil preguntar qué hace Ignacio cuando aparece "soy inútil" y si eso le sirve.
 :::
@@ -699,8 +713,8 @@ más útil preguntar qué hace Ignacio cuando aparece "soy inútil" y si eso le 
 ¿Por qué decir que "la red se defiende" puede ser engañoso?
 
 **Respuesta comentada:**
-Porque pone la causa dentro de la red, como si fuera un agente. Para la RFT, la red no hace nada: quien descarta,
-reinterpreta o reorganiza es la persona, y lo hace porque que las cosas encajen ha sido reforzado. Decirlo así importa en
+Porque pone la causa dentro de la red, como si fuera un agente. Para la RFT, la red no hace nada: quien le cambia el
+sentido a lo que no encaja es la persona, y lo hace porque que las cosas encajen ha sido reforzado. Decirlo así importa en
 clínica: lo que se aprendió por sus consecuencias puede cambiar si cambian las consecuencias.
 :::
 
@@ -715,8 +729,8 @@ presento al examen aunque tenga miedo". Esa red también es coherente, pero sus 
 
 ### Ejercicios aplicados
 
-:::ejercicio 1 · ¿Descartar, reinterpretar o reorganizar?
-Una persona cree "**nadie me quiere de verdad**". Para cada respuesta a una experiencia, indica la estrategia.
+:::ejercicio 1 · ¿Le cambia el sentido o deja que cuente?
+Una persona cree "**nadie me quiere de verdad**". Para cada respuesta a una experiencia, indica qué hace con ella.
 
 1. Su amiga le organiza una fiesta sorpresa. "Lo hizo porque le dio pena."
 2. Su hermano la llama para su cumpleaños. "No cuenta, es su obligación."
@@ -724,10 +738,11 @@ Una persona cree "**nadie me quiere de verdad**". Para cada respuesta a una expe
 4. Un compañero la invita a almorzar. "Seguro necesita algo de mí."
 
 **Solución:**
-1. **Reinterpretar:** entra con un sentido que encaja (pena, no cariño).
-2. **Descartar:** no cuenta.
-3. **Reorganizar:** la red empieza a cambiar.
-4. **Reinterpretar**, y además agrega una relación nueva (los demás se acercan por interés), que agranda la red.
+1. **Le cambia el sentido:** entra con un sentido que encaja (pena, no cariño).
+2. **Le cambia el sentido:** "es su obligación" explica la llamada para que no contradiga la creencia (en Villatte et
+   al., 2016, es el "es solo porque…").
+3. **Deja que cuente:** se suma algo distinto; "nadie me quiere" no se borra, pero ya no encaja del todo.
+4. **Le cambia el sentido**, y además agrega una relación nueva (los demás se acercan por interés), que agranda la red.
 :::
 
 :::ejercicio 2 · Diseña una tarea ambigua
@@ -762,8 +777,8 @@ Estas viñetas son ilustrativas: no corresponden a personas reales.
 entonces trabaja de noche y revisa todo tres veces. Dice: "Aprobé de suerte. Si no me esfuerzo el doble, se van a dar
 cuenta de que no sirvo".
 
-**Lo que se ve desde la coherencia.** El examen no debilitó "soy inútil": se descartó ("suerte") y además se agregó una
-relación nueva (ser descubierto). Esa relación da funciones aversivas al trabajo (lab 04) y mantiene conductas (trabajar
+**Lo que se ve desde la coherencia.** El examen no debilitó "soy inútil": se le cambió el sentido ("suerte") y además se
+agregó una relación nueva (ser descubierto). Esa relación da funciones aversivas al trabajo (lab 04) y mantiene conductas (trabajar
 de más) que, a su vez, encajan con la red.
 
 **Implicaciones para la intervención.**
@@ -814,8 +829,8 @@ Es el "tener razón" de ACT aplicado a la propia historia (y un adelanto del lab
   que preferimos lo que tiene sentido. Los propios autores de los estudios dicen que la evidencia es sugerente, no
   definitiva (Bordieri et al., 2016).
 - La coherencia no es "mala": sin ella no habría lenguaje. El problema es cuando es lo único que pesa.
-- Descartar un dato no siempre es un error: a veces el dato de verdad no es fiable. Lo que interesa en consulta es qué
-  hace la estrategia en la vida de la persona, no corregir cada interpretación.
+- No toda reinterpretación es un problema: a veces el dato de verdad no es fiable. Lo que interesa en consulta es qué
+  hace esa forma de responder en la vida de la persona, no corregir cada interpretación.
 :::
 
 :::reflexion
@@ -836,8 +851,7 @@ hiciste con eso?
 **Para empezar**
 
 - Törneke, N. (2010). *Learning RFT: An introduction to relational frame theory and its clinical application*. Context
-  Press/New Harbinger. (Coherencia: pp. 84 a 85; la historia del yo: p. 110.) [verificar: páginas de la edición en papel
-  y traducción al español]
+  Press/New Harbinger. (Coherencia: pp. 84 a 85; la historia del yo: p. 109.) [verificar: traducción al español]
 - Villatte, M., Villatte, J. L., & Hayes, S. C. (2016). *Mastering the clinical conversation: Language as intervention*.
   Guilford Press. [Traducción citada en las diapositivas: *Dominando la conversación clínica*, 2020; verificar editorial]
 - Luciano, C., & Valdivia-Salas, S. (2006). Nuevas perspectivas en el tratamiento de los trastornos de la personalidad.
@@ -847,7 +861,7 @@ hiciste con eso?
 
 - Bordieri, M. J., Kellum, K. K., Wilson, K. G., & Whiteman, K. C. (2016). Basic properties of coherence: Testing a core
   assumption of relational frame theory. *The Psychological Record, 66*(1), 83–98. https://doi.org/10.1007/s40732-015-0154-z
-  [verificar: volumen y páginas; en la biblioteca de Leo como `coherence.pdf`]
+  (en la biblioteca de Leo como `coherence.pdf`)
 - Wray, A. M., Dougher, M. J., Hamilton, D. A., & Guinther, P. M. (2012). Examining the reinforcing properties of making
   sense: A preliminary investigation. *The Psychological Record, 62*(4), 599–622. [verificar: volumen y páginas]
 - Quinones, J. L., & Hayes, S. C. (2014). Relational coherence in ambiguous and unambiguous relational networks. *Journal
@@ -855,7 +869,7 @@ hiciste con eso?
 - Wilson, K. G., & Hayes, S. C. (1996). Resurgence of derived stimulus relations. *Journal of the Experimental Analysis
   of Behavior, 66*(3), 267–281.
 - Pilgrim, C., Chambers, L., & Galizio, M. (1995). Reversal of baseline relations and stimulus equivalence: II. Children.
-  *Journal of the Experimental Analysis of Behavior, 63*(3), 239–254. [verificar]
+  *Journal of the Experimental Analysis of Behavior, 63*(3), 239–254. https://pmc.ncbi.nlm.nih.gov/articles/PMC1334444/
 
 **Para profundizar**
 
@@ -864,5 +878,9 @@ hiciste con eso?
 - Healy, O., Barnes-Holmes, D., & Smeets, P. M. (2000). Derived relational responding as generalized operant behavior.
   *Journal of the Experimental Analysis of Behavior, 74*(2), 207–227. [verificar]
 - Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2012). *Acceptance and commitment therapy: The process and practice of
-  mindful change* (2nd ed.). Guilford Press. (Coherencia y utilidad: p. 51.)
+  mindful change* (2nd ed.). Guilford Press. (Coherencia y utilidad: p. 51.) En español: (2014). *Terapia de aceptación y
+  compromiso: Proceso y práctica del cambio consciente (mindfulness)*. Desclée de Brouwer. (Coherencia y utilidad: p. 86;
+  los añadidos no suprimen lo anterior: pp. 85-86; tener razón: p. 104.)
+- McHugh, L., Stewart, I., & Almada, P. (2019). *A contextual behavioral guide to the self: Theory and practice*. Context
+  Press. (Lo que contradice patrones muy asentados "puede ser resistido, distorsionado o negado": cap. 5.)
 :::

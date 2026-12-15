@@ -2,8 +2,10 @@
 // Lab 06 · Parada 2 «Entender» (3 paradas): cierre de lo vivido + teoría en cinco tramos, cada uno con su dibujo animado.
 // Regla de Leo (escalera): este lab profundiza en la coherencia. Retoma con otra mirada lo de labs anteriores (derivar,
 // lab 01-03; función, lab 04) y solo nombra lo de labs posteriores (reglas = 07; valores = 08; el yo = 09).
-// Fuentes de la biblioteca de Leo: Bordieri, Kellum, Wilson y Whiteman (2016), Törneke (2010, pp. 84-85) y Villatte,
-// Villatte y Hayes (2016, cap. 2), más los estudios que cita Bordieri. Plan aprobado: itaca/tres-paradas/lab06-plan.md.
+// Fuentes de la biblioteca de Leo: Bordieri, Kellum, Wilson y Whiteman (2016), Törneke (2010, pp. 84-85), Villatte,
+// Villatte y Hayes (2016, caps. 2, 3 y 6) y Hayes, Strosahl y Wilson (2014, pp. 85-87), más los estudios que cita Bordieri.
+// Plan aprobado: itaca/tres-paradas/lab06-plan.md. Revisión de fuentes del 15 dic: el tramo 4 ya no usa descartar,
+// reinterpretar y reorganizar (ningún texto las propone como tres estrategias).
 // Nombres y colores: los de la versión del alumno del experimento (BOLU · KRESA · FINDO, verde y morado, Renata).
 // Animaciones: public/js/itaca-entender.js (común). Estilos: itaca-tres.css (común) e itaca-tres-lab06.css (prefijo ie6-).
 import Ico from '../Ico.astro';
@@ -32,14 +34,14 @@ const dibujos = [
     <div class="ie-cierre__txt">
       <p class="ie-kicker">Qué acaba de pasar</p>
       <h2 id="ie-cierre-t" class="ie-cierre__t">Nadie te dijo si acertabas. Aun así, buscaste que todo encajara.</h2>
-      <p>Pusiste seis dibujos en tres cajas sin que nadie te diera una regla, y lo más probable es que usaras una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, seguramente elegiste la que tenía sentido, al menos hasta que la otra pagó más. Y viste cómo Renata <strong>descartaba</strong> o <strong>reinterpretaba</strong> lo que no encajaba con «soy aburrida».</p>
+      <p>Pusiste seis dibujos en tres cajas sin que nadie te diera una regla, y lo más probable es que usaras una y la mantuvieras. Entre una puerta con sentido y otra al azar que pagaban lo mismo, quizás elegiste la que tenía sentido, al menos hasta que la otra pagó más. Y viste cómo Renata le <strong>cambiaba el sentido</strong> a lo que no encajaba con «soy aburrida».</p>
       <div class="ie-intu" data-ie-intu hidden>
         <p class="ie-intu__r">Antes de empezar escribiste</p>
         <p class="ie-intu__q" data-ie-intu-texto></p>
         <p class="ie-intu__n">Vuelve a leerlo al final de esta parada.</p>
       </div>
     </div>
-    <div class="ie-cifra ie-anim" aria-label="Cero veces te dijeron correcto; en un estudio, 80 de 81 personas usaron una regla igual">
+    <div class="ie-cifra ie-anim" aria-label="Cero veces te dijeron correcto; en un estudio, 80 de 81 personas dijeron haber usado alguna regla">
       <div class="ie-cifra__col">
         <span class="ie-cifra__n">0</span>
         <span class="ie-cifra__l">veces te dijeron «correcto»</span>
@@ -47,12 +49,12 @@ const dibujos = [
       <span class="ie-cifra__flecha" aria-hidden="true"><Ico name="arrow" /></span>
       <div class="ie-cifra__col ie-cifra__col--dorada">
         <span class="ie-cifra__n" data-ie-cuenta="80">80</span>
-        <span class="ie-cifra__l">de 81 personas usaron una regla igual</span>
+        <span class="ie-cifra__l">de 81 personas dijeron haber usado alguna regla</span>
       </div>
     </div>
     <div class="ie-def">
       <p class="ie-def__t">Cómo se llama</p>
-      <p><strong>Coherencia:</strong> responder de forma que <strong>encaje</strong> con lo que ya aprendiste. Después de años de que otras personas lo premien, que algo tenga sentido se vuelve una consecuencia que pesa por sí sola.</p>
+      <p><strong>Coherencia:</strong> responder de forma que <strong>encaje</strong> con lo que ya aprendiste. Para la RFT, después de años de que otras personas lo premien, que algo tenga sentido se vuelve una consecuencia que pesa por sí sola.</p>
     </div>
   </section>
 
@@ -70,8 +72,8 @@ const dibujos = [
     <h2 class="ie-tramo__t" id="ie-t1-t">Dar sentido sin que nadie corrija</h2>
     <div class="ie-p">
       <p>En los laboratorios 01 y 03, la pantalla te decía «correcto» o «incorrecto». Eso es <T lab="06" id="retroalimentacion">retroalimentación</T>: información sobre si respondiste bien. En este experimento la quitamos. Ordenaste los dibujos en BOLU, KRESA y FINDO, y la pantalla solo decía «Registrado». Era una <T lab="06" id="tarea-ambigua">tarea ambigua</T>: no tenía una respuesta correcta, porque los dibujos se podían ordenar por forma, por color o de cualquier otra manera.</p>
-      <p>Aun así, lo más probable es que no eligieras al azar. Usaste una regla, por ejemplo «cada forma en su caja», y la mantuviste hasta el final. A eso se le llama <mark class="ie-m"><T lab="06" id="dar-sentido">dar sentido</T></mark>: ordenar algo poco claro de una forma que encaje, aunque nadie te lo pida.</p>
-      <p>Michael Bordieri y su equipo lo estudiaron con 81 universitarios. Primero les enseñaron relaciones entre estímulos, como en el laboratorio 01. Después les dieron una tarea ambigua, sin ninguna consecuencia: nadie les decía si acertaban. El 73 % respondió de forma consistente y de acuerdo con lo que había aprendido antes, y <mark class="ie-m ie-m--dorada">80 de las 81 personas dijeron haber usado una regla</mark>. Solo una dijo haber elegido al azar (Bordieri et al., 2016).</p>
+      <p>Aun así, lo más probable es que no eligieras al azar, sino que usaras una regla, por ejemplo «cada forma en su caja», y la mantuvieras hasta el final. A eso se le llama <mark class="ie-m"><T lab="06" id="dar-sentido">dar sentido</T></mark>: ordenar algo poco claro de una forma que encaje, aunque nadie te lo pida.</p>
+      <p>Michael Bordieri y su equipo lo estudiaron con 81 universitarios. Les mostraban fotos de comida y tenían que emparejar cada una con una línea, un círculo o un triángulo, sin que nadie les dijera si acertaban: una tarea ambigua, como la tuya. Antes, a la mitad le habían pedido clasificar esas comidas como sana, no sana o asquerosa, también sin corrección. En la segunda ronda, el 73 % respondió de forma consistente: el 84 % de quienes habían clasificado antes las comidas y el 60 % de los demás. Y <mark class="ie-m ie-m--dorada">80 de las 81 personas dijeron haber usado alguna regla</mark>. Solo una dijo haber elegido al azar (Bordieri et al., 2016).</p>
     </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 290" role="img" aria-labelledby="ie6-f1">
@@ -111,7 +113,7 @@ const dibujos = [
     <div class="ie-p">
       <p>El lenguaje solo sirve si es coherente. La palabra «barco» no puede significar una cosa hoy y otra mañana, y si alguien dice que el perro maúlla, algo no funciona. Por eso, desde que empezamos a hablar, las personas que nos rodean corrigen lo que no encaja y celebran lo que sí: «no, el perro ladra»; «¡muy bien!».</p>
       <p>Esas correcciones y esos «muy bien» son <T lab="06" id="reforzador">reforzadores</T>: consecuencias que hacen más probable lo que las produjo. Después de miles de veces, ocurre algo importante: que algo <em>tenga sentido</em> empieza a reforzar por sí mismo, aunque ya no haya nadie que lo celebre. Para la RFT, la coherencia se vuelve un <mark class="ie-m ie-m--dorada"><T lab="06" id="reforzador-generalizado">reforzador generalizado</T></mark> en los adultos que hablan (Törneke, 2010).</p>
-      <p>Hay una pista de que esto se aprende: cuando se cambian las relaciones que alguien ya había aprendido, los niños pequeños las pierden con más facilidad que los adultos. Para los adultos, responder de forma consistente es un hábito mucho más firme, porque tienen muchos más años de historia (Pilgrim et al., 1995).</p>
+      <p>Hay una pista de que esto se aprende. En un estudio con cinco niños de 5 a 7 años, cuando se invirtieron relaciones que ya habían aprendido, lo más común fue que respondieran de forma poco consistente. Los autores sugieren que, en los niños pequeños, responder de forma consistente está menos asentado que en los adultos (Pilgrim et al., 1995). Es una pista, no una prueba.</p>
     </div>
     <figure class="ie-fig ie-anim">
       <svg class="ie-svg" viewBox="0 0 520 260" role="img" aria-labelledby="ie6-f2">
@@ -159,7 +161,7 @@ const dibujos = [
     <h2 class="ie-tramo__t" id="ie-t3-t">Sentido o puntos: se prefiere, pero compite</h2>
     <div class="ie-p">
       <p>Que ordenes los dibujos con una regla muestra que buscas sentido. Pero no prueba que el sentido <em>refuerce</em>: podría ser solo una costumbre. Para saberlo, los investigadores usan una <T lab="06" id="preferencia">prueba de preferencia</T>: ofrecen dos opciones y miran cuál elige la persona. Es lo que hiciste con las dos puertas.</p>
-      <p>Cuando las dos puertas pagaban lo mismo, la mayoría elige la que tiene sentido. En un estudio de Wray y su equipo, 11 de 17 personas eligieron la tarea que se podía resolver, y solo 2 la que no (Wray et al., 2012). Pero cuando llegar a la tarea con sentido empezó a costar más, muchas personas cambiaron de opción (Bordieri et al., 2016). Es decir: <mark class="ie-m">la coherencia pesa, pero compite con otras consecuencias</mark>.</p>
+      <p>En los estudios, cuando las dos opciones pagan lo mismo, muchas personas eligen la que tiene sentido, aunque no todas. En un estudio de Wray y su equipo, 11 de 17 personas eligieron la tarea que se podía resolver, y solo 2 la que no (Wray et al., 2012). En el de Bordieri, menos de la mitad mostró una preferencia clara por la tarea con sentido, y casi nadie por la otra. Allí no había puntos: lo que subía era la espera para entrar a la tarea con sentido, y cuando la espera creció hubo una tendencia a cambiar de opción, aunque no concluyente (Bordieri et al., 2016). Es decir: <mark class="ie-m">la coherencia pesa, pero compite con otras consecuencias</mark>.</p>
       <p>Una precisión honesta: los propios autores dicen que estos resultados <mark class="ie-m ie-m--dorada">sugieren</mark> que la coherencia es un reforzador, pero que todavía no lo prueban del todo. Es la propuesta de la RFT, con apoyo de los estudios, no un hecho cerrado.</p>
     </div>
     <figure class="ie-fig ie-anim" data-ie-bucle>
@@ -189,9 +191,9 @@ const dibujos = [
           <g class="ie6-moneda ie6-moneda--c"><circle cx="401" cy="120" r="10" /><text x="401" y="125" class="ie6-moneda__t">1</text></g>
           <g class="ie6-moneda ie6-moneda--c"><circle cx="419" cy="120" r="10" /><text x="419" y="125" class="ie6-moneda__t">1</text></g>
         </g>
-        <text x="260" y="264" class="ie-t-media ie6-cambian">cuando cuesta más, muchos cambian</text>
+        <text x="260" y="264" class="ie-t-media ie6-cambian">cuando la otra paga más, algunos cambian</text>
       </svg>
-      <figcaption><strong>Esto significa:</strong> con el mismo pago, gana el sentido. A medida que la otra opción paga más, la balanza se mueve. La coherencia es una consecuencia más, y otras consecuencias pueden pesar más que ella.</figcaption>
+      <figcaption><strong>Esto significa:</strong> con el mismo pago, el sentido suele inclinar la balanza. A medida que la otra opción paga más, la balanza se mueve. La coherencia es una consecuencia más, y otras consecuencias pueden pesar más que ella.</figcaption>
     </figure>
   </section>
 
@@ -200,19 +202,16 @@ const dibujos = [
     <p class="ie-tramo__n">4</p>
     <h2 class="ie-tramo__t" id="ie-t4-t">Cuando llega algo que no encaja</h2>
     <div class="ie-p">
-      <p>Renata tenía tres frases que se sostenían entre sí: «soy aburrida», «nadie me escucha» y «sobro en todas partes». Cuando llegó algo que no encajaba con ellas, como una invitación a cenar, había tres caminos:</p>
-      <ul class="ie-lista">
-        <li><strong><T lab="06" id="descartar">Descartar</T>:</strong> la experiencia no entra. «No significa nada, invitaron a todos».</li>
-        <li><strong><T lab="06" id="reinterpretar">Reinterpretar</T>:</strong> la experiencia entra, pero con un sentido que encaja. «Me invitaron por lástima». Lo que Renata cree queda igual, y además <mark class="ie-m">gana una relación más que lo sostiene</mark>.</li>
-        <li><strong><T lab="06" id="reorganizar">Reorganizar</T>:</strong> la experiencia cambia lo que Renata cree. «Quizás sí quieren que esté». Es el camino menos elegido.</li>
-      </ul>
-      <p>En el laboratorio 04 viste que lo que algo provoca en ti depende de sus relaciones. Aquí se ve de otra forma: al reinterpretar, la invitación deja de ser una buena noticia y pasa a confirmar «sobro en todas partes». Lo que cambió no fue la invitación, sino cómo quedó relacionada.</p>
+      <p>Renata tenía tres frases que se sostenían entre sí: «soy aburrida», «nadie me escucha» y «sobro en todas partes». Un día la invitan a cenar, y eso no encaja con ellas.</p>
+      <p>Ante algo que no encaja, a veces frenamos y lo pensamos de nuevo. Pero con lo que creemos de nosotros mismos suele pasar otra cosa: lo dejamos de lado o <T lab="06" id="cambiar-sentido">le cambiamos el sentido</T> para que encaje. «Me invitaron por lástima». Lo que Renata cree queda igual, y además <mark class="ie-m">gana una confirmación más</mark> (Villatte et al., 2016).</p>
+      <p>La otra posibilidad es dejar que cuente: «quizás sí quieren que esté». Eso no borra «soy aburrida»: se suma algo nuevo, que puede cambiar el peso que tiene esa frase (Hayes et al., 2014).</p>
+      <p>En el laboratorio 04 viste que lo que algo provoca en ti depende de sus relaciones. Aquí se ve de otra forma: con «me invitaron por lástima», la invitación deja de ser una buena noticia y pasa a confirmar «sobro en todas partes». Lo que cambió no fue la invitación, sino cómo quedó relacionada.</p>
       <p>Y lo ambiguo también se ordena. Cuando algo no es ni bueno ni malo, como «hoy en la reunión nadie comentó lo que dije», lo leemos con las frases que ya teníamos. Es lo mismo que hiciste con los dibujos: <mark class="ie-m ie-m--dorada">ante lo poco claro, damos el sentido que encaja con nuestra historia</mark> (Quinones y Hayes, 2014; Villatte et al., 2016).</p>
-      <p>Un detalle de lenguaje: a veces se dice que «la red se defiende». Es una forma de hablar. Las frases no hacen nada; quien descarta, reinterpreta o reorganiza es la persona, y lo hace porque que las cosas encajen ha sido reforzado durante toda su vida.</p>
+      <p>Un detalle de lenguaje: a veces se dice que «la red se defiende». Es una forma de hablar. Las frases no hacen nada; quien deja de lado o le cambia el sentido a lo que no encaja es la persona, y lo hace porque que las cosas encajen ha sido reforzado durante toda su vida.</p>
     </div>
     <figure class="ie-fig ie-anim" data-ie-bucle>
       <svg class="ie-svg" viewBox="0 0 540 300" role="img" aria-labelledby="ie6-f4">
-        <title id="ie6-f4">Tres experiencias llegan a las frases de Renata. La primera rebota y queda afuera: descartar. La segunda cambia su texto a «fue por educación» y entra como una frase más: reinterpretar. La tercera entra y agrieta «soy aburrida»: reorganizar.</title>
+        <title id="ie6-f4">Dos experiencias llegan a las frases de Renata. La primera, «me invitaron a cenar», cambia su texto a «fue por lástima» y entra como una frase más que confirma a las otras: le cambia el sentido. La segunda, «se rieron con mi chiste», entra tal cual y agrieta «soy aburrida», que sigue ahí: deja que cuente.</title>
         <g class="ie6-red">
           <rect class="ie6-red__marco" x="330" y="14" width="200" height="272" rx="26" />
           <g class="ie6-nodo ie6-nodo--grieta"><rect x="350" y="40" width="160" height="40" rx="20" /><text x="430" y="66" class="ie6-nodo__t">SOY ABURRIDA</text>
@@ -220,22 +219,18 @@ const dibujos = [
           <g class="ie6-nodo"><rect x="350" y="112" width="160" height="40" rx="20" /><text x="430" y="138" class="ie6-nodo__t">NADIE ME ESCUCHA</text></g>
           <g class="ie6-nodo"><rect x="350" y="184" width="160" height="52" rx="22" /><text x="430" y="206" class="ie6-nodo__t">SOBRO EN</text><text x="430" y="226" class="ie6-nodo__t">TODAS PARTES</text></g>
           <path class="ie6-red__lazo" d="M430 80 V112 M430 152 V184" />
-          <g class="ie6-nuevo"><rect x="364" y="248" width="132" height="28" rx="14" /><text x="430" y="267" class="ie6-nuevo__t">«por educación»</text></g>
+          <g class="ie6-nuevo"><rect x="364" y="248" width="132" height="28" rx="14" /><text x="430" y="267" class="ie6-nuevo__t">«por lástima»</text></g>
         </g>
-        <!-- Fila 1 · descartar -->
-        <text x="14" y="40" class="ie6-estr">1 · Descartar</text>
-        <g class="ie6-ficha ie6-ficha--1"><rect x="14" y="50" width="190" height="40" rx="12" /><text x="109" y="76" class="ie6-ficha__t">Me invitaron a cenar</text></g>
-        <g class="ie6-veredicto ie6-veredicto--1"><text x="236" y="40" class="ie6-veredicto__t">✗ no entra</text></g>
-        <!-- Fila 2 · reinterpretar -->
-        <text x="14" y="134" class="ie6-estr">2 · Reinterpretar</text>
-        <g class="ie6-ficha ie6-ficha--2"><rect x="14" y="144" width="190" height="40" rx="12" />
-          <text x="109" y="170" class="ie6-ficha__t ie6-ficha__t--antes">Se rieron con mi chiste</text>
-          <text x="109" y="170" class="ie6-ficha__t ie6-ficha__t--despues">Fue por educación</text></g>
-        <!-- Fila 3 · reorganizar -->
-        <text x="14" y="228" class="ie6-estr">3 · Reorganizar</text>
-        <g class="ie6-ficha ie6-ficha--3"><rect x="14" y="238" width="190" height="40" rx="12" /><text x="109" y="264" class="ie6-ficha__t">Me pidieron consejo</text></g>
+        <!-- Fila 1 · le cambia el sentido: la ficha cambia de texto y entra como una confirmación más -->
+        <text x="14" y="62" class="ie6-estr">1 · Le cambia el sentido</text>
+        <g class="ie6-ficha ie6-ficha--sentido"><rect x="14" y="72" width="190" height="40" rx="12" />
+          <text x="109" y="98" class="ie6-ficha__t ie6-ficha__t--antes">Me invitaron a cenar</text>
+          <text x="109" y="98" class="ie6-ficha__t ie6-ficha__t--despues">Fue por lástima</text></g>
+        <!-- Fila 2 · deja que cuente: la ficha entra tal cual y agrieta «soy aburrida», que no se borra -->
+        <text x="14" y="186" class="ie6-estr">2 · Deja que cuente</text>
+        <g class="ie6-ficha ie6-ficha--cuenta"><rect x="14" y="196" width="190" height="40" rx="12" /><text x="109" y="222" class="ie6-ficha__t">Se rieron con mi chiste</text></g>
       </svg>
-      <figcaption><strong>Esto significa:</strong> lo que se descarta se queda afuera. Lo que se reinterpreta entra disfrazado y agranda la red. Solo lo que se deja entrar tal cual puede agrietar una frase.</figcaption>
+      <figcaption><strong>Esto significa:</strong> cuando a lo que no encaja se le cambia el sentido, entra como una confirmación más. Cuando se deja que cuente, se suma algo distinto: «soy aburrida» no se borra, pero ya no encaja del todo.</figcaption>
     </figure>
   </section>
 
@@ -289,6 +284,7 @@ const dibujos = [
     <h2 class="ie-refs__t" id="ie-refs-t">Referencias</h2>
     <ul>
       <li>Bordieri, M. J., Kellum, K. K., Wilson, K. G., &amp; Whiteman, K. C. (2016). Basic properties of coherence: Testing a core assumption of relational frame theory. <em>The Psychological Record, 66</em>(1), 83–98. https://doi.org/10.1007/s40732-015-0154-z</li>
+      <li>Hayes, S. C., Strosahl, K. D., &amp; Wilson, K. G. (2014). <em>Terapia de aceptación y compromiso: Proceso y práctica del cambio consciente (mindfulness)</em>. Desclée de Brouwer.</li>
       <li>Pilgrim, C., Chambers, L., &amp; Galizio, M. (1995). Reversal of baseline relations and stimulus equivalence: II. Children. <em>Journal of the Experimental Analysis of Behavior, 63</em>, 239–254. https://doi.org/10.1901/jeab.1995.63-239</li>
       <li>Quinones, J. L., &amp; Hayes, S. C. (2014). Relational coherence in ambiguous and unambiguous relational networks. <em>Journal of the Experimental Analysis of Behavior, 101</em>, 76–93. https://doi.org/10.1002/jeab.67</li>
       <li>Törneke, N. (2010). <em>Learning RFT: An introduction to relational frame theory and its clinical application</em>. New Harbinger.</li>

@@ -131,10 +131,10 @@ export const labsItaca: LabItaca[] = [
     resumen: 'Por qué la coherencia sostiene al lenguaje (y a veces nos atrapa).', publicado: false,
     metas: [
       'Por qué buscamos que las cosas tengan sentido aunque nadie nos corrija.',
-      'Qué muestran los estudios: la coherencia se prefiere, pero compite con otras consecuencias.',
-      'Cómo una historia que hace daño se mantiene: descartar, reinterpretar o reorganizar.',
+      'Qué muestran los estudios: muchas personas prefieren lo que tiene sentido, y eso compite con otras consecuencias.',
+      'Cómo se mantiene una historia que hace daño: a lo que no encaja se le cambia el sentido.',
     ],
-    conceptos: ['Coherencia', 'Dar sentido', 'Reforzador generalizado', 'Descartar, reinterpretar, reorganizar', 'Funcionalidad'],
+    conceptos: ['Coherencia', 'Dar sentido', 'Reforzador generalizado', 'Red que se confirma sola', 'Funcionalidad'],
     pregunta: '¿Te ha pasado sostener una explicación sobre ti solo porque «encaja»?',
     conecta: [
       { slug: '05-contextos', porque: 'El contexto que sostiene la red' },

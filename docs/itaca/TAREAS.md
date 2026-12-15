@@ -175,7 +175,11 @@ Avance del lab 06 · contenido en [`contenido/06-coherencia.md`](contenido/06-co
 - [x] 💻 Rediseño en 17 pasos sobre el original (decisión de Leo: mejorar su laboratorio): tarea ambigua sin
       retroalimentación (dibujos en cajas, como Bordieri et al., 2016); TAVO > MIRK > SEPA sin corrección; ¿sentido o
       puntos? (Wray et al., 2012); la red original "soy inútil · siempre fallo · nadie me quiere" con sus experiencias,
-      ahora con descartar, reinterpretar o reorganizar; la experiencia ambigua y la regla como puente al lab 07
+      ahora con dos caminos (le cambia el sentido o deja que cuente); la experiencia ambigua y la regla como puente al
+      lab 07
+- [x] 💻 Revisión de fuentes (15 dic, pedido de Leo): se quitan descartar, reinterpretar y reorganizar como tres
+      estrategias (ningún texto las propone) y se corrigen los datos de Bordieri, Wray y Pilgrim en el experimento,
+      Entender, Aplicar, la escena clínica y el glosario
 - [x] 💻 Teoría con la evidencia (biblioteca de Leo: Bordieri et al., Törneke), glosario, guion del video (3,5 min
       aprox.), preguntas (8), ejercicios (2), 3 viñetas clínicas ilustrativas y lecturas (APA), con marcas [verificar]
 - [x] 💻 Cruzar con las diapositivas de coherencia (págs. 179 a 197): paso nuevo "rambután y yaca", ciclo de la pág. 183,
