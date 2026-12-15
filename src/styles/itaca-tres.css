@@ -222,6 +222,11 @@
 .ia-fin__t { margin: 0; font: 600 clamp(24px, 3vw, 32px)/1.2 var(--font-sans); }
 .ia-fin__p { margin: 0; max-width: 34em; color: #d6e8f7; }
 .ia-fin__acciones { justify-content: center; margin-top: 8px; }
+.ia-invita { display: grid; gap: 6px; max-width: 34em; margin-top: 10px; padding: 18px 22px; border-radius: 20px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); }
+.ia-invita p { margin: 0; }
+.ia-invita__t { font: 600 clamp(20px, 2.4vw, 24px)/1.25 var(--font-sans); color: var(--t-amarillo); }
+.ia-invita__p { color: #d6e8f7; }
+.ia-atajo a { font-weight: 600; color: var(--t-azul); }
 .ia-repetir { border-color: rgba(255, 255, 255, .6); color: #fff; background: transparent; }
 .ia-repetir:hover { border-color: #fff; }
 .ia-fin__hex { position: absolute; inset: 0; pointer-events: none; }
