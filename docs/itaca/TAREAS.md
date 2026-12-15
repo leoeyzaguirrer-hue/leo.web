@@ -354,6 +354,12 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
 - Para migrar otro lab: sumar su slug a `labsTresParadas` (src/data/itaca.ts) y a `TRES_PARADAS` (public/js/itaca.js),
   crear su `Entender.astro`, sus preguntas en `itaca-aplicar.ts` y las redirecciones de sus páginas viejas en vercel.json.
 - La versión docente y la guía docente (`docs/itaca/contenido/NN-*.md`) no cambian.
+- Escena clínica (Leo, 12 y 15 dic, todos los labs que la tienen): no va debajo de las preguntas. Al terminarlas, el
+  cierre invita «¿Te gustaría practicarlo en sesión?» y, si el alumno acepta, la escena ocupa el lugar de las preguntas
+  (con «Volver a las preguntas»; si ya las respondió antes, arriba aparece «Ir directo a la sesión»). El diálogo se ve
+  frase por frase en un globo sobre quien habla, siempre en el mismo lugar (alto fijo = frase más larga; ▶ / ‹ ›): el
+  alumno no tiene que bajar. Al terminar: la nota y «Bien, ahora te toca. Con tu consultante, ¿qué hubieras dicho?» →
+  «Mi turno» cambia la sala por las preguntas de Tu turno, de a una.
 - Criterios del molde (Leo, 10 dic, tras ver el lab 01): redacción para alguien que empieza (sumar oraciones si hace falta,
   no dar términos por supuestos); cada término técnico del texto va con `<T id="...">` (src/components/itaca/Termino.astro)
   y muestra su definición al pasar el mouse o tocar; el glosario sale de la misma lista (`src/data/itaca-glosario.ts`) y

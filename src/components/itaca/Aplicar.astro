@@ -4,9 +4,10 @@
 import Ico from './Ico.astro';
 import type { LabItaca } from '../../data/itaca';
 import type { Pregunta } from '../../data/itaca-aplicar';
-// escena: el lab tiene escena clínica después de las preguntas (EscenaClinica.astro); el cierre invita a pasar a ella.
-interface Props { lab: LabItaca; preguntas: Pregunta[]; siguiente: string; textoSiguiente: string; escena?: boolean }
-const { lab, preguntas, siguiente, textoSiguiente, escena = false } = Astro.props;
+// escena: nombre de quien consulta en la escena clínica del lab (EscenaClinica.astro), si la tiene. Al terminar las
+// preguntas, el cierre invita a practicar en sesión; la escena ocupa entonces el lugar de las preguntas.
+interface Props { lab: LabItaca; preguntas: Pregunta[]; siguiente: string; textoSiguiente: string; escena?: string }
+const { lab, preguntas, siguiente, textoSiguiente, escena } = Astro.props;
 const letras = 'abcdef';
 const respuesta = (p: Pregunta) =>
   p.tipo === 'opcion' ? p.opciones.find((o) => o.ok)!.texto
@@ -20,6 +21,7 @@ const partes = (frase: string) => frase.split(/(\{\d+\})/);
     <div class="ia-cabeza__txt">
       <p class="ie-kicker">Pon a prueba lo que entendiste</p>
       <p>Las preguntas aparecen de a una. Si aciertas, sigues. Si no, te damos una pista y lo intentas de nuevo: equivocarse aquí también enseña.</p>
+      {escena && <p class="ia-atajo" data-ia-atajo hidden>Ya las respondiste antes. <a href="#escena" data-ia-escena>Ir directo a la sesión con {escena}</a></p>}
     </div>
     <div class="ia-prog" aria-hidden="true" data-ia-prog hidden>
       <div class="ia-prog__seg">{preguntas.map(() => <i></i>)}</div>
@@ -98,10 +100,18 @@ const partes = (frase: string) => frase.split(/(\{\d+\})/);
     <p class="ie-kicker">{escena ? 'Preguntas completadas' : `Laboratorio ${lab.numero} completado`}</p>
     <h2 id="ia-fin-t" class="ia-fin__t">Respondiste las {preguntas.length} preguntas.</h2>
     <p class="ia-fin__p" data-ia-resumen></p>
-    {escena && <p class="ia-fin__p">Queda una última parte: ver cómo se ve esto en una sesión.</p>}
+    {escena && (
+      <div class="ia-invita">
+        <p class="ia-invita__t">¿Te gustaría practicarlo en sesión?</p>
+        <p class="ia-invita__p">Entra a una sesión inventada con {escena}: primero observas cómo se ve esto en la consulta y después te toca a ti.</p>
+      </div>
+    )}
     <div class="il-row ia-fin__acciones">
       {escena
-        ? <a class="il-btn il-btn--primary" href="#escena" data-ia-escena>Ir a la sesión <Ico name="arrow" /></a>
+        ? <>
+            <a class="il-btn il-btn--primary" href="#escena" data-ia-escena>Sí, entrar a la sesión <Ico name="arrow" /></a>
+            <a class="il-btn ia-repetir" href={siguiente}>Ahora no · {textoSiguiente}</a>
+          </>
         : <a class="il-btn il-btn--primary" href={siguiente}>{textoSiguiente} <Ico name="arrow" /></a>}
       <button type="button" class="il-btn ia-repetir" data-ia-repetir>Hacerlas de nuevo</button>
     </div>

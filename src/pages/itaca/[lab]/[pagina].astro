@@ -140,7 +140,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
           <Entender09 lab={lab} />
         ) : esAplicar && preguntas.length ? (
           <>
-            <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} escena={!!escena} />
+            <Aplicar lab={lab} preguntas={preguntas} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} escena={escena?.consultante} />
             {escena && <EscenaClinica lab={lab} escena={escena} siguiente={hrefSiguiente} textoSiguiente={textoSiguiente} />}
           </>
         ) : htmlContenido ? (

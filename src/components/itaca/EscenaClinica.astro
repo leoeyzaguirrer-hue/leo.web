@@ -1,8 +1,9 @@
 ---
-// Escena clínica (parada «Aplicar», 3 paradas): «Observa» un fragmento de sesión con dos personas sentadas y, si el lab
-// lo pide, «Tu turno» con preguntas autocorregibles de a una. Datos: src/data/itaca-clinica.ts.
-// Comportamiento: public/js/itaca-clinica.js (el diálogo aparece línea por línea; quien habla se ilumina en el dibujo).
-// Sin JavaScript se ve todo el diálogo, la nota y las respuestas en desplegables.
+// Escena clínica (parada «Aplicar», 3 paradas): se abre como invitación al terminar las preguntas y ocupa su lugar.
+// «Observa»: un fragmento de sesión con dos personas sentadas; cada línea aparece en un globo sobre quien habla, siempre
+// en el mismo lugar (nadie tiene que bajar). Al terminar: «Bien, ahora te toca» y, si el lab lo pide, «Tu turno» con
+// preguntas autocorregibles de a una. Datos: src/data/itaca-clinica.ts. Comportamiento: public/js/itaca-clinica.js.
+// Sin JavaScript se ve todo el diálogo como lista, la nota y las respuestas en desplegables.
 import Ico from './Ico.astro';
 import type { LabItaca } from '../../data/itaca';
 import type { EscenaClinica } from '../../data/itaca-clinica';
@@ -19,12 +20,22 @@ const partes = (frase: string) => frase.split('{0}');
     <h2 class="ic-t" id="ic-t">{escena.titulo}</h2>
     <p class="ic-contexto">{escena.contexto}</p>
     <p class="ic-aviso">Escena inventada con fines de aprendizaje.</p>
+    <button type="button" class="ic-volver" data-ic-volver hidden><span aria-hidden="true">←</span> Volver a las preguntas</button>
   </header>
 
   <div class="ic-observa">
     <p class="ic-etapa"><span>1</span>Observa</p>
     <div class="ic-sala" data-ic-sala>
-      <svg class="ic-svg" viewBox="0 0 560 250" role="img" aria-labelledby="ic-svg-t">
+      <ol class="ic-dialogo" data-ic-dialogo aria-live="polite">
+        <li class="ic-linea ic-linea--inicio" data-ic-inicio><p class="ic-linea__txt">La sesión está por empezar. Pulsa <strong>Ver la sesión</strong>: cada frase aparecerá aquí, sobre quien la dice.</p></li>
+        {escena.observa.map((l) => (
+          <li class:list={['ic-linea', `ic-linea--${l.quien}`]} data-ic-linea data-quien={l.quien}>
+            <span class="ic-linea__quien">{l.quien === 't' ? escena.terapeuta : escena.consultante}</span>
+            <p class="ic-linea__txt">{l.texto}{l.gesto && <em class="ic-linea__gesto"> ({l.gesto})</em>}</p>
+          </li>
+        ))}
+      </ol>
+      <svg class="ic-svg" viewBox="0 60 560 192" role="img" aria-labelledby="ic-svg-t">
         <title id="ic-svg-t">{`Dos personas sentadas frente a frente: a la izquierda ${escena.terapeuta.toLowerCase() === 'terapeuta' ? 'la terapeuta' : escena.terapeuta}, a la derecha ${escena.consultante}.`}</title>
         <ellipse class="ic-alfombra" cx="280" cy="222" rx="250" ry="22" />
         <!-- Mesita con planta -->
@@ -54,29 +65,34 @@ const partes = (frase: string) => frase.split('{0}');
         </g>
       </svg>
     </div>
-
-    <ol class="ic-dialogo" data-ic-dialogo aria-live="polite">
-      {escena.observa.map((l) => (
-        <li class:list={['ic-linea', `ic-linea--${l.quien}`]} data-ic-linea data-quien={l.quien}>
-          <span class="ic-linea__quien">{l.quien === 't' ? escena.terapeuta : escena.consultante}</span>
-          <p class="ic-linea__txt">{l.texto}{l.gesto && <em class="ic-linea__gesto"> ({l.gesto})</em>}</p>
-        </li>
-      ))}
-    </ol>
     <div class="ic-controles" data-ic-controles hidden>
-      <button type="button" class="il-btn il-btn--primary" data-ic-play><span aria-hidden="true">▶</span> <span data-ic-play-txt>Ver la sesión</span></button>
-      <button type="button" class="il-btn il-btn--secondary" data-ic-todo>Mostrar todo</button>
+      <button type="button" class="il-btn il-btn--secondary ic-flecha" data-ic-ant aria-label="Frase anterior" disabled><span aria-hidden="true">‹</span></button>
+      <button type="button" class="il-btn il-btn--primary ic-play" data-ic-play><span aria-hidden="true" data-ic-play-ico>▶</span> <span data-ic-play-txt>Ver la sesión</span></button>
+      <button type="button" class="il-btn il-btn--secondary ic-flecha" data-ic-sig-l aria-label="Frase siguiente"><span aria-hidden="true">›</span></button>
+      <span class="ic-cuenta" data-ic-cuenta aria-hidden="true"></span>
     </div>
 
     <aside class="ic-nota" data-ic-nota>
       <p class="ic-nota__t">Lo que se ve aquí</p>
       <p>{escena.nota}</p>
     </aside>
+    {turnos.length > 0 && (
+      <div class="ic-paso" data-ic-paso hidden>
+        <p class="ic-paso__t">Bien, ahora te toca.</p>
+        <p class="ic-paso__p">Con tu consultante, ¿qué hubieras dicho?</p>
+        <div class="il-row">
+          <button type="button" class="il-btn il-btn--primary" data-ic-ami>Mi turno <Ico name="arrow" /></button>
+        </div>
+      </div>
+    )}
   </div>
 
   {turnos.length > 0 && (
     <div class="ic-turno" data-ic-turno>
-      <p class="ic-etapa"><span>2</span>Tu turno</p>
+      <div class="ic-turno__cabeza">
+        <p class="ic-etapa"><span>2</span>Tu turno</p>
+        <button type="button" class="ic-volver" data-ic-rever hidden><span aria-hidden="true">↺</span> Ver la sesión otra vez</button>
+      </div>
       <ol class="ic-qs">
         {turnos.map((q, n) => (
           <li class="ia-q ic-q" data-ic-q>

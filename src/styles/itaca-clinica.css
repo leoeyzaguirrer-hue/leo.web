@@ -4,7 +4,7 @@
    Usa las variables y las piezas de preguntas (.ia-q, .ia-op, .ia-fb) de itaca-tres.css. Sin estilos en línea (CSP).
    ========================================================================== */
 .ic [hidden], .ic[hidden] { display: none !important; }
-.ic { display: grid; gap: 22px; max-width: 760px; margin-top: 28px; padding: 30px; border-radius: 28px; background: linear-gradient(180deg, #fff 0, #fbf6fb 100%); border: 1px solid var(--t-linea); box-shadow: 0 18px 44px rgba(16, 38, 63, .08); color: var(--t-tinta); scroll-margin-top: 20px; }
+.ic { display: grid; gap: 22px; max-width: 760px; padding: 30px; border-radius: 28px; background: linear-gradient(180deg, #fff 0, #fbf6fb 100%); border: 1px solid var(--t-linea); box-shadow: 0 18px 44px rgba(16, 38, 63, .08); color: var(--t-tinta); scroll-margin-top: 20px; }
 .ic:focus { outline: none; }
 .ic-cabeza { display: grid; gap: 8px; }
 .ic-t { margin: 0; font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--font-sans); color: var(--t-hondo); }
@@ -16,7 +16,7 @@
 
 /* Sala */
 .ic-sala { padding: 14px 10px 4px; border-radius: 22px; background: var(--t-celeste); background-image: radial-gradient(circle at 1px 1px, rgba(4, 85, 164, .08) 1px, transparent 0); background-size: 18px 18px; }
-.ic-svg { display: block; width: 100%; height: auto; max-height: 260px; font-family: Poppins, sans-serif; overflow: visible; }
+.ic-svg { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; font-family: Poppins, sans-serif; overflow: visible; }
 .ic-alfombra { fill: rgba(4, 85, 164, .08); }
 .ic-mesa rect { fill: #c9a27a; }
 .ic-maceta { fill: #b4410e; }
@@ -39,17 +39,54 @@
 .ic-persona.is-habla .ic-cabeza-p { animation: ic-asiente 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
 .ic--js .ic-svg:has(.is-habla) .ic-persona:not(.is-habla) { filter: saturate(.55) opacity(.7); }
 
-/* Diálogo */
+/* Diálogo. Sin JS: lista de globos. Con JS: una frase a la vez, en un globo sobre quien habla y siempre en el mismo
+   lugar. Todas las frases ocupan la misma celda de la grilla, así el alto es el de la más larga y nada salta. */
 .ic-dialogo { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.ic-linea { display: grid; gap: 2px; max-width: 82%; padding: 12px 16px; border-radius: 18px; }
+.ic-linea { display: grid; gap: 2px; align-content: start; max-width: 82%; padding: 12px 16px; border-radius: 18px; }
 .ic-linea--t { justify-self: start; background: #f3e8f2; border-bottom-left-radius: 4px; }
 .ic-linea--c { justify-self: end; background: #e1eefa; border-bottom-right-radius: 4px; text-align: right; }
+.ic-linea--inicio { display: none; }
 .ic-linea__quien { font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-morado); }
 .ic-linea--c .ic-linea__quien { color: var(--t-azul); }
 .ic-linea__txt { margin: 0; font-size: 16.5px; line-height: 1.5; font-weight: 300; }
 .ic-linea__gesto { color: var(--t-suave); font-size: 14px; }
-.ic-linea.is-entra { animation: ia-entra .4s ease; }
-.ic-controles { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ic--js .ic-dialogo { container-type: inline-size; width: 100%; max-width: 580px; margin: 4px auto 0; padding-bottom: 16px; gap: 0; }
+.ic--js .ic-linea { grid-area: 1 / 1; align-self: end; position: relative; visibility: hidden; opacity: 0; max-width: 78%; padding: 14px 18px; background: #fff; border: 2px solid #e6c9e3; border-radius: 20px; box-shadow: 0 10px 24px rgba(16, 38, 63, .1); }
+.ic--js .ic-linea--t { min-width: 34cqw; margin-left: 2cqw; }
+.ic--js .ic-linea--c { min-width: 34cqw; margin-right: 2cqw; border-color: #b9d4ee; text-align: left; }
+.ic--js .ic-linea--inicio { display: grid; justify-self: center; align-self: center; max-width: 88%; text-align: center; background: rgba(255, 255, 255, .7); border: 2px dashed #b9d4ee; box-shadow: none; }
+.ic--js .ic-linea--inicio .ic-linea__txt { font-size: 15.5px; color: var(--t-suave); }
+.ic--js .ic-linea.is-actual { visibility: visible; opacity: 1; }
+/* Cola del globo: apunta a la cabeza de quien habla (en el dibujo, al 26 % y al 74 % del ancho). */
+.ic--js .ic-linea--t::after, .ic--js .ic-linea--c::after { content: ''; position: absolute; bottom: -14px; width: 22px; height: 14px; background: inherit; clip-path: polygon(0 0, 100% 0, 30% 100%); }
+.ic--js .ic-linea--t::after { left: calc(26cqw - 2cqw - 8px); }
+.ic--js .ic-linea--c::after { right: calc(26cqw - 2cqw - 8px); clip-path: polygon(0 0, 100% 0, 70% 100%); }
+.ic--js .ic-linea--t::before, .ic--js .ic-linea--c::before { content: ''; position: absolute; bottom: -17px; width: 26px; height: 17px; clip-path: polygon(0 0, 100% 0, 30% 100%); background: #e6c9e3; z-index: -1; }
+.ic--js .ic-linea--t::before { left: calc(26cqw - 2cqw - 10px); }
+.ic--js .ic-linea--c::before { right: calc(26cqw - 2cqw - 10px); clip-path: polygon(0 0, 100% 0, 70% 100%); background: #b9d4ee; }
+.ic--js .ic-linea { isolation: isolate; }
+.ic--js .ic-linea.is-entra { animation: ic-globo .35s cubic-bezier(.2, .8, .2, 1); }
+.ic--js .ic-linea--t.is-entra { transform-origin: 20% 100%; }
+.ic--js .ic-linea--c.is-entra { transform-origin: 80% 100%; }
+.ic--js .ic-globo { display: none; }
+.ic--js .ic-svg { margin-top: 4px; }
+.ic-observa, .ic-turno, .ic-nota { scroll-margin-top: 12px; }
+.ic-fin, .ic .ia-fb { scroll-margin-bottom: 90px; }
+
+.ic-controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.ic-play { min-width: 11em; }
+.ic-flecha { width: 48px; padding: 0; font-size: 26px; line-height: 1; }
+.ic-flecha:disabled { opacity: .35; cursor: default; }
+.ic-cuenta { min-width: 4.5em; font: 600 13px/1 var(--font-sans); color: var(--t-suave); letter-spacing: .04em; }
+.ic-volver { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; font: 600 14px/1.2 var(--font-sans); color: var(--t-azul); cursor: pointer; }
+.ic-volver:hover { text-decoration: underline; }
+.ic-turno__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.ic-paso { display: grid; gap: 6px; padding: 22px 22px 20px; border-radius: 20px; background: var(--t-amarillo); color: var(--t-hondo); animation: ia-entra .5s ease; }
+.ic-paso p { margin: 0; }
+.ic-paso__t { font: 600 22px/1.25 var(--font-sans); }
+.ic-paso__p { font-size: 18px; line-height: 1.5; }
+.ic-paso .il-row { margin-top: 8px; }
 .ic-nota { padding: 18px 20px; border-radius: 18px; background: var(--t-hondo); color: #e2effa; font-size: 16px; line-height: 1.6; font-weight: 300; animation: ia-entra .5s ease; }
 .ic-nota p { margin: 0; }
 .ic-nota__t { margin-bottom: 6px !important; font: 600 12px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-amarillo); }
@@ -65,6 +102,7 @@
 .ic-fin { display: grid; gap: 14px; padding-top: 6px; border-top: 2px dashed var(--t-amarillo); animation: ia-entra .5s ease; }
 .ic-fin__p { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 400; color: var(--t-hondo); }
 
+@keyframes ic-globo { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes ic-punto { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 @keyframes ic-asiente { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
 @media (max-width: 720px) {
@@ -83,6 +121,15 @@
   .ic-aviso { font-size: 14px; }
   .ic-linea { max-width: 92%; }
   .ic-linea__txt { font-size: 17.5px; }
+  .ic--js .ic-linea { max-width: 90%; padding: 12px 14px; }
+  .ic--js .ic-linea--t, .ic--js .ic-linea--c { min-width: 40cqw; }
+  .ic--js .ic-linea--inicio .ic-linea__txt { font-size: 16px; }
+  .ic-controles { gap: 8px; }
+  .ic-play { min-width: 0; flex: 1 1 auto; }
+  .ic-cuenta { flex-basis: 100%; text-align: center; font-size: 14px; }
+  .ic-paso__t { font-size: 21px; }
+  .ic-paso__p { font-size: 18px; }
   .ic-linea__gesto { font-size: 15px; }
   .ic-nota { font-size: 17px; }
+  .ic-nombre { font-size: 21px; }
 }
