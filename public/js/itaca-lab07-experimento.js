@@ -853,14 +853,14 @@
         const cambio = d.cambio ? t(`La clase cambió de botón en el ensayo ${d.cambio}`, `Cambiaste de botón en el ensayo ${d.cambio}`) : t('La clase no cambió de botón', 'No cambiaste de botón');
         z.poner(el('div', { class: 'cifras7' }, el('p', { class: 'cifra7' }, el('strong', { text: cambio })), el('p', { class: 'cifra7' }, el('strong', { text: `${d.total} de ${META}` }), el('span', { text: 'Para ganar, había que cambiar en el ensayo 5' }))));
         await esperarAvance('→ qué dice la investigación');
-        z.poner(rt('Los que aprendieron con la regla persistieron mucho más antes de cambiar; los que aprendieron por experiencia directa se adaptaron más fácil. **Las reglas tienden a producir acciones insensibles a cambios no anticipados.** Eso se llama **insensibilidad a las contingencias**.', 'p', 'diapo-texto texto7'));
+        z.poner(rt('Los que aprendieron con la regla persistieron mucho más antes de cambiar; los que aprendieron por experiencia directa se adaptaron más fácil. **Las reglas tienden a producir acciones insensibles a cambios no anticipados.** Eso se llama **insensibilidad a las contingencias** (las contingencias son lo que de verdad pasa cuando haces algo: aquí, cuánto pagaba cada botón).', 'p', 'diapo-texto texto7'));
         await esperarAvance('→ ¿por qué seguir una regla?');
         z.poner(concepto(t('¿Por qué siguieron la regla?', '¿Por qué seguiste la regla?'), 'Tres razones', 'Por **quien mira**, porque **funciona** o por **lo que vale**. Tienen nombre: **pliance**, **tracking** y **augmenting**. ' + t('Veámoslas una por una.', 'Las verás una por una en «Entender».')));
         await esperarAvance('→ en resumen');
         await cierreTres({
           titulo: 'Lo que acaba de pasar',
           hiciste: t('Siguieron una regla para elegir botón. En el ensayo 5 las reglas cambiaron en secreto, y la regla dejó de servir sin que nadie avisara.', 'Seguiste una regla para elegir botón. En el ensayo 5 las reglas cambiaron en secreto, y la regla dejó de servir sin que nadie avisara.'),
-          significa: 'Mientras se sigue una regla, cuesta notar lo que paga la otra opción. En el estudio, quienes aprendieron con la regla tardaron mucho más en cambiar que quienes aprendieron por experiencia. Eso es **insensibilidad a las contingencias**.',
+          significa: 'Mientras se sigue una regla, cuesta notar lo que paga la otra opción. En el estudio, quienes aprendieron con la regla tardaron mucho más en cambiar que quienes aprendieron por experiencia. Eso es **insensibilidad a las contingencias**: la regla pesa más que lo que de verdad está pasando.',
           responde: t('¿Por qué seguimos haciendo algo que ya no funciona? A veces, porque seguimos una regla sin mirar lo que pasa. Falta saber por qué la seguimos: hay tres razones, y las vemos ahora.', '¿Por qué seguimos haciendo algo que ya no funciona? A veces, porque seguimos una regla sin mirar lo que pasa. Falta saber por qué la seguimos: hay tres razones, y las ves en «Entender».'),
         });
         if (ALUMNO) {
