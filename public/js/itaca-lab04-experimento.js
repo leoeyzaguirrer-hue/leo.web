@@ -850,6 +850,18 @@
   }
 
   // ---------- Los pasos ----------
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Inicio',
@@ -1198,6 +1210,13 @@
         const final = el('p', { class: 'tabla4__final oculto' }, 'Transformación de funciones');
         diapo({ etiqueta: 'Resultados', titulo: 'Se copia, cambia, se invierte', extra: el('div', { class: 'tabla4' }, cab, filas, final), clase: 'diapo--red diapo--tabla4' });
         await revelar([...filas, final], '→ mostrar la siguiente fila');
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Ordenaron seis figuras con relaciones (igual, más que, menos que, opuesto). Solo una sonó. Después marcaron cuánto les incomodaba cada una, también las que nunca sonaron.', 'Ordenaste seis figuras con relaciones (igual, más que, menos que, opuesto). Solo una sonó. Después marcaste cuánto te incomodaba cada una, también las que nunca sonaron.'),
+          significa: 'La molestia suele pasar a figuras que nunca sonaron, y pasa **según la relación**: se copia en la igual, crece en la «más que», baja en la «menos que» y se invierte en la opuesta. Eso es **transformación de funciones**.',
+          responde: '¿Cómo puede algo darnos miedo sin que nos haya pasado nada malo con eso? Porque lo relacionamos con algo que sí nos hizo daño. Por eso un miedo puede crecer sin experiencias malas nuevas.',
+        });
         await esperarAvance();
       },
     },

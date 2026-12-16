@@ -946,6 +946,18 @@
   }
 
   // ---------- Los pasos ----------
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     // ===== Inicio =====
     {
@@ -1172,6 +1184,13 @@
           'Y decir lo que no encaja suele **incomodar**.',
           el('div', { class: 'cierre-concepto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'Esto tiene nombre' }), el('p', { class: 'cierre-concepto__nombre', text: 'Coherencia' }), el('p', { class: 'cierre-frase', text: 'Responder de forma que encaje con lo que ya aprendimos. Para la RFT, en los hablantes adultos, que algo tenga sentido funciona como reforzador por sí mismo; que no lo tenga, como algo aversivo.' })),
         ]);
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t(`Ordenaron dibujos sin regla y sin que nadie dijera si estaba bien. Con ${CA}, ${CB} y ${CC}, respondieron preguntas que nadie les enseñó y dijeron en voz alta una frase que no encajaba.`, `Ordenaste dibujos sin regla y sin que nadie dijera si estaba bien. Con ${CA}, ${CB} y ${CC}, respondiste preguntas que nadie te enseñó y dijiste en voz alta una frase que no encajaba.`),
+          significa: 'Dar sentido no necesitó que nadie corrigiera, y lo que no encaja suele incomodar. Para la RFT eso es **coherencia**: en los adultos, que algo encaje con lo que ya sabemos funciona como reforzador por sí mismo, y que no encaje, como algo aversivo.',
+          responde: '¿Por qué buscamos que las cosas tengan sentido aunque nadie nos premie? Porque una larga historia de aprendizaje hizo que el sentido mismo nos refuerce. La estación 2 lo pone a prueba: ¿elegimos lo que tiene sentido aunque no pague más?',
+        });
         await esperarAvance();
       },
     },
@@ -1222,6 +1241,16 @@
         ]);
         await esperarAvance('→ en una frase');
         diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Solemos preferir lo que tiene sentido.', cuerpo: ['Pero cuando otra cosa **importa más**, podemos elegir distinto.'], clase: 'diapo--consigna' });
+        await esperarAvance('→ en resumen');
+        const pu = completo('puertas');
+        const primeraAzul = pu[0] === 'azul';
+        const seFueANaranja = pu[1] === 'naranja' || pu[2] === 'naranja';
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t(`Eligieron tres veces entre dos puertas: ${pu.join(', ')}. En la primera ronda las dos pagaban lo mismo; después la naranja pagó 2 y luego 5 puntos. Los puntos no valen nada fuera de la clase: servían para ver **hacia dónde va la elección**.`, `Elegiste tres veces entre dos puertas: ${pu.join(', ')}. En la primera ronda las dos pagaban lo mismo; después la naranja pagó 2 y luego 5 puntos. Los puntos no valen nada fuera del ejercicio: servían para ver **hacia dónde va tu elección**.`),
+          significa: [primeraAzul ? t('Con el mismo pago, lo único distinto era si la tarea tenía sentido, y eligieron la azul: el sentido **atrajo por sí mismo**, sin puntos de más.', 'Con el mismo pago, lo único distinto era si la tarea tenía sentido, y elegiste la azul: el sentido **atrajo por sí mismo**, sin puntos de más.') : t('Con el mismo pago, lo único distinto era si la tarea tenía sentido, y eligieron la naranja: esta vez el sentido no inclinó la balanza. Es frecuente: en Bordieri et al. (2016), menos de la mitad mostró una preferencia clara.', 'Con el mismo pago, lo único distinto era si la tarea tenía sentido, y elegiste la naranja: esta vez el sentido no inclinó la balanza. Es frecuente: en Bordieri et al. (2016), menos de la mitad mostró una preferencia clara.'), seFueANaranja ? 'Cuando la naranja pagó más, los puntos pesaron más que el sentido.' : 'Aunque la naranja pagó más, el sentido pesó más que los puntos.'].join(' '),
+          responde: 'Dos preguntas. ¿La coherencia atrae aunque no pague más? A muchas personas sí, no a todas. ¿Y si otra cosa paga más? **Compite**: a veces gana y a veces pierde. Para la clínica es una buena noticia: lo que a una persona le importa puede pesar más que mantener su historia de siempre.',
+        });
         await esperarAvance();
       },
     },
@@ -1312,6 +1341,13 @@
         });
         await esperarAvance('→ en una frase');
         diapo({ etiqueta: 'Lo que encaja', titulo: t(`${P} hizo con sus experiencias lo mismo que ustedes con los dibujos`, `${P} hizo con sus experiencias lo mismo que tú con los dibujos`), cuerpo: ['Darles un sentido que **encaje**.'], clase: 'diapo--consigna' });
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t(`Pensaron qué haría ${P} ante tres experiencias que no encajaban con lo que cree de sí y ante una experiencia ambigua.`, `Elegiste qué pensaría ${P} ante tres experiencias que no encajaban con lo que cree de sí y ante una experiencia ambigua.`),
+          significa: 'Si a lo que no encaja se le **cambia el sentido**, la red queda igual y además crece. Si se **deja que cuente**, lo anterior no se borra, pero se suma algo distinto. Y lo ambiguo se ordenó hacia lo que ya había: es la misma coherencia que ordenó los dibujos.',
+          responde: '¿Por qué una historia dolorosa sobre uno mismo se mantiene aunque pasen cosas que la contradicen? Porque la coherencia que nos ayuda a dar sentido también la sostiene. Por eso, en consulta, discutir si es verdad suele servir poco; ayuda más preguntar si sirve.',
+        });
         await esperarAvance();
       },
     },

@@ -678,6 +678,18 @@
 
   // ---------- Los pasos ----------
   const PARTES = { inicio: 'Inicio', p1: 'Una relación, tres contextos', p2: 'Mismo contexto, otra relación', p3: 'La misma frase en dos lugares', cierre: 'Cierre' };
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: PARTES.inicio,
@@ -907,6 +919,13 @@
           clase: 'diapo--res5',
         });
         await revelar([...lineas, nombre], '→ seguir');
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Leyeron la misma frase en tres contextos: una lista del supermercado, describir cómo es e imaginar que lo muerden. Después cambiamos solo una palabra: «es» por «lo opuesto de».', 'Leíste la misma frase en tres contextos: una lista del supermercado, describir cómo es e imaginar que lo muerdes. Después cambiamos solo una palabra: «es» por «lo opuesto de».'),
+          significa: 'Con la frase igual, el **contexto** decidió qué efecto tuvo: eso es la **clave funcional** (Cfunc), que selecciona qué función viaja. Al cambiar la palabra de relación cambió la **red**: eso es la **clave relacional** (Crel), que selecciona qué relación se deriva.',
+          responde: '¿Por qué una misma frase a veces nos afecta mucho y otras casi nada? Porque depende de las dos claves. En consulta, esto permite cambiar el contexto en que aparece un pensamiento sin discutir su contenido.',
+        });
         await esperarAvance();
       },
     },
