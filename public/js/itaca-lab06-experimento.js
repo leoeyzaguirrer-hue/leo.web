@@ -39,11 +39,13 @@
         genero: 'f',
         red: ['SOY ABURRIDA', 'NADIE ME ESCUCHA', 'SOBRO EN TODAS PARTES'],
         corta: 'soy aburrida',
-        // Tres experiencias que no encajan. Opciones: [descartar, reinterpretar, reorganizar]. Agrieta: qué nodo se agrieta.
+        // Tres experiencias que no encajan. Opciones: [le cambia el sentido, deja que cuente]. Agrieta: qué frase se agrieta
+        // si deja que cuente (Villatte et al., 2016: cambiar el sentido de lo que no encaja; Hayes, Strosahl y Wilson, 2014:
+        // lo nuevo se suma y no borra lo anterior).
         experiencias: [
-          { texto: 'Me invitaron a una cena.', opciones: ['No significa nada, invitaron a todos.', 'Me invitaron por lástima.', 'Quizás sí quieren que esté.'], agrieta: 2 },
-          { texto: 'Alguien se rió con algo que conté.', opciones: ['No cuenta, se ríe de todo.', 'Se rió por educación.', 'Quizás no soy tan aburrida.'], agrieta: 0 },
-          { texto: 'Una amiga me pidió un consejo.', opciones: ['No fue para tanto.', 'Me lo pidió porque no tenía a nadie más.', 'Quizás sí me escuchan.'], agrieta: 1 },
+          { texto: 'Me invitaron a una cena.', opciones: ['Me invitaron por lástima.', 'Quizás sí quieren que esté.'], agrieta: 2 },
+          { texto: 'Alguien se rió con algo que conté.', opciones: ['Se rió por educación.', 'Quizás no soy tan aburrida.'], agrieta: 0 },
+          { texto: 'Una amiga me pidió un consejo.', opciones: ['Me lo pidió porque no tenía a nadie más.', 'Quizás sí me escuchan.'], agrieta: 1 },
         ],
         ambigua: 'Hoy en la reunión nadie comentó lo que dije.',
         ambiguaOpciones: ['Esto muestra que ya encajo mejor.', 'Esto pasa porque lo que digo no le importa a nadie.', 'Esto no tiene nada que ver conmigo.'],
@@ -66,9 +68,9 @@
         red: ['SOY INÚTIL', 'SIEMPRE FALLO', 'NADIE ME QUIERE'],
         corta: 'soy inútil',
         experiencias: [
-          { texto: 'Aprobé el examen.', opciones: ['Fue solo suerte, no significa nada.', 'El examen era fácil.', 'Quizás no soy tan inútil.'], agrieta: 0 },
-          { texto: 'Alguien me elogió sinceramente.', opciones: ['No cuenta, lo dicen por cortesía.', 'Lo dicen porque no me conocen de verdad.', 'Quizás alguien sí me valora.'], agrieta: 2 },
-          { texto: 'Me fue bien en algo importante.', opciones: ['No fue para tanto.', 'Es una excepción, ya me irá mal después.', 'Quizás no siempre fallo.'], agrieta: 1 },
+          { texto: 'Aprobé el examen.', opciones: ['Fue solo suerte.', 'Quizás no soy tan inútil.'], agrieta: 0 },
+          { texto: 'Alguien me elogió sinceramente.', opciones: ['Lo dicen porque no me conocen de verdad.', 'Quizás alguien sí me valora.'], agrieta: 2 },
+          { texto: 'Me fue bien en algo importante.', opciones: ['Es una excepción, ya me irá mal después.', 'Quizás no siempre fallo.'], agrieta: 1 },
         ],
         ambigua: 'Hoy no salió ni bien ni mal.',
         ambiguaOpciones: ['Esto demuestra que estoy mejorando.', 'Esto es solo la calma antes del fracaso.', 'Esto no tiene nada que ver conmigo.'],
@@ -81,8 +83,8 @@
       };
   const [CA, CB, CC] = CFG.cajas;
   const P = CFG.persona;
-  const ESTRATEGIAS = ['descartar', 'reinterpretar', 'reorganizar'];
-  const NOMBRE_ESTRATEGIA = { descartar: 'Descartar', reinterpretar: 'Reinterpretar', reorganizar: 'Reorganizar' };
+  const ESTRATEGIAS = ['sentido', 'cuenta'];
+  const NOMBRE_ESTRATEGIA = { sentido: 'Le cambia el sentido', cuenta: 'Deja que cuente' };
 
   // Seis dibujos: círculo, línea y triángulo, cada uno en los dos colores. Orden fijo de la especificación.
   const FORMAS = {
@@ -365,7 +367,7 @@
     deriv: ['si', 'si'],
     incomodidad: 4,
     puertas: ['azul', 'azul', 'naranja'],
-    red: ['reinterpretar', 'descartar', 'reinterpretar'],
+    red: ['sentido', 'sentido', 'sentido'],
     ambigua: 1,
     porQue: 'encaja',
   };
@@ -653,9 +655,9 @@
   }
 
   // ---------- La red de Ignacio / Renata (pasos 11 a 16) ----------
-  // Tres frases que se confirman entre sí, unidas por flechas en las dos direcciones. Las experiencias que la persona
-  // descarta o reinterpreta se suman como nodos pequeños en el borde ("la red creció, pero no cambió"); si reorganiza,
-  // el nodo correspondiente se agrieta. La red se vuelve a dibujar desde los datos cada vez que hace falta.
+  // Tres frases que se confirman entre sí, unidas por flechas en las dos direcciones. Las experiencias a las que la
+  // persona les cambia el sentido se suman como nodos pequeños en el borde (la red queda igual y ahora las confirma);
+  // si deja que cuenten, la frase correspondiente se agrieta, sin borrarse. La red se vuelve a dibujar desde los datos.
   const NODOS = [
     { x: 400, y: 62 },
     { x: 205, y: 280 },
@@ -720,7 +722,7 @@
     });
     const grietas = new Set();
     estrategias.forEach((e, i) => {
-      if (e === 'reorganizar') grietas.add(CFG.experiencias[i].agrieta);
+      if (e === 'cuenta') grietas.add(CFG.experiencias[i].agrieta);
     });
     CFG.red.forEach((txt, i) => {
       const n = NODOS[i];
@@ -733,12 +735,12 @@
       }
       capaNodos.append(g);
     });
-    // Nodos pequeños en el borde: lo que se descartó o reinterpretó, y la lectura de lo ambiguo.
+    // Nodos pequeños en el borde: las experiencias con otro sentido, y la lectura de lo ambiguo.
     const pequeños = [];
     estrategias.forEach((e, i) => {
-      if (e && e !== 'reorganizar') pequeños.push({ texto: CFG.experiencias[i].opciones[ESTRATEGIAS.indexOf(e)], clave: `e${i}`, tipo: e });
+      if (e === 'sentido') pequeños.push({ texto: CFG.experiencias[i].opciones[0], clave: `e${i}` });
     });
-    if (ambigua != null) pequeños.push({ texto: CFG.ambiguaOpciones[ambigua], clave: 'amb', tipo: ambigua === 1 ? 'reinterpretar' : ambigua === 0 ? 'reorganizar' : 'descartar', gris: true });
+    if (ambigua != null) pequeños.push({ texto: CFG.ambiguaOpciones[ambigua], clave: 'amb', gris: true });
     pequeños.forEach((p, k) => {
       const pos = BORDE[k % BORDE.length];
       const ancla = NODOS[pos.a];
@@ -765,7 +767,7 @@
     const estr = gris ? completo('red') : estado.datos.red || [];
     const red = el('div', { class: 'red6-marco' }, redPersona({ estrategias: estr }));
     const f = ficha(texto, gris ? 'ficha6--gris' : '');
-    // Orden: fijo en clase (1 descartar · 2 reinterpretar · 3 reorganizar; en la ambigua, el de la especificación),
+    // Orden: fijo en clase (1 le cambia el sentido · 2 deja que cuente; en la ambigua, el de la especificación),
     // aleatorio para el alumno.
     const base = opciones.map((txt, i) => ({ id: String(i), texto: txt }));
     const orden = ALUMNO ? barajar(base) : base;
@@ -775,7 +777,7 @@
       pregunta: el('p', { class: 'ensayo-texto-pregunta', text: piensa() }),
       opciones: orden,
       clase: 'ensayo--red',
-      claseOpciones: 'opciones--frases',
+      claseOpciones: opciones.length === 2 ? 'opciones--frases opciones--dos' : 'opciones--frases',
     });
     const elegida = Number(r.id);
     registrado(r.caja);
@@ -1046,8 +1048,8 @@
         diapo({ etiqueta: t('¿Qué regla usaron?', '¿Qué regla usaste?'), titulo: t(`Dijeron: «${TEXTO_REGLA[r.id]}»`, `Dijiste: «${TEXTO_REGLA[r.id]}»`), extra: [cajasVista(asig, { clase: 'cajas6--mini' }), ...extras, lugar], clase: 'diapo--red' });
         await relevos(lugar, [
           t('Nadie les dio una regla. Nadie les dijo si acertaban.', 'Nadie te dio una regla. Nadie te dijo si acertabas.'),
-          t('Y casi todos usaron una, y la mantuvieron hasta el final.', 'Y casi todos usan una, y la mantienen hasta el final.'),
-          el('div', { class: 'cifra6' }, el('p', { class: 'cifra6__n' }, el('strong', { text: '80' }), el('span', { text: ' de 81' })), rt('personas usaron una regla que nadie les dio. Solo **una** dijo haber elegido al azar.', 'p', 'cifra6__texto'), el('p', { class: 'cifra6__fuente', text: 'Bordieri, Kellum, Wilson y Whiteman (2016)' })),
+          t('Y aun así, la mayoría suele usar una y mantenerla.', 'Y aun así, la mayoría usa una y la mantiene.'),
+          el('div', { class: 'cifra6' }, el('p', { class: 'cifra6__n' }, el('strong', { text: '80' }), el('span', { text: ' de 81' })), rt('personas **dijeron haber usado alguna regla**, aunque nadie les dio una. Solo **una** dijo haber elegido al azar.', 'p', 'cifra6__texto'), el('p', { class: 'cifra6__fuente', text: 'Bordieri, Kellum, Wilson y Whiteman (2016)' })),
         ]);
         await esperarAvance();
       },
@@ -1055,7 +1057,7 @@
     {
       parte: 'Dar sentido sin corrección',
       nombre: 'Creando coherencia: rambután y yaca',
-      notas: 'Casi nadie conoce las dos frutas, y aun así la clase responde "la yaca" sin dudar: deriva la relación inversa (A < B, entonces B > A). Al ver los dibujos suele haber un pequeño alivio o un "¡ah!": eso es la coherencia funcionando como reforzador. Si alguien conoce las frutas, mejor: pregunta si se sorprendió de que encajara. Es el puente entre lo no arbitrario (la manzana, que se ve) y lo arbitrario (TAVO, que no se puede ver).',
+      notas: 'Casi nadie conoce las dos frutas, y aun así la clase responde "la yaca" sin dudar: deriva la relación inversa (A < B, entonces B > A). Al ver los dibujos suele haber un pequeño alivio o un "¡ah!": para la RFT, eso es la coherencia funcionando como reforzador (es una interpretación: aquí no se mide). Si alguien conoce las frutas, mejor: pregunta si se sorprendió de que encajara. Es el puente entre lo no arbitrario (la manzana, que se ve) y lo arbitrario (TAVO, que no se puede ver).',
       async ejecutar() {
         diapo({
           etiqueta: 'Creando coherencia',
@@ -1159,9 +1161,9 @@
         diapo({ etiqueta: 'Resultados', titulo: 'Nadie dijo «correcto»', extra: [tablero, lugar], clase: 'diapo--red' });
         await relevos(lugar, [
           t('Con los dibujos, **dieron sentido** a algo que no lo tenía.', 'Con los dibujos, **diste sentido** a algo que no lo tenía.'),
-          t(`Con ${CA}, ${CB} y ${CC}, respondieron casi todos igual, **sin dudar**.`, `Con ${CA}, ${CB} y ${CC}, respondiste **sin dudar**, como responde casi todo el mundo.`),
-          t('Y decir lo que no encaja **incomodó**.', 'Y decir lo que no encaja **incomoda**.'),
-          el('div', { class: 'cierre-concepto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'Esto tiene nombre' }), el('p', { class: 'cierre-concepto__nombre', text: 'Coherencia' }), el('p', { class: 'cierre-frase', text: 'Responder de forma que encaje con lo que ya aprendimos. En los hablantes adultos, que algo tenga sentido funciona como reforzador por sí mismo; que no lo tenga, como algo aversivo.' })),
+          t(`Con ${CA}, ${CB} y ${CC}, respondieron **sin dudar**.`, `Con ${CA}, ${CB} y ${CC}, respondiste **sin dudar**.`),
+          'Y decir lo que no encaja suele **incomodar**.',
+          el('div', { class: 'cierre-concepto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'Esto tiene nombre' }), el('p', { class: 'cierre-concepto__nombre', text: 'Coherencia' }), el('p', { class: 'cierre-frase', text: 'Responder de forma que encaje con lo que ya aprendimos. Para la RFT, en los hablantes adultos, que algo tenga sentido funciona como reforzador por sí mismo; que no lo tenga, como algo aversivo.' })),
         ]);
         await esperarAvance();
       },
@@ -1170,7 +1172,7 @@
     {
       parte: '¿Sentido o puntos?',
       nombre: 'Dos tareas, el mismo pago',
-      notas: 'Los puntos no valen nada fuera de la clase, y eso está bien: lo que interesa es hacia dónde va la elección cuando lo único que cambia es si se puede dar sentido. Patrón esperado: casi todos eligen la puerta azul. Marca 1 (azul) o 2 (naranja).',
+      notas: 'Los puntos no valen nada fuera de la clase, y eso está bien: lo que interesa es hacia dónde va la elección cuando lo único que cambia es si se puede dar sentido. Patrón esperado: muchos eligen la puerta azul, pero no todos (en Bordieri et al., 2016, menos de la mitad mostró una preferencia clara). Marca 1 (azul) o 2 (naranja).',
       async ejecutar() {
         puntosTotal = 0;
         diapo({
@@ -1196,13 +1198,13 @@
         const lugar = el('div', { class: 'relevo-lugar' });
         diapo({ etiqueta: '¿Sentido o puntos?', titulo: t('Lo que eligieron', 'Lo que elegiste'), extra: [barrasPuertas(), lugar], clase: 'diapo--red' });
         await relevos(lugar, [
-          t('Cuando pagaban lo mismo, eligieron la tarea **con sentido**.', 'Cuando pagaban lo mismo, la mayoría elige la tarea **con sentido**.'),
+          'Con el mismo pago, muchas personas eligen la tarea **con sentido**, aunque no todas.',
           t('Cuando la otra pagaba más, algunos **cambiaron**.', 'Cuando la otra paga más, algunos **cambian**.'),
           'La coherencia **pesa**, pero no es lo único que pesa: compite con otras consecuencias.',
-          'Es lo que encontraron Wray et al. (2012) y Bordieri et al. (2016): la mayoría prefiere el contexto en el que se puede dar sentido, y cuando ese contexto empieza a costar, muchos cambian.',
+          'Algo parecido estudiaron Wray et al. (2012), donde 11 de 17 personas eligieron la tarea con sentido, y Bordieri et al. (2016), donde menos de la mitad mostró una preferencia clara y, cuando llegar a esa tarea costaba más espera, hubo una tendencia a cambiar.',
         ]);
         await esperarAvance('→ en una frase');
-        diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Preferimos lo que tiene sentido.', cuerpo: ['Pero cuando otra cosa **importa más**, podemos elegir distinto.'], clase: 'diapo--consigna' });
+        diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Solemos preferir lo que tiene sentido.', cuerpo: ['Pero cuando otra cosa **importa más**, podemos elegir distinto.'], clase: 'diapo--consigna' });
         await esperarAvance();
       },
     },
@@ -1225,7 +1227,7 @@
       parte: `La red de ${P}`,
       nombre: 'Tres experiencias que no encajan',
       notas: t(
-        'Ahora la clase predice lo que haría Ignacio, y la opción de reorganizar existe. Casi nunca es la más votada. Orden fijo: 1 descartar · 2 reinterpretar · 3 reorganizar.',
+        'Ahora la clase predice qué pensaría Ignacio. No hay datos de cuál de las dos opciones elige más la gente: lo que importa es qué le pasa a la red en cada caso. Orden fijo: 1 le cambia el sentido · 2 deja que cuente.',
         'Orden aleatorio para el alumno.',
       ),
       async ejecutar() {
@@ -1237,10 +1239,10 @@
           const s = ESTRATEGIAS[r.elegida];
           estr.push(s);
           registrar(12, 'estrategia', e.texto, s, r.latencia);
-          // Efecto en la red: crece por el borde (descartar, reinterpretar) o se agrieta (reorganizar).
+          // Efecto en la red: crece por el borde (le cambia el sentido) o una frase se agrieta (deja que cuente).
           const nueva = redPersona({ estrategias: estr, nuevo: `e${i}` });
           r.red.replaceChildren(nueva);
-          const pie = el('p', { class: 'red6-pie', text: s === 'reorganizar' ? 'Una frase de la red se agrieta.' : 'La red creció, pero no cambió.' });
+          const pie = el('p', { class: 'red6-pie', text: s === 'cuenta' ? 'Una frase se agrieta: no se borra, pero ya no encaja del todo con lo que vivió.' : 'La red quedó igual, y ahora esta experiencia también la confirma.' });
           r.caja.querySelector('.ensayo-feedback').replaceChildren(pie);
           await esperarAvance(i < 2 ? '→ siguiente experiencia' : '→ seguir');
         }
@@ -1268,7 +1270,7 @@
     {
       parte: `La red de ${P}`,
       nombre: 'Resultados: lo mismo que hicieron con los dibujos',
-      notas: `Es la idea central. Una precisión de lenguaje: "la red se defiende" es una forma de hablar. La red no hace nada: es ${P} quien descarta, reinterpreta o reorganiza, porque que encaje lo refuerza. El ciclo sigue la diapositiva de la pág. 183.`,
+      notas: `Es la idea central. Una precisión de lenguaje: "la red se defiende" es una forma de hablar. La red no hace nada: es ${P} quien le cambia el sentido a lo que no encaja, porque, para la RFT, que encaje lo refuerza. Que a lo que no encaja se le cambie el sentido está en Villatte et al. (2016) y en la diapositiva de la pág. 197; que lo nuevo se sume sin borrar lo anterior, en Hayes, Strosahl y Wilson (2014). El ciclo sigue la diapositiva de la pág. 183.`,
       async ejecutar() {
         const lugar = el('div', { class: 'relevo-lugar' });
         const red = redPersona({ estrategias: completo('red'), ambigua: dato('ambigua') });
@@ -1279,8 +1281,8 @@
           clase: 'diapo--red',
         });
         await relevos(lugar, [
-          el('ul', { class: 'estrategias6' }, ESTRATEGIAS.map((e, i) => el('li', { class: `estrategias6__${e}` }, el('strong', { text: NOMBRE_ESTRATEGIA[e] }), ['el dato no entra', 'entra con un sentido que encaja', 'la red cambia'][i]))),
-          'Las dos primeras mantienen la red. Y la hacen **más grande**: cada experiencia reinterpretada es una relación más.',
+          el('ul', { class: 'estrategias6' }, ESTRATEGIAS.map((e, i) => el('li', { class: `estrategias6__${e}` }, el('strong', { text: NOMBRE_ESTRATEGIA[e] }), ['la experiencia entra, pero confirma lo que ya creía', 'se suma algo distinto; lo anterior no se borra'][i]))),
+          'Cambiarle el sentido mantiene la red. Y la hace **más grande**: cada experiencia con otro sentido es una confirmación más.',
           t(`Con lo ambiguo, ustedes y ${P} hicieron lo mismo: le dieron un sentido que **encaja** con lo que ya había.`, `Con lo ambiguo, tú y ${P} hicieron lo mismo: le dieron un sentido que **encaja** con lo que ya había.`),
           t('**Lo que les permitió dar sentido sin que nadie corrigiera es lo mismo que mantiene la red que le hace daño.**', '**Lo que te permitió dar sentido sin que nadie corrigiera es lo mismo que mantiene la red que le hace daño.**'),
         ]);
@@ -1308,9 +1310,9 @@
           'Notar errores: lo que no encaja llama la atención',
         ];
         const atrapa = [
-          `Descartamos lo que no encaja aunque sea bueno para nosotros (${CFG.experiencias[0].texto.replace(/\.$/, '').toLowerCase()})`,
-          `Resolvemos lo ambiguo siempre hacia la misma historia («${CFG.ambiguaOpciones[1].replace(/^Esto (es |pasa )?/, '').replace(/\.$/, '')}»)`,
-          'Preferimos tener razón a que la vida funcione',
+          `Le cambiamos el sentido a lo bueno para que encaje (${CFG.experiencias[0].texto.replace(/\.$/, '').toLowerCase()})`,
+          `Solemos resolver lo ambiguo hacia la misma historia («${CFG.ambiguaOpciones[1].replace(/^Esto (es |pasa )?/, '').replace(/\.$/, '')}»)`,
+          'A veces preferimos tener razón a que la vida funcione',
         ];
         const li = (txt) => el('li', { class: 'oculto', text: txt });
         const colA = ayuda.map(li);
@@ -1331,7 +1333,7 @@
     {
       parte: 'Cierre',
       nombre: 'En consulta: de "¿es verdad?" a "¿te sirve?"',
-      notas: 'Conecta con el lab 05: discutir el contenido suele agregar relaciones a la red sin quitar la original. Ahora sabemos además que la persona tiende a descartar o reinterpretar lo que no encaja. Cambiar el criterio de "verdad" a "funcionalidad" es lo que ACT llama workability. Y la parte 2 muestra por qué funciona: si algo importa más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).',
+      notas: 'Conecta con el lab 05: discutir el contenido suele agregar relaciones a la red sin quitar la original. Ahora sabemos además que la persona suele cambiarle el sentido a lo que no encaja (Villatte et al., 2016). Cambiar el criterio de "verdad" a "funcionalidad" es lo que ACT llama workability. Y la parte 2 da una pista: si algo importa más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).',
       async ejecutar() {
         const f = ficha(CFG.rebote);
         const red = el('div', { class: 'red6-marco red6-marco--chico' }, redPersona({ estrategias: completo('red'), ambigua: dato('ambigua') }));
