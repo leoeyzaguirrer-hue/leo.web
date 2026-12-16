@@ -906,6 +906,18 @@
     await esperarAvance();
   }
 
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Experimento',
@@ -1016,6 +1028,13 @@
           lineas[i].classList.remove('oculto');
           if (i === 2) p.mostrar('verde');
         }
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Valoraron dos veces la misma acción: primero sola y después dentro de una pirámide, con un valor arriba.', 'Valoraste dos veces la misma acción: primero sola y después dentro de una pirámide, con un valor arriba.'),
+          significa: 'La acción no cambió; cambió **a qué pertenece**. En una jerarquía, lo que vale lo de arriba puede bajar a lo de abajo. Y ese valor no se ganó con puntos: se construyó con palabras (**augmenting**).',
+          responde: '¿Cómo puede valer la pena algo que cuesta? Cuando pertenece a algo que nos importa. Es la base del trabajo con valores en ACT: no buscar que la acción sea agradable, sino que tenga sentido.',
+        });
         await esperarAvance();
       },
     },

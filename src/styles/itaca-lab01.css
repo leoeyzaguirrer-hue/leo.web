@@ -322,6 +322,20 @@ button.esc-paso-pastilla.is-actual:hover::before { background: var(--stim-c); }
 .resumen-nota { max-width: 40em; margin-inline: auto; font-size: 0.9em; line-height: 1.5; color: var(--ink-muted); }
 .fin-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8em; margin-top: 1.2em; }
 
+/* ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ---------- */
+.cierre3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; width: 100%; max-width: 64em; margin: 0.6em auto 0; text-align: left; }
+.cierre3__bloque { display: grid; gap: 0.5em; align-content: start; padding: 1.1em 1.2em 1.2em; background: var(--surface-alt); border: 1px solid var(--line); border-top: 4px solid var(--plum); border-radius: var(--radius-md); transition: opacity 0.35s ease, transform 0.35s ease; }
+.cierre3__bloque.is-tapado { opacity: 0; transform: translateY(8px); }
+.cierre3__rotulo { margin: 0; font-size: 0.72em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plum); }
+.cierre3__texto { margin: 0; font-size: 0.95em; font-weight: 300; line-height: 1.5; color: var(--ink); }
+.cierre3__texto strong, [data-theme="light"] .cierre3__texto strong { font-weight: 700; color: var(--plum); }
+@media (max-width: 760px) {
+  .cierre3 { grid-template-columns: 1fr; gap: 0.7em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cierre3__bloque { transition: none; }
+}
+
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 760px) {
   .il-exp { padding: var(--space-3) var(--space-3) var(--space-6); }

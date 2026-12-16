@@ -900,6 +900,18 @@
     await esperarAvance();
   }
 
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Experimento',
@@ -1039,6 +1051,13 @@
           el('div', { class: 'y9-nombre' }, el('span', { class: 'y9-nombre__rotulo', text: 'El nombre' }), el('strong', { text: 'Toma de perspectiva' }), el('span', { class: 'y9-nombre__nota', text: 'responder desde otro yo, otro aquí u otro ahora' })),
           el('p', { class: 'y9-cifra' }, el('strong', { text: '3' }), ' palabras · ', el('strong', { text: 'millones' }), ' de dueños · siempre el mismo lugar: ', el('strong', { text: 'desde donde se habla' })),
         ]);
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Respondieron preguntas sobre una escena desde su lugar y desde otros: yo-tú, aquí-allí y ahora-entonces, primero simples, después invertidas y al final una doble.', 'Respondiste preguntas sobre una escena desde tu lugar y desde otros: yo-tú, aquí-allí y ahora-entonces, primero simples, después invertidas y al final una doble.'),
+          significa: 'Lo que hacía difícil una pregunta no era **qué** había en la escena, sino **desde dónde** se miraba. Yo, tú, aquí, allí, ahora y entonces son **marcos deícticos**: solo se entienden desde quien habla. Responder desde otro lugar es **toma de perspectiva**.',
+          responde: '¿Cómo aprendemos a decir «yo», si «yo» señala a otra persona cada vez que otro lo dice? Aprendiendo a responder desde un lugar. Las estaciones muestran cómo de ahí sale el yo: como contenido, como proceso y como contexto.',
+        });
         await esperarAvance();
       },
     },

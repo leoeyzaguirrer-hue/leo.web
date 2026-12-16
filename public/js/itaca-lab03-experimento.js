@@ -738,6 +738,18 @@
   }
 
   // ---------- Los pasos ----------
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Inicio',
@@ -968,6 +980,13 @@
         const marco = rt('Cuando se cumplen las tres propiedades bajo una clave, hablamos de un **marco relacional**.', 'p', 'tabla3__marco oculto');
         diapo({ etiqueta: 'De Sidman a la RFT', titulo: 'Los nombres nuevos', extra: el('div', { class: 'tabla3' }, cabecera, nodos, marco), clase: 'diapo--red' });
         await revelar([...nodos, marco], '→ mostrar la siguiente fila');
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Relacionaron las mismas figuras con otras palabras: «vale más que», «es lo opuesto de» y «es distinto de». Después respondieron lo que nadie les enseñó.', 'Relacionaste las mismas figuras con otras palabras: «vale más que», «es lo opuesto de» y «es distinto de». Después respondiste lo que nadie te enseñó.'),
+          significa: 'Cada palabra hizo derivar a su manera: «más que» volvió como «menos que», opuesto de opuesto dio igual, y con «distinto de» a veces **no se puede saber**. Los nombres de Sidman no alcanzan: la RFT habla de implicación mutua, implicación combinatoria y transformación de funciones, y de **familias de marcos relacionales**.',
+          responde: '¿Es el lenguaje solo una red de «igualdades»? No. Respondemos con muchas relaciones distintas, y la red no está en las cosas: la pone la clave. Eso es **responder relacional arbitrariamente aplicable** (RRAA).',
+        });
         await esperarAvance();
       },
     },

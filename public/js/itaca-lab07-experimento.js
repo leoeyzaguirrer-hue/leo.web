@@ -719,6 +719,18 @@
   // ---------- Los pasos ----------
   const ETQ = { r1: 'El experimento', razones: 'Tres razones para seguir una regla', cierre: 'Cierre' };
 
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     // ---------------------------------------------------------------- Inicio
     {
@@ -844,6 +856,13 @@
         z.poner(rt('Los que aprendieron con la regla persistieron mucho más antes de cambiar; los que aprendieron por experiencia directa se adaptaron más fácil. **Las reglas tienden a producir acciones insensibles a cambios no anticipados.** Eso se llama **insensibilidad a las contingencias**.', 'p', 'diapo-texto texto7'));
         await esperarAvance('→ ¿por qué seguir una regla?');
         z.poner(concepto(t('¿Por qué siguieron la regla?', '¿Por qué seguiste la regla?'), 'Tres razones', 'Por **quien mira**, porque **funciona** o por **lo que vale**. Tienen nombre: **pliance**, **tracking** y **augmenting**. ' + t('Veámoslas una por una.', 'Las verás una por una en «Entender».')));
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Siguieron una regla para elegir botón. En el ensayo 5 las reglas cambiaron en secreto, y la regla dejó de servir sin que nadie avisara.', 'Seguiste una regla para elegir botón. En el ensayo 5 las reglas cambiaron en secreto, y la regla dejó de servir sin que nadie avisara.'),
+          significa: 'Mientras se sigue una regla, cuesta notar lo que paga la otra opción. En el estudio, quienes aprendieron con la regla tardaron mucho más en cambiar que quienes aprendieron por experiencia. Eso es **insensibilidad a las contingencias**.',
+          responde: t('¿Por qué seguimos haciendo algo que ya no funciona? A veces, porque seguimos una regla sin mirar lo que pasa. Falta saber por qué la seguimos: hay tres razones, y las vemos ahora.', '¿Por qué seguimos haciendo algo que ya no funciona? A veces, porque seguimos una regla sin mirar lo que pasa. Falta saber por qué la seguimos: hay tres razones, y las ves en «Entender».'),
+        });
         if (ALUMNO) {
           await esperarAvance('→ terminar', 'Terminar');
           borrarGuardado();

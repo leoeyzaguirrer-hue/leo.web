@@ -1003,6 +1003,18 @@
     ],
   };
 
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Inicio',
@@ -1245,6 +1257,13 @@
         });
         animarNumero(n, 0, 27, 1400);
         despues(400, graf.crecer);
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Aprendieron solo tres uniones entre grupos de figuras: A con B, B con C y C con D. Después respondieron preguntas que nadie les enseñó: al revés y saltando grupos.', 'Aprendiste solo tres uniones entre grupos de figuras: A con B, B con C y C con D. Después respondiste preguntas que nadie te enseñó: al revés y saltando grupos.'),
+          significa: 'Esas respuestas sin enseñanza se llaman **relaciones derivadas**. Con 9 relaciones enseñadas aparecieron 27 sin enseñar: lo que se deriva crece mucho más rápido que lo que se enseña. Sidman lo llamó **equivalencia de estímulos**.',
+          responde: '¿Cómo aprendemos tanto lenguaje con tan poca enseñanza directa? Porque de unas pocas relaciones aprendidas sacamos muchas otras. Ese es el punto de partida de la RFT.',
+        });
         await esperarAvance('→ adelanto del laboratorio 04');
       },
     },

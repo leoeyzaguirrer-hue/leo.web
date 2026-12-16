@@ -870,6 +870,18 @@
     await esperarAvance();
   }
 
+  // ---------- Cierre en tres partes (16 dic 2026): qué hiciste · qué significa · qué responde ----------
+  async function cierreTres({ etiqueta = 'En resumen', titulo, hiciste, significa, responde }) {
+    const bloques = [[t('Qué hicieron', 'Qué hiciste'), hiciste], ['Qué significa', significa], ['Qué responde', responde]].map(([r, tx]) =>
+      el('div', { class: 'cierre3__bloque is-tapado' }, el('p', { class: 'cierre3__rotulo', text: r }), rt(tx, 'p', 'cierre3__texto')),
+    );
+    diapo({ etiqueta, titulo, extra: el('div', { class: 'cierre3' }, bloques), clase: 'diapo--cierre3' });
+    for (const b of bloques) {
+      await esperarAvance('→ siguiente');
+      b.classList.remove('is-tapado');
+    }
+  }
+
   const PASOS = [
     {
       parte: 'Inicio',
@@ -1143,6 +1155,13 @@
         const l4 = el('div', { class: 'cierre-concepto oculto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'Concepto' }), el('p', { class: 'cierre-concepto__nombre' }, el('strong', { text: 'Clave relacional' }), ' (Crel)'), el('p', { class: 'cierre-frase', text: `Un ${CFG.w1} es ${O1.un} ${O1.nombre}.` }));
         diapo({ etiqueta: 'Cierre', titulo: t('El símbolo es una clave relacional', 'El símbolo es una clave relacional'), extra: el('div', { class: 'cierre-lista' }, l1, l2, l3, l4), clase: 'diapo--cierre' });
         await revelar([l2, l3, l4], '→ siguiente');
+        await esperarAvance('→ en resumen');
+        await cierreTres({
+          titulo: 'Lo que acaba de pasar',
+          hiciste: t('Aprendieron un símbolo nuevo con ejemplos de verdadero o falso. Después les di solo dos frases con ese símbolo y respondieron preguntas que esas frases no decían. Al final probaron otro símbolo que nunca se enseñó.', 'Aprendiste un símbolo nuevo con ejemplos de verdadero o falso. Después te dimos solo dos frases con ese símbolo y respondiste preguntas que esas frases no decían. Al final probaste otro símbolo que nunca se enseñó.'),
+          significa: 'El símbolo aprendido empezó a funcionar como «es»: de cada frase salió la relación al revés (**implicación mutua**), las frases se combinaron (**implicación combinatoria**) y lo que sabías de un objeto pasó a las palabras nuevas (**transformación de funciones**). Una palabra que hace eso es una **clave relacional**. El otro símbolo no tenía esa historia.',
+          responde: '¿Cómo aprende una palabra como «es» a cambiar el significado de otras? Con una historia de muchos ejemplos. Después basta una sola frase. Por eso una frase sobre uno mismo puede pesar tanto, como veremos ahora.',
+        });
         await esperarAvance();
       },
     },
