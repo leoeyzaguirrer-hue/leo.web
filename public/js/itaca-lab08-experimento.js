@@ -717,7 +717,7 @@
   }
 
   // ---------- Versión del alumno: guardado, bienvenida, pausa y resumen ----------
-  const CLAVE_GUARDADO = 'itaca-lab08-alumno-v1';
+  const CLAVE_GUARDADO = 'itaca-lab08-alumno-v2';
   const CAMPOS = ['paso', 'fase', 'tipo', 'pregunta', 'eleccion', 'texto', 'esperado', 'consistente', 'latencia'];
 
   function guardar(paso) {
@@ -752,9 +752,9 @@
     const guardado = leerGuardado();
     const chipsB = ['Sin ayuda y sin tomar notas', 'No escribes nada: tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
     const pasos = [
-      ['Deduces', 'Cuatro frases sobre unas criaturas inventadas, y preguntas sobre lo que nadie te dijo.'],
-      ['Puntúas', 'Cuántas ganas tienes de hacer una acción que cuesta, sola y dentro de algo que te importa.'],
-      ['Miras', 'Qué pasa cuando esa acción falla, y qué hay en la cima.'],
+      ['Experimento', 'Cuántas ganas tienes de hacer una acción que cuesta, sola y dentro de algo que te importa.'],
+      ['Tres estaciones', 'Lo de arriba baja (un árbol de criaturas inventadas) · tu pirámide · meta o valor.'],
+      ['En consulta', 'Dos escenas de sesión donde se ve todo esto.'],
     ].map(([titulo, texto]) => el('li', {}, el('strong', { text: titulo }), texto));
     const acciones = [];
     if (guardado) {
@@ -838,8 +838,8 @@
     return el(
       'div',
       { class: 'barras8', role: 'img', 'aria-label': `Ganas de hacer la acción: sola, ${sola ?? 'sin respuesta'} de 5; dentro de la pirámide, ${dentro ?? 'sin respuesta'} de 5.` },
-      fila('Sola (paso 9)', 'p9', 'barras8__barra--sola'),
-      fila('Dentro de la pirámide (paso 10)', 'p10', 'barras8__barra--dentro'),
+      fila('Sola', 'p9', 'barras8__barra--sola'),
+      fila('Dentro de la pirámide', 'p10', 'barras8__barra--dentro'),
       el('div', { class: 'barras8__eje', 'aria-hidden': 'true' }, ESCALA.map((o) => el('span', { text: String(o.numero) }))),
     );
   }
@@ -864,9 +864,51 @@
   }
 
   // ---------- Los pasos ----------
+  // ---------- Escena de consultorio (estaciones): dos personas sentadas y globos que aparecen por clics ----------
+  // Estilos: src/styles/itaca-consultorio.css. lineas: [['t' | 'c', texto]]. cierre: texto con **negritas**.
+  function figuraSentada(nombre, quien) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 100 120');
+    s.setAttribute('aria-hidden', 'true');
+    const p = (d, clase) => { const n = document.createElementNS(NS, 'path'); n.setAttribute('d', d); n.setAttribute('class', clase); s.append(n); };
+    const espejo = quien === 'c';
+    const x = (v) => (espejo ? 100 - v : v);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x(46)); c.setAttribute('cy', 22); c.setAttribute('r', 12); c.setAttribute('class', 'cons__cuerpo');
+    s.append(c);
+    p(`M${x(46)} 36 L${x(44)} 72 L${x(70)} 74 L${x(72)} 108`, 'cons__cuerpo');
+    p(`M${x(45)} 48 L${x(64)} 62`, 'cons__cuerpo');
+    p(`M${x(30)} 60 L${x(32)} 80 L${x(76)} 80 M${x(34)} 80 L${x(34)} 112 M${x(74)} 80 L${x(74)} 112`, 'cons__silla');
+    return el('div', { class: `cons__figura cons__figura--${quien}` }, s, el('span', { class: 'cons__nombre', text: nombre }));
+  }
+  async function consultorio({ etiqueta, titulo, persona, lineas, cierre, turno = null }) {
+    const dialogo = el('div', { class: 'cons__dialogo', 'aria-live': 'polite' });
+    const final = el('div', { class: 'cons__cierre oculto' });
+    const zonaTurno = el('div', { class: 'cons__turno' });
+    diapo({ etiqueta, titulo, extra: [el('div', { class: 'cons' }, figuraSentada('Terapeuta', 't'), dialogo, figuraSentada(persona, 'c')), zonaTurno, final], clase: 'diapo--cons' });
+    const globo = (quien, texto) => {
+      const g = el('p', { class: `cons__globo cons__globo--${quien}` }, el('span', { class: 'cons__quien', text: quien === 't' ? 'Terapeuta' : persona }));
+      rt(texto, 'span', '').childNodes.forEach((n) => g.append(n.cloneNode(true)));
+      dialogo.append(g);
+      while (dialogo.children.length > 4) dialogo.firstChild.remove();
+    };
+    for (let i = 0; i < lineas.length; i++) {
+      if (i > 0) await esperarAvance('→ sigue la sesión');
+      globo(...lineas[i]);
+    }
+    if (turno) await turno({ zona: zonaTurno, globo });
+    if (cierre) {
+      await esperarAvance('→ qué pasó aquí');
+      final.replaceChildren(rt(cierre, 'p', ''));
+      final.classList.remove('oculto');
+    }
+    await esperarAvance();
+  }
+
   const PASOS = [
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
       nombre: 'Portada',
       notas: 'Une con el lab 07 en una frase: "En el lab anterior vimos que una frase puede cambiar cuánto vale algo. Hoy vemos dónde se guarda ese valor, y por qué una acción pequeña puede valer tanto".',
       async ejecutar() {
@@ -882,7 +924,7 @@
       },
     },
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
       nombre: 'Si nadie fuera a enterarse nunca…',
       fase: 'p2',
       notas: 'Deja unos segundos en silencio. Que no respondan en voz alta: es una pregunta para cada uno. Di solo: "Guárdenla. Volvemos a ella al final".',
@@ -900,7 +942,85 @@
       },
     },
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
+      nombre: 'Una acción sola',
+      fase: 'p9',
+      notas: 'Tono neutro. No des más contexto: es una acción sin red. Suele salir 1 o 2. Si alguien pregunta "¿a quién?", di "a alguien" y sigue.',
+      async ejecutar() {
+        const caja = el('div', { class: 'ensayo ensayo8' }, el('p', { class: 'diapo-etiqueta', text: 'Una acción sola' }), el('div', { class: 'tarjeta8 tarjeta8--grande' }, el('p', { text: E.accion })), rt(t('Si tuvieran que hacerlo mañana, ¿cuántas ganas tendrían?', 'Si tuvieras que hacerlo mañana, ¿cuántas ganas tendrías?'), 'p', 'escala8__pregunta'));
+        mostrar(caja);
+        const r = await preguntar({ cont: caja, opciones: ESCALA });
+        registrar({ fase: 'p9', tipo: 'escala · sola', pregunta: plano(E.accion), r });
+        await esperarAvance();
+      },
+    },
+    {
+      parte: 'Experimento',
+      nombre: 'La misma acción, dentro de la pirámide',
+      fase: 'p10',
+      notas: 'Las dos horas no cambiaron. No hay premio nuevo ni nadie que mire. Lo único que cambió es a qué pertenece la acción. Es la misma estructura que los ZIMA: la acción es un LUSO; el valor, un ZIMA. Nadie dice en voz alta en quién piensa.',
+      async ejecutar() {
+        const barra = el('span', { class: 'respira8__barra' });
+        diapo({ etiqueta: t('Antes de seguir', 'Antes de seguir, piénsalo'), titulo: E.pensar, extra: el('div', { class: 'respira8', role: 'img', 'aria-label': 'Pausa de cinco segundos' }, barra), clase: 'diapo--pregunta diapo8--grande' });
+        await esperar(5000);
+        await esperarAvance('→ seguir');
+        const p = crearPiramide();
+        const texto = el('div', { class: 'lado8__cuerpo' });
+        diapo({ etiqueta: 'La pirámide del valor', extra: el('div', { class: 'dos8 dos8--piram' }, el('figure', { class: 'figura8' }, p.svg), lado(texto)), clase: 'diapo--red diapo8--ancha' });
+        await esperarAvance('→ arriba: el valor');
+        p.mostrar('valor');
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'El valor' }), rt(`**${E.valor}.**`, 'p', 'lado8__frase'));
+        await esperarAvance('→ al medio: la dirección');
+        p.mostrar('dirUsada', 'dirsOtras');
+        p.gris(true);
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La dirección' }), rt(E.dirFrase, 'p', 'lado8__frase'));
+        await esperarAvance('→ abajo: la acción');
+        p.mostrar('accion');
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La acción' }), el('div', { class: 'tarjeta8' }, el('p', { text: E.accionPersona })));
+        await esperarAvance('→ cómo se unen');
+        cambiar(texto, rt(E.union, 'p', 'lado8__frase'));
+        await esperarAvance('→ la pregunta');
+        const bloque = cambiar(texto, el('div', { class: 'tarjeta8 tarjeta8--chica' }, el('p', { text: E.accionPersona })), rt(t('Si tuvieran que hacerlo mañana, ¿cuántas ganas tendrían?', 'Si tuvieras que hacerlo mañana, ¿cuántas ganas tendrías?'), 'p', 'escala8__pregunta'));
+        const r = await preguntar({ cont: bloque, opciones: ESCALA, clase: 'opciones--escala-lado' });
+        registrar({ fase: 'p10', tipo: 'escala · en la pirámide', pregunta: plano(E.accionPersona), r });
+        await esperarAvance();
+      },
+    },
+    {
+      parte: 'Experimento',
+      nombre: 'Resultados: la acción cambió de valor',
+      notas: 'Cita a Luciano (2017): la función "de arriba" (la que integra) transforma la función de lo que está en los niveles de abajo. Por eso, en ACT, el trabajo con valores no busca que la acción sea agradable, sino que tenga sentido: que pertenezca. Ojo: el orden es fijo (primero sola, después en la pirámide) y se pensó en una persona querida; se comenta en la página 2.',
+      async ejecutar() {
+        const p = crearPiramide();
+        p.mostrar('valor', 'dirUsada', 'dirsOtras', 'accion');
+        p.gris(true);
+        const sola = Number(registroDe('p9')[0]?.eleccion) || 0;
+        const dentro = Number(registroDe('p10')[0]?.eleccion) || 0;
+        const subio = !(sola && dentro) || dentro > sola;
+        const lineas = [
+          'Las dos horas de espera fueron las mismas.',
+          t('Dentro de la pirámide, la acción pasó a **pertenecer** a algo que les importa.', 'Dentro de la pirámide, la acción pasó a **pertenecer** a algo que te importa.'),
+          subio
+            ? 'Lo que vale el valor **bajó** hasta la acción. En la estación 1 vemos por qué: en una jerarquía, lo de arriba baja.'
+            : t('A la clase no le cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella. En la estación 1 vemos por qué.', 'A ti no te cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella. En la estación 1 vemos por qué.'),
+          'Y el valor no se ganó con puntos: es una consecuencia **construida con palabras**. Eso es el **augmenting** del lab 07, organizado en una jerarquía.',
+        ].map((x) => rt(ALUMNO && x.startsWith('Las dos horas') ? 'La acción fue la misma las dos veces.' : x, 'p', 'lado8__linea oculto'));
+        diapo({
+          etiqueta: 'Qué pasó',
+          titulo: subio ? 'La acción cambió de valor' : '¿Cambió el valor de la acción?',
+          extra: el('div', { class: 'dos8 dos8--res' }, el('div', { class: 'res8' }, barras(), el('div', { class: 'lineas8' }, lineas)), el('figure', { class: 'figura8' }, p.svg)),
+          clase: 'diapo--red diapo8--ancha',
+        });
+        for (let i = 0; i < lineas.length; i++) {
+          await esperarAvance('→ seguir');
+          lineas[i].classList.remove('oculto');
+          if (i === 2) p.mostrar('verde');
+        }
+        await esperarAvance();
+      },
+    },
+    {
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: 'El mismo «es», dos veces',
       fase: 'p3',
       notas: 'Recuerda el lab 02: allí «es» funcionaba como coordinación (va y vuelve igual). Aquí la misma palabra hace otra cosa. Menciona el fallo del original del lab 05 ("SILAC es un tipo de perro" no es coordinación). La pregunta del laboratorio: ¿qué hace el «es» cuando significa "es un tipo de"?',
@@ -943,7 +1063,7 @@
       },
     },
     {
-      parte: 'El marco de jerarquía',
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: `Cuatro frases sobre los ${E.Z}`,
       fase: 'p4',
       notas: 'Léelas una vez, sin dibujar nada en la pizarra. El árbol lo construye la clase en el paso 8. Después, dos ensayos de repaso con retroalimentación.',
@@ -976,28 +1096,28 @@
       },
     },
     {
-      parte: 'El marco de jerarquía',
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: '¿Qué se deduce?',
       fase: 'p5',
       notas: 'La pregunta 2 es la implicación combinatoria (LUSO → VORK → ZIMA). La 1 y la 3 son la asimetría: la relación vuelve, pero como otra relación ("pertenece a" vuelve como "contiene"), no como la misma. Marca la respuesta de la mayoría; no corrijas todavía.',
       ejecutar: () => rondaPrueba({ fase: 'p5', etiqueta: t('¿Qué se deduce?', '¿Qué se deduce?') }),
     },
     {
-      parte: 'El marco de jerarquía',
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: `Una propiedad para los ${E.Z}`,
       fase: 'p6',
       notas: 'La propiedad se le dio solo a ZIMA, y la clase se la da a NIRA, que está dos niveles más abajo y nunca se relacionó con el brillo. Es transformación de funciones (lab 04), pero con una dirección.',
       ejecutar: () => rondaPrueba({ fase: 'p6', etiqueta: 'Una propiedad nueva', nueva: `**${E.baja.frase}**` }),
     },
     {
-      parte: 'El marco de jerarquía',
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: `Una propiedad para un ${E.L}`,
       fase: 'p7',
       notas: 'Es el paso clave del laboratorio. Si alguien dice "sí" a la 2, no corrijas aún: se ve en el paso 8. Si la clase duda, mejor: la duda es justo lo que la jerarquía produce cuando se mira hacia arriba.',
       ejecutar: () => rondaPrueba({ fase: 'p7', etiqueta: 'Otra propiedad', nueva: `**${E.sube.frase}**` }),
     },
     {
-      parte: 'El marco de jerarquía',
+      parte: 'Estación 1 · Lo de arriba baja',
       nombre: 'Resultados: el árbol y las flechas que solo bajan',
       notas: 'Precisión para quien pregunte: "1 es menor que 10" es comparación, no jerarquía (lab 03). Y la jerarquía de "tipo de" (clase y miembro) no es lo mismo que la de "parte de" (todo y parte): las dos son jerarquía, pero la de "parte de" es menos clara (Stewart et al., 2018). Hoy usamos la de "tipo de".',
       async ejecutar() {
@@ -1071,92 +1191,14 @@
         const nombre = el('div', { class: 'cierre-concepto tabla8__nombre oculto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'El nombre' }), el('p', { class: 'cierre-concepto__nombre', text: 'Marco de jerarquía' }), el('p', { class: 'cierre-frase', text: 'También: de inclusión, o de pertenencia.' }));
         const cifra = el('p', { class: 'cifra8 oculto' }, el('strong', { text: '4' }), ' frases enseñadas · ', el('strong', { text: '8' }), ' respuestas derivadas · ', el('strong', { text: '1' }), ' flecha que no sube');
         diapo({ etiqueta: 'Qué pasó', titulo: 'El mismo «es», dos marcos', extra: [el('div', { class: 'tabla8' }, nodos), nombre, cifra], clase: 'diapo--red diapo8--ancha' });
-        await revelar([...nodos.slice(1), nombre, cifra], '→ mostrar la siguiente fila');
+        const vuelta = rt('Lo mismo puede pasar con la acción del experimento: dentro de la pirámide queda **debajo** del valor, y lo que vale el valor **puede bajar** hasta ella.', 'p', 'cierre-frase oculto');
+        cifra.after(vuelta);
+        await revelar([...nodos.slice(1), nombre, cifra, vuelta], '→ mostrar la siguiente fila');
         await esperarAvance();
       },
     },
     {
-      parte: 'La pirámide del valor',
-      nombre: 'Una acción sola',
-      fase: 'p9',
-      notas: 'Tono neutro. No des más contexto: es una acción sin red. Suele salir 1 o 2. Si alguien pregunta "¿a quién?", di "a alguien" y sigue.',
-      async ejecutar() {
-        const caja = el('div', { class: 'ensayo ensayo8' }, el('p', { class: 'diapo-etiqueta', text: 'Una acción sola' }), el('div', { class: 'tarjeta8 tarjeta8--grande' }, el('p', { text: E.accion })), rt(t('Si tuvieran que hacerlo mañana, ¿cuántas ganas tendrían?', 'Si tuvieras que hacerlo mañana, ¿cuántas ganas tendrías?'), 'p', 'escala8__pregunta'));
-        mostrar(caja);
-        const r = await preguntar({ cont: caja, opciones: ESCALA });
-        registrar({ fase: 'p9', tipo: 'escala · sola', pregunta: plano(E.accion), r });
-        await esperarAvance();
-      },
-    },
-    {
-      parte: 'La pirámide del valor',
-      nombre: 'La misma acción, dentro de la pirámide',
-      fase: 'p10',
-      notas: 'Las dos horas no cambiaron. No hay premio nuevo ni nadie que mire. Lo único que cambió es a qué pertenece la acción. Es la misma estructura que los ZIMA: la acción es un LUSO; el valor, un ZIMA. Nadie dice en voz alta en quién piensa.',
-      async ejecutar() {
-        const barra = el('span', { class: 'respira8__barra' });
-        diapo({ etiqueta: t('Antes de seguir', 'Antes de seguir, piénsalo'), titulo: E.pensar, extra: el('div', { class: 'respira8', role: 'img', 'aria-label': 'Pausa de cinco segundos' }, barra), clase: 'diapo--pregunta diapo8--grande' });
-        await esperar(5000);
-        await esperarAvance('→ seguir');
-        const p = crearPiramide();
-        const texto = el('div', { class: 'lado8__cuerpo' });
-        diapo({ etiqueta: 'La pirámide del valor', extra: el('div', { class: 'dos8 dos8--piram' }, el('figure', { class: 'figura8' }, p.svg), lado(texto)), clase: 'diapo--red diapo8--ancha' });
-        await esperarAvance('→ arriba: el valor');
-        p.mostrar('valor');
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'El valor' }), rt(`**${E.valor}.**`, 'p', 'lado8__frase'));
-        await esperarAvance('→ al medio: la dirección');
-        p.mostrar('dirUsada', 'dirsOtras');
-        p.gris(true);
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La dirección' }), rt(E.dirFrase, 'p', 'lado8__frase'));
-        await esperarAvance('→ abajo: la acción');
-        p.mostrar('accion');
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La acción' }), el('div', { class: 'tarjeta8' }, el('p', { text: E.accionPersona })));
-        await esperarAvance('→ cómo se unen');
-        cambiar(texto, rt(E.union, 'p', 'lado8__frase'));
-        await esperarAvance('→ la pregunta');
-        const bloque = cambiar(texto, el('div', { class: 'tarjeta8 tarjeta8--chica' }, el('p', { text: E.accionPersona })), rt(t('Si tuvieran que hacerlo mañana, ¿cuántas ganas tendrían?', 'Si tuvieras que hacerlo mañana, ¿cuántas ganas tendrías?'), 'p', 'escala8__pregunta'));
-        const r = await preguntar({ cont: bloque, opciones: ESCALA, clase: 'opciones--escala-lado' });
-        registrar({ fase: 'p10', tipo: 'escala · en la pirámide', pregunta: plano(E.accionPersona), r });
-        await esperarAvance();
-      },
-    },
-    {
-      parte: 'La pirámide del valor',
-      nombre: 'Resultados: la acción cambió de valor',
-      notas: 'Cita a Luciano (2017): la función "de arriba" (la que integra) transforma la función de lo que está en los niveles de abajo. Por eso, en ACT, el trabajo con valores no busca que la acción sea agradable, sino que tenga sentido: que pertenezca. Ojo: el orden es fijo (primero sola, después en la pirámide) y se pensó en una persona querida; se comenta en la página 2.',
-      async ejecutar() {
-        const p = crearPiramide();
-        p.mostrar('valor', 'dirUsada', 'dirsOtras', 'accion');
-        p.gris(true);
-        const mini = crearArbol({ mini: true });
-        mini.mostrar('baja');
-        const sola = Number(registroDe('p9')[0]?.eleccion) || 0;
-        const dentro = Number(registroDe('p10')[0]?.eleccion) || 0;
-        const subio = !(sola && dentro) || dentro > sola;
-        const lineas = [
-          'Las dos horas de espera fueron las mismas.',
-          t('En el paso 10 la acción pasó a **pertenecer** a algo que les importa.', 'En el paso 10 la acción pasó a **pertenecer** a algo que te importa.'),
-          subio
-            ? `Lo que vale el valor **bajó** hasta la acción, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`
-            : t(`A la clase no le cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`, `A ti no te cambió las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella, como «${E.baja.corto}» bajó desde ${E.Z} hasta ${E.N}.`),
-          'Y el valor no se ganó con puntos: es una consecuencia **construida con palabras**. Eso es el **augmenting** del lab 07, organizado en una jerarquía.',
-        ].map((x) => rt(ALUMNO && x.startsWith('Las dos horas') ? 'La acción fue la misma las dos veces.' : x, 'p', 'lado8__linea oculto'));
-        diapo({
-          etiqueta: 'Qué pasó',
-          titulo: subio ? 'La acción cambió de valor' : '¿Cambió el valor de la acción?',
-          extra: el('div', { class: 'dos8 dos8--res' }, el('div', { class: 'res8' }, barras(), el('div', { class: 'res8__mini' }, mini.svg, el('p', { class: 'res8__mini-pie', text: `El árbol de los ${E.Z}` })), el('div', { class: 'lineas8' }, lineas)), el('figure', { class: 'figura8' }, p.svg)),
-          clase: 'diapo--red diapo8--ancha',
-        });
-        for (let i = 0; i < lineas.length; i++) {
-          await esperarAvance('→ seguir');
-          lineas[i].classList.remove('oculto');
-          if (i === 2) p.mostrar('verde');
-        }
-        await esperarAvance();
-      },
-    },
-    {
-      parte: 'La pirámide del valor',
+      parte: 'Estación 2 · Tu pirámide',
       nombre: 'Desde abajo: una acción nueva',
       fase: 'p12',
       notas: 'Es la fase 5 del original ("desde abajo"), pero ahora la clase deriva: nadie le dijo que repasar la tarea fuera contribuir. Si eligen "a más de una", mejor todavía: una acción puede pertenecer a varias direcciones; la pirámide es una red, no un árbol con una sola rama por hoja.',
@@ -1186,7 +1228,7 @@
       },
     },
     {
-      parte: 'Lo que no sube',
+      parte: 'Estación 2 · Tu pirámide',
       nombre: 'Hoy no fuiste',
       fase: 'p13',
       notas: 'Casi toda la clase dirá "no". Remarca que es fácil responder bien sobre los ZIMA y sobre un desconocido, y muy difícil cuando la acción es propia y la persona importa. Es el puente al lab 09.',
@@ -1203,11 +1245,11 @@
         const q = cambiar(texto, rt(E.falla, 'p', 'lado8__frase lado8__frase--falla'), el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: E.pregFalla }));
         const r = await preguntar({ cont: q, opciones: SNX, clase: 'opciones--lado' });
         registrar({ fase: 'p13', tipo: 'propiedad que sube · propia', pregunta: E.pregFalla, r, esperado: 'No' });
-        await esperarAvance('→ ¿se acuerdan del paso 7?');
+        await esperarAvance(t('→ ¿se acuerdan del árbol?', '→ ¿te acuerdas del árbol?'));
         cambiar(
           texto,
           yaRespondio(r.texto),
-          el('div', { class: 'recuerdo8' }, el('p', { class: 'recuerdo8__rotulo', text: 'Paso 7' }), rt(`«${E.sube.frase.replace(/\.$/, '')}» → ${E.sube.pregZ} **No se puede saber.**`, 'p', 'recuerdo8__texto')),
+          el('div', { class: 'recuerdo8' }, el('p', { class: 'recuerdo8__rotulo', text: `El árbol de los ${E.Z}` }), rt(`«${E.sube.frase.replace(/\.$/, '')}» → ${E.sube.pregZ} **No se puede saber.**`, 'p', 'recuerdo8__texto')),
           rt('Lo que le pasa a un miembro **no sube**.', 'p', 'lado8__frase'),
         );
         await esperarAvance('→ lo que dice mucha gente');
@@ -1220,7 +1262,26 @@
       },
     },
     {
-      parte: 'Lo que no sube',
+      parte: 'Estación 2 · Tu pirámide',
+      nombre: 'En consulta: «no me importa»',
+      notas: 'Escena inventada para la clase. La acción falló y la persona concluye que el valor no le importa: es tratar la jerarquía como coordinación. La terapeuta no discute: pregunta qué dolió, y lo que duele apunta a la cima.',
+      async ejecutar() {
+        await consultorio({
+          etiqueta: 'En consulta',
+          titulo: 'Lo que falla no sube',
+          persona: 'Marcos',
+          lineas: [
+            ['c', 'Le volví a gritar a mi hija. Supongo que en verdad **no me importa** ser un buen padre.'],
+            ['t', 'Gritar fue una acción. ¿Qué te dolió de haberlo hecho?'],
+            ['c', 'Que quiero que ella se sienta segura conmigo.'],
+            ['t', 'Eso que te duele, ¿te dice que no te importa… o que te importa mucho?'],
+          ],
+          cierre: 'La acción falló; el valor **no se borró**. Lo que duele apunta hacia la cima de la pirámide.',
+        });
+      },
+    },
+    {
+      parte: 'Estación 3 · Meta o valor',
       nombre: 'La meta se tacha, el valor no',
       fase: 'p14',
       notas: 'Es lo que dice el árbol de los ZIMA: nadie diría que "terminó" los ZIMA por haber visto un LUSO y un NIRA. Por eso, en consulta, cumplir una meta no agota un valor, y fallar una meta tampoco lo anula. Puedes intentar marcar la segunda casilla: no responde.',
@@ -1265,7 +1326,7 @@
       },
     },
     {
-      parte: 'Lo que no sube',
+      parte: 'Estación 3 · Meta o valor',
       nombre: 'Si nadie fuera a enterarse nunca (otra vez)',
       fase: 'p15',
       notas: 'La misma acción, con dos cimas distintas, tiene funciones distintas. Conecta con el lab 06: algo que importa más que tener razón puede cambiar una elección. Y advierte la trampa: "debo contribuir al bienestar de otros" dicho como obligación pone un "debo" en la cima; ya no es un valor, es una regla (se vuelve a ver en la página 5).',
@@ -1297,6 +1358,25 @@
         await esperarAvance('→ seguir');
         cierre.classList.remove('oculto');
         await esperarAvance();
+      },
+    },
+    {
+      parte: 'Estación 3 · Meta o valor',
+      nombre: 'En consulta: ¿valor o regla?',
+      notas: 'Escena inventada para la clase. "Debo ser una buena madre" puede funcionar como valor o como regla (pliance, lab 07). La pregunta "si nadie fuera a enterarse nunca" separa lo uno de lo otro, sin discutir el contenido.',
+      async ejecutar() {
+        await consultorio({
+          etiqueta: 'En consulta',
+          titulo: '¿Valor o regla?',
+          persona: 'Carla',
+          lineas: [
+            ['c', '**Debo** ser una buena madre. Hago todo: tareas, comidas, reuniones del colegio.'],
+            ['t', 'Si nadie fuera a enterarse nunca de lo que haces por tus hijos, ¿qué seguirías haciendo igual?'],
+            ['c', 'Las reuniones… no sé. Leerles antes de dormir, sí. Eso sí.'],
+            ['t', 'Lo que seguirías haciendo aunque nadie mire nos habla de lo que **valoras**. Lo otro quizá lo haces para que te vean.'],
+          ],
+          cierre: 'La misma conducta puede servir a un **valor** o a una **regla** (pliance, lab 07). La pregunta «si nadie fuera a enterarse nunca» los separa.',
+        });
       },
     },
     {
