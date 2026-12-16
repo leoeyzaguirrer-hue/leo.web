@@ -346,3 +346,8 @@
   .barras6__rotulo { white-space: normal; }
   .caja6__boton .opcion-tecla { display: none; }
 }
+
+/* Paso 2 · ¿Qué significa «ok.»? (apertura concreta, 16 dic 2026) */
+.ok6 { display: grid; justify-items: center; gap: 0.6em; margin: 0.4em 0 0.8em; }
+.ok6__contexto { margin: 0; font-size: 1.1em; color: var(--ink-muted); text-align: center; }
+.ok6__globo { margin: 0; padding: 0.35em 1.1em; border-radius: 18px 18px 18px 4px; background: var(--plum-soft); color: var(--ink); font-size: 2em; font-weight: 600; }

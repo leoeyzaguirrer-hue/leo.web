@@ -134,24 +134,26 @@ Las mismas teclas que en los labs anteriores. Escala de 1 a 5 con las teclas 1 a
 
 ### Los 17 pasos
 
+Orden del 16 dic 2026 (decisión de Leo): experimento corto (pasos 1 a 5) y tres estaciones.
+
 | # | Parte | Paso |
 |---|---|---|
-| 1 | Inicio | Portada |
-| 2 | Inicio | Pregunta a la clase: ¿una explicación que sostienes porque encaja? |
-| 3 | Inicio | Hoy nadie les va a decir si acertaron |
-| 4 | Dar sentido sin que nadie corrija | Seis dibujos, tres cajas |
-| 5 | Dar sentido sin que nadie corrija | ¿Qué regla usaron? |
-| 6 | Dar sentido sin que nadie corrija | Creando coherencia: rambután y yaca |
-| 7 | Dar sentido sin que nadie corrija | TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja |
-| 8 | Dar sentido sin que nadie corrija | Resultados: nadie dijo "correcto" |
-| 9 | ¿Sentido o puntos? | Dos tareas, el mismo pago |
-| 10 | ¿Sentido o puntos? | La tarea al azar paga más |
-| 11 | La red de Ignacio | Soy inútil · siempre fallo · nadie me quiere |
-| 12 | La red de Ignacio | Tres experiencias que no encajan |
-| 13 | La red de Ignacio | Una experiencia ambigua |
-| 14 | La red de Ignacio | Resultados: lo mismo que hicieron con los dibujos |
-| 15 | Cierre | Los dos lados de la coherencia |
-| 16 | Cierre | En consulta: de "¿es verdad?" a "¿te sirve?" |
+| 1 | Experimento | Portada |
+| 2 | Experimento | Pregunta a la clase: ¿qué significa «ok.»? |
+| 3 | Experimento | Hoy nadie les va a decir si acertaron |
+| 4 | Experimento | Seis dibujos, tres cajas |
+| 5 | Experimento | ¿Qué regla usaron? |
+| 6 | Estación 1 · Damos sentido | Creando coherencia: rambután y yaca |
+| 7 | Estación 1 · Damos sentido | TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja |
+| 8 | Estación 1 · Damos sentido | Resultados: nadie dijo "correcto" |
+| 9 | Estación 2 · Sentido o puntos | Dos tareas, el mismo pago |
+| 10 | Estación 2 · Sentido o puntos | La tarea al azar paga más |
+| 11 | Estación 3 · Cuando la historia es sobre mí | Soy inútil · siempre fallo · nadie me quiere |
+| 12 | Estación 3 · Cuando la historia es sobre mí | Tres experiencias que no encajan |
+| 13 | Estación 3 · Cuando la historia es sobre mí | Una experiencia ambigua |
+| 14 | Estación 3 · Cuando la historia es sobre mí | Resultados: lo mismo que hicieron con los dibujos |
+| 15 | Estación 3 · Cuando la historia es sobre mí | Los dos lados de la coherencia |
+| 16 | Estación 3 · Cuando la historia es sobre mí | En consulta: de "¿es verdad?" a "¿te sirve?" |
 | 17 | Cierre | Adelanto: una regla que nace de la red |
 
 ### Inicio
@@ -168,11 +170,13 @@ ayuda. Muchos dijeron: porque encaja con todo lo demás. Hoy vemos qué signific
 Hoy vamos a ver qué hacemos cuando algo no tiene sentido, y cuando algo no encaja.
 :::
 
-:::fase Paso 2 · Pregunta a la clase: ¿una explicación que sostienes porque encaja?
-**Qué se ve:** "¿Te ha pasado sostener una explicación sobre ti solo porque «encaja»?" (la pregunta de apertura del lab
-en la web).
-**Nota para Leo:** pedir uno o dos ejemplos breves, sin profundizar. Si nadie habla, dar uno propio y cotidiano ("soy
-malo para los números, por eso nunca reviso las cuentas"). No explicar.
+:::fase Paso 2 · Pregunta a la clase: ¿qué significa «ok.»?
+**Qué se ve:** "Le cuentan a una amiga algo importante. Ella responde:" y un globo con "ok.". Pregunta: "¿Qué
+significa?". Opciones: Está enojada conmigo · Está ocupada · Le da igual · No significa nada. Después: "Dos letras y un
+punto, y ya hay **una historia que encaja**. Nadie les dio la respuesta" (si eligen "no significa nada": "A mucha gente
+le cuesta: con dos letras y un punto, arma una historia que encaje").
+**Nota para Leo:** apertura concreta (16 dic 2026), en lugar de la pregunta abstracta "¿te ha pasado sostener una
+explicación sobre ti solo porque encaja?". No explicar todavía: se nombra en los resultados del paso 8.
 :::
 
 :::fase Paso 3 · Hoy nadie les va a decir si acertaron

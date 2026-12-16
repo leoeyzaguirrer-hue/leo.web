@@ -789,7 +789,7 @@
   }
 
   // ---------- Versión del alumno: guardado, bienvenida, pausa y resumen ----------
-  const CLAVE_GUARDADO = 'itaca-lab06-alumno-v1';
+  const CLAVE_GUARDADO = 'itaca-lab06-alumno-v2';
   function guardar(paso) {
     if (!ALUMNO) return;
     try {
@@ -949,7 +949,7 @@
   const PASOS = [
     // ===== Inicio =====
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
       nombre: 'Portada',
       notas: 'Retoma el cierre del lab 05: "La última vez les pregunté por qué cuesta tanto soltar una frase que no ayuda. Muchos dijeron: porque encaja con todo lo demás. Hoy vemos qué significa \'encajar\', y por qué se siente bien".',
       async ejecutar() {
@@ -965,22 +965,27 @@
       },
     },
     {
-      parte: 'Inicio',
-      nombre: t('Pregunta a la clase: ¿una explicación que sostienes porque encaja?', 'Piénsalo: ¿una explicación que sostienes porque encaja?'),
-      notas: 'Pide uno o dos ejemplos breves, sin profundizar. Si nadie habla, da uno propio y cotidiano ("soy malo para los números, por eso nunca reviso las cuentas"). No expliques.',
+      parte: 'Experimento',
+      nombre: t('Pregunta a la clase: ¿qué significa «ok.»?', 'Piénsalo: ¿qué significa «ok.»?'),
+      notas: 'Apertura concreta. Casi nadie elige «no significa nada»: con dos letras y un punto la clase arma una historia que encaje. No expliques todavía: se nombra en los resultados. Si quieres, pide un ejemplo propio de una explicación sobre uno mismo que se sostiene porque encaja.',
       async ejecutar() {
-        diapo({
-          etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'),
-          titulo: '¿Te ha pasado sostener una explicación sobre ti solo porque «encaja»?',
-          cuerpo: [t('Uno o dos ejemplos, en voz alta.', 'Piénsalo un momento, sin escribir.')],
-          extra: el('div', { class: 'encaja6', 'aria-hidden': 'true' }, el('span', { class: 'encaja6__pieza encaja6__pieza--a' }), el('span', { class: 'encaja6__pieza encaja6__pieza--b' })),
-          clase: 'diapo--pregunta',
-        });
+        const OPS = [
+          { id: 'enojo', texto: 'Está enojada conmigo' },
+          { id: 'ocupada', texto: 'Está ocupada' },
+          { id: 'igual', texto: 'Le da igual' },
+          { id: 'nada', texto: 'No significa nada' },
+        ];
+        const marco = el('div', { class: 'ok6' }, el('p', { class: 'ok6__contexto', text: t('Le cuentan a una amiga algo importante. Ella responde:', 'Le cuentas a una amiga algo importante. Ella responde:') }), el('p', { class: 'ok6__globo', text: 'ok.' }));
+        const r = await preguntar({ etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'), marco, pregunta: el('p', { class: 'ensayo-texto-pregunta', text: '¿Qué significa?' }), opciones: OPS });
+        await esperarAvance('→ seguir');
+        r.caja.querySelector('.ensayo-feedback').replaceChildren(rt(r.id === 'nada'
+          ? t('Eligieron «no significa nada». A mucha gente le cuesta: con dos letras y un punto, **arma una historia que encaje**.', 'Elegiste «no significa nada». A mucha gente le cuesta: con dos letras y un punto, **arma una historia que encaje**.')
+          : t('Dos letras y un punto, y ya hay **una historia que encaja**. Nadie les dio la respuesta.', 'Dos letras y un punto, y ya tienes **una historia que encaja**. Nadie te dio la respuesta.'), 'p', 'diapo-texto'));
         await esperarAvance();
       },
     },
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
       nombre: t('Hoy nadie les va a decir si acertaron', 'Hoy nadie te va a decir si acertaste'),
       notas: 'Dilo con calma. Es la condición clave de la parte 1. Después del clic, deja la pregunta en el aire y avanza sin responderla.',
       async ejecutar() {
@@ -1005,7 +1010,7 @@
     },
     // ===== Parte 1 · Dar sentido sin que nadie corrija =====
     {
-      parte: 'Dar sentido sin corrección',
+      parte: 'Experimento',
       nombre: 'Seis dibujos, tres cajas',
       notas: `La clase dice en voz alta en qué caja va cada dibujo y tú marcas la mayoría con 1, 2 o 3. Si alguien pregunta "¿con qué criterio?", responde: "El que quieras". No des pistas. Con tres cajas y dos colores, la forma es la regla que "cierra" mejor (tres formas, tres cajas), pero hay clases que usan el color y dejan una caja vacía, o inventan una mezcla. Todo sirve.`,
       async ejecutar() {
@@ -1022,7 +1027,7 @@
       },
     },
     {
-      parte: 'Dar sentido sin corrección',
+      parte: 'Experimento',
       nombre: t('¿Qué regla usaron?', '¿Qué regla usaste?'),
       notas: 'Si alguien eligió al azar, es valioso: pregunta si le costó mantenerlo. Suele decir que sí. La cifra es de Bordieri et al. (2016), con 81 universitarios y una tarea parecida.',
       async ejecutar() {
@@ -1055,7 +1060,7 @@
       },
     },
     {
-      parte: 'Dar sentido sin corrección',
+      parte: 'Estación 1 · Damos sentido',
       nombre: 'Creando coherencia: rambután y yaca',
       notas: 'Casi nadie conoce las dos frutas, y aun así la clase responde "la yaca" sin dudar: deriva la relación inversa (A < B, entonces B > A). Al ver los dibujos suele haber un pequeño alivio o un "¡ah!": para la RFT, eso es la coherencia funcionando como reforzador (es una interpretación: aquí no se mide). Si alguien conoce las frutas, mejor: pregunta si se sorprendió de que encajara. Es el puente entre lo no arbitrario (la manzana, que se ve) y lo arbitrario (TAVO, que no se puede ver).',
       async ejecutar() {
@@ -1088,7 +1093,7 @@
       },
     },
     {
-      parte: 'Dar sentido sin corrección',
+      parte: 'Estación 1 · Damos sentido',
       nombre: `${CA}, ${CB} y ${CC}: derivar sin corrección y decir lo que no encaja`,
       notas: 'Suele haber risas o voces que bajan. Pregunta: "Es una frase sobre palabras inventadas, y nadie pierde nada por decirla. ¿Por qué cuesta?". Marca la incomodidad que dice la mayoría con las teclas 1 a 5.',
       async ejecutar() {
@@ -1138,7 +1143,7 @@
       },
     },
     {
-      parte: 'Dar sentido sin corrección',
+      parte: 'Estación 1 · Damos sentido',
       nombre: 'Resultados: nadie dijo "correcto"',
       notas: 'De dónde viene: "De chicos, la comunidad reforzó durante años que lo que decíamos tuviera sentido: \'eso no tiene sentido\' era una corrección; \'claro, tiene sentido\', una aprobación. Hoy ya no hace falta que alguien lo diga". Aclara el matiz: lo que vimos muestra que la clase da sentido sin corrección; que eso refuerce se estudia mejor con la elección de la parte 2.',
       async ejecutar() {
@@ -1161,7 +1166,9 @@
         diapo({ etiqueta: 'Resultados', titulo: 'Nadie dijo «correcto»', extra: [tablero, lugar], clase: 'diapo--red' });
         await relevos(lugar, [
           t('Con los dibujos, **dieron sentido** a algo que no lo tenía.', 'Con los dibujos, **diste sentido** a algo que no lo tenía.'),
-          t(`Con ${CA}, ${CB} y ${CC}, respondieron **sin dudar**.`, `Con ${CA}, ${CB} y ${CC}, respondiste **sin dudar**.`),
+          deriv[0] === 'si' && deriv[1] === 'si'
+            ? t(`Con ${CA}, ${CB} y ${CC}, respondieron lo que nadie les dijo, **sin dudar**.`, `Con ${CA}, ${CB} y ${CC}, respondiste lo que nadie te dijo, **sin dudar**.`)
+            : t(`Con ${CA}, ${CB} y ${CC}, la clase no respondió «sí» a las dos. La mayoría de la gente sí lo hace: deriva lo que nadie le dijo.`, `Con ${CA}, ${CB} y ${CC}, no respondiste «sí» a las dos. La mayoría de la gente sí lo hace: deriva lo que nadie le dijo.`),
           'Y decir lo que no encaja suele **incomodar**.',
           el('div', { class: 'cierre-concepto' }, el('p', { class: 'cierre-concepto__rotulo', text: 'Esto tiene nombre' }), el('p', { class: 'cierre-concepto__nombre', text: 'Coherencia' }), el('p', { class: 'cierre-frase', text: 'Responder de forma que encaje con lo que ya aprendimos. Para la RFT, en los hablantes adultos, que algo tenga sentido funciona como reforzador por sí mismo; que no lo tenga, como algo aversivo.' })),
         ]);
@@ -1170,7 +1177,7 @@
     },
     // ===== Parte 2 · ¿Sentido o puntos? =====
     {
-      parte: '¿Sentido o puntos?',
+      parte: 'Estación 2 · Sentido o puntos',
       nombre: 'Dos tareas, el mismo pago',
       notas: 'Los puntos no valen nada fuera de la clase, y eso está bien: lo que interesa es hacia dónde va la elección cuando lo único que cambia es si se puede dar sentido. Patrón esperado: muchos eligen la puerta azul, pero no todos (en Bordieri et al., 2016, menos de la mitad mostró una preferencia clara). Marca 1 (azul) o 2 (naranja).',
       async ejecutar() {
@@ -1186,7 +1193,7 @@
       },
     },
     {
-      parte: '¿Sentido o puntos?',
+      parte: 'Estación 2 · Sentido o puntos',
       nombre: 'La tarea al azar paga más',
       notas: 'La misma elección dos veces más, con otro pago para la puerta naranja. Patrón esperado: azul con pago igual; menos azul a medida que sube el pago de la naranja. Buena noticia para la clínica: si la coherencia es una consecuencia más, otras consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en el paso 16.',
       async ejecutar() {
@@ -1210,7 +1217,7 @@
     },
     // ===== Parte 3 · La red de Ignacio / Renata =====
     {
-      parte: `La red de ${P}`,
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: CFG.red.map((x) => x.charAt(0) + x.slice(1).toLowerCase()).join(' · '),
       notas: `Remarca que no se analiza si la red es verdadera, sino cómo se mantiene. Es la misma estructura que ${CA}, ${CB} y ${CC}, con otro contenido. Enlaza con las diapositivas "Yo = inútil" (págs. 194 y 195): "yo" en coordinación con "inútil", y por jerarquía todo lo que entra en esa clase ("no habla mucho", "falla en todo", "no hace bien las cosas").`,
       async ejecutar() {
@@ -1224,7 +1231,7 @@
       },
     },
     {
-      parte: `La red de ${P}`,
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: 'Tres experiencias que no encajan',
       notas: t(
         'Ahora la clase predice qué pensaría Ignacio. No hay datos de cuál de las dos opciones elige más la gente: lo que importa es qué le pasa a la red en cada caso. Orden fijo: 1 le cambia el sentido · 2 deja que cuente.',
@@ -1249,7 +1256,7 @@
       },
     },
     {
-      parte: `La red de ${P}`,
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: 'Una experiencia ambigua',
       notas: 'Es el mismo fenómeno que los dibujos del paso 4: ante algo que no tiene un sentido claro, damos uno, y el que damos depende de la historia. En Bordieri et al. (2016), las personas ordenaron estímulos ambiguos de forma "congruente con su historia de aprendizaje previa". La regla queda en pantalla para el paso 17.',
       async ejecutar() {
@@ -1268,7 +1275,7 @@
       },
     },
     {
-      parte: `La red de ${P}`,
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: 'Resultados: lo mismo que hicieron con los dibujos',
       notas: `Es la idea central. Una precisión de lenguaje: "la red se defiende" es una forma de hablar. La red no hace nada: es ${P} quien le cambia el sentido a lo que no encaja, porque, para la RFT, que encaje lo refuerza. Que a lo que no encaja se le cambie el sentido está en Villatte et al. (2016) y en la diapositiva de la pág. 197; que lo nuevo se sume sin borrar lo anterior, en Hayes, Strosahl y Wilson (2014). El ciclo sigue la diapositiva de la pág. 183.`,
       async ejecutar() {
@@ -1300,7 +1307,7 @@
     },
     // ===== Cierre =====
     {
-      parte: 'Cierre',
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: 'Los dos lados de la coherencia',
       notas: 'Sin coherencia no habría lenguaje. El problema no es la coherencia: es cuando es lo único que pesa.',
       async ejecutar() {
@@ -1331,7 +1338,7 @@
       },
     },
     {
-      parte: 'Cierre',
+      parte: 'Estación 3 · Cuando la historia es sobre mí',
       nombre: 'En consulta: de "¿es verdad?" a "¿te sirve?"',
       notas: 'Conecta con el lab 05: discutir el contenido suele agregar relaciones a la red sin quitar la original. Ahora sabemos además que la persona suele cambiarle el sentido a lo que no encaja (Villatte et al., 2016). Cambiar el criterio de "verdad" a "funcionalidad" es lo que ACT llama workability. Y la parte 2 da una pista: si algo importa más que tener razón, la elección puede cambiar. Eso es el lab 08 (valores).',
       async ejecutar() {
@@ -1486,13 +1493,13 @@
       if (!ALUMNO) {
         const despuesDe = PASOS[i + 1];
         const supuestos = Object.entries(PRODUCE).filter(([c, paso]) => paso < i && supuesto(c));
-        notas.replaceChildren(
+        notas.replaceChildren(...[
           el('p', { class: 'esc-notas__rotulo', text: `Notas para ti · ${p.parte}` }),
           el('p', { class: 'esc-notas__titulo', text: `${i + 1}. ${p.nombre}` }),
           el('p', { text: p.notas }),
           supuestos.some(([c]) => ['cajas', 'deriv', 'puertas', 'red', 'ambigua'].includes(c)) ? el('p', { class: 'esc-notas__aviso', text: 'Saltaste pasos sin responder: los resultados muestran respuestas típicas.' }) : null,
           ...(despuesDe ? [el('p', { class: 'esc-notas__siguiente' }, 'Después: ', el('strong', { text: despuesDe.nombre }))] : []),
-        );
+        ].filter(Boolean));
         dibujarIndice();
       }
       if (i > 0) guardar(i);
