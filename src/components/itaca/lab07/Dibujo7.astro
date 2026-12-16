@@ -1,0 +1,215 @@
+---
+// Lab 07 · Dibujos de las tres estaciones (tracking, pliance, augmenting), del paraguas y del consultorio.
+// Se usan en las dos versiones: en la parada «Entender» del alumno y, como <template>, en el modo presentación docente
+// (el motor public/js/itaca-lab07-experimento.js los clona). Estilos y animaciones: src/styles/itaca-lab07-dibujos.css.
+// Las animaciones arrancan cuando un antepasado tiene .is-visto y se repiten solas. Sin estilos en línea (CSP).
+// Datos de cada escena: src/data/itaca-lab07-estaciones.ts.
+import type { Dibujo7 } from '../../../data/itaca-lab07-estaciones';
+interface Props { cual: Dibujo7; alt: string; consultante?: string }
+const { cual, alt, consultante = 'Consultante' } = Astro.props;
+const puntos = Array.from({ length: 10 }, (_, k) => ({ k: k + 1, x: 72 + (k % 5) * 50, y: k < 5 ? 124 : 170 }));
+const columnas = [
+  { x: 95, nombre: 'Marta', tipo: 'Pliance', c: 1 },
+  { x: 260, nombre: 'Bruno', tipo: 'Tracking', c: 2 },
+  { x: 425, nombre: 'Iris', tipo: 'Augmenting', c: 3 },
+];
+---
+{cual === 'gps' && (
+  <svg class="d7 d7--gps" viewBox="0 0 520 260" role="img" aria-label={alt}>
+    <rect class="d7-fondo" x="0" y="0" width="520" height="260" rx="22" />
+    <g class="d7-tel">
+      <rect class="d7-tel__caja" x="24" y="32" width="118" height="196" rx="18" />
+      <rect class="d7-tel__pantalla" x="34" y="54" width="98" height="152" rx="8" />
+      <text class="d7-t d7-t--chica" x="83" y="84">Gira a la</text>
+      <text class="d7-t d7-t--chica" x="83" y="101">derecha</text>
+      <path class="d7-tel__flecha" d="M66 182 V136 H104 M94 124 L106 136 L94 148" />
+    </g>
+    <rect class="d7-calle" x="160" y="150" width="250" height="40" />
+    <rect class="d7-calle" x="360" y="26" width="40" height="164" />
+    <path class="d7-calle__linea" d="M172 170 H372 M380 180 V34" />
+    <g class="d7-bandera"><path class="d7-bandera__palo" d="M414 56 V16" /><path class="d7-bandera__tela" d="M414 16 L440 24 L414 32 Z" /></g>
+    <g class="d7-valla">
+      <rect x="350" y="88" width="60" height="18" rx="4" />
+      <text class="d7-valla__t" x="380" y="101">OBRAS</text>
+      <path class="d7-valla__pata" d="M356 106 V118 M404 106 V118" />
+    </g>
+    <g class="d7-auto">
+      <rect class="d7-auto__caja" x="-17" y="-11" width="34" height="22" rx="7" />
+      <rect class="d7-auto__vidrio" x="4" y="-8" width="8" height="16" rx="2" />
+    </g>
+    <text class="d7-t d7-ok-t" x="462" y="70">¡Llegaste!</text>
+    <text class="d7-alerta" x="420" y="140">!</text>
+    <text class="d7-t d7-etapa d7-etapa--1" x="285" y="232">Hasta ahora: la regla funciona</text>
+    <text class="d7-t d7-etapa d7-etapa--2" x="285" y="232">Un día: obras que la app no conoce</text>
+  </svg>
+)}
+
+{cual === 'abrigo' && (
+  <svg class="d7 d7--abrigo" viewBox="0 0 520 260" role="img" aria-label={alt}>
+    <rect class="d7-fondo" x="0" y="0" width="520" height="260" rx="22" />
+    <path class="d7-mirada" d="M142 128 L330 92 L330 222 Z" />
+    <path class="d7-suelo" d="M10 222 H510" />
+    <g class="d7-casa">
+      <path class="d7-casa__techo" d="M14 96 L66 54 L118 96 Z" />
+      <rect class="d7-casa__muro" x="22" y="94" width="88" height="128" />
+      <rect class="d7-casa__puerta" x="66" y="156" width="30" height="66" rx="3" />
+      <rect class="d7-casa__ventana" x="34" y="112" width="24" height="24" rx="3" />
+    </g>
+    <g class="d7-persona d7-persona--madre">
+      <path class="d7-cuerpo" d="M113 192 Q114 150 128 146 Q142 150 143 192 Z" />
+      <path class="d7-pierna" d="M122 192 V220 M134 192 V220" />
+      <circle class="d7-cara" cx="128" cy="130" r="13" />
+      <path class="d7-pelo" d="M114 130 Q114 112 128 112 Q142 112 142 130 Q140 120 128 120 Q118 121 114 130 Z" />
+    </g>
+    <g class="d7-ojo"><path d="M112 82 Q128 68 144 82 Q128 96 112 82 Z" /><circle cx="128" cy="82" r="5" /></g>
+    <g class="d7-nino">
+      <path class="d7-pierna" d="M-4 -18 V0 M4 -18 V0" />
+      <path class="d7-remera" d="M-11 -18 Q-10 -42 0 -44 Q10 -42 11 -18 Z" />
+      <path class="d7-abrigo" d="M-13 -16 Q-12 -44 0 -46 Q12 -44 13 -16 Z" />
+      <path class="d7-abrigo-mano" d="M12 -34 H24 L26 -18 H14 Z" />
+      <circle class="d7-cara" cx="0" cy="-56" r="10" />
+      <path class="d7-pelo" d="M-10 -58 Q-10 -68 0 -68 Q10 -68 10 -58 Q6 -63 0 -63 Q-6 -63 -10 -58 Z" />
+    </g>
+    <g class="d7-edificio">
+      <rect x="330" y="70" width="84" height="152" />
+      <rect class="d7-edificio__ventana" x="344" y="86" width="18" height="18" /><rect class="d7-edificio__ventana" x="382" y="86" width="18" height="18" />
+      <rect class="d7-edificio__ventana" x="344" y="122" width="18" height="18" /><rect class="d7-edificio__ventana" x="382" y="122" width="18" height="18" />
+      <rect class="d7-edificio__ventana" x="344" y="158" width="18" height="18" /><rect class="d7-edificio__ventana" x="382" y="158" width="18" height="18" />
+    </g>
+    <text class="d7-t d7-t--morado" x="236" y="44">Mamá mira</text>
+    <text class="d7-t" x="466" y="44">Nadie mira</text>
+    <text class="d7-t d7-t--chica d7-saca" x="466" y="246">se saca el abrigo</text>
+  </svg>
+)}
+
+{cual === 'restaurante' && (
+  <svg class="d7 d7--resto" viewBox="0 0 520 260" role="img" aria-label={alt}>
+    <rect class="d7-panel d7-panel--1" x="8" y="8" width="244" height="244" rx="20" />
+    <rect class="d7-panel d7-panel--2" x="268" y="8" width="244" height="244" rx="20" />
+    <g class="d7-local">
+      <rect class="d7-local__muro" x="132" y="78" width="104" height="104" />
+      <path class="d7-local__toldo" d="M126 78 H242 L234 98 H134 Z" />
+      <rect class="d7-local__puerta" x="170" y="128" width="28" height="54" rx="3" />
+      <text class="d7-t d7-t--chica" x="184" y="70">Restaurante</text>
+    </g>
+    <g class="d7-persona d7-persona--amigo">
+      <path class="d7-cuerpo" d="M40 166 Q41 128 54 124 Q67 128 68 166 Z" />
+      <path class="d7-pierna" d="M49 166 V182 M59 166 V182" />
+      <path class="d7-brazo" d="M64 136 L96 122" />
+      <circle class="d7-cara" cx="54" cy="110" r="12" />
+    </g>
+    <g class="d7-persona d7-persona--tu">
+      <path class="d7-cuerpo d7-cuerpo--tu" d="M84 166 Q85 132 98 128 Q111 132 112 166 Z" />
+      <path class="d7-pierna" d="M93 166 V182 M103 166 V182" />
+      <circle class="d7-cara" cx="98" cy="114" r="12" />
+    </g>
+    <g class="d7-globito"><rect x="22" y="50" width="78" height="32" rx="14" /><text class="d7-t d7-t--chica" x="61" y="71">¡Vamos!</text></g>
+    <path class="d7-suelo" d="M24 182 H240" />
+    <text class="d7-t" x="130" y="214">1.ª vez: vas por tu amigo</text>
+    <text class="d7-t d7-t--morado d7-t--fuerte" x="130" y="238">pliance</text>
+    <path class="d7-flecha-paneles" d="M246 130 H274 M266 122 L274 130 L266 138" />
+    <ellipse class="d7-plato" cx="390" cy="140" rx="74" ry="26" />
+    <ellipse class="d7-plato__centro" cx="390" cy="136" rx="46" ry="14" />
+    <circle class="d7-comida d7-comida--1" cx="372" cy="128" r="10" /><circle class="d7-comida d7-comida--2" cx="394" cy="124" r="11" /><circle class="d7-comida d7-comida--3" cx="412" cy="132" r="9" />
+    <path class="d7-vapor" d="M372 104 q-6 -10 0 -20 M394 100 q-6 -10 0 -20 M414 106 q-6 -10 0 -20" />
+    <path class="d7-estrella d7-estrella--1" d="M350 44 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 z" />
+    <path class="d7-estrella d7-estrella--2" d="M390 34 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 z" />
+    <path class="d7-estrella d7-estrella--3" d="M430 44 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 z" />
+    <text class="d7-t" x="390" y="214">2.ª vez: vuelves porque es rico</text>
+    <text class="d7-t d7-t--azul d7-t--fuerte" x="390" y="238">tracking</text>
+  </svg>
+)}
+
+{cual === 'super' && (
+  <svg class="d7 d7--super" viewBox="0 0 520 260" role="img" aria-label={alt}>
+    <rect class="d7-fondo" x="0" y="0" width="520" height="260" rx="22" />
+    <rect class="d7-tarjeta" x="30" y="62" width="284" height="150" rx="16" />
+    <text class="d7-tarjeta__t" x="50" y="90">TARJETA DEL SÚPER</text>
+    {puntos.map((p) => <circle class={`d7-pto d7-pto--${p.k}`} cx={p.x} cy={p.y} r="15" />)}
+    <g class="d7-cartel">
+      <rect x="336" y="34" width="168" height="72" rx="12" />
+      <text class="d7-cartel__t" x="420" y="64">10 puntos =</text>
+      <text class="d7-cartel__t d7-cartel__t--grande" x="420" y="90">1 café</text>
+    </g>
+    <g class="d7-taza">
+      <path class="d7-taza__cuerpo" d="M382 150 H446 L440 196 Q438 206 428 206 H400 Q390 206 388 196 Z" />
+      <path class="d7-taza__asa" d="M444 160 Q466 160 462 176 Q458 190 440 188" />
+      <path class="d7-vapor" d="M402 140 q-6 -10 0 -20 M416 138 q-6 -10 0 -20 M430 140 q-6 -10 0 -20" />
+    </g>
+    <text class="d7-t d7-etapa d7-etapa--1" x="172" y="240">Los puntos no valen nada</text>
+    <text class="d7-t d7-etapa d7-etapa--2 d7-t--ok" x="172" y="240">Una frase les crea un valor</text>
+  </svg>
+)}
+
+{cual === 'hielo' && (
+  <svg class="d7 d7--hielo" viewBox="0 0 520 260" role="img" aria-label={alt}>
+    <rect class="d7-fondo" x="0" y="0" width="520" height="260" rx="22" />
+    <g class="d7-hombre">
+      <path class="d7-piel" d="M106 184 Q110 160 140 156 Q170 160 174 184 Z" />
+      <circle class="d7-cara" cx="140" cy="132" r="22" />
+      <path class="d7-pelo" d="M118 130 Q118 106 140 106 Q162 106 162 130 Q156 118 140 118 Q126 118 118 130 Z" />
+      <path class="d7-boca" d="M132 144 l4 -3 4 3 4 -3 4 3" />
+    </g>
+    <path class="d7-agua" d="M44 180 H236 V192 H44 Z" />
+    <path class="d7-tina" d="M36 178 H244 L228 236 H52 Z" />
+    <rect class="d7-cubo" x="60" y="168" width="20" height="20" rx="3" transform="rotate(-12 70 178)" />
+    <rect class="d7-cubo" x="190" y="166" width="22" height="22" rx="3" transform="rotate(14 201 177)" />
+    <rect class="d7-cubo" x="214" y="172" width="16" height="16" rx="3" transform="rotate(-8 222 180)" />
+    <text class="d7-brr" x="196" y="122">brrr</text>
+    <g class="d7-pensamiento">
+      <circle class="d7-nube" cx="190" cy="92" r="6" />
+      <circle class="d7-nube" cx="212" cy="74" r="10" />
+      <ellipse class="d7-nube" cx="360" cy="86" rx="138" ry="66" />
+      <path class="d7-monte" d="M262 130 L310 70 L338 98 L376 44 L426 130 Z" />
+      <path class="d7-nieve" d="M298 85 L310 70 L322 85 Z M362 64 L376 44 L390 64 Z" />
+      <path class="d7-bandera__palo" d="M376 44 V18" />
+      <path class="d7-bandera__tela d7-bandera__tela--polo" d="M376 18 L398 25 L376 32 Z" />
+      <text class="d7-t d7-t--chica" x="456" y="76">Polo</text>
+    </g>
+    <text class="d7-t d7-dice" x="260" y="256">«Esto es para llegar al Polo»</text>
+  </svg>
+)}
+
+{cual === 'paraguas' && (
+  <svg class="d7 d7--paraguas" viewBox="0 0 520 290" role="img" aria-label={alt}>
+    {columnas.map((col) => (
+      <g class={`d7-col d7-col--${col.c}`}>
+        <rect class="d7-col__fondo" x={col.x - 78} y="6" width="156" height="278" rx="18" />
+        {col.c === 1 && <g class="d7-razon d7-ojo"><path d={`M${col.x - 20} 46 Q${col.x} 28 ${col.x + 20} 46 Q${col.x} 64 ${col.x - 20} 46 Z`} /><circle cx={col.x} cy="46" r="6" /></g>}
+        {col.c === 2 && <g class="d7-razon d7-lluvia"><path class="d7-lluvia__nube" d={`M${col.x - 26} 52 Q${col.x - 30} 34 ${col.x - 12} 34 Q${col.x - 6} 20 ${col.x + 8} 26 Q${col.x + 28} 24 ${col.x + 26} 44 Q${col.x + 32} 54 ${col.x + 20} 56 H${col.x - 20} Q${col.x - 30} 56 ${col.x - 26} 52 Z`} /><path class="d7-lluvia__gotas" d={`M${col.x - 14} 64 l-4 10 M${col.x} 64 l-4 10 M${col.x + 14} 64 l-4 10`} /></g>}
+        {col.c === 3 && <path class="d7-razon d7-corazon" d={`M${col.x} 66 C${col.x - 30} 46 ${col.x - 22} 24 ${col.x} 36 C${col.x + 22} 24 ${col.x + 30} 46 ${col.x} 66 Z`} />}
+        <path class="d7-paraguas__tela" d={`M${col.x - 44} 132 Q${col.x} 82 ${col.x + 44} 132 Z`} />
+        <path class="d7-paraguas__mango" d={`M${col.x} 132 V188 q0 8 -8 8 q-6 0 -6 -6`} />
+        <path class="d7-cuerpo" d={`M${col.x - 16} 222 Q${col.x - 15} 176 ${col.x} 172 Q${col.x + 15} 176 ${col.x + 16} 222 Z`} />
+        <path class="d7-pierna" d={`M${col.x - 7} 222 V244 M${col.x + 7} 222 V244`} />
+        <circle class="d7-cara" cx={col.x} cy="156" r="13" />
+        <text class="d7-t d7-t--fuerte" x={col.x} y="264">{col.nombre}</text>
+        <text class={`d7-t d7-t--chica d7-tipo d7-tipo--${col.c}`} x={col.x} y="280">{col.tipo}</text>
+      </g>
+    ))}
+  </svg>
+)}
+
+{cual === 'consulta' && (
+  <svg class="d7 d7--consulta" viewBox="40 70 480 170" role="img" aria-label={alt}>
+    <ellipse class="d7-alfombra" cx="280" cy="222" rx="230" ry="18" />
+    <g class="d7-mesa"><rect x="252" y="160" width="56" height="8" rx="4" /><rect x="262" y="168" width="6" height="46" /><rect x="292" y="168" width="6" height="46" />
+      <path class="d7-maceta" d="M268 160 l4 -18 h16 l4 18 z" /><path class="d7-hoja" d="M280 142 q-14 -18 -4 -34 q10 14 4 34 M280 142 q14 -16 6 -30 q-12 10 -6 30" /></g>
+    <g class="d7-sentada d7-sentada--t">
+      <path class="d7-silla" d="M70 214 v-70 q0 -14 14 -14 h10 v54 h86 v30" />
+      <path class="d7-cuerpo" d="M112 182 q-6 -56 30 -64 q34 6 28 64 z" />
+      <path class="d7-pierna-sentada" d="M140 182 h54 v34" />
+      <circle class="d7-cara" cx="146" cy="96" r="22" />
+      <path class="d7-pelo" d="M124 94 q2 -28 26 -26 q20 2 20 22 q-12 -10 -46 4" />
+      <text class="d7-t d7-t--chica" x="146" y="236">Terapeuta</text>
+    </g>
+    <g class="d7-sentada d7-sentada--c">
+      <path class="d7-silla" d="M490 214 v-70 q0 -14 -14 -14 h-10 v54 h-86 v30" />
+      <path class="d7-cuerpo d7-cuerpo--c" d="M448 182 q6 -56 -30 -64 q-34 6 -28 64 z" />
+      <path class="d7-pierna-sentada" d="M420 182 h-54 v34" />
+      <circle class="d7-cara" cx="414" cy="96" r="22" />
+      <path class="d7-pelo" d="M392 100 q-4 -34 24 -34 q26 0 26 30 q0 18 -6 28 q2 -24 -10 -32 q-14 10 -34 8" />
+      <text class="d7-t d7-t--chica" x="414" y="236">{consultante}</text>
+    </g>
+  </svg>
+)}

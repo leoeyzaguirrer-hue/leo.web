@@ -42,18 +42,7 @@
 @keyframes ie7-halo { 0%, 54% { opacity: 0; transform: scale(1); } 56% { opacity: .9; transform: scale(1); } 72% { opacity: 0; transform: scale(1.8); } 74% { opacity: .9; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes ie7-enciende { 0%, 52% { fill: #8fb3df; } 58%, 92% { fill: var(--ie7-azul); } 100% { fill: #8fb3df; } }
 
-/* Tramo 2: cuatro trabas que se iluminan una a una (bucle de 10 s) */
-.ie7-tarjeta { fill: #fff; stroke: var(--ie7-azul); stroke-width: 2.5; }
-.ie7-rama { fill: none; stroke: var(--t-linea); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.ie7-traba rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
-.ie7-traba-t { font-size: 15px; font-weight: 700; fill: var(--t-hondo); }
-.is-visto .ie7-traba rect { animation: ie7-traba 10s ease infinite; }
-.is-visto .ie7-traba--2 rect { animation-delay: 2.5s; }
-.is-visto .ie7-traba--3 rect { animation-delay: 5s; }
-.is-visto .ie7-traba--4 rect { animation-delay: 7.5s; }
-@keyframes ie7-traba { 0% { fill: #fff; stroke: var(--t-linea); } 4%, 22% { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 3; } 28%, 100% { fill: #fff; stroke: var(--t-linea); stroke-width: 2; } }
-
-/* Tramo 3: dos filas de ensayos (bucle de 10 s; cada ensayo entra medio segundo después del anterior) */
+/* Tramo 2: dos filas de ensayos (bucle de 10 s; cada ensayo entra medio segundo después del anterior) */
 .ie7-ens { stroke-width: 3; }
 .ie7-ens--azul { fill: var(--ie7-azul); stroke: var(--ie7-azul-borde); }
 .ie7-ens--amarillo { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); }
@@ -66,63 +55,58 @@
 .is-visto .ie7-k8 { animation-delay: 2.8s; } .is-visto .ie7-k9 { animation-delay: 3.2s; } .is-visto .ie7-k10 { animation-delay: 3.6s; }
 @keyframes ie7-ens { 0% { opacity: 0; } 4%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
 
-/* Tramo 4: tres caminos desde el mismo botón (bucle de 9 s) */
-.ie7-via { fill: none; stroke: var(--t-linea); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 3 10; }
-.ie7-col rect { fill: #fff; stroke: var(--t-linea); stroke-width: 2; }
-.ie7-ojo path { fill: #fff; stroke: var(--t-hondo); stroke-width: 3; }
-.ie7-ojo circle { fill: var(--t-hondo); }
-.ie7-marcador rect { fill: var(--t-hondo); }
-.ie7-marcador-t { font-size: 20px; font-weight: 800; fill: var(--ie7-amarillo); }
-.ie7-lupa circle { fill: #fff6d6; stroke: var(--t-hondo); stroke-width: 3; }
-.ie7-lupa path { stroke: var(--t-hondo); stroke-width: 6; stroke-linecap: round; }
-.ie7-lupa-t { font-size: 16px; font-weight: 800; fill: var(--ie7-amarillo-borde); }
-.is-visto .ie7-col rect { animation: ie7-col 9s ease infinite; }
-.is-visto .ie7-via { animation: ie7-via 9s ease infinite, ie-marcha 1s linear infinite; }
-.is-visto .ie7-col--2 rect, .is-visto .ie7-via--2 { animation-delay: 3s; }
-.is-visto .ie7-col--3 rect, .is-visto .ie7-via--3 { animation-delay: 6s; }
-.is-visto .ie7-via--2 { animation-delay: 3s, 0s; } .is-visto .ie7-via--3 { animation-delay: 6s, 0s; }
-@keyframes ie7-col { 0% { fill: #fff; stroke: var(--t-linea); } 5%, 30% { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 3; } 36%, 100% { fill: #fff; stroke: var(--t-linea); stroke-width: 2; } }
-@keyframes ie7-via { 0% { stroke: var(--t-linea); } 5%, 30% { stroke: var(--t-morado); } 36%, 100% { stroke: var(--t-linea); } }
-.ie7-lupa { transform-box: fill-box; transform-origin: center; }
-.is-visto .ie7-lupa { animation: ie-brilla 3s ease-in-out infinite; }
-
-/* Tramo 5: formativo (crea) y motivador (aviva) (bucle de 9 s) */
-.ie7-moneda circle { stroke-width: 3; }
-.ie7-moneda--crea circle { fill: var(--ie7-gris); stroke: #8aa0b6; }
-.ie7-moneda--aviva circle { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); }
-.ie7-moneda-t { font-size: 15px; font-weight: 700; fill: var(--t-hondo); }
-.ie7-reloj { fill: none; stroke: var(--t-hondo); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.ie7-dice rect { fill: #f6ecf6; stroke: var(--t-morado); stroke-width: 2; }
-.ie7-dice-t { font-size: 14px; font-weight: 600; fill: var(--t-morado); font-style: italic; }
-.ie7-efecto { font-size: 15px; font-weight: 700; fill: var(--t-ok); }
-.ie7-moneda--aviva { transform-box: fill-box; transform-origin: center; }
-.is-visto .ie7-dice { animation: ie7-dice 9s ease infinite; }
-.is-visto .ie7-efecto { animation: ie7-efecto 9s ease infinite; }
-.is-visto .ie7-moneda--crea circle { animation: ie7-crea 9s ease infinite; }
-.is-visto .ie7-moneda--aviva { animation: ie7-aviva 9s ease infinite; }
-@keyframes ie7-dice { 0%, 10% { opacity: 0; transform: translateY(10px); } 18%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes ie7-efecto { 0%, 40% { opacity: 0; } 48%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ie7-crea { 0%, 30% { fill: var(--ie7-gris); stroke: #8aa0b6; } 42%, 90% { fill: var(--ie7-amarillo); stroke: var(--ie7-amarillo-borde); } 100% { fill: var(--ie7-gris); stroke: #8aa0b6; } }
-@keyframes ie7-aviva { 0%, 30% { transform: scale(1); filter: none; } 42%, 88% { transform: scale(1.22); filter: drop-shadow(0 0 10px rgba(253, 193, 20, .9)); } 100% { transform: scale(1); filter: none; } }
-
-/* Tramo 6: la balanza del corto y el largo plazo (bucle de 10 s) */
-.ie7-pie { fill: var(--t-hondo); stroke: var(--t-hondo); stroke-width: 4; stroke-linejoin: round; }
-.ie7-barra { stroke: var(--t-hondo); stroke-width: 6; stroke-linecap: round; }
-.ie7-eje { fill: var(--ie7-amarillo); stroke: var(--t-hondo); stroke-width: 2; }
-.ie7-cuerda { fill: none; stroke: var(--t-suave); stroke-width: 2; }
-.ie7-plato { fill: #fff; stroke: var(--t-hondo); stroke-width: 3; }
-.ie7-carga rect { fill: var(--t-ok-suave); stroke: var(--t-ok); stroke-width: 2; }
-.ie7-carga--1 rect, .ie7-carga--2 rect { fill: var(--t-mal-suave); stroke: var(--t-mal); }
-.ie7-carga-t { font-size: 13px; font-weight: 700; fill: var(--t-tinta); }
-.ie7-viga { transform-box: view-box; transform-origin: 260px 120px; }
-.is-visto .ie7-viga { animation: ie7-viga 10s ease-in-out infinite; }
-.is-visto .ie7-carga--1 { animation: ie7-cae-1 10s ease infinite; }
-.is-visto .ie7-carga--2 { animation: ie7-cae-2 10s ease infinite; }
-@keyframes ie7-viga { 0%, 8% { transform: rotate(0); } 16%, 36% { transform: rotate(-8deg); } 48% { transform: rotate(-2deg); } 62%, 90% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
-@keyframes ie7-cae-1 { 0%, 36% { opacity: 0; transform: translateY(-40px); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes ie7-cae-2 { 0%, 50% { opacity: 0; transform: translateY(-40px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-
 .ie7-limite { margin-top: 12px; font-size: 15px; opacity: .85; }
+
+/* Tramos 3 a 5: las estaciones (tracking, pliance, augmenting). Dibujos: itaca-lab07-dibujos.css */
+.ie7-est__t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.ie7-lema { font-size: .62em; font-style: italic; font-weight: 400; color: var(--t-suave); }
+.ie7-def { font-size: 18px; }
+.ie7-escena { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.ie7-escena .ie-fig { padding: 10px; }
+.ie7-escena__txt p { margin: 0; }
+.ie7-escena__t { margin: 0 0 6px; font-size: 19px; font-weight: 700; color: var(--t-hondo); }
+.ie7-rotulo { margin: 0 0 2px !important; font: 600 12px/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--t-morado); }
+.ie7-escena__txt p:last-child { font-size: 16.5px; line-height: 1.65; }
+.ie7-escena__txt strong, .ie7-nota strong, .ie7-piensa p strong, .ie7-prueba strong, .ie7-pregunta strong, .ie7-balanza strong, .ie7-extra strong { color: var(--t-morado); }
+.ie7-consulta { display: grid; gap: 8px; padding: 20px; border-radius: 20px; background: #fbf7fb; border: 1px solid #ecdcec; }
+.ie7-consulta .ie-kicker, .ie7-consulta .ie7-escena__t { margin: 0; }
+.ie7-consulta__cuerpo { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: center; }
+.ie7-dialogo { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ie7-globo { display: grid; gap: 2px; max-width: 90%; padding: 9px 14px; border-radius: 16px; font-size: 16px; line-height: 1.5; font-weight: 300; }
+.ie7-globo--t { justify-self: start; background: #fff; border: 1px solid var(--t-linea); border-bottom-left-radius: 4px; }
+.ie7-globo--c { justify-self: end; background: #f3e8f2; border: 1px solid #ecdcec; border-bottom-right-radius: 4px; }
+.ie7-globo__quien { font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-suave); }
+.ie7-nota { margin: 4px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--t-tinta); }
+.ie7-aviso { margin: 0; font-size: 13px; font-style: italic; color: var(--t-suave); }
+.ie7-piensa { border-radius: 18px; border: 2px dashed var(--t-amarillo); background: #fffbea; }
+.ie7-piensa summary { display: grid; gap: 8px; padding: 16px 18px; cursor: pointer; list-style: none; }
+.ie7-piensa summary::-webkit-details-marker { display: none; }
+.ie7-piensa .ie-kicker { margin: 0; color: #7a5a00; }
+.ie7-piensa__p { font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--t-tinta); }
+.ie7-piensa__ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.ie7-piensa__ops span { padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid #f0d98a; font-size: 15px; }
+.ie7-piensa__abrir { justify-self: start; font-size: 15px; font-weight: 600; color: var(--t-azul); text-decoration: underline; text-underline-offset: 3px; }
+.ie7-piensa[open] .ie7-piensa__abrir { display: none; }
+.ie7-piensa > p { margin: 0; padding: 0 18px 16px; font-size: 16.5px; line-height: 1.6; }
+.ie7-prueba { padding: 16px 20px; border-radius: 18px; background: #fff; border: 2px solid var(--t-linea); border-top: 6px solid var(--t-morado); text-align: center; }
+.ie7-prueba--tracking { border-top-color: var(--t-azul); }
+.ie7-prueba--augmenting { border-top-color: var(--t-ok); }
+.ie7-prueba p { margin: 0; }
+.ie7-prueba__p { font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--t-tinta); margin: 0 0 4px !important; }
+.ie7-balanza { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ie7-balanza__col { padding: 14px 16px; border-radius: 16px; }
+.ie7-balanza__col p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.ie7-balanza__col--ayuda { background: var(--t-ok-suave); border: 1px solid #9fd4bf; }
+.ie7-balanza__col--atrapa { background: var(--t-mal-suave); border: 1px solid #f0bfa0; }
+.ie7-balanza__t { font: 600 12px/1.2 var(--font-sans) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--t-suave); margin-bottom: 6px !important; }
+.ie7-extra { margin: 0; font-size: 15.5px; font-style: italic; color: var(--t-suave); }
+/* Tramo 6: las tres preguntas */
+.ie7-preguntas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ie7-pregunta { padding: 14px 16px; border-radius: 16px; background: #fff; border: 2px solid var(--t-linea); border-top: 6px solid var(--t-morado); }
+.ie7-pregunta--2 { border-top-color: var(--t-azul); }
+.ie7-pregunta--3 { border-top-color: var(--t-ok); }
+.ie7-pregunta p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.ie7-pregunta .ie7-prueba__p { font-size: 18px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ie7 *, .ie7 *::before { animation: none !important; }
@@ -131,17 +115,18 @@
 
 /* Celular (docs/itaca/movil.md). Va aquí y no en itaca-movil.css: en el build esta hoja carga después y la pisaría. */
 @media (max-width: 600px) {
+  .ie7-escena, .ie7-consulta__cuerpo, .ie7-balanza, .ie7-preguntas { grid-template-columns: 1fr; }
+  .ie7-consulta { padding: 14px; }
+  .ie7-globo, .ie7-nota, .ie7-balanza__col p, .ie7-pregunta p, .ie7-extra, .ie7-piensa__ops span { font-size: 17px; }
+  .ie7-escena__txt p:last-child, .ie7-piensa > p, .ie7-def, .ie7-piensa__p { font-size: 18px; }
+  .ie7-piensa__ops span { min-height: 44px; display: inline-flex; align-items: center; }
+  .ie7-piensa summary { min-height: 44px; }
   .ie7-rel { font-size: 16px; }
   .ie7-chip-t { font-size: 18px; }
   .ie7-boton-t { font-size: 16px; }
   .ie7-boton-t--osc { font-size: 12px; }
   .ie7-boton-t--chico { font-size: 13px; }
   .ie7-mas10 { font-size: 30px; }
-  .ie7-traba-t { font-size: 17px; }
-  .ie7-marcador-t { font-size: 22px; }
-  .ie7-moneda-t { font-size: 17px; }
-  .ie7-dice-t { font-size: 16px; }
-  .ie7-efecto { font-size: 18px; }
-  .ie7-carga-t { font-size: 15px; }
   .ie7-limite { font-size: 16px; }
 }
+.ie7-escena .ie-fig, .ie7-est ~ .ie-tramo .ie-fig { padding-top: 44px; }

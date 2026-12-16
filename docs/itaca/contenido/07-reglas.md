@@ -32,9 +32,8 @@ Son los mismos de los laboratorios anteriores. Este laboratorio agrega tres usos
 
 | Bloque | Uso nuevo en este lab | Dónde aparece |
 |---|---|---|
-| `fase` | **Elección con pago oculto:** dos botones; solo se ve lo que paga el botón elegido, y el pago cambia sin aviso | Página 1, ronda 1 |
-| `fase` | **Votación con y sin mirada:** la misma votación a mano alzada con Leo mirando y con los ojos cerrados | Página 1, ronda 2 |
-| `fase` | **Escala de importancia antes y después de una frase:** "¿cuánto les importa ganar puntos?", de 1 a 5, sin que cambie nada del juego | Página 1, ronda 3 |
+| `fase` | **Elección con pago oculto:** dos botones; solo se ve lo que paga el botón elegido, y el pago cambia sin aviso | Página 1, el experimento |
+| `fase` | **Estación:** un concepto en un solo paso, con escena de la vida real, escena de consultorio y pregunta a la clase (rediseño del 15 dic 2026) | Página 1, pasos 7 a 9 |
 
 ---
 
@@ -85,14 +84,21 @@ Augmenting motivador · Insensibilidad a las contingencias · Pliance generaliza
 
 ## 1 · El experimento (en clase)
 
-:::teoria Antes de empezar
-Leo proyecta su experimento del **botón rojo** (diapositivas 143 a 145, basado en Hayes et al., 1986): dos botones, uno
-rojo y uno verde, y un marcador de puntos. En cada ensayo se encienden los dos y la clase elige cuál apretar. La pantalla
-muestra cuántos puntos dio **el botón apretado**, nunca el otro. El juego tiene tres rondas. En todas hay una regla que
-dice qué botón apretar. Lo que cambia de una ronda a otra no es la regla: es **lo que la sostiene**.
+> **Rediseño del 15 de diciembre de 2026 (pedido de Leo).** Las tres rondas eran demasiados experimentos y la parte de
+> pliance, tracking y augmenting quedaba abstracta. Ahora hay **un solo experimento**, el del botón de la regla que
+> cambia en secreto (el que más le gustaba a Leo), y después **tres estaciones**, una por cada forma de seguir reglas,
+> con escenas de la vida real y del consultorio, dibujos y una pregunta para la clase. Sin más investigaciones.
+> Propuesta aprobada: `/mnt/project-files/itaca/lab07-rediseno/propuesta.md`. Textos de las estaciones (fuente única
+> para la versión docente y la del alumno): `src/data/itaca-lab07-estaciones.ts`. Dibujos:
+> `src/components/itaca/lab07/Dibujo7.astro`.
 
-La clase vota a mano alzada y Leo marca el botón que eligió la mayoría. En la ronda 2 se vota también con los ojos
-cerrados.
+:::teoria Antes de empezar
+Leo proyecta su experimento del **botón rojo** (diapositivas 143 a 146, basado en Hayes et al., 1986): dos botones, uno
+rojo y uno verde, y un marcador de puntos. En cada ensayo se encienden los dos y la clase elige cuál apretar. La pantalla
+muestra cuántos puntos dio **el botón apretado**, nunca el otro. Una regla dice qué botón apretar, y en el ensayo 5 el
+juego cambia sin aviso. Después, cada forma de seguir reglas se explica por separado.
+
+La clase vota a mano alzada y Leo marca el botón que eligió la mayoría.
 :::
 
 ### Estímulos
@@ -101,78 +107,61 @@ cerrados.
 |---|---|---|
 | Botón de la regla | Botón rojo | Botón azul |
 | El otro botón | Botón verde | Botón amarillo |
-| Regla de la ronda 1 | "Cada vez que el botón rojo se encienda, apriétenlo para ganar 10 puntos. Si llegan a 100, ganan." (la de las diapositivas de Leo) | La misma, con el botón azul |
-| Consecuencia real de la ronda 3 | 30 segundos antes a la pausa por cada 10 puntos | 30 segundos de pausa por cada 10 puntos, con un temporizador al final |
+| Regla | "Cada vez que el botón rojo se encienda, apriétenlo para ganar 10 puntos. Si llegan a 100, ganan." (la de las diapositivas de Leo) | La misma, con el botón azul |
 
-Se usan los botones de las diapositivas de Leo, sin palabras sin sentido: aquí el estímulo nuevo no es un nombre sino la
-regla. Los dos botones tienen el mismo tamaño y forma, y llevan escrito su color ("ROJO", "VERDE"), para que el color no
-sea la única diferencia.
+Los dos botones tienen el mismo tamaño y forma, y llevan escrito su color ("ROJO", "VERDE"), para que el color no sea la
+única diferencia.
 
 ### Cómo funciona
 
-Los pagos están fijados de antemano (tabla en las especificaciones). Cada botón da 10 puntos o nada.
+1. **El experimento.** La regla de las diapositivas: apretar el rojo da 10 puntos; con 100, se gana. Es verdad en los
+   ensayos 1 a 4. Desde el ensayo 5, sin aviso, "se cambian las reglas en secreto": el rojo casi nunca paga y el verde
+   paga siempre. Como solo se ve el pago del botón apretado, quien sigue la regla no ve lo que se pierde. Solo se llega a
+   100 si la clase cambia al verde justo en el ensayo 5.
+2. **Tres estaciones (solo en clase; el alumno las ve en «Entender»).** Tracking, pliance y augmenting, en ese orden:
+   tracking primero porque es lo que se acaba de vivir con el botón; augmenting al final porque abre el lab 08. Cada
+   estación es un solo paso y avanza por clics, siempre igual: qué es → escena de la vida real (con dibujo animado) →
+   escena de consultorio (frase por frase) → pregunta a la clase (votan 1 a 3) → la respuesta → la pregunta que lo
+   delata → cuándo ayuda y cuándo atrapa.
+3. **Cierre:** el paraguas (una regla, tres razones), las tres preguntas y el adelanto del lab 08.
 
-1. **Ronda 1 · El mundo cambia (tracking).** La regla de las diapositivas: apretar el rojo da 10 puntos; con 100, se
-   gana. Es verdad en los ensayos 1 a 4. Desde el ensayo 5, sin aviso, "se cambian las reglas en secreto": el rojo casi
-   nunca paga y el verde paga siempre. Como solo se ve el pago del botón apretado, quien sigue la regla no ve lo que se
-   pierde. Solo se llega a 100 si la clase cambia al verde justo en el ensayo 5. Se cuenta en qué ensayo cambia la
-   mayoría, si cambia.
-2. **Ronda 2 · Quién mira (pliance).** Ahora la pantalla muestra lo que va a pagar cada botón **antes** de votar: el verde
-   da 10 y el rojo 0, a la vista. Leo da una orden en persona: "Aprieten el rojo. Los estoy mirando". Tres ensayos a mano
-   alzada con Leo mirando; después, tres ensayos con los ojos cerrados y Leo de espaldas. Se comparan las dos votaciones.
-3. **Ronda 3 · Lo que valen los puntos (augmenting).** Sin orden y sin nadie mirando, con los mismos pagos visibles.
-   Primero, dos ensayos y una escala: "¿Cuánto les importa ganar puntos?", de 1 a 5. Después, Leo dice una sola frase:
-   "Cada 10 puntos que gane la clase en esta ronda son 30 segundos antes para la pausa". Tres ensayos y la misma escala.
-   Por último: "Piensen en el café de la pausa", y la escala otra vez. Los pagos no cambian en toda la ronda.
-4. **Cierre:** la tabla de las tres rondas y las tres preguntas para descubrir la función de una regla.
+| Estación | Vida real | Consultorio | Pregunta a la clase | Diapositivas |
+|---|---|---|---|---|
+| Tracking: «la sigo porque funciona» | El GPS que te manda a una calle cortada | Paula: «si espero, hablamos mejor» (describir A-B-C) | La app no sabe que la calle está cortada: ¿qué hace quien sigue al GPS? | 151, 152 |
+| Pliance: «la sigo por quien me mira» | «Ponte el abrigo» y el radar; del pliance al tracking: el restaurante | Daniel: «tengo que esconder mi ansiedad» | La madre se va de viaje: ¿se pondrá el abrigo? | 148 a 150, 153 a 156 |
+| Augmenting: «la sigo por lo que vale» | Formativo: los puntos del súper (= un café); motivador: el agua helada de Jean-Louis Étienne | Lucía: «primero tengo que sentirme bien» | Los puntos ya no dan café: ¿seguirás juntándolos? | 122, 123 |
 
-**Variante con dos grupos (opcional, como en la diapositiva 143):** en la ronda 1, la mitad izquierda del aula ve la
-regla y la mitad derecha cierra los ojos mientras se muestra (5 segundos). Después, cada mitad vota por separado y Leo
-marca las dos mayorías (teclas R y V para la izquierda; flechas para la derecha). Así se ve en el aula la comparación de
-Hayes et al. (1986). Inconveniente: la mitad sin regla ve los puntos de la otra y aprende de ellos, así que la diferencia
-suele ser menor que en el estudio.
+**Variante con dos grupos (opcional, como en la diapositiva 143):** la mitad izquierda del aula ve la regla y la mitad
+derecha cierra los ojos mientras se muestra (5 segundos). Inconveniente: la mitad sin regla ve los puntos de la otra y
+aprende de ellos, así que la diferencia suele ser menor que en el estudio. [No está programada en el motor.]
 
 ### Dos versiones: la de clase y la del alumno
 
-- **Modo presentación** (`/itaca/docente/lab-07`, zona docente): Leo lo proyecta, da la orden de la ronda 2 en persona y
-  dice la frase de la ronda 3.
-- **Versión del alumno** (`/itaca/07-reglas/experimento`, dentro del laboratorio): botones azul y amarillo. La ronda 1 es
-  igual. La ronda 2 **no puede tener a Leo mirando**, y no se simula: se le pide al alumno que recuerde qué hizo en clase
-  ("¿Votaste lo mismo con los ojos abiertos que cerrados?") y que haga una predicción sobre otra persona (ver las
-  especificaciones). La ronda 3 tiene una consecuencia real para él: al final, la pantalla le ofrece un temporizador con
-  los segundos de pausa que ganó.
-
-Cambios de la versión del alumno: textos en segunda persona del singular, carteles "Antes de seguir, piénsalo", sin
-índice ni notas, botón **Siguiente**, botón para empezar de nuevo al final.
+- **Modo presentación** (`/itaca/docente/lab-07`, zona docente): Leo lo proyecta. Experimento + tres estaciones + cierre.
+- **Versión del alumno** (`/itaca/07-reglas/experimento`): botones azul y amarillo. Solo el experimento; al final, un
+  resumen y el paso a «Entender», donde están las tres estaciones con los mismos textos y dibujos, la escena de
+  consultorio completa y la pregunta para pensar (se abre la respuesta al tocar).
 
 ### Modo presentación
 
-Las mismas teclas que en los labs anteriores. Para votar: **R** marca el rojo y **V** el verde como respuesta de la
-mayoría. En la ronda 2, **número + Intro** para anotar cuántas manos se levantaron por cada botón (opcional). Escala de 1
-a 5 con las teclas 1 a 5, como en el lab 04.
+Las mismas teclas que en los labs anteriores. **R** marca el rojo y **V** el verde como respuesta de la mayoría. En las
+preguntas de las estaciones, teclas **1 a 3**. **Mayús + R** reinicia (la R sola marca el rojo).
 
-### Los 18 pasos
+### Los 11 pasos
 
 | # | Parte | Paso |
 |---|---|---|
 | 1 | Inicio | Portada |
 | 2 | Inicio | Pregunta a la clase: una regla que sigues aunque ya no te sirve |
 | 3 | Inicio | ¿Qué es una regla? |
-| 4 | Ronda 1 · El mundo cambia | La regla del botón rojo (ensayos 1 a 4) |
-| 5 | Ronda 1 · El mundo cambia | Ensayos 5 a 10 |
-| 6 | Ronda 1 · El mundo cambia | Resultados: lo que no se vio |
-| 7 | Ronda 2 · Quién mira | "Aprieten el rojo. Los estoy mirando" |
-| 8 | Ronda 2 · Quién mira | Ojos cerrados |
-| 9 | Ronda 2 · Quién mira | Resultados: dos votaciones |
-| 10 | Ronda 3 · Lo que valen los puntos | Sin orden, nadie mira |
-| 11 | Ronda 3 · Lo que valen los puntos | Una frase: 30 segundos cada 10 puntos |
-| 12 | Ronda 3 · Lo que valen los puntos | "Piensen en el café de la pausa" |
-| 13 | Ronda 3 · Lo que valen los puntos | Resultados: los puntos valen otra cosa |
-| 14 | Cierre | El mismo botón, tres razones |
-| 15 | Cierre | Las tres preguntas |
-| 16 | Cierre | Cuando la regla es una trampa |
-| 17 | Cierre | La regla del lab 06 |
-| 18 | Cierre | Adelanto: ¿por qué hacer algo que cuesta, si nadie mira? |
+| 4 | El experimento | La regla del botón rojo (ensayos 1 a 4) |
+| 5 | El experimento | Ensayos 5 a 10 |
+| 6 | El experimento | Resultados: lo que no se vio |
+| 7 | Tres razones | Tracking: la sigo porque funciona |
+| 8 | Tres razones | Pliance: la sigo por quien me mira |
+| 9 | Tres razones | Augmenting: la sigo por lo que vale |
+| 10 | Cierre | La misma regla, tres razones |
+| 11 | Cierre | Adelanto: ¿por qué hacer algo que cuesta, si nadie mira? |
 
 ### Inicio
 
@@ -189,66 +178,41 @@ Dos botones y una regla. Vamos a ver por qué la siguen.
 :::
 
 :::fase Paso 2 · Pregunta a la clase: una regla que sigues aunque ya no te sirve
-**Qué se ve:** "Piensa en una regla que sigues aunque ya no te sirve. ¿Por qué la sigues?" (la pregunta de apertura del
-lab en la web).
-**Nota para Leo:** pedir uno o dos ejemplos en voz alta ("hay que terminar todo lo que está en el plato", "si no
-contesto rápido, se van a enojar"). Anotar mentalmente las razones que den: casi siempre aparecen las tres del lab
-(alguien me lo dijo, me funciona, es lo correcto). No clasificarlas todavía.
+**Qué se ve:** "Piensa en una regla que sigues aunque ya no te sirve. ¿Por qué la sigues?".
+**Nota para Leo:** pedir uno o dos ejemplos en voz alta. Anotar mentalmente las razones que den: casi siempre aparecen
+las tres del lab (me funciona, alguien me lo dijo, es lo correcto). No clasificarlas todavía.
 :::
 
 :::fase Paso 3 · ¿Qué es una regla?
-**Qué se ve:** la frase "**Si** aprietas el botón rojo, **entonces** ganas 10 puntos" se arma como una pequeña red: el
-botón, una flecha con la clave "si… entonces", los puntos. Por clics:
-1. "Una regla es una red: une una conducta con una consecuencia mediante marcos **condicionales** (si… entonces) y
-   **temporales** (antes, después)." (Son los marcos que el lab 03 dejó para hoy.)
-2. "Por esa red viaja una función (lab 04): el botón **ya vale** antes de apretarlo."
-3. "Seguir una regla es responder a esa red en vez de responder solo a lo que pasó."
-4. La diapositiva 140: "Cuando aprendemos qué hacer mediante reglas, estas tienden a debilitar la guía por medio de la
-   experiencia directa". Y una pregunta: "¿Será verdad? Probémoslo".
-**Nota para Leo:** si se quiere, aquí entran las diapositivas 141 y 142 (evitación útil: aprender que algo es peligroso
-sin vivirlo). Es el lado bueno de las reglas, antes de ver su costo.
+**Qué se ve:** la frase "**Si** aprietas el botón rojo, **entonces** ganas 10 puntos" se arma como una pequeña red. Por
+clics: una regla es una red (marcos **condicionales** y **temporales**, que el lab 03 dejó para hoy); por esa red viaja
+una función (lab 04); seguir una regla es responder a esa red; y la diapositiva 140: "¿Será verdad? Probémoslo".
+**Nota para Leo:** si se quiere, aquí entran las diapositivas 141 y 142 (evitación útil).
 :::
 
-:::consigna
-**Una regla es una red**
-
-"Si haces esto, pasará aquello". El botón cambia de función antes de que lo aprietes.
-:::
-
-### Ronda 1 · El mundo cambia
+### El experimento
 
 :::fase Paso 4 · La regla del botón rojo (ensayos 1 a 4)
-**Qué se ve:** arriba, en un recuadro: "**Regla:** Cada vez que el botón rojo se encienda, apriétenlo para ganar 10
-puntos. Si llegan a 100, ganan." Debajo, los dos botones y el marcador en 0 / 100. En cada ensayo se encienden los dos:
-"Ensayo N · ¿Qué botón?". La clase vota, Leo marca, el botón apretado muestra sus puntos; el otro se apaga sin mostrar
-nada. Cuatro ensayos.
+**Qué se ve:** arriba, la regla. Debajo, los dos botones y el marcador en 0 / 100. La clase vota, Leo marca, el botón
+apretado muestra sus puntos; el otro se apaga sin mostrar nada.
 **Nota para Leo:** no decir nada sobre la regla. Si alguien pregunta "¿y el verde cuánto da?", responder "no sé, no lo
 apretaron".
 **Pagos:** rojo 10, 10, 10, 10 · verde (oculto) 0, 0, 0, 0.
 :::
 
 :::fase Paso 5 · Ensayos 5 a 10
-**Qué se ve:** igual que el paso anterior, sin ninguna señal de cambio. Seis ensayos más. Desde el ensayo 5, el rojo paga
-una sola vez (ensayo 7) y el verde paga siempre.
-**Nota para Leo:** el mismo tono, la misma velocidad. Si la clase pasa al verde, marcarlo sin comentar. Si nadie lo
-prueba, también sirve: es lo que pasó en el estudio con quienes tenían la regla. El 10 suelto del ensayo 7 mantiene la
-esperanza en el rojo, como en la vida.
+**Qué se ve:** igual, sin ninguna señal de cambio. Desde el ensayo 5, el rojo paga una sola vez (ensayo 7) y el verde
+paga siempre.
+**Nota para Leo:** el mismo tono, la misma velocidad. El 10 suelto del ensayo 7 mantiene la esperanza en el rojo.
 **Pagos:** rojo 0, 0, 10, 0, 0, 0 · verde (oculto) 10, 10, 10, 10, 10, 10.
 :::
 
 :::fase Paso 6 · Resultados: lo que no se vio
-**Qué se ve:** una línea de los diez ensayos con el botón apretado y sus puntos. Por clics:
-1. Se destapan los pagos del botón **no apretado** en cada ensayo, en gris.
-2. Una marca en el ensayo 5: "Aquí se cambiaron las reglas en secreto" (diapositiva 144).
-3. La cifra: "La clase cambió de botón en el ensayo N" (o "La clase no cambió de botón"), y el marcador final: "N de 100.
-   Para ganar, había que cambiar en el ensayo 5".
-4. La conclusión de las diapositivas 145 y 146: los que aprendieron con la regla persistieron mucho más tiempo antes de
-   cambiar; los que aprendieron por experiencia directa se adaptaron más fácil. "Las reglas tienden a producir acciones
-   insensibles a cambios no anticipados." Eso se llama **insensibilidad a las contingencias**.
-5. El nombre: **Tracking**: seguir una regla porque coincide con cómo funciona el mundo. Funciona muy bien… mientras el
-   mundo no cambie.
-**Nota para Leo:** si la clase cambió rápido, decirlo: "ustedes llegaron sospechando, venían de seis labs con trampa". Y
-volver a la diapositiva 143: en el estudio, el grupo sin regla tenía que descubrir qué botón apretar por ensayo y error.
+**Qué se ve:** la línea de los diez ensayos. Por clics: se destapan los pagos del botón no apretado; la marca del ensayo
+5 ("Aquí se cambiaron las reglas en secreto", diapositiva 144); la cifra de la clase; la conclusión de las diapositivas
+145 y 146 (**insensibilidad a las contingencias**); y el puente: "Hay tres razones para seguir una regla: por quien
+mira, porque funciona o por lo que vale. Veámoslas una por una".
+**Nota para Leo:** si la clase cambió rápido, decirlo: "ustedes llegaron sospechando, venían de seis labs con trampa".
 [verificar: en Hayes et al. (1986) la tarea fue pulsar con distintos programas de reforzamiento; la versión de los
 botones rojo y verde es una adaptación didáctica]
 :::
@@ -257,160 +221,49 @@ botones rojo y verde es una adaptación didáctica]
 **La regla era cierta en 4 ensayos · falsa en 6**
 :::
 
-### Ronda 2 · Quién mira
+### Tres razones para seguir una regla
 
-:::fase Paso 7 · "Aprieten el rojo. Los estoy mirando"
-**Qué se ve:** el marcador vuelve a 0. Ahora, antes de votar, cada botón muestra lo que va a pagar: rojo 0, verde 10. En
-el recuadro de la regla: "**Regla:** la da Leo". Leo la dice en voz alta, mirando a la clase: "**Aprieten el rojo. Los
-estoy mirando.**" Tres ensayos a mano alzada. Después de cada uno, Leo responde a las manos: "Bien" a quienes eligieron el
-rojo, una mirada seria o un "mmm" a quienes eligieron el verde.
-**Nota para Leo:** hacerlo con humor pero en serio: la mirada y el "bien" son las consecuencias sociales del experimento
-(es el "buen chico" de la diapositiva 148). Opcional: anotar el número de manos por botón.
-**Pagos (visibles):** rojo 0, 0, 0 · verde 10, 10, 10.
+:::fase Paso 7 · Tracking: la sigo porque funciona
+**Qué se ve:** "Seguir una regla porque lo que dice coincide con lo que pasa en el mundo". El GPS: lo sigues porque
+siempre te llevó; un día hay obras y la app no lo sabe. En consulta, Paula descubre con su terapeuta «si espero, hablamos
+mejor». Pregunta a la clase sobre la calle cortada. La prueba: **¿qué pasa si el mundo cambia?** Ayuda: te ahorra
+probarlo todo. Atrapa: la regla que fue cierta; la que es cierta hoy y falsa a largo plazo.
+**Nota para Leo:** unir con el experimento: los primeros cuatro ensayos la regla coincidía con el mundo. Diapositivas 151
+y 152.
 :::
 
-:::fase Paso 8 · Ojos cerrados
-**Qué se ve:** "Cierren los ojos". Leo se da vuelta, de espaldas a la clase. Un voluntario, con los ojos abiertos, cuenta
-las manos sin decir nada y lo marca en la pantalla con las teclas R y V. Tres ensayos con los mismos pagos visibles. Al
-final: "Abran los ojos".
-**Nota para Leo:** la regla no se repite ni se retira. Solo cambia algo: Leo ya no mira. **Plan B** si no hay
-voluntario: cada persona escribe R o V en un papel doblado, sin nombre, y se cuentan al final.
-**Pagos (visibles):** rojo 0, 0, 0 · verde 10, 10, 10.
+:::fase Paso 8 · Pliance: la sigo por quien me mira
+**Qué se ve:** "Seguir una regla por lo que hacen los demás cuando la cumples". «Ponte el abrigo»: se lo saca al doblar
+la esquina (y el radar). Del pliance al tracking: el restaurante. En consulta, Daniel: «tengo que esconder mi ansiedad…
+¡No me pregunte eso!». Pregunta a la clase: la madre se va de viaje. La prueba: **¿y si nadie se enterara?** Ayuda: así
+aprendemos casi todo de niños. Atrapa: los «debería», hacer las tareas para agradar al terapeuta; el contrapliance.
+**Nota para Leo:** diapositivas 148 a 150 y 153 a 156.
 :::
 
-:::fase Paso 9 · Resultados: dos votaciones
-**Qué se ve:** dos barras: "Rojo con Leo mirando" y "Rojo con los ojos cerrados". Por clics:
-1. "La regla fue la misma. Los puntos, también."
-2. "Lo único que cambió fue **quién miraba**."
-3. "Si el rojo bajó cuando Leo dejó de mirar, lo que sostenía la elección no eran los puntos: era Leo."
-4. El nombre: **Pliance**: seguir una regla porque ha habido una historia de otros vigilando y recompensando que hagamos
-   lo que la regla dice (diapositiva 148). La regla se mantiene por las consecuencias que da quien la dio.
-5. "Y si alguien eligió el verde **justamente** porque Leo mandó el rojo, también es pliance: se llama
-   **contrapliance**. La orden sigue mandando, al revés."
-**Nota para Leo:** si nadie eligió el rojo ni siquiera con Leo mirando, preguntar: "¿Por qué no me obedecieron?". Las
-respuestas ("se veía que el verde daba más", "es un juego") son justo la diferencia con la vida real, donde quien mira
-importa mucho más que un profesor en clase.
-:::
-
-:::consigna
-**Quién mira**
-
-La misma regla y los mismos puntos. Solo cambió quién miraba.
-:::
-
-### Ronda 3 · Lo que valen los puntos
-
-:::fase Paso 10 · Sin orden, nadie mira
-**Qué se ve:** el marcador vuelve a 0. Pagos visibles, los mismos de la ronda 2 (rojo 0, verde 10). El recuadro de la
-regla está vacío: "**Regla:** ninguna". Dos ensayos a mano alzada. Después, la escala: "¿Cuánto les importa ganar puntos
-en este juego?" **1** Nada · **2** Poco · **3** Algo · **4** Bastante · **5** Mucho.
-**Nota para Leo:** a esta altura los puntos no valen nada, y la clase lo sabe. Esperar un 1 o un 2.
-**Pagos (visibles):** rojo 0, 0 · verde 10, 10.
-:::
-
-:::fase Paso 11 · Una frase: 30 segundos cada 10 puntos
-**Qué se ve:** Leo dice una sola frase, que aparece en el recuadro de la regla: "**Cada 10 puntos que gane la clase en
-esta ronda son 30 segundos antes para la pausa.**" Un contador nuevo debajo del marcador: "Pausa: +0:00". Tres ensayos, y
-la misma escala de importancia.
-**Nota para Leo:** la frase tiene que ser cierta: el lab 07 termina justo antes de la pausa en el plan de 8 horas, y Leo
-la cumple. Como máximo, la clase gana un minuto y medio. [verificar con Leo: ¿minutos reales de pausa? Alternativa: que
-la clase elija el ejemplo con el que se abre el lab 08]
-**Pagos (visibles):** rojo 0, 0, 0 · verde 10, 10, 10.
-:::
-
-:::fase Paso 12 · "Piensen en el café de la pausa"
-**Qué se ve:** ninguna regla nueva. Leo dice, despacio: "**Piensen en el café de la pausa. El primer sorbo. Salir al
-pasillo y estirar las piernas.**" Después, la misma escala de importancia, sin jugar ningún ensayo.
-**Nota para Leo:** esta frase no agrega ninguna consecuencia: la pausa ya estaba. Solo la trae al presente (diapositiva
-122: el augmenting "trae consecuencias lejanas al presente a través del lenguaje").
-:::
-
-:::fase Paso 13 · Resultados: los puntos valen otra cosa
-**Qué se ve:** tres barras con la importancia que marcó la clase: antes de la frase (paso 10), después de "30 segundos
-cada 10 puntos" (paso 11) y después del café (paso 12). Debajo, el contador de pausa ganada. Por clics:
-1. "Los pagos no cambiaron en toda la ronda. Los botones, tampoco."
-2. "Cambiaron unas **palabras**, y con ellas cambió **cuánto valen** los puntos."
-3. El nombre: **Augmenting**: establece nuevas consecuencias o altera nuestro interés en las que ya existen
-   (diapositiva 122).
-4. Dos formas: "30 segundos cada 10 puntos" **creó** un valor que los puntos no tenían (**augmenting formativo**); "piensen en el
-   café" **aumentó** el valor de una consecuencia que ya existía (**augmenting motivador**).
-5. "Y fíjense: los que todavía apretaban el rojo, ahora aprietan el verde. El augmenting no funciona solo: le dio fuerza
-   al tracking."
-**Nota para Leo:** el punto 5 es de Törneke et al. (2008): el augmenting actúa a través del pliance o del tracking,
-potenciando o debilitando las consecuencias que ya están en juego. Si la clase ya apretaba el verde en el paso 10, el
-efecto se ve solo en la escala de importancia, y basta.
-:::
-
-:::cifra
-**0 cambios en el juego · 1 frase · la importancia pasó de N a N**
+:::fase Paso 9 · Augmenting: la sigo por lo que vale
+**Qué se ve:** "Las palabras cambian cuánto vale una consecuencia". Formativo: los puntos del súper («10 puntos = un café
+gratis»). Motivador: Jean-Louis Étienne en el agua helada («esto es para llegar al Polo»). En consulta, Lucía: «primero
+tengo que sentirme bien». Pregunta a la clase: los puntos ya no dan café. La prueba: **¿y si cambian solo las
+palabras?** Ayuda: actuar por consecuencias lejanas. Atrapa: palabras que inflan un valor.
+**Nota para Leo:** diapositivas 122 y 123. El valor como consecuencia construida con palabras es el lab 08: solo se
+nombra.
 :::
 
 ### Cierre
 
-:::fase Paso 14 · El mismo botón, tres razones
-**Qué se ve:** una tabla que se llena por clics con los datos de la clase:
-
-| Ronda | Qué cambió | Qué hizo la clase | Qué sostenía la elección | Nombre |
-|---|---|---|---|---|
-| 1 | El mundo (los pagos), sin aviso | Cambió en el ensayo N / no cambió | Que la regla coincidía con el mundo | Tracking |
-| 2 | Quién miraba | el botón rojo: N con Leo mirando, N con ojos cerrados | Las consecuencias que da quien dio la regla | Pliance |
-| 3 | Solo unas palabras | Importancia de N a N | El valor que las palabras dieron a los puntos | Augmenting |
-
-Debajo: "La regla y el botón pueden ser idénticos. La diferencia está en **qué consecuencia** sostiene el seguirla".
-**Nota para Leo:** este es el centro del lab. Insistir: **no se puede saber qué tipo de regla es mirando la regla ni
-mirando la conducta.** "Lleva paraguas" puede ser cualquiera de las tres.
+:::fase Paso 10 · La misma regla, tres razones
+**Qué se ve:** «Lleva paraguas»: Marta (lo deja si su madre no la ve), Bruno (lo deja si no llueve) e Iris (era de su
+abuela), en un dibujo. Después, las tres preguntas: ¿quién mira?, ¿qué pasa en el mundo?, ¿qué valor le dan las palabras?
+**Nota para Leo:** no se puede saber qué tipo de regla es mirando la regla ni la conducta. Si sobra tiempo, aplicar las
+tres preguntas a la regla del lab 06 ("No hay que confiar cuando algo parece tranquilo") y cerrar con las diapositivas
+158 y 159.
 :::
 
-:::consigna
-**El mismo botón, tres razones**
-
-No importa qué dice la regla, sino por qué la sigues. Y eso solo se ve cuando cambias algo.
-:::
-
-:::fase Paso 15 · Las tres preguntas
-**Qué se ve:** tres tarjetas, una por clic, cada una con su prueba:
-1. **¿Quién mira?** Si quien dio la regla deja de mirar y la conducta cae, era **pliance**.
-2. **¿Qué pasa en el mundo?** Si el mundo cambia y la conducta se ajusta, era **tracking**. (Si no se ajusta, puede que
-   no sea tracking, o que haya insensibilidad.)
-3. **¿Qué valor le dan las palabras?** Si cambian solo las palabras sobre una consecuencia y la conducta cambia, hay
-   **augmenting**.
-Después, un ejemplo con las tres a la vez: "Lleva paraguas". Tres personas lo llevan. Una lo deja si su madre no la ve;
-otra, si deja de llover; otra lo lleva siempre porque era de su abuela. Misma regla, mismo paraguas.
-**Nota para Leo:** el ejemplo del paraguas vuelve como ejercicio en la página 4.
-:::
-
-:::fase Paso 16 · Cuando la regla es una trampa
-**Qué se ve:** tres columnas, una por clic, con el riesgo de cada una:
-- **Pliance generalizado:** "Primero, ¿qué quiere el otro?". La vida queda en manos de la aprobación ajena, que no se
-  controla. En consulta: el consultante que busca "lo que el terapeuta quiere".
-- **Tracking a corto plazo:** "Si no voy a la fiesta, estoy tranquilo". La regla es cierta hoy y falsa a largo plazo:
-  la ansiedad crece y la vida se achica.
-- **Augmenting que encierra:** "Para vivir, primero tengo que sentirme bien". Las palabras le dan tanto valor a
-  sentirse bien que todo lo demás queda en pausa.
-**Nota para Leo:** los tres ejemplos vienen de Törneke, Luciano y Valdivia-Salas (2008). Aquí encaja la diapositiva 156
-("Tengo que esconder mi ansiedad para obtener respeto": pliance que no deja ver si funciona) y la 150 (los "debería" y los
-"tengo que"). Recordar el paso 6: la regla más peligrosa no es la falsa, es la que **fue cierta**.
-:::
-
-:::fase Paso 17 · La regla del lab 06
-**Qué se ve:** la regla con la que terminó el lab 06: "**No hay que confiar cuando algo parece tranquilo.**" Debajo, las
-tres preguntas como botones. La clase vota cuál haría primero en consulta. Después, Leo las recorre:
-- ¿Quién mira? ¿De quién la aprendió? ¿Alguien se enoja o se decepciona si la deja?
-- ¿Qué pasa en el mundo? Cuando la sigue, ¿le va mejor? ¿Y a largo plazo?
-- ¿Qué valor le dan las palabras? ¿Qué significa para esta persona "confiar"? ¿Con qué está coordinado: con ser
-  ingenua, con que la vuelvan a herir?
-**Nota para Leo:** no hay una respuesta correcta; la que importa la da el análisis funcional con cada persona. Remarcar
-el puente con el lab 06: la regla se mantiene también porque **encaja** con la red. Cerrar con la diapositiva 158
-("¡Vigila! ¡Cuidado! ¡No confíes en nadie!": notar lo que se pierde al colgarse de ese pensamiento) y la 159: usar el
-lenguaje para orientar a la persona hacia sus propias consecuencias, en vez de darle otra regla.
-:::
-
-:::fase Paso 18 · Adelanto: ¿por qué hacer algo que cuesta, si nadie mira?
+:::fase Paso 11 · Adelanto: ¿por qué hacer algo que cuesta, si nadie mira?
 **Qué se hace:** "Una persona cuida a su padre enfermo cada domingo. Nadie la obliga, nadie la mira, no gana nada que se
 pueda contar. ¿Por qué lo hace?". Opciones: Por obligación · Porque le conviene · Porque le importa · No se puede saber.
 La clase responde y Leo marca. No se comenta.
-**Para qué:** un gancho hacia el laboratorio 08 (valores y jerarquía). "Porque le importa" es augmenting: un valor es una
-consecuencia construida con palabras.
+**Para qué:** un gancho hacia el laboratorio 08 (valores y jerarquía).
 :::
 
 :::consigna
@@ -419,88 +272,15 @@ consecuencia construida con palabras.
 Lo veremos en el laboratorio 08.
 :::
 
-:::nota-desarrollo Fallos del experimento original (para la sesión de código)
-Revisión de `laboratorio-reglas.html` + `js/laboratorio-reglas.js` y de `nivel2-clinico.html` + `js/nivel2-clinico.js`
-en el repo `RFT-Web-Leo`. Se conservan los caminos con puntos, los tres tipos de control y el paso a la clínica. Se
-corrigen estos fallos:
-
-1. **Tres modos separados.** "Modo pliance", "modo tracking" y "modo augmenting" dan a entender que hay tres tipos de
-   reglas. Son tres funciones de la conducta de seguir reglas: la misma regla puede tener cualquiera de las tres. Por eso
-   el rediseño usa **una sola regla y un solo botón** en las tres rondas.
-2. **El pliance es falso.** La "aprobación social" es un texto en pantalla ("✔️ Bien, hiciste lo que te dije") de un
-   instructor que no existe. A nadie le importa: no hay consecuencia social real y no se puede observar pliance. En el
-   rediseño, la regla la da Leo en persona y se mira lo que pasa cuando deja de mirar.
-3. **El tracking no es seguir una regla.** En la fase 1 el alumno explora sin regla, y la regla llega después de que ya
-   aprendió qué camino paga más: lo que hace es conducta moldeada por las contingencias. Además, todos los caminos se
-   pagan según la fase y la regla aparece justo cuando ya no hace falta.
-4. **La función se decide preguntando.** "¿Por qué elegiste B?" con una respuesta marcada como correcta. La función de
-   una conducta no se descubre por autoinforme: se descubre cambiando el contexto y viendo qué pasa. En el rediseño, cada
-   ronda cambia una sola cosa.
-5. **Falta el fenómeno central: la insensibilidad.** El original nunca muestra que una regla haga que no notemos un
-   cambio en el mundo, que es el hallazgo clásico (Hayes et al., 1986) y la base clínica del tema. Además, muestra los
-   pagos de todos los caminos, así que no hay nada que la regla pueda ocultar.
-6. **El augmenting está mal planteado y el nivel clínico clasifica por la forma.** "Ayudas a alguien importante" se
-   presenta como "valor contra puntos", sin distinguir augmenting formativo y augmenting motivador. En `nivel2-clinico`, los casos se
-   clasifican por su apariencia ("cuidar a un familiar" = augmenting, "reglas religiosas" = augmenting), con respuestas
-   discutibles, y se mezcla qué hace el consultante con qué hace el terapeuta ("Decirle exactamente qué hacer
-   (Pliance)").
-7. **Resultados escritos de antemano y código no permitido.** Los textos de cada fase dicen lo que el alumno "hizo"
-   ("si sigues eligiendo B, lo haces por la respuesta del instructor") sin mirar sus respuestas; emojis (🔵, 🟢, 🟣, ✔️,
-   ❌, 🧠); `onclick` en `nivel2-clinico.html` y `style.display` en el JS (CSP).
-:::
-
 :::nota-desarrollo Especificaciones (para el prototipo)
-- **Reutilizar el motor del lab 02** (`public/js/itaca-lab02-experimento.js`) y la escala de 1 a 5 del lab 04. Lo nuevo
-  de este lab:
-  1. **Dos botones** grandes del mismo tamaño y forma (rojo y verde; azul y amarillo en la versión del alumno), con su
-     color escrito encima. Se encienden al empezar cada ensayo. Al elegir, el botón apretado muestra sus puntos con un
-     número que sube; el otro se apaga sin mostrar nada (ronda 1) o muestra su pago antes de votar (rondas 2 y 3).
-  2. **Recuadro de la regla** fijo arriba, con tres estados: texto de la regla, "la da Leo", "ninguna".
-  3. **Marcador de puntos** ("N / 100" en la ronda 1) que vuelve a 0 al empezar cada ronda, y en la ronda 3 un
-     **contador de pausa** ("+1:30").
-  4. **Línea de ensayos** (paso 6) con los botones elegidos y, por clic, los pagos del no elegido en gris.
-  5. **Dos barras con y sin mirada** (paso 9) y **tres barras de importancia** (paso 13).
-  6. **Tabla de las tres rondas** (paso 14) que se llena con los datos de la clase.
-- **Tabla de pagos** (fija, en datos, no en el código de la lógica):
-
-  | Ronda | Ensayos | Rojo (azul) | Verde (amarillo) | Se ve |
-  |---|---|---|---|---|
-  | 1 | 1 a 4 | 10, 10, 10, 10 | 0, 0, 0, 0 | Solo el apretado |
-  | 1 | 5 a 10 | 0, 0, 10, 0, 0, 0 | 10, 10, 10, 10, 10, 10 | Solo el apretado |
-  | 2 | 1 a 3 (mirando) | 0, 0, 0 | 10, 10, 10 | Los dos, antes de votar |
-  | 2 | 4 a 6 (ojos cerrados) | 0, 0, 0 | 10, 10, 10 | Los dos, antes de votar |
-  | 3 | 1 a 2 (sin frase) | 0, 0 | 10, 10 | Los dos, antes de votar |
-  | 3 | 3 a 5 (con frase) | 0, 0, 0 | 10, 10, 10 | Los dos, antes de votar |
-
-  En la variante con dos grupos (ronda 1), los dos grupos tienen los mismos pagos y la pantalla muestra dos marcadores.
-
-- **Versión del alumno:**
-  - **Ronda 1:** igual, con los botones azul y amarillo y la misma regla. Al final: "Cambiaste en el ensayo N" o "No cambiaste de botón".
-  - **Ronda 2:** sin simulación de un observador. Dos pantallas: (a) "En clase, ¿votaste lo mismo con Leo mirando que
-    con los ojos cerrados?" (Sí · No · No estuve en clase); (b) una predicción: "Ana aprieta el azul cada vez que su jefa la
-    ve, aunque el amarillo pague más. Su jefa se va de vacaciones. ¿Qué hará Ana?" (Seguirá con el azul · Pasará al
-    amarillo · No se puede saber), con la explicación de la prueba de "¿quién mira?".
-  - **Ronda 3:** igual, con la frase "Cada 10 puntos que ganes en esta ronda son 30 segundos de pausa, ahora, antes de
-    seguir con la página 2". Al final, un temporizador con los segundos ganados y un botón "Empezar mi pausa" (opcional: el
-    alumno puede saltarla). La pausa tiene que existir de verdad: si no, la frase sería falsa.
-- **Modo presentación en una sola pantalla (regla de Leo, 9 dic, para todos los labs):** cada paso cabe entero en la
-  pantalla, sin scroll, en un proyector de 16:9. La barra superior se oculta y solo aparece al pasar el mouse por arriba.
-  El indicador "Paso N" de abajo desaparece o queda mínimo (por ejemplo, "7/18" pequeño en una esquina). Botón y tecla
-  **F** para pantalla completa. En este lab, lo que más ocupa es el recuadro de la regla, los dos botones y el marcador
-  (pasos 4 a 13), la línea de diez ensayos (paso 6) y la tabla de tres rondas (paso 14): si no caben, se reduce el texto
-  o se reparte en clics, nunca se agrega scroll.
-- **Rutas:** `/itaca/docente/lab-07` (modo presentación) y `/itaca/07-reglas/experimento` (alumno). Las dos con
-  `sinWhatsApp`.
-- **Registro por ensayo:** ronda, ensayo, botón apretado, puntos, pagos de los dos botones, condición (regla escrita,
-  mirando, ojos cerrados, sin frase, con frase), importancia (1 a 5) y tiempo de respuesta en milisegundos. En la ronda 2
-  del modo presentación, opcional: número de manos por botón.
-- **Accesibilidad:** los botones se eligen también con teclado (R y V en clase; flechas e Intro en la versión del
-  alumno); los pagos se anuncian a lectores de pantalla; el encendido de los botones se apaga con `prefers-reduced-motion`;
-  el color nunca es la única diferencia entre los dos botones (llevan su color escrito).
-- **Sin** `onclick`, scripts en línea ni estilos en línea (CSP).
-- **Docente: no se guarda nada. Alumno:** se guarda el paso y las respuestas solo en su navegador (localStorage).
-- **Pendiente:** en un estudio, la ronda 1 tendría un grupo sin regla para comparar. En clase no se puede; en la teoría
-  se cita el estudio de Hayes et al. (1986), que sí lo tenía.
+- **Motor:** `public/js/itaca-lab07-experimento.js` (dos modos, `data-modo`). Las estaciones y el cierre solo existen en
+  modo clase; leen el JSON `[data-estaciones7]` y los `<template data-dibujo7>` que pone `src/pages/itaca/docente/lab-07.astro`.
+- **Alumno:** pasos 1 a 6 y un resumen final con el enlace a «Entender». Guarda su avance en `itaca-lab07-alumno-v2`.
+- **Entender (alumno):** `src/components/itaca/lab07/Entender.astro`: cierre del experimento, tramos 1 (qué es una
+  regla) y 2 (dejar de mirar), tramos 3 a 5 (las estaciones) y 6 (la misma regla, tres razones).
+- **Tabla de pagos:** ensayos 1 a 4 rojo 10 / verde 0; ensayos 5 a 10 rojo 0, 0, 10, 0, 0, 0 / verde 10 siempre.
+- **Registro por ensayo:** ensayo, botón apretado, puntos, pagos de los dos botones y tiempo de respuesta.
+- **Una pantalla:** cada estación es un solo paso; la cabecera queda fija y la zona de abajo cambia con cada clic.
 :::
 
 ---
@@ -509,10 +289,9 @@ corrigen estos fallos:
 
 ### Qué hiciste
 
-Seguiste la misma regla, «aprieta este botón», en tres rondas, y cada vez por una razón distinta. En la primera, la regla
-te hizo ganar rápido, pero probablemente tardaste en notar que el juego había cambiado. En la segunda, lo que sostenía tu
-elección era que alguien miraba: cuando dejó de mirar, la elección cambió. En la tercera, una frase convirtió los puntos
-en segundos de pausa, y los mismos puntos empezaron a importar más.
+Seguiste una regla, «aprieta este botón», que te hizo ganar rápido. Desde el ensayo 5, sin aviso, pagaba el otro botón,
+y probablemente tardaste en notarlo: solo veías los puntos del botón que apretabas. Después viste las tres razones por las
+que se sigue una regla, con ejemplos de la vida y del consultorio.
 
 ### Cómo se llama
 
@@ -546,7 +325,7 @@ En «Teoría y video» verás de dónde salen estos tres nombres y qué muestran
   entender la terapia cognitivo-conductual.
 - **1986 · Hayes, Brownstein, Zettle, Rosenfarb y Korn.** El estudio clásico de la **insensibilidad**: participantes que
   ganaban puntos pulsando un botón; quienes recibían instrucciones dejaban de ajustarse cuando el programa cambiaba sin
-  aviso, a diferencia de quienes aprendían sin ellas. Es la base de la ronda 1. [verificar: diseño exacto y resultados]
+  aviso, a diferencia de quienes aprendían sin ellas. Es la base del experimento. [verificar: diseño exacto y resultados]
 - **1989 · Hayes, Zettle y Rosenfarb.** Desarrollan las definiciones de pliance, tracking y augmenting en el libro
   *Rule-governed behavior* (Hayes, Ed.).
 - **2001 · Hayes, Barnes-Holmes y Roche.** *Relational Frame Theory* explica las reglas como redes relacionales y
@@ -568,7 +347,7 @@ En «Teoría y video» verás de dónde salen estos tres nombres y qué muestran
 | **Qué mantiene seguir la regla** | Las consecuencias que da quien dio la regla por cumplirla | La coincidencia entre la regla y el mundo | El valor que las palabras dan a una consecuencia |
 | **Nombre de la regla** | *Ply* | *Track* | *Augmental* |
 | **Prueba** | Quitar a quien mira | Cambiar el mundo | Cambiar solo las palabras |
-| **En el experimento** | Ronda 2: Leo mira / ojos cerrados | Ronda 1: el pago cambia sin aviso | Ronda 3: "30 segundos cada 10 puntos", "el café" |
+| **Ejemplo del lab** | «Ponte el abrigo»; Daniel | El botón que cambia en secreto; el GPS; Paula | Los puntos del súper; el agua helada; Lucía |
 | **Lado útil** | Aprender de otros antes de saber por qué; convivir | Aprender sin pasar por todas las consecuencias | Actuar por consecuencias lejanas o abstractas: valores |
 | **Riesgo** | Pliance generalizado; contrapliance | Insensibilidad; reglas ciertas a corto plazo y falsas a largo plazo | Valor desmedido a sentirse bien, a tener razón, a ser aprobado |
 :::
@@ -655,36 +434,37 @@ grabada en pantalla, abajo Leo a cámara. Lo que se reutiliza está marcado con 
 serlo. ¿Cuánto tardarías en darte cuenta si nunca aprietas el otro?"
 *Visual: [pasos 4 y 5] los botones y el marcador.*
 
-**0:25 – 1:10 · Ronda 1: el mundo cambia**
+**0:25 – 1:10 · El experimento: el mundo cambia**
 "En clase, la regla funcionó cuatro veces. Después, sin aviso, el botón verde empezó a pagar más. Pero como solo veías lo que daba
 el botón que apretabas, la regla tapaba el cambio. Eso se llama insensibilidad a las contingencias, y es el hallazgo
 clásico de Hayes y su equipo en 1986. Seguir una regla porque coincide con el mundo se llama tracking. Funciona muy bien…
 mientras el mundo no cambie."
 *Visual: [paso 6] la línea de ensayos con los pagos ocultos destapados.*
 
-**1:10 – 1:50 · Ronda 2: quién mira**
-"Después, la regla la di yo: aprieten el botón rojo, los estoy mirando. Y luego les pedí que cerraran los ojos. La regla era la
-misma, los puntos también. Lo único que cambió es que yo dejé de mirar. Si la elección cambia cuando deja de mirar quien
-dio la regla, eso es pliance. Y si alguien hizo lo contrario solo para llevarme la contraria, también: contrapliance."
-*Visual: [paso 9] las dos barras.*
+**1:10 – 1:50 · Pliance: quién mira**
+"Una madre dice: ponte el abrigo. El niño se lo pone mientras ella mira, y se lo saca al doblar la esquina. No lo
+sostenía el frío: lo sostenía la mirada. Si la conducta cae cuando deja de mirar quien dio la regla, eso es pliance. Y si
+alguien hace lo contrario solo para llevar la contraria, también: contrapliance."
+*Visual: [paso 8] el dibujo del abrigo.*
 
-**1:50 – 2:35 · Ronda 3: lo que valen los puntos**
-"Al final, sin orden y sin nadie mirando, dije una frase: cada 10 puntos son 30 segundos antes para la pausa. No cambió
-nada del juego. Pero los puntos, de pronto, importaban. Las palabras le dieron un valor nuevo a una consecuencia: eso es
-augmenting. Y cuando dije 'piensen en el café', no agregué nada, solo lo hice más presente."
-*Visual: [pasos 11 a 13] la frase, el contador de pausa y las tres barras.*
+**1:50 – 2:35 · Augmenting: lo que valen las cosas**
+"Los puntos de la tarjeta del súper no valen nada, hasta que un cartel dice: 10 puntos, un café gratis. Nada cambió en
+la tarjeta, pero ahora te importa juntarlos. Las palabras le dieron un valor nuevo a una consecuencia: eso es
+augmenting formativo. Y el explorador que se mete en agua helada diciéndose 'esto es para llegar al Polo' no agrega
+nada: hace presente una meta lejana. Eso es augmenting motivador."
+*Visual: [paso 9] los dibujos del súper y del agua helada.*
 
-**2:35 – 3:15 · El mismo botón, tres razones**
-"La regla fue la misma, el botón también. Lo que cambió fue qué sostenía elegirla. Por eso no puedes saber si una
+**2:35 – 3:15 · La misma regla, tres razones**
+"Lleva paraguas: tres personas lo llevan, y la regla es la misma. Lo que cambió fue qué sostenía elegirla. Por eso no puedes saber si una
 regla es pliance, tracking o augmenting mirando la regla. Tienes que cambiar algo: quién mira, qué pasa en el mundo, qué
 valor le dan las palabras."
-*Visual: [pasos 14 y 15] la tabla y las tres preguntas.*
+*Visual: [paso 10] el paraguas y las tres preguntas.*
 
 **3:15 – 3:55 · En consulta**
 "'Si no molesto, no me rechazan.' Fue cierta alguna vez. Ahora quizás no. Antes de discutir si es verdad, pregunta: ¿quién
 mira?, ¿qué pasa cuando la sigues?, ¿qué significa para ti no molestar? La regla más difícil de soltar no es la falsa.
 Es la que fue cierta."
-*Visual: [paso 16].*
+*Visual: [pasos 7 a 9] las escenas de consultorio.*
 
 **3:55 – 4:10 · Cierre**
 "Y si nadie mira y no da puntos, ¿por qué hacemos algo que cuesta? Eso es el laboratorio ocho: los valores."
@@ -718,17 +498,17 @@ Es la que fue cierta."
 ### Preguntas de repaso
 
 :::pregunta 1
-En la ronda 2, ¿qué demostró que la elección del botón rojo era pliance?
+«Ponte el abrigo», dice una madre. ¿Qué demostraría que el niño se lo pone por pliance?
 
-- a) Que la regla la dijo Leo en voz alta.
-- b) Que el botón rojo pagaba menos que el botón verde.
-- c) Que la elección cambió cuando Leo dejó de mirar, con la misma regla y los mismos pagos.
-- d) Que la clase dijo que obedeció a Leo.
+- a) Que la regla la dijo su madre en voz alta.
+- b) Que hace frío.
+- c) Que se lo saca cuando su madre deja de mirar, con el mismo frío.
+- d) Que el niño dice que obedece a su madre.
 
 **Respuesta: c).**
 Lo que define el pliance es la consecuencia que mantiene la conducta. La única forma de saberlo es cambiar esa
-consecuencia (la mirada de Leo) y dejar todo lo demás igual. Que la regla la diga una persona (a) no basta: también hay
-tracks dichos por personas. Lo que la clase diga (d) es un autoinforme, no una prueba.
+consecuencia (la mirada de la madre) y dejar todo lo demás igual. Que la regla la diga una persona (a) no basta: también hay
+tracks dichos por personas. Lo que el niño diga (d) es un autoinforme, no una prueba.
 :::
 
 :::pregunta 2
@@ -764,7 +544,7 @@ según qué consecuencia mantenga a la persona siguiéndola. Se distinguen cambi
 :::
 
 :::pregunta 5
-¿Por qué en la ronda 1 la pantalla mostraba solo los puntos del botón elegido?
+¿Por qué en el experimento la pantalla mostraba solo los puntos del botón elegido?
 
 - a) Para que fuera más difícil.
 - b) Porque en la vida, al seguir una regla, casi nunca vemos lo que habría pasado con la otra opción.
@@ -801,8 +581,8 @@ las adicciones.
 
 **Respuesta comentada:**
 Porque un augmental cambia el valor de una consecuencia, pero la conducta sigue necesitando un camino para llegar a ella:
-uno que da el mundo (tracking) o uno que da otra persona (pliance). En la ronda 3, "30 segundos cada 10 puntos" hizo que los
-puntos importaran, y eso hizo que la clase eligiera el botón que pagaba más: el augmenting potenció el tracking.
+uno que da el mundo (tracking) o uno que da otra persona (pliance). Con la tarjeta del súper, "10 puntos = un café" hizo que los
+puntos importaran, pero juntarlos sigue dependiendo de comprar y ver que suman: el augmenting potenció el tracking.
 :::
 
 ### Ejercicios aplicados
@@ -885,7 +665,7 @@ salida le parece más difícil.
 
 **Lo que se ve desde las reglas.** Es **tracking** a corto plazo: la regla coincide con lo que pasa esa noche, y la
 bajada de ansiedad la refuerza negativamente. El plazo largo (más ansiedad, menos amigos) no está en la regla, y por eso
-no la controla. Es la ronda 1 del laboratorio en la vida: la regla fue cierta y tapa lo que cambió.
+no la controla. Es el experimento del botón en la vida: la regla fue cierta y tapa lo que cambió.
 
 **Implicaciones para la intervención.**
 - No discutir la regla: es verdad en el plazo que Andrés mira. Ampliar el plazo: "¿Y en este año, qué pasó?".

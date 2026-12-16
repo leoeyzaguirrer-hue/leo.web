@@ -4,15 +4,23 @@
 // La versión del alumno, con botones azul y amarillo, está en /itaca/07-reglas/experimento. Mismo motor: public/js/itaca-lab07-experimento.js
 // Estilos: src/styles/itaca-lab01.css (escena), itaca-lab02.css (cierre) e itaca-lab07.css (botones, marcador, resultados).
 // Especificación: docs/itaca/contenido/07-reglas.md
-// data-segundos-pausa: segundos de pausa que gana la clase por cada 10 puntos en la ronda 3 (pendiente de confirmar con Leo).
+// Rediseño del 15 dic 2026: un solo experimento y después tres estaciones (tracking, pliance y augmenting) con escenas de
+// la vida real y de consultorio. Textos: src/data/itaca-lab07-estaciones.ts (van al motor como JSON, sin ejecutarse: CSP).
+// Dibujos: src/components/itaca/lab07/Dibujo7.astro, como <template> que el motor clona.
 import Itaca from '../../../layouts/Itaca.astro';
 import Emblem from '../../../components/itaca/Emblem.astro';
+import Dibujo7 from '../../../components/itaca/lab07/Dibujo7.astro';
+import { estaciones7, paraguas7 } from '../../../data/itaca-lab07-estaciones';
 import '../../../styles/itaca-lab01.css';
 import '../../../styles/itaca-lab02.css';
 import '../../../styles/itaca-lab07.css';
+import '../../../styles/itaca-lab07-dibujos.css';
+// El JSON va en un <script type="application/json">: el navegador no lo ejecuta. Se escapa «<» para no cerrar la etiqueta.
+const datos = JSON.stringify({ estaciones: estaciones7, paraguas: paraguas7 }).replace(/</g, '\\u003c');
+const escenas = estaciones7.flatMap((e) => e.escenas);
 ---
 
-<Itaca title="Presentación · Lab 07 · Zona docente" description="Modo presentación del experimento de reglas: pliance, tracking y augmenting." bodyClass="il-body--experimento il-body--docente" sinPie>
+<Itaca title="Presentación · Lab 07 · Zona docente" description="Modo presentación del laboratorio de reglas: un experimento y después pliance, tracking y augmenting." bodyClass="il-body--experimento il-body--docente" sinPie>
   <section class="il-exp il-exp--docente">
     <div class="il-exp__inner">
       <nav class="il-exp__crumbs" aria-label="Ruta">
@@ -20,11 +28,15 @@ import '../../../styles/itaca-lab07.css';
         <span aria-hidden="true">/</span>
         <span>Laboratorio 07 · Presentación</span>
       </nav>
-      <div class="escena" data-lab07 data-modo="clase" data-segundos-pausa="30">
+      <div class="escena" data-lab07 data-modo="clase">
         <div data-emblema hidden><Emblem numero="07" size="sm" /></div>
         <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
       </div>
-      <p class="il-exp__atajos">Teclas: → o espacio avanzar · ← paso anterior · R rojo · V verde · 1 a 5 escala · número + Intro manos (ronda 2) · acerca el mouse arriba para ver la barra · F pantalla completa · I índice · N notas · Mayús + R reiniciar · Esc cerrar paneles. Funciona con un control remoto de presentaciones.</p>
+      <script type="application/json" data-estaciones7 is:inline set:html={datos} />
+      {escenas.map((e) => <template data-dibujo7={e.dibujo}><Dibujo7 cual={e.dibujo} alt={e.alt} /></template>)}
+      {estaciones7.map((e) => <template data-dibujo7={`consulta-${e.id}`}><Dibujo7 cual="consulta" alt={`La terapeuta y ${e.consulta.consultante}, sentados frente a frente en la consulta.`} consultante={e.consulta.consultante} /></template>)}
+      <template data-dibujo7="paraguas"><Dibujo7 cual="paraguas" alt="Tres personas con el mismo paraguas. Sobre Marta, un ojo: lo lleva si su madre la ve. Sobre Bruno, una nube con lluvia: lo lleva si llueve. Sobre Iris, un corazón: era de su abuela." /></template>
+      <p class="il-exp__atajos">Teclas: → o espacio avanzar · ← paso anterior · R rojo · V verde · 1 a 3 votar · acerca el mouse arriba para ver la barra · F pantalla completa · I índice · N notas · Mayús + R reiniciar · Esc cerrar paneles. Funciona con un control remoto de presentaciones.</p>
     </div>
   </section>
   <script is:inline src="/js/itaca-lab07-experimento.js" defer></script>

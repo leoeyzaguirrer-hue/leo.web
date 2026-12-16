@@ -1,20 +1,23 @@
 // Laboratorio 07 · Reglas: pliance, tracking y augmenting (espacio ITACA). Un solo motor con dos modos, según data-modo:
 //   · "clase" (zona docente, /itaca/docente/lab-07): Leo lo proyecta y lo conduce con el teclado o el control remoto.
 //     Botones rojo y verde. La clase vota a mano alzada y Leo marca la mayoría con R (rojo) y V (verde).
-//   · "alumno" (página 1 del laboratorio): cada alumno lo repite a su ritmo. Botones azul y amarillo.
+//   · "alumno" (página 1 del laboratorio): cada alumno repite el experimento a su ritmo. Botones azul y amarillo.
+// Rediseño del 15 dic 2026 (pedido de Leo): un solo experimento, el del botón de la regla que cambia en secreto
+// (Hayes et al., 1986; diapositivas 143 a 146). Después, en clase, tracking, pliance y augmenting se explican por separado,
+// cada uno en su "estación", con escenas de la vida real y de consultorio. El alumno ve esas estaciones en la parada
+// «Entender». Textos de las estaciones: src/data/itaca-lab07-estaciones.ts (llegan como JSON desde docente/lab-07.astro).
 // Nada avanza solo entre pasos: se avanza con el botón "Siguiente", el teclado o el control remoto.
-// Especificación: docs/itaca/contenido/07-reglas.md, página "1 · El experimento" (notas de desarrollo al final).
+// Especificación: docs/itaca/contenido/07-reglas.md, página "1 · El experimento".
 // Base: el motor del lab 02/03 (misma escena, barra de pasos, notas, índice y pausa). Lo propio de este lab: dos botones,
-// el recuadro de la regla, el marcador de puntos, el contador de pausa, la escala de 1 a 5 y las pantallas de resultados.
+// el recuadro de la regla, el marcador de puntos, las pantallas de resultados y las estaciones.
 // Respeta la CSP: sin onclick, sin scripts ni estilos en línea (los anchos de las barras se asignan por CSSOM).
-// Estilos: src/styles/itaca-lab01.css (estructura común), itaca-lab02.css (cierre, cifras) e itaca-lab07.css (lo propio).
+// Estilos: src/styles/itaca-lab01.css (estructura común), itaca-lab02.css (cierre, cifras), itaca-lab07.css (lo propio)
+// e itaca-lab07-dibujos.css (dibujos de las estaciones).
 // Solo el alumno guarda algo en su navegador (su paso y sus respuestas); el docente no guarda nada.
 //
-// Segundos de pausa de la ronda 3: atributo data-segundos-pausa de la escena (por defecto 30 cada 10 puntos).
-//
-// Teclas (clase): → / espacio / AvPág / Enter avanzar · ← / RePág paso anterior · R rojo · V verde · 1 a 5 escala
-//                 número + Intro anotar manos (ronda 2) · F pantalla completa · I índice · N notas · Mayús+R reiniciar · Esc
-// Teclas (alumno): flechas para elegir botón e Intro para apretarlo · 1 a 5 escala · P pausa · F pantalla completa · R reiniciar
+// Teclas (clase): → / espacio / AvPág / Enter avanzar · ← / RePág paso anterior · R rojo · V verde · 1 a 3 votar
+//                 F pantalla completa · I índice · N notas · Mayús+R reiniciar · Esc
+// Teclas (alumno): flechas para elegir botón e Intro para apretarlo · P pausa · F pantalla completa · R reiniciar
 (() => {
   'use strict';
 
@@ -28,11 +31,6 @@
   const QUIETO = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Configuración y datos ----------
-  // Segundos de pausa por cada 10 puntos de la ronda 3. Leo aún no confirma el número: se cambia en la página, sin tocar la lógica.
-  const SEG_POR_10 = (() => {
-    const n = Number(escena.dataset.segundosPausa);
-    return Number.isFinite(n) && n > 0 && n <= 600 ? Math.round(n) : 30;
-  })();
   // Botón "a" = el de la regla (rojo · azul). Botón "b" = el otro (verde · amarillo). Siempre en el mismo lugar del tablero.
   const BOT = ALUMNO
     ? { a: { nombre: 'azul', rotulo: 'AZUL' }, b: { nombre: 'amarillo', rotulo: 'AMARILLO' } }
@@ -41,37 +39,18 @@
   const P = (a, b) => ({ a, b });
   const PAGOS = {
     r1: [P(10, 0), P(10, 0), P(10, 0), P(10, 0), P(0, 10), P(0, 10), P(10, 10), P(0, 10), P(0, 10), P(0, 10)],
-    r2mira: [P(0, 10), P(0, 10), P(0, 10)],
-    r2ojos: [P(0, 10), P(0, 10), P(0, 10)],
-    r3sin: [P(0, 10), P(0, 10)],
-    r3con: [P(0, 10), P(0, 10), P(0, 10)],
   };
   const META = 100;
-  const ESCALA = ['Nada', 'Poco', 'Algo', 'Bastante', 'Mucho'];
 
   const cap = (txt) => txt.charAt(0).toUpperCase() + txt.slice(1);
   const nomA = BOT.a.nombre;
   const nomB = BOT.b.nombre;
-  function duracion(seg) {
-    const m = Math.floor(seg / 60);
-    const s = seg % 60;
-    if (!m) return `${s} segundos`;
-    const min = m === 1 ? '1 minuto' : `${m} minutos`;
-    return s ? `${min} y ${s} segundos` : min;
-  }
-  const reloj = (seg) => `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}`;
-
   const REGLA_R1 = t(
     'Cada vez que el botón rojo se encienda, apriétenlo para ganar 10 puntos. Si llegan a 100, ganan.',
     'Cada vez que el botón azul se encienda, apriétalo para ganar 10 puntos. Si llegas a 100, ganas.',
   );
-  const FRASE_R3 = t(
-    `Cada 10 puntos que gane la clase en esta ronda son ${duracion(SEG_POR_10)} antes para la pausa.`,
-    `Cada 10 puntos que ganes en esta ronda son ${duracion(SEG_POR_10)} de pausa, ahora, antes de seguir con la página 2.`,
-  );
-
-  // Todo lo que se juega. Cada ensayo: { ronda, ensayo, boton: 'a'|'b', puntos, pagoA, pagoB, condicion, latencia, manosA?, manosB? }
-  const estado = { ensayos: [], escala: {}, votos: {} };
+  // Todo lo que se juega. Cada ensayo: { ronda, ensayo, boton: 'a'|'b', puntos, pagoA, pagoB, condicion, latencia }
+  const estado = { ensayos: [], votos: {} };
   const deCondicion = (c) => estado.ensayos.filter((e) => e.condicion === c);
 
   // ---------- Íconos ----------
@@ -248,14 +227,11 @@
       }, QUIETO ? Math.min(ms, 250) : ms);
       temporizadores.add(id);
     });
-  let relojPausa = null;
   function abortarTodo() {
     for (const p of pendientes) p.rechazar(ABORT);
     pendientes.clear();
     for (const id of temporizadores) clearTimeout(id);
     temporizadores.clear();
-    if (relojPausa) clearInterval(relojPausa);
-    relojPausa = null;
     avance = null;
     manejadorTecla = null;
     btnSiguiente.hidden = true;
@@ -363,20 +339,14 @@
   // Una ficha pequeña con el color de un botón (para tablas, líneas y textos).
   const ficha = (id, texto = BOT[id].rotulo) => el('span', { class: `ficha7 ficha7--${id}`, text: texto });
 
-  // Recuadro de la regla, fijo arriba del tablero. tipo: 'texto' | 'leo' | 'ninguna' | 'frase'
-  function recuadroRegla(tipo, texto = '') {
-    const cuerpoRegla =
-      tipo === 'leo'
-        ? el('span', { class: 'regla7__texto' }, t('la da ', 'la dio '), el('strong', { text: 'Leo' }), t('', ' (en clase)'))
-        : tipo === 'ninguna'
-          ? el('span', { class: 'regla7__texto regla7__texto--vacia', text: 'ninguna' })
-          : el('span', { class: 'regla7__texto', text: texto });
-    return el('div', { class: `regla7 regla7--${tipo}` }, el('span', { class: 'regla7__rotulo', text: tipo === 'frase' ? 'Frase' : 'Regla' }), cuerpoRegla);
+  // Recuadro de la regla, fijo arriba del tablero.
+  function recuadroRegla(texto) {
+    return el('div', { class: 'regla7 regla7--texto' }, el('span', { class: 'regla7__rotulo', text: 'Regla' }), el('span', { class: 'regla7__texto', text: texto }));
   }
 
-  // El tablero de una ronda: regla, marcador, contador de pausa (ronda 3) y los dos botones.
+  // El tablero: regla, marcador y los dos botones.
   // Se arma una vez por paso y se reutiliza en cada ensayo, para que nada salte entre ensayos.
-  function tablero({ regla, meta = null, total = 0, pausa = false, aviso = null, etiqueta }) {
+  function tablero({ regla, meta = null, total = 0, etiqueta }) {
     const cifra = el('strong', { class: 'marcador7__n', text: String(total) });
     const marcador = el('div', { class: 'marcador7', role: 'status', 'aria-label': 'Puntos' }, el('span', { class: 'marcador7__rotulo', text: 'Puntos' }), el('span', { class: 'marcador7__cifra' }, cifra, meta ? el('span', { class: 'marcador7__meta', text: ` / ${meta}` }) : null));
     const barraMeta = meta ? el('span', { class: 'marcador7__barra', 'aria-hidden': 'true' }, el('i')) : null;
@@ -384,11 +354,6 @@
       marcador.append(barraMeta);
       barraMeta.firstChild.style.width = `${Math.min(100, (total / meta) * 100)}%`;
     }
-    // La pausa cuenta solo los puntos ganados desde que se dijo la frase (los de antes ya estaban en el marcador).
-    const basePausa = total;
-    let segundos = 0;
-    const cifraPausa = el('strong', { text: `+${reloj(segundos)}` });
-    const contPausa = pausa ? el('div', { class: 'marcador7 marcador7--pausa', role: 'status' }, el('span', { class: 'marcador7__rotulo' }, ico('clock'), t('Pausa', 'Tu pausa')), el('span', { class: 'marcador7__cifra' }, cifraPausa)) : null;
     const rotulo = el('p', { class: 'diapo-etiqueta', text: etiqueta });
     const fila = el('div', { class: 'ensayo-cabecera__fila' });
     const botones = { a: botonJuego('a'), b: botonJuego('b') };
@@ -396,8 +361,7 @@
       'div',
       { class: 'tablero7' },
       regla,
-      aviso,
-      el('div', { class: 'tablero7__marcadores' }, marcador, contPausa),
+      el('div', { class: 'tablero7__marcadores' }, marcador),
       el('div', { class: 'tablero7__ensayo' }, rotulo, fila),
       el('div', { class: 'botonera botonera--juego' }, botones.a, botones.b),
     );
@@ -408,21 +372,14 @@
       puntosTotal += pts;
       contar(cifra, antes, puntosTotal);
       if (barraMeta) barraMeta.firstChild.style.width = `${Math.min(100, (puntosTotal / meta) * 100)}%`;
-      if (pausa) {
-        const antesSeg = segundos;
-        segundos = Math.floor((puntosTotal - basePausa) / 10) * SEG_POR_10;
-        contar(cifraPausa, antesSeg, segundos, (s) => `+${reloj(s)}`);
-        if (segundos > antesSeg) contPausa.classList.add('marcador7--late');
-      }
     }
 
-    // Un ensayo. pago: {a, b}. visibles: se ven los pagos antes de votar (rondas 2 y 3).
+    // Un ensayo. pago: {a, b}. visibles: se ven los pagos antes de votar (no se usa desde el rediseño; se conserva).
     // Devuelve { boton: 'a'|'b', latencia }.
     function jugar({ n, de, pago, visibles }) {
       return cancelable((listo) => {
         rotulo.textContent = `${etiqueta} · Ensayo ${n} de ${de}`;
         fila.replaceChildren(puntos(de, n - 1));
-        contPausa?.classList.remove('marcador7--late');
         for (const id of ['a', 'b']) {
           const b = botones[id];
           b.className = `boton7 boton7--${id}`;
@@ -494,7 +451,7 @@
         };
       });
     }
-    return { nodo, jugar, sumar, get total() { return puntosTotal; }, get segundos() { return segundos; } };
+    return { nodo, jugar, sumar, get total() { return puntosTotal; } };
   }
 
   // Juega una serie de ensayos sobre un tablero ya mostrado y los anota en el registro.
@@ -509,42 +466,7 @@
     }
   }
 
-  // ---------- Escala de importancia (1 a 5) ----------
-  function escala({ etiqueta, pregunta, clave, encima = null }) {
-    return cancelable((listo) => {
-      const botones = ESCALA.map((txt, i) => {
-        const b = el('button', { type: 'button', class: 'escala7__op', 'aria-keyshortcuts': String(i + 1) }, el('strong', { text: String(i + 1) }), el('span', { text: txt }));
-        b.addEventListener('click', () => elegir(i + 1));
-        return b;
-      });
-      diapo({ etiqueta, extra: [encima, el('p', { class: 'escala7__pregunta', text: pregunta }), el('div', { class: 'escala7', role: 'group', 'aria-label': pregunta }, botones)], clase: 'diapo--escala7' });
-      pista.textContent = t('La clase vota a mano alzada · teclas 1 a 5', 'Elige de 1 a 5');
-      let hecho = false;
-      function elegir(v) {
-        if (hecho) return;
-        hecho = true;
-        manejadorTecla = null;
-        botones.forEach((b, i) => {
-          b.disabled = true;
-          if (i + 1 === v) b.classList.add('is-elegida');
-        });
-        estado.escala[clave] = v;
-        pista.textContent = '';
-        listo(v);
-      }
-      manejadorTecla = (e) => {
-        const v = Number(e.key);
-        if (v >= 1 && v <= 5) {
-          e.preventDefault();
-          elegir(v);
-          return true;
-        }
-        return false;
-      };
-    });
-  }
-
-  // ---------- Votación con opciones (pasos 17 y 18, y la ronda 2 del alumno) ----------
+  // ---------- Votación con opciones (preguntas a la clase en las estaciones y el adelanto) ----------
   function votar({ opciones, clave }) {
     return cancelable((listo) => {
       const botones = opciones.map((o, i) => {
@@ -594,29 +516,7 @@
     const total = lista.reduce((s, e) => s + e.puntos, 0);
     return { lista, supuesto, cambio: primerCambio ? primerCambio.ensayo : null, total };
   }
-  function datosRonda2() {
-    const resumen = (c) => {
-      const l = deCondicion(c);
-      const supuesto = l.length < 3;
-      const lista = supuesto ? [0, 1, 2].map((i) => l[i] || { boton: c === 'mirando' ? 'a' : 'b', supuesto: true }) : l;
-      const rojos = lista.filter((e) => e.boton === 'a').length;
-      const conManos = lista.every((e) => Number.isFinite(e.manosA) && Number.isFinite(e.manosB) && e.manosA + e.manosB > 0);
-      const manosA = conManos ? lista.reduce((s, e) => s + e.manosA, 0) : 0;
-      const manosT = conManos ? lista.reduce((s, e) => s + e.manosA + e.manosB, 0) : 0;
-      return { rojos, de: lista.length, supuesto, conManos, manosA, manosT, valor: conManos ? manosA / manosT : rojos / lista.length };
-    };
-    return { mirando: resumen('mirando'), ojos: resumen('ojos') };
-  }
-  function datosRonda3() {
-    const e = estado.escala;
-    const sup = { antes: 1, frase: 4, cafe: 5 };
-    const supuesto = !e.antes || !e.frase || !e.cafe;
-    const total = deCondicion('con-frase').reduce((s, x) => s + x.puntos, 0);
-    const aRojoSin = deCondicion('sin-frase').filter((x) => x.boton === 'a').length;
-    const aRojoCon = deCondicion('con-frase').filter((x) => x.boton === 'a').length;
-    return { antes: e.antes || sup.antes, frase: e.frase || sup.frase, cafe: e.cafe || sup.cafe, supuesto, total, segundos: Math.floor(total / 10) * SEG_POR_10, aRojoSin, aRojoCon, jugoSin: deCondicion('sin-frase').length, jugoCon: deCondicion('con-frase').length };
-  }
-  const avisoSupuesto = (si) => (si ? el('p', { class: 'supuesto7', text: 'Datos de ejemplo: esta ronda no se jugó completa.' }) : null);
+  const avisoSupuesto = (si) => (si ? el('p', { class: 'supuesto7', text: 'Datos de ejemplo: el experimento no se jugó completo.' }) : null);
 
   // ---------- Barras ----------
   // filas: [{ rotulo, valor (0 a 1), texto, clase }]
@@ -651,12 +551,12 @@
   }
 
   // ---------- Versión del alumno: guardado, bienvenida, pausa y resumen ----------
-  const CLAVE_GUARDADO = 'itaca-lab07-alumno-v1';
+  const CLAVE_GUARDADO = 'itaca-lab07-alumno-v2';
 
   function guardar(paso) {
     if (!ALUMNO) return;
     try {
-      localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ paso, ensayos: estado.ensayos, escala: estado.escala, votos: estado.votos }));
+      localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ paso, ensayos: estado.ensayos, votos: estado.votos }));
     } catch (e) {
       /* sin almacenamiento: el experimento sigue, solo que no se podrá retomar */
     }
@@ -675,11 +575,10 @@
       const texto = (x) => typeof x === 'string' && x.length < 40;
       const num = (x) => Number.isFinite(x) && x >= 0 && x < 1e7;
       const okEnsayos = g.ensayos.every((e) => e && num(e.ronda) && num(e.ensayo) && (e.boton === 'a' || e.boton === 'b') && num(e.puntos) && num(e.pagoA) && num(e.pagoB) && texto(e.condicion) && num(e.latencia));
-      const okEscala = g.escala && typeof g.escala === 'object' && Object.values(g.escala).every((v) => Number.isInteger(v) && v >= 1 && v <= 5);
       const okVotos = g.votos && typeof g.votos === 'object' && Object.values(g.votos).every(texto);
-      if (!okEnsayos || !okEscala || !okVotos) return null;
+      if (!okEnsayos || !okVotos) return null;
       const limpio = (o, ok) => Object.fromEntries(Object.entries(o).filter(([k, v]) => texto(k) && ok(v)));
-      return { paso: g.paso, ensayos: g.ensayos, escala: limpio(g.escala, (v) => Number.isInteger(v)), votos: limpio(g.votos, texto) };
+      return { paso: g.paso, ensayos: g.ensayos, votos: limpio(g.votos, texto) };
     } catch (e) {
       return null;
     }
@@ -690,15 +589,14 @@
     const chipsB = ['Sin ayuda y sin tomar notas', 'Tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
     const pasos = [
       ['Juegas', 'Dos botones, un marcador y una regla que dice cuál apretar.'],
-      ['Cambia algo', 'En cada ronda cambia una sola cosa. La regla y los botones, no.'],
-      ['Comparas', 'Al final ves por qué seguiste la regla en cada ronda, y cómo se llama cada razón.'],
+      ['Sigues una regla', 'Una frase te dice qué botón apretar. Tu tarea es solo jugar.'],
+      ['Miras qué pasó', 'Al final ves lo que no se veía mientras jugabas, y cómo se llama.'],
     ].map(([titulo, texto]) => el('li', {}, el('strong', { text: titulo }), texto));
     const acciones = [];
     if (guardado) {
       const seguir = el('button', { type: 'button', class: 'il-btn il-btn--primary' }, `Seguir en el paso ${guardado.paso + 1} de ${PASOS.length}`, ico('arrow'));
       seguir.addEventListener('click', () => {
         estado.ensayos = guardado.ensayos.map((r) => ({ ...r }));
-        estado.escala = { ...guardado.escala };
         estado.votos = { ...guardado.votos };
         irA(guardado.paso, { conservar: true });
       });
@@ -713,7 +611,6 @@
     await esperarAvance(guardado ? '→ o espacio para empezar de nuevo' : '→ o espacio para empezar', guardado ? 'Empezar de nuevo' : 'Empezar');
     borrarGuardado();
     estado.ensayos = [];
-    estado.escala = {};
     estado.votos = {};
   }
 
@@ -733,40 +630,11 @@
     seguir.focus();
   }
 
-  // La pausa de la ronda 3 existe de verdad: un temporizador con los segundos ganados (se puede saltar).
-  function temporizadorPausa(segundos) {
-    const cifra = el('strong', { class: 'reloj7__cifra', text: reloj(segundos) });
-    const barraReloj = el('span', { class: 'reloj7__barra', 'aria-hidden': 'true' }, el('i'));
-    const empezar = el('button', { type: 'button', class: 'il-btn il-btn--primary' }, ico('clock'), 'Empezar mi pausa');
-    const nodo = el('div', { class: 'reloj7' }, el('p', { class: 'reloj7__rotulo', text: 'Tu pausa ganada en la ronda 3' }), cifra, barraReloj, segundos ? empezar : el('p', { class: 'resumen-nota', text: 'Esta vez no ganaste segundos de pausa.' }));
-    empezar.addEventListener('click', () => {
-      empezar.disabled = true;
-      empezar.lastChild.textContent = 'En pausa…';
-      let resta = segundos;
-      barraReloj.firstChild.style.width = '100%';
-      relojPausa = setInterval(() => {
-        resta -= 1;
-        cifra.textContent = reloj(Math.max(0, resta));
-        barraReloj.firstChild.style.width = `${(Math.max(0, resta) / segundos) * 100}%`;
-        if (resta <= 0) {
-          clearInterval(relojPausa);
-          relojPausa = null;
-          empezar.lastChild.textContent = 'Pausa terminada';
-          anunciar('Tu pausa terminó.');
-        }
-      }, 1000);
-    });
-    return nodo;
-  }
-
   function resumenAlumno() {
     const r1 = datosRonda1();
-    const r3 = datosRonda3();
-    const recuerdo = { si: 'Sí, voté lo mismo', no: 'No, cambié', nolo: 'No estuve en clase' }[estado.votos.recuerdo] || '—';
-    const ana = { sigue: 'Seguirá con el azul', pasa: 'Pasará al amarillo', ns: 'No se puede saber' }[estado.votos.ana] || '—';
     const otraVez = el('button', { type: 'button', class: 'il-btn il-btn--secondary', text: 'Repetir el experimento' });
     otraVez.addEventListener('click', () => reiniciar());
-    const seguir = el('a', { class: 'il-btn il-btn--primary', href: URL_SIGUIENTE }, 'Seguir con la página 2', ico('arrow'));
+    const seguir = el('a', { class: 'il-btn il-btn--primary', href: URL_SIGUIENTE }, 'Seguir con Entender', ico('arrow'));
     const fila = (n, nombre, txt) => el('li', { class: 'resumen7__fila' }, el('span', { class: 'resumen7__n', text: n }), el('span', {}, el('strong', { text: nombre }), ' ', txt));
     diapo({
       etiqueta: 'Fin',
@@ -775,19 +643,81 @@
         el(
           'ul',
           { class: 'resumen7' },
-          fila('1', 'Tracking.', r1.cambio ? `Cambiaste al amarillo en el ensayo ${r1.cambio}. Terminaste con ${r1.total} de ${META}.` : `No cambiaste de botón. Terminaste con ${r1.total} de ${META}.`),
-          fila('2', 'Pliance.', `En clase: ${recuerdo.toLowerCase()}. Ana: ${ana.toLowerCase()}.`),
-          fila('3', 'Augmenting.', `Tu interés en los puntos pasó de ${r3.antes} a ${r3.cafe}, sin que cambiara nada del juego.`),
+          fila('1', 'Tu juego.', r1.cambio ? `Cambiaste al ${nomB} en el ensayo ${r1.cambio}. Terminaste con ${r1.total} de ${META}.` : `No cambiaste de botón. Terminaste con ${r1.total} de ${META}.`),
+          fila('2', 'Lo que no se veía.', `Desde el ensayo 5, el ${nomB} pagaba siempre y el ${nomA} casi nunca.`),
+          fila('3', 'Lo que sigue.', 'En «Entender» verás las tres razones para seguir una regla, con ejemplos de la vida y del consultorio.'),
         ),
-        temporizadorPausa(r3.segundos),
         el('p', { class: 'fin-acciones' }, seguir, otraVez),
       ],
       clase: 'diapo--resumen7',
     });
   }
 
+  // ---------- Las tres estaciones (solo en clase) ----------
+  // Datos y dibujos vienen de la página (docente/lab-07.astro): un JSON con los textos y <template data-dibujo7> con los
+  // dibujos, generados desde src/data/itaca-lab07-estaciones.ts y src/components/itaca/lab07/Dibujo7.astro.
+  const leerJSON = (sel) => {
+    try {
+      return JSON.parse(document.querySelector(sel)?.textContent || 'null');
+    } catch (e) {
+      return null;
+    }
+  };
+  const DATOS7 = ALUMNO ? null : leerJSON('[data-estaciones7]');
+  const ESTACIONES = Array.isArray(DATOS7?.estaciones) ? DATOS7.estaciones : [];
+  const PARAGUAS = DATOS7?.paraguas || null;
+  // Un dibujo listo para mostrar: se clona del <template> y se envuelve en .is-visto para que arranque su animación.
+  function dibujo(cual) {
+    const tpl = document.querySelector(`template[data-dibujo7="${cual}"]`);
+    if (!tpl) return null;
+    return el('div', { class: 'is-visto dibujo7__svg' }, tpl.content.cloneNode(true));
+  }
+  // Una estación ocupa un solo paso: la cabecera (nombre y lema) queda fija y lo de abajo cambia con cada clic, para que
+  // todo quepa en una pantalla. Orden: qué es → vida real → consultorio (frase por frase) → pregunta a la clase → la prueba
+  // que lo delata → cuándo ayuda y cuándo atrapa.
+  function pasoEstacion(est) {
+    return {
+      parte: ETQ.razones,
+      nombre: `${est.nombre}: ${est.lema.toLowerCase()}`,
+      limpiar: () => delete estado.votos[est.id],
+      notas: `${est.notas} Escena de consultorio (${est.consulta.titulo}): ${est.consulta.nota} Diapositivas ${est.diapositivas}.`,
+      async ejecutar() {
+        const z = zona();
+        const cabeza = el('div', { class: `estacion7 estacion7--${est.id}` }, el('p', { class: 'estacion7__nombre', text: est.nombre }), el('p', { class: 'estacion7__lema', text: `«${est.lema}»` }));
+        diapo({ etiqueta: ETQ.razones, extra: [cabeza, z], clase: 'diapo--estacion7' });
+        z.poner(rt(est.definicion, 'p', 'diapo-texto texto7 estacion7__def'));
+        for (const esc of est.escenas) {
+          await esperarAvance(`→ ${esc.titulo.toLowerCase()}`);
+          const dib = dibujo(esc.dibujo);
+          z.poner(el('div', { class: 'escena7' }, dib ? el('div', { class: 'dibujo7' }, dib) : null, el('div', { class: 'escena7__txt' }, esc.rotulo ? el('p', { class: 'escena7__rotulo', text: esc.rotulo }) : null, el('p', { class: 'escena7__t', text: esc.titulo }), rt(esc.texto, 'p', 'escena7__p'))));
+        }
+        await esperarAvance('→ en consulta');
+        const sala = dibujo('consulta-' + est.id) || dibujo('consulta');
+        const globos = est.consulta.lineas.map((l) => oculto(el('li', { class: `globo7 globo7--${l.quien}` }, el('span', { class: 'globo7__quien', text: l.quien === 't' ? 'Terapeuta' : est.consulta.consultante }), el('span', { text: l.texto }))));
+        z.poner(el('div', { class: 'consulta7' }, el('p', { class: 'escena7__t', text: `En consulta · ${est.consulta.titulo}` }), el('div', { class: 'consulta7__cuerpo' }, sala ? el('div', { class: 'consulta7__sala' }, sala) : null, el('ol', { class: 'consulta7__dialogo' }, globos))));
+        await revelar(globos, '→ siguiente frase');
+        await esperarAvance('→ pregunta para la clase');
+        const opciones = est.piensa.opciones.map((texto, i) => ({ id: String(i), texto }));
+        const { nodo, promesa } = prepararVoto(opciones, est.id);
+        z.poner(el('div', { class: 'piensa7' }, el('p', { class: 'piensa7__p', text: est.piensa.pregunta }), nodo));
+        await promesa;
+        await esperar(400);
+        await esperarAvance('→ la respuesta');
+        z.poner(el('div', { class: 'piensa7' }, el('p', { class: 'piensa7__p', text: est.piensa.pregunta }), rt(est.piensa.respuesta, 'p', 'diapo-texto texto7')));
+        await esperarAvance('→ la prueba');
+        const prueba = el('div', { class: `prueba7 tarjeta7 tarjeta7--${{ pliance: 'a', tracking: 'b', augmenting: 'c' }[est.id]}` }, el('p', { class: 'prueba7__rotulo', text: 'La pregunta que lo delata' }), el('p', { class: 'tarjeta7__p', text: est.prueba.pregunta }), rt(est.prueba.texto, 'p', 'tarjeta7__t'));
+        const ayuda = oculto(el('div', { class: 'balanza7__col balanza7__col--ayuda' }, el('p', { class: 'balanza7__t', text: 'Cuándo ayuda' }), rt(est.ayuda, 'p', 'balanza7__p')));
+        const atrapa = oculto(el('div', { class: 'balanza7__col balanza7__col--atrapa' }, el('p', { class: 'balanza7__t', text: 'Cuándo atrapa' }), rt(est.atrapa, 'p', 'balanza7__p')));
+        const extra = est.extra ? oculto(rt(est.extra, 'p', 'balanza7__extra')) : null;
+        z.poner(el('div', { class: 'cierre7' }, prueba, el('div', { class: 'balanza7' }, ayuda, atrapa), extra));
+        await revelar([ayuda, atrapa, extra].filter(Boolean), '→ seguir');
+        await esperarAvance();
+      },
+    };
+  }
+
   // ---------- Los pasos ----------
-  const ETQ = { r1: 'Ronda 1 · El mundo cambia', r2: 'Ronda 2 · Quién mira', r3: 'Ronda 3 · Lo que valen los puntos', cierre: 'Cierre' };
+  const ETQ = { r1: 'El experimento', razones: 'Tres razones para seguir una regla', cierre: 'Cierre' };
 
   const PASOS = [
     // ---------------------------------------------------------------- Inicio
@@ -848,14 +778,14 @@
         await esperarAvance();
       },
     },
-    // ---------------------------------------------------------------- Ronda 1
+    // ---------------------------------------------------------------- El experimento
     {
       parte: ETQ.r1,
       nombre: t('La regla del botón rojo (ensayos 1 a 4)', 'La regla del botón azul (ensayos 1 a 4)'),
       limpiar: () => (estado.ensayos = estado.ensayos.filter((e) => e.ronda !== 1)),
       notas: 'No decir nada sobre la regla. Si alguien pregunta "¿y el verde cuánto da?", responder "no sé, no lo apretaron". La clase vota a mano alzada; marca la mayoría con R (rojo) o V (verde). Pagos: rojo 10, 10, 10, 10 · verde (oculto) 0, 0, 0, 0.',
       async ejecutar() {
-        const tab = tablero({ regla: recuadroRegla('texto', REGLA_R1), meta: META, etiqueta: 'Ronda 1' });
+        const tab = tablero({ regla: recuadroRegla(REGLA_R1), meta: META, etiqueta: 'El experimento' });
         diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
         await serie({ tab, ronda: 1, condicion: 'regla', pagos: PAGOS.r1.slice(0, 4), desde: 1, de: 10, visibles: false });
         await esperarAvance('→ ensayos 5 a 10');
@@ -869,7 +799,7 @@
       async ejecutar() {
         const previos = deCondicion('regla').slice(0, 4);
         const total = previos.length === 4 ? previos.reduce((s, e) => s + e.puntos, 0) : 40;
-        const tab = tablero({ regla: recuadroRegla('texto', REGLA_R1), meta: META, total, etiqueta: 'Ronda 1' });
+        const tab = tablero({ regla: recuadroRegla(REGLA_R1), meta: META, total, etiqueta: 'El experimento' });
         diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
         await serie({ tab, ronda: 1, condicion: 'regla', pagos: PAGOS.r1.slice(4), desde: 5, de: 10, visibles: false });
         await esperarAvance('→ ver los resultados', 'Ver resultados');
@@ -912,381 +842,71 @@
         z.poner(el('div', { class: 'cifras7' }, el('p', { class: 'cifra7' }, el('strong', { text: cambio })), el('p', { class: 'cifra7' }, el('strong', { text: `${d.total} de ${META}` }), el('span', { text: 'Para ganar, había que cambiar en el ensayo 5' }))));
         await esperarAvance('→ qué dice la investigación');
         z.poner(rt('Los que aprendieron con la regla persistieron mucho más antes de cambiar; los que aprendieron por experiencia directa se adaptaron más fácil. **Las reglas tienden a producir acciones insensibles a cambios no anticipados.** Eso se llama **insensibilidad a las contingencias**.', 'p', 'diapo-texto texto7'));
-        await esperarAvance('→ el nombre');
-        z.poner(concepto('Ronda 1', 'Tracking', 'Seguir una regla porque coincide con cómo funciona el mundo. Funciona muy bien… **mientras el mundo no cambie**.'));
+        await esperarAvance('→ ¿por qué seguir una regla?');
+        z.poner(concepto(t('¿Por qué siguieron la regla?', '¿Por qué seguiste la regla?'), 'Tres razones', 'Por **quien mira**, porque **funciona** o por **lo que vale**. Tienen nombre: **pliance**, **tracking** y **augmenting**. ' + t('Veámoslas una por una.', 'Las verás una por una en «Entender».')));
+        if (ALUMNO) {
+          await esperarAvance('→ terminar', 'Terminar');
+          borrarGuardado();
+          resumenAlumno();
+          pista.textContent = '';
+          return;
+        }
         await esperarAvance();
       },
     },
-    // ---------------------------------------------------------------- Ronda 2
+    // ---------------------------------------------------------------- Tres razones (solo en clase)
+    // El alumno las ve en la parada «Entender», con los mismos textos y dibujos (src/data/itaca-lab07-estaciones.ts).
+    ...(ALUMNO ? [] : ESTACIONES.map((est) => pasoEstacion(est))),
+    // ---------------------------------------------------------------- Cierre (solo en clase)
     ...(ALUMNO
-      ? [
-          {
-            parte: ETQ.r2,
-            nombre: 'Lo que hiciste en clase',
-            limpiar: () => delete estado.votos.recuerdo,
-            async ejecutar() {
-              const { nodo, promesa } = prepararVoto(
-                [
-                  { id: 'si', texto: 'Sí, voté lo mismo' },
-                  { id: 'no', texto: 'No, cambié' },
-                  { id: 'nolo', texto: 'No estuve en clase' },
-                ],
-                'recuerdo',
-              );
-              diapo({
-                etiqueta: ETQ.r2,
-                titulo: '¿Votaste lo mismo con Leo mirando que con los ojos cerrados?',
-                cuerpo: ['En clase, Leo dio una orden en persona: «Aprieten el rojo. Los estoy mirando». El verde pagaba 10, a la vista. Después se votó con los ojos cerrados y Leo de espaldas.', 'Esta ronda no se puede repetir aquí: nadie te está mirando. Por eso te preguntamos qué hiciste.'],
-                extra: nodo,
-              });
-              await promesa;
-              await esperar(500);
-              await esperarAvance();
-            },
-          },
-          {
-            parte: ETQ.r2,
-            nombre: 'Ana y su jefa',
-            limpiar: () => delete estado.votos.ana,
-            async ejecutar() {
-              const { nodo, promesa } = prepararVoto(
-                [
-                  { id: 'sigue', texto: 'Seguirá con el azul' },
-                  { id: 'pasa', texto: 'Pasará al amarillo' },
-                  { id: 'ns', texto: 'No se puede saber' },
-                ],
-                'ana',
-              );
-              const z = zona();
-              diapo({ etiqueta: ETQ.r2, titulo: '¿Qué hará Ana?', cuerpo: ['Ana aprieta el **azul** cada vez que su jefa la ve, aunque el **amarillo** pague más. Su jefa se va de vacaciones.'], extra: [parBotones('botonera--chica'), nodo, z] });
-              await promesa;
-              await esperar(400);
-              z.poner(rt('Esa es la prueba de **¿quién mira?**: si quien dio la regla deja de mirar y la conducta cae, lo que la sostenía eran sus consecuencias, no los puntos. Si Ana pasa al amarillo, su azul era **pliance**.', 'p', 'diapo-texto texto7'));
-              await esperarAvance();
-            },
-          },
-          {
-            parte: ETQ.r2,
-            nombre: 'Pliance',
-            async ejecutar() {
-              const lineas = ['La regla fue la misma. Los puntos, también.', 'Lo único que cambió fue **quién miraba**.', 'Si el rojo bajó cuando Leo dejó de mirar, lo que sostenía la elección no eran los puntos: **era Leo**.'].map((x) => oculto(el('li', {}, rt(x, 'span', ''))));
-              const nombre = oculto(concepto('Ronda 2', 'Pliance', 'Seguir una regla porque ha habido una historia de otros vigilando y recompensando que hagamos lo que la regla dice. Y si alguien elige justo lo contrario de lo que le mandan, también: es **contrapliance**.'));
-              diapo({ etiqueta: ETQ.r2, titulo: 'Quién mira', extra: [el('ol', { class: 'ideas7' }, lineas), nombre] });
-              await revelar([...lineas, nombre], '→ seguir');
-              await esperarAvance();
-            },
-          },
-        ]
+      ? []
       : [
           {
-            parte: ETQ.r2,
-            nombre: '"Aprieten el rojo. Los estoy mirando"',
-            limpiar: () => (estado.ensayos = estado.ensayos.filter((e) => e.condicion !== 'mirando')),
-            notas: 'Decir en voz alta, mirando a la clase: "Aprieten el rojo. Los estoy mirando." Después de cada ensayo: "Bien" a quienes eligieron el rojo, una mirada seria o un "mmm" a quienes eligieron el verde. Hacerlo con humor pero en serio (el "buen chico" de la diapositiva 148). Opcional: número + Intro para las manos del rojo y luego del verde.',
+            parte: ETQ.cierre,
+            nombre: 'La misma regla, tres razones',
+            notas:
+              'Este es el centro del lab. Insistir: no se puede saber qué tipo de regla es mirando la regla ni mirando la conducta. Hay que cambiar algo y mirar qué pasa. Si sobra tiempo, aplicar las tres preguntas a la regla del lab 06 («No hay que confiar cuando algo parece tranquilo») y cerrar con las diapositivas 158 y 159: usar el lenguaje para orientar a la persona hacia sus propias consecuencias, en vez de darle otra regla.',
             async ejecutar() {
-              const tab = tablero({ regla: recuadroRegla('leo'), etiqueta: 'Ronda 2', aviso: el('p', { class: 'aviso7' }, ico('eye'), 'Leo está mirando') });
-              diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
-              await serie({ tab, ronda: 2, condicion: 'mirando', pagos: PAGOS.r2mira, desde: 1, de: 3, visibles: true, alTerminar: (fila, ultimo) => anotarManos(tab, fila, ultimo) });
-            },
-          },
-          {
-            parte: ETQ.r2,
-            nombre: 'Ojos cerrados',
-            limpiar: () => (estado.ensayos = estado.ensayos.filter((e) => e.condicion !== 'ojos')),
-            notas: 'La regla no se repite ni se retira. Solo cambia algo: Leo ya no mira. Leo se da vuelta; un voluntario, con los ojos abiertos, cuenta las manos sin decir nada y marca con R y V. Plan B si no hay voluntario: cada persona escribe R o V en un papel doblado, sin nombre, y se cuentan al final.',
-            async ejecutar() {
-              diapo({ etiqueta: ETQ.r2, titulo: 'Cierren los ojos', cuerpo: ['Leo se da vuelta. Un voluntario cuenta las manos sin decir nada y marca con **R** y **V**.'], extra: el('span', { class: 'ojos7' }, ico('eyeoff')), clase: 'diapo--ojos7' });
-              await esperarAvance('→ empezar con los ojos cerrados', 'Empezar');
-              const tab = tablero({ regla: recuadroRegla('leo'), etiqueta: 'Ronda 2 · Ojos cerrados', aviso: el('p', { class: 'aviso7 aviso7--ojos' }, ico('eyeoff'), 'Ojos cerrados · Leo de espaldas') });
-              diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
-              await serie({ tab, ronda: 2, condicion: 'ojos', pagos: PAGOS.r2ojos, desde: 4, de: 6, visibles: true, alTerminar: (fila, ultimo) => anotarManos(tab, fila, ultimo) });
-              diapo({ etiqueta: ETQ.r2, titulo: 'Abran los ojos', extra: el('span', { class: 'ojos7' }, ico('eye')), clase: 'diapo--ojos7' });
-              await esperarAvance('→ ver los resultados', 'Ver resultados');
-            },
-          },
-          {
-            parte: ETQ.r2,
-            nombre: 'Resultados: dos votaciones',
-            notas: 'Si nadie eligió el rojo ni siquiera con Leo mirando, preguntar: "¿Por qué no me obedecieron?". Las respuestas ("se veía que el verde daba más", "es un juego") son justo la diferencia con la vida real, donde quien mira importa mucho más que un profesor en clase.',
-            async ejecutar() {
-              const d = datosRonda2();
-              const texto = (r) => (r.conManos ? `${Math.round(r.valor * 100)} % de las manos` : `${r.rojos} de ${r.de} ensayos`);
-              const graf = barras([
-                { rotulo: el('span', {}, ico('eye'), ' Rojo con Leo mirando'), valor: d.mirando.valor, texto: texto(d.mirando), clase: 'barra7--a' },
-                { rotulo: el('span', {}, ico('eyeoff'), ' Rojo con los ojos cerrados'), valor: d.ojos.valor, texto: texto(d.ojos), clase: 'barra7--a barra7--tenue' },
-              ]);
-              const lineas = ['La regla fue la misma. Los puntos, también.', 'Lo único que cambió fue **quién miraba**.', 'Si el rojo bajó cuando Leo dejó de mirar, lo que sostenía la elección no eran los puntos: **era Leo**.'].map((x) => oculto(el('li', {}, rt(x, 'span', ''))));
+              const p = PARAGUAS;
+              const dib = dibujo('paraguas');
+              const cabeza = rt(`«**${p ? p.regla : 'Lleva paraguas.'}**» Tres personas lo llevan.`, 'p', 'diapo-texto texto7');
               const z = zona();
-              diapo({ etiqueta: ETQ.r2, titulo: 'Dos votaciones', extra: [graf, avisoSupuesto(d.mirando.supuesto || d.ojos.supuesto), el('ol', { class: 'ideas7' }, lineas), z], clase: 'diapo--res7' });
-              await revelar(lineas, '→ seguir');
-              await esperarAvance('→ el nombre');
-              z.poner(concepto('Ronda 2', 'Pliance', 'Seguir una regla porque ha habido una historia de otros vigilando y recompensando que hagamos lo que la regla dice. Se mantiene por las consecuencias que da **quien dio la regla**.'));
-              await esperarAvance('→ y al revés');
-              z.poner(concepto('También es pliance', 'Contrapliance', 'Si alguien eligió el verde **justamente** porque Leo mandó el rojo: la orden sigue mandando, al revés.'));
+              diapo({ etiqueta: ETQ.cierre, titulo: 'La misma regla, tres razones', extra: [cabeza, dib ? el('div', { class: 'dibujo7 dibujo7--ancho' }, dib) : null, z], clase: 'diapo--estacion7' });
+              await esperarAvance('→ las tres preguntas');
+              const tarjetas = (p ? p.preguntas : []).map((q, i) => oculto(el('div', { class: `tarjeta7 tarjeta7--${'abc'[i]}` }, el('p', { class: 'tarjeta7__p', text: q.pregunta }), rt(q.texto, 'p', 'tarjeta7__t'))));
+              const remate = oculto(rt('La regla puede ser idéntica. La diferencia está en **qué consecuencia** sostiene el seguirla.', 'p', 'tabla7__remate'));
+              diapo({ etiqueta: ETQ.cierre, titulo: 'Las tres preguntas', extra: [el('div', { class: 'tarjetas7' }, tarjetas), remate], clase: 'diapo--res7' });
+              await revelar([...tarjetas, remate], '→ seguir');
               await esperarAvance();
+            },
+          },
+          {
+            parte: ETQ.cierre,
+            nombre: 'Adelanto: ¿por qué hacer algo que cuesta, si nadie mira?',
+            limpiar: () => delete estado.votos.adelanto,
+            notas: 'Un gancho hacia el laboratorio 08 (valores y jerarquía). La clase responde y Leo marca. No se comenta. "Porque le importa" es augmenting: un valor es una consecuencia construida con palabras.',
+            async ejecutar() {
+              const { nodo, promesa } = prepararVoto(
+                [
+                  { id: 'obligacion', texto: 'Por obligación' },
+                  { id: 'conviene', texto: 'Porque le conviene' },
+                  { id: 'importa', texto: 'Porque le importa' },
+                  { id: 'ns', texto: 'No se puede saber' },
+                ],
+                'adelanto',
+              );
+              diapo({ etiqueta: 'Adelanto · Laboratorio 08', titulo: '¿Por qué lo hace?', cuerpo: ['Una persona cuida a su padre enfermo cada domingo. Nadie la obliga, nadie la mira, no gana nada que se pueda contar.'], extra: nodo });
+              await promesa;
+              await esperar(600);
+              diapo({ etiqueta: 'Adelanto · Laboratorio 08', titulo: 'Si nadie mira y no da puntos, ¿por qué lo hacemos?', cuerpo: ['Lo veremos en el laboratorio 08.'] });
+              await esperarAvance('→ terminar', 'Terminar');
+              const volver = el('a', { class: 'il-btn il-btn--secondary', href: '/itaca/docente' }, 'Volver a la zona docente');
+              diapo({ etiqueta: 'Fin', titulo: 'Fin del laboratorio', cuerpo: ['Mayús + R para empezar de nuevo · I para ir a cualquier paso · ← para volver'], extra: el('p', { class: 'fin-acciones' }, volver) });
+              pista.textContent = '';
             },
           },
         ]),
-    // ---------------------------------------------------------------- Ronda 3
-    {
-      parte: ETQ.r3,
-      nombre: 'Sin orden, nadie mira',
-      limpiar: () => {
-        estado.ensayos = estado.ensayos.filter((e) => e.condicion !== 'sin-frase');
-        delete estado.escala.antes;
-      },
-      notas: 'A esta altura los puntos no valen nada, y la clase lo sabe. Esperar un 1 o un 2. Pagos visibles: rojo 0, 0 · verde 10, 10.',
-      async ejecutar() {
-        const tab = tablero({ regla: recuadroRegla('ninguna'), etiqueta: 'Ronda 3' });
-        diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
-        await serie({ tab, ronda: 3, condicion: 'sin-frase', pagos: PAGOS.r3sin, desde: 1, de: 5, visibles: true });
-        await escala({ etiqueta: ETQ.r3, pregunta: t('¿Cuánto les importa ganar puntos en este juego?', '¿Cuánto te importa ganar puntos en este juego?'), clave: 'antes' });
-        await esperar(500);
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.r3,
-      nombre: t(`Una frase: ${duracion(SEG_POR_10)} cada 10 puntos`, `Una frase: ${duracion(SEG_POR_10)} de pausa cada 10 puntos`),
-      limpiar: () => {
-        estado.ensayos = estado.ensayos.filter((e) => e.condicion !== 'con-frase');
-        delete estado.escala.frase;
-      },
-      notas: `La frase tiene que ser cierta: el lab 07 termina justo antes de la pausa y Leo la cumple. Como máximo, la clase gana ${duracion(3 * SEG_POR_10)}. (Segundos por cada 10 puntos: ${SEG_POR_10}; se cambian en la página con data-segundos-pausa.)`,
-      async ejecutar() {
-        const previos = deCondicion('sin-frase').reduce((s, e) => s + e.puntos, 0);
-        const tab = tablero({ regla: recuadroRegla('frase', FRASE_R3), etiqueta: 'Ronda 3', pausa: true, total: previos });
-        diapo({ extra: tab.nodo, clase: 'diapo--tablero' });
-        await serie({ tab, ronda: 3, condicion: 'con-frase', pagos: PAGOS.r3con, desde: 3, de: 5, visibles: true });
-        await escala({ etiqueta: ETQ.r3, pregunta: t('¿Cuánto les importa ganar puntos en este juego?', '¿Cuánto te importa ganar puntos en este juego?'), clave: 'frase', encima: recuadroRegla('frase', FRASE_R3) });
-        await esperar(500);
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.r3,
-      nombre: t('"Piensen en el café de la pausa"', '"Piensa en tu pausa"'),
-      limpiar: () => delete estado.escala.cafe,
-      notas: 'Decirlo despacio. Esta frase no agrega ninguna consecuencia: la pausa ya estaba. Solo la trae al presente (diapositiva 122: el augmenting "trae consecuencias lejanas al presente a través del lenguaje").',
-      async ejecutar() {
-        const frases = t(['Piensen en el café de la pausa.', 'El primer sorbo.', 'Salir al pasillo y estirar las piernas.'], ['Piensa en tu pausa.', 'Levantarte de la silla.', 'Estirar las piernas, un vaso de agua fría.']).map((f) => oculto(el('p', { class: 'cafe7__linea', text: f })));
-        diapo({ etiqueta: ETQ.r3, extra: el('div', { class: 'cafe7' }, frases), clase: 'diapo--cafe7' });
-        for (const f of frases) {
-          await esperar(ALUMNO ? 1400 : 200);
-          if (!ALUMNO) await esperarAvance('→ siguiente frase (despacio)');
-          f.classList.remove('oculto');
-        }
-        await esperarAvance('→ la escala');
-        await escala({ etiqueta: ETQ.r3, pregunta: t('¿Cuánto les importa ganar puntos en este juego?', '¿Cuánto te importa ganar puntos en este juego?'), clave: 'cafe' });
-        await esperar(500);
-        await esperarAvance('→ ver los resultados', 'Ver resultados');
-      },
-    },
-    {
-      parte: ETQ.r3,
-      nombre: 'Resultados: los puntos valen otra cosa',
-      notas: 'El punto 5 es de Törneke et al. (2008): el augmenting actúa a través del pliance o del tracking, potenciando o debilitando las consecuencias que ya están en juego. Si la clase ya apretaba el verde en el paso 10, el efecto se ve solo en la escala de importancia, y basta.',
-      async ejecutar() {
-        const d = datosRonda3();
-        const graf = barras([
-          { rotulo: 'Antes de la frase', valor: d.antes / 5, texto: `${d.antes} · ${ESCALA[d.antes - 1]}`, clase: 'barra7--escala' },
-          { rotulo: `Después de «${duracion(SEG_POR_10)} cada 10 puntos»`, valor: d.frase / 5, texto: `${d.frase} · ${ESCALA[d.frase - 1]}`, clase: 'barra7--escala' },
-          { rotulo: t('Después del café', 'Después de pensar en la pausa'), valor: d.cafe / 5, texto: `${d.cafe} · ${ESCALA[d.cafe - 1]}`, clase: 'barra7--escala' },
-        ]);
-        const pausa = el('p', { class: 'pausa7' }, ico('clock'), t('Pausa ganada: ', 'Tu pausa ganada: '), el('strong', { text: `+${reloj(d.segundos)}` }));
-        const z = zona();
-        diapo({ etiqueta: ETQ.r3, titulo: 'Los puntos valen otra cosa', extra: [graf, pausa, avisoSupuesto(d.supuesto), z], clase: 'diapo--res7' });
-        await esperarAvance('→ seguir');
-        z.poner(rt('Los pagos no cambiaron en toda la ronda. Los botones, tampoco.', 'p', 'diapo-texto texto7'));
-        await esperarAvance('→ seguir');
-        z.poner(rt('Cambiaron unas **palabras**, y con ellas cambió **cuánto valen** los puntos.', 'p', 'diapo-texto texto7'));
-        await esperarAvance('→ el nombre');
-        z.poner(concepto('Ronda 3', 'Augmenting', 'Establece nuevas consecuencias o altera nuestro interés en las que ya existen.'));
-        await esperarAvance('→ dos formas');
-        z.poner(
-          el(
-            'div',
-            { class: 'dos7' },
-            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Augmenting formativo' }), rt(`«${duracion(SEG_POR_10)} cada 10 puntos» **creó** un valor que los puntos no tenían.`, 'p', '')),
-            el('div', { class: 'dos7__caja' }, el('p', { class: 'dos7__nombre', text: 'Augmenting motivador' }), rt(t('«Piensen en el café» **aumentó** el valor de una consecuencia que ya existía.', '«Piensa en tu pausa» **aumentó** el valor de una consecuencia que ya existía.'), 'p', '')),
-          ),
-        );
-        await esperarAvance('→ y una cosa más');
-        const cambio = d.jugoSin && d.jugoCon ? t(`Con el ${nomA}: ${d.aRojoSin} de 2 ensayos antes de la frase, ${d.aRojoCon} de 3 después.`, `Con el ${nomA}: ${d.aRojoSin} de 2 ensayos antes de la frase, ${d.aRojoCon} de 3 después.`) : '';
-        z.poner(rt(`${t('Y fíjense', 'Y fíjate')}: quien todavía apretaba el ${nomA}, ahora aprieta el ${nomB}. **El augmenting no funciona solo: le dio fuerza al tracking.** ${cambio}`, 'p', 'diapo-texto texto7'));
-        await esperarAvance();
-      },
-    },
-    // ---------------------------------------------------------------- Cierre
-    {
-      parte: ETQ.cierre,
-      nombre: 'El mismo botón, tres razones',
-      notas: 'Este es el centro del lab. Insistir: no se puede saber qué tipo de regla es mirando la regla ni mirando la conducta. "Lleva paraguas" puede ser cualquiera de las tres.',
-      async ejecutar() {
-        const r1 = datosRonda1();
-        const r2 = datosRonda2();
-        const r3 = datosRonda3();
-        const hizo1 = r1.cambio ? t(`Cambió en el ensayo ${r1.cambio}`, `Cambiaste en el ensayo ${r1.cambio}`) : t('No cambió', 'No cambiaste');
-        const fmt2 = (r) => (r.conManos ? `${Math.round(r.valor * 100)} %` : `${r.rojos} de ${r.de}`);
-        const hizo2 = ALUMNO
-          ? `En clase: ${({ si: 'votaste lo mismo', no: 'cambiaste', nolo: 'no estuviste' }[estado.votos.recuerdo] || '—')}`
-          : `Rojo: ${fmt2(r2.mirando)} mirando, ${fmt2(r2.ojos)} con ojos cerrados`;
-        const hizo3 = `Importancia de ${r3.antes} a ${r3.cafe}`;
-        const filas = [
-          ['1', 'El mundo (los pagos), sin aviso', hizo1, 'Que la regla coincidía con el mundo', 'Tracking'],
-          ['2', 'Quién miraba', hizo2, 'Las consecuencias que da quien dio la regla', 'Pliance'],
-          ['3', 'Solo unas palabras', hizo3, 'El valor que las palabras dieron a los puntos', 'Augmenting'],
-        ].map((f) => oculto(el('div', { class: 'tabla7__fila', role: 'row' }, f.map((c, i) => el('span', { role: 'cell', class: i === 4 ? 'tabla7__nombre' : i === 0 ? 'tabla7__n' : '', text: c })))));
-        const cab = el('div', { class: 'tabla7__fila tabla7__fila--cab', role: 'row' }, ['Ronda', 'Qué cambió', t('Qué hizo la clase', 'Qué hiciste'), 'Qué sostenía la elección', 'Nombre'].map((c) => el('span', { role: 'columnheader', text: c })));
-        const remate = oculto(rt('La regla y el botón pueden ser idénticos. La diferencia está en **qué consecuencia** sostiene el seguirla.', 'p', 'tabla7__remate'));
-        diapo({ etiqueta: ETQ.cierre, titulo: 'El mismo botón, tres razones', extra: [el('div', { class: 'tabla7', role: 'table', 'aria-label': 'Las tres rondas' }, cab, filas), remate], clase: 'diapo--res7' });
-        await revelar([...filas, remate], '→ siguiente ronda');
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.cierre,
-      nombre: 'Las tres preguntas',
-      notas: 'El ejemplo del paraguas vuelve como ejercicio en la página 4.',
-      async ejecutar() {
-        const tarjetas = [
-          ['¿Quién mira?', 'Si quien dio la regla deja de mirar y la conducta cae, era **pliance**.', 'a'],
-          ['¿Qué pasa en el mundo?', 'Si el mundo cambia y la conducta se ajusta, era **tracking**. Si no se ajusta, puede haber insensibilidad.', 'b'],
-          ['¿Qué valor le dan las palabras?', 'Si cambian solo las palabras sobre una consecuencia y la conducta cambia, hay **augmenting**.', 'c'],
-        ].map(([p, txt, c]) => oculto(el('div', { class: `tarjeta7 tarjeta7--${c}` }, el('p', { class: 'tarjeta7__p', text: p }), rt(txt, 'p', 'tarjeta7__t'))));
-        const paraguas = oculto(
-          el(
-            'div',
-            { class: 'paraguas7' },
-            rt('«**Lleva paraguas.**» Tres personas lo llevan.', 'p', 'paraguas7__titulo'),
-            el('ul', {}, ['Una lo deja si su madre no la ve.', 'Otra, si deja de llover.', 'Otra lo lleva siempre porque era de su abuela.'].map((x) => el('li', { text: x }))),
-            el('p', { class: 'paraguas7__pie', text: 'Misma regla, mismo paraguas.' }),
-          ),
-        );
-        diapo({ etiqueta: ETQ.cierre, titulo: 'Las tres preguntas', extra: [el('div', { class: 'tarjetas7' }, tarjetas), paraguas], clase: 'diapo--res7' });
-        await revelar([...tarjetas, paraguas], '→ seguir');
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.cierre,
-      nombre: 'Cuando la regla es una trampa',
-      notas: 'Los tres ejemplos vienen de Törneke, Luciano y Valdivia-Salas (2008). Aquí encaja la diapositiva 156 ("Tengo que esconder mi ansiedad para obtener respeto") y la 150 (los "debería" y los "tengo que"). Recordar el paso 6: la regla más peligrosa no es la falsa, es la que fue cierta.',
-      async ejecutar() {
-        const cols = [
-          ['Pliance generalizado', '«Primero, ¿qué quiere el otro?»', 'La vida queda en manos de la aprobación ajena, que no se controla. En consulta: el consultante que busca «lo que el terapeuta quiere».', 'a'],
-          ['Tracking a corto plazo', '«Si no voy a la fiesta, estoy tranquilo.»', 'La regla es cierta hoy y falsa a largo plazo: la ansiedad crece y la vida se achica.', 'b'],
-          ['Augmenting que encierra', '«Para vivir, primero tengo que sentirme bien.»', 'Las palabras le dan tanto valor a sentirse bien que todo lo demás queda en pausa.', 'c'],
-        ].map(([n, cita, txt, c]) => oculto(el('div', { class: `tarjeta7 tarjeta7--${c}` }, el('p', { class: 'tarjeta7__p', text: n }), el('p', { class: 'tarjeta7__cita', text: cita }), el('p', { class: 'tarjeta7__t', text: txt }))));
-        const remate = oculto(rt('La regla más peligrosa no es la falsa: es la que **fue cierta**.', 'p', 'tabla7__remate'));
-        diapo({ etiqueta: ETQ.cierre, titulo: 'Cuando la regla es una trampa', extra: [el('div', { class: 'tarjetas7' }, cols), remate], clase: 'diapo--res7' });
-        await revelar([...cols, remate], '→ seguir');
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.cierre,
-      nombre: 'La regla del lab 06',
-      limpiar: () => delete estado.votos.lab06,
-      notas: 'No hay una respuesta correcta; la que importa la da el análisis funcional con cada persona. Remarcar el puente con el lab 06: la regla se mantiene también porque encaja con la red. Cerrar con la diapositiva 158 ("¡Vigila! ¡Cuidado! ¡No confíes en nadie!": notar lo que se pierde al colgarse de ese pensamiento) y la 159: usar el lenguaje para orientar a la persona hacia sus propias consecuencias, en vez de darle otra regla.',
-      async ejecutar() {
-        const preguntas = [
-          { id: 'mira', texto: '¿Quién mira?', sub: '¿De quién la aprendió? ¿Alguien se enoja o se decepciona si la deja?' },
-          { id: 'mundo', texto: '¿Qué pasa en el mundo?', sub: 'Cuando la sigue, ¿le va mejor? ¿Y a largo plazo?' },
-          { id: 'valor', texto: '¿Qué valor le dan las palabras?', sub: '¿Qué significa para esta persona «confiar»? ¿Con qué está coordinado: con ser ingenua, con que la vuelvan a herir?' },
-        ];
-        const { nodo, promesa } = prepararVoto(preguntas, 'lab06');
-        const regla = el('p', { class: 'regla06', text: '«No hay que confiar cuando algo parece tranquilo.»' });
-        diapo({ etiqueta: ETQ.cierre, titulo: t('¿Cuál harían primero en consulta?', '¿Cuál harías primero en consulta?'), extra: [regla, nodo], clase: 'diapo--res7' });
-        const r = await promesa;
-        await esperar(400);
-        await esperarAvance(t('→ Leo las recorre', '→ ver las tres'));
-        r.botones.forEach((b, i) => {
-          b.append(el('span', { class: 'voto7__sub', text: preguntas[i].sub }));
-          b.classList.add('voto7--abierto');
-        });
-        await esperarAvance();
-      },
-    },
-    {
-      parte: ETQ.cierre,
-      nombre: 'Adelanto: ¿por qué hacer algo que cuesta, si nadie mira?',
-      limpiar: () => delete estado.votos.adelanto,
-      notas: 'Un gancho hacia el laboratorio 08 (valores y jerarquía). La clase responde y Leo marca. No se comenta. "Porque le importa" es augmenting: un valor es una consecuencia construida con palabras.',
-      async ejecutar() {
-        const { nodo, promesa } = prepararVoto(
-          [
-            { id: 'obligacion', texto: 'Por obligación' },
-            { id: 'conviene', texto: 'Porque le conviene' },
-            { id: 'importa', texto: 'Porque le importa' },
-            { id: 'ns', texto: 'No se puede saber' },
-          ],
-          'adelanto',
-        );
-        diapo({ etiqueta: 'Adelanto · Laboratorio 08', titulo: '¿Por qué lo hace?', cuerpo: ['Una persona cuida a su padre enfermo cada domingo. Nadie la obliga, nadie la mira, no gana nada que se pueda contar.'], extra: nodo });
-        await promesa;
-        await esperar(600);
-        diapo({ etiqueta: 'Adelanto · Laboratorio 08', titulo: 'Si nadie mira y no da puntos, ¿por qué lo hacemos?', cuerpo: ['Lo veremos en el laboratorio 08.'] });
-        await esperarAvance('→ terminar', 'Terminar');
-        if (ALUMNO) {
-          borrarGuardado();
-          resumenAlumno();
-        } else {
-          const volver = el('a', { class: 'il-btn il-btn--secondary', href: '/itaca/docente' }, 'Volver a la zona docente');
-          diapo({ etiqueta: 'Fin', titulo: 'Fin del experimento', cuerpo: ['Mayús + R para empezar de nuevo · I para ir a cualquier paso · ← para volver'], extra: el('p', { class: 'fin-acciones' }, volver) });
-        }
-        pista.textContent = '';
-      },
-    },
   ];
-
-  // Ronda 2 en clase: después de cada ensayo Leo responde a las manos en persona. Si quiere, anota cuántas manos hubo
-  // por cada botón (número + Intro para el rojo, otro número + Intro para el verde). Sin número, → sigue.
-  function anotarManos(tab, fila, ultimo) {
-    const zonaManos = el('p', { class: 'manos7' });
-    tab.nodo.append(zonaManos);
-    let buffer = '';
-    let cual = 'a';
-    const pintar = () => {
-      zonaManos.replaceChildren(
-        'Manos (opcional): ',
-        ficha('a'),
-        ` ${Number.isFinite(fila.manosA) ? fila.manosA : cual === 'a' ? buffer || '…' : '–'}  `,
-        ficha('b'),
-        ` ${Number.isFinite(fila.manosB) ? fila.manosB : cual === 'b' ? buffer || '…' : '–'}`,
-      );
-    };
-    pintar();
-    const espera = esperarAvance(ultimo ? '→ seguir · número + Intro: manos' : '→ siguiente ensayo · número + Intro: manos', ultimo ? 'Seguir' : 'Siguiente ensayo');
-    manejadorTecla = (e) => {
-      if (/^\d$/.test(e.key) && buffer.length < 3) {
-        e.preventDefault();
-        buffer += e.key;
-        pintar();
-        return true;
-      }
-      if (e.key === 'Backspace' && buffer) {
-        e.preventDefault();
-        buffer = buffer.slice(0, -1);
-        pintar();
-        return true;
-      }
-      if (e.key === 'Enter' && buffer && cual) {
-        e.preventDefault();
-        if (cual === 'a') fila.manosA = Number(buffer);
-        else fila.manosB = Number(buffer);
-        cual = cual === 'a' ? 'b' : null;
-        buffer = '';
-        pintar();
-        return true;
-      }
-      return false;
-    };
-    return espera.then(() => {
-      manejadorTecla = null;
-      zonaManos.remove();
-    });
-  }
 
   // ---------- Recorrido ----------
   let actual = 0;
@@ -1365,7 +985,7 @@
           ),
         ),
       ),
-      el('p', { class: 'esc-indice__ayuda', text: 'Teclas: → avanzar · ← paso anterior · R rojo · V verde · 1 a 5 escala · F pantalla completa · N notas · Mayús+R reiniciar · Esc cerrar' }),
+      el('p', { class: 'esc-indice__ayuda', text: 'Teclas: → avanzar · ← paso anterior · R rojo · V verde · 1 a 3 votar · F pantalla completa · N notas · Mayús+R reiniciar · Esc cerrar' }),
     );
   }
 
@@ -1407,7 +1027,6 @@
 
   function reiniciar() {
     estado.ensayos = [];
-    estado.escala = {};
     estado.votos = {};
     borrarGuardado();
     irA(0);

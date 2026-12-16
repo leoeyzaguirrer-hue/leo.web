@@ -22,6 +22,7 @@ import '../../../styles/itaca-tres-lab04.css';
 import '../../../styles/itaca-tres-lab05.css';
 import '../../../styles/itaca-tres-lab06.css';
 import '../../../styles/itaca-tres-lab07.css';
+import '../../../styles/itaca-lab07-dibujos.css';
 import '../../../styles/itaca-tres-lab08.css';
 import '../../../styles/itaca-tres-lab09.css';
 import '../../../styles/itaca-clinica.css';
@@ -118,7 +119,7 @@ const textoSiguiente = siguiente ? siguiente.titulo : siguienteLab ? `Laboratori
               <div data-emblema hidden><Emblem numero={lab.numero} size="sm" /></div>
               <noscript><p class="il-exp__noscript">Este experimento necesita JavaScript activado.</p></noscript>
             </div>
-            <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · {esExperimento04 ? '1 a 5 para elegir · M sonido' : esExperimento05 || esExperimento06 ? '1 a 5 para elegir' : esExperimento07 ? 'flechas e Intro para apretar un botón · 1 a 5 escala' : esExperimento08 ? 'S, N, X o 1 a 5 para elegir' : '1, 2, 3 para elegir'} · P pausa · F pantalla completa · R para empezar de nuevo.</p>
+            <p class="il-exp__atajos">Con teclado: → o espacio para avanzar · ← paso anterior · {esExperimento04 ? '1 a 5 para elegir · M sonido' : esExperimento05 || esExperimento06 ? '1 a 5 para elegir' : esExperimento07 ? 'flechas e Intro para apretar un botón' : esExperimento08 ? 'S, N, X o 1 a 5 para elegir' : '1, 2, 3 para elegir'} · P pausa · F pantalla completa · R para empezar de nuevo.</p>
           </>
         ) : esEntender && lab.numero === '01' ? (
           <Entender01 lab={lab} />
