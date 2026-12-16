@@ -540,6 +540,18 @@
   // ensayo: { tipo, partes, opciones: [{id, texto}], correcta: id, sinNS? }. La tercera opción es siempre «No se puede saber»;
   // las otras dos cambian de lugar. fijas: las frases que se quedan arriba durante toda la ronda.
   async function rondaPrueba({ etiqueta, fase, ensayos, fijas }) {
+    // Instrucción explícita antes de cada ronda (16 dic 2026: nada misterioso).
+    diapo({
+      etiqueta,
+      titulo: `${ensayos.length} preguntas sobre las figuras`,
+      cuerpo: [
+        t('Respondan usando **solo lo que dicen las frases**, no cómo se ven las figuras. Las frases quedan a la vista para consultarlas.', 'Responde usando **solo lo que dicen las frases**, no cómo se ven las figuras. Las frases quedan a la vista para consultarlas.'),
+        t('Algunas preguntas tratan de cosas que las frases no dicen directamente: piensen si se pueden **deducir**. Si de verdad no se puede saber, elijan «No se puede saber».', 'Algunas preguntas tratan de cosas que las frases no dicen directamente: piensa si se pueden **deducir**. Si de verdad no se puede saber, elige «No se puede saber».'),
+        t('No les diremos si acertaron hasta el final de la ronda.', 'No te diremos si acertaste hasta el final de la ronda.'),
+      ],
+      extra: el('div', { class: 'frases-lista' }, fijas.map(fraseFija)),
+    });
+    await esperarAvance('→ empezar la ronda');
     let hechas = 0;
     for (const e of ensayos) {
       const opciones = e.sinNS ? barajar(e.opciones) : [...barajar(e.opciones), NS];
@@ -824,8 +836,13 @@
         diapo({
           etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'),
           titulo: '¿Qué pasa con las relaciones de no equivalencia?',
-          cuerpo: ['Con tres frases como estas:'],
-          extra: el('ul', { class: 'claves-lista' }, ['es más grande que', 'es lo opuesto de', 'es distinto de'].map((c) => el('li', { text: c }))),
+          cuerpo: [
+            'Hasta ahora todo fue «es»: cosas que funcionan **como iguales** (equivalencia). Pero muchas frases relacionan cosas que **no son iguales**:',
+          ],
+          extra: [
+            el('ul', { class: 'claves-lista' }, ['es más grande que', 'es lo opuesto de', 'es distinto de'].map((c) => el('li', { text: c }))),
+            rt('Si A es más grande que B, ¿B es más grande que A? ¿Sirven aquí los nombres de Sidman, como simetría y transitividad? **Eso vamos a investigar.**'),
+          ],
           clase: 'diapo--pregunta',
         });
         await esperarAvance();
@@ -862,7 +879,7 @@
       nombre: 'Ronda de prueba: comparación',
       fase: 'comparacion',
       notas: 'La clase elige 1, 2 o 3 y marcas la que diga la mayoría. Sin retroalimentación y sin reintento. Los tres ensayos prueban, en orden: implicación mutua, combinatoria y transformación de funciones.',
-      ejecutar: () => rondaPrueba({ etiqueta: t('Pregunten a las figuras', 'Responde'), fase: 'comparacion', ensayos: ENSAYOS.comparacion, fijas: FIJAS.comparacion }),
+      ejecutar: () => rondaPrueba({ etiqueta: t('Respondan', 'Responde'), fase: 'comparacion', ensayos: ENSAYOS.comparacion, fijas: FIJAS.comparacion }),
     },
     {
       parte: 'Comparación',
@@ -895,7 +912,7 @@
       nombre: 'Ronda de prueba: oposición',
       fase: 'oposicion',
       notas: 'Igual que la ronda anterior. En el ensayo 2 suele haber dudas: es buena señal, es justo donde se rompe la idea de Sidman. En el ensayo 3 no hay «No se puede saber»: las opciones son las figuras.',
-      ejecutar: () => rondaPrueba({ etiqueta: t('Pregunten a las figuras', 'Responde'), fase: 'oposicion', ensayos: ENSAYOS.oposicion, fijas: FIJAS.oposicion }),
+      ejecutar: () => rondaPrueba({ etiqueta: t('Respondan', 'Responde'), fase: 'oposicion', ensayos: ENSAYOS.oposicion, fijas: FIJAS.oposicion }),
     },
     {
       parte: 'Oposición',
@@ -923,7 +940,7 @@
       notas: 'En el ensayo 2 muchos dicen "distintos" por costumbre. Déjalos: se comenta en el paso siguiente.',
       async ejecutar() {
         await pasoMostrar({ etiqueta: 'Distinción', titulo: 'Último juego', texto: t('Las mismas figuras, otra clave.', 'Las mismas figuras, otra clave.'), frases: FR.dis });
-        await rondaPrueba({ etiqueta: t('Pregunten a las figuras', 'Responde'), fase: 'distincion', ensayos: ENSAYOS.distincion, fijas: FIJAS.distincion });
+        await rondaPrueba({ etiqueta: t('Respondan', 'Responde'), fase: 'distincion', ensayos: ENSAYOS.distincion, fijas: FIJAS.distincion });
       },
     },
     {
