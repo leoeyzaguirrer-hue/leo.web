@@ -799,7 +799,7 @@
     const claves = res.map((r) => `${r.muestra}>${r.correcta}`);
     const red = dibujarRed({ ocultar: new Set(claves) });
     const cif = cifras(6, 6);
-    const con1 = concepto('**Transitividad:** si A = B y B = C, entonces A = C. **Equivalencia:** y también al revés, C = A.');
+    const con1 = concepto('**Transitividad:** juntar dos relaciones saltándose el del medio: si A = B y B = C, entonces A = C. **Equivalencia:** juntar y dar vuelta a la vez: C = A.');
     const con2 = concepto('Cada fila ya es una **clase de equivalencia**: sus miembros funcionan como si fueran lo mismo.');
     diapo({
       etiqueta: '¿Qué pasó?',
@@ -1175,7 +1175,7 @@
         diapo({
           etiqueta: 'Parte 2',
           titulo: '¿Y si agregamos un grupo más?',
-          cuerpo: [`Enseñaremos solo **tres combinaciones nuevas**. ${t('¿Cuántas creen', '¿Cuántas crees')} que aparecerán sin enseñarlas?`],
+          cuerpo: [`Enseñaremos solo **tres combinaciones nuevas** (C con D). ${t('¿Cuántas combinaciones creen', '¿Cuántas combinaciones crees')} que se podrán responder sin que nadie las enseñe? Por ejemplo, ¿A con D? ¿D con B?`],
           extra: el('div', { class: 'red-marco' }, red.svg, leyenda()),
           clase: 'diapo--red',
         });
@@ -1278,6 +1278,7 @@
         diapo({
           etiqueta: 'Adelanto · Laboratorio 04',
           titulo: 'Un dato nuevo',
+          cuerpo: [t('Imaginen un juego en el que se ganan y se pierden puntos. Les damos un solo dato:', 'Imagina un juego en el que se ganan y se pierden puntos. Te damos un solo dato:')],
           extra: el('p', { class: 'diapo-funcion' }, crearEstimulo('D1', 'estimulo--grande'), el('span', { text: 'hace perder 10 puntos.' })),
         });
         await esperarAvance();
