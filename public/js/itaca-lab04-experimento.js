@@ -955,6 +955,7 @@
         diapo({
           etiqueta: 'Parte 1 · Relacionar',
           titulo: 'El orden',
+          cuerpo: [t('Lean cómo se relacionan las figuras y **aprendan el orden**: después habrá un repaso. Todavía no decimos «más» de qué: eso lo van a descubrir.', 'Lee cómo se relacionan las figuras y **aprende el orden**: después habrá un repaso. Todavía no te decimos «más» de qué: eso lo vas a descubrir.')],
           extra: el('div', { class: 'orden4' }, el('ul', { class: 'orden4__frases' }, frases), el('div', { class: 'orden4__diag' }, d.svg)),
           clase: 'diapo--red diapo--orden4',
         });
@@ -1075,6 +1076,18 @@
       fase: 'prueba',
       notas: 'Cada figura aparece sola 2 s; después, la escala. La clase dice un número y marcas el de la mayoría (o el promedio aproximado). No suena nada y no se anuncia. Si preguntan "¿va a sonar?": "respondan lo que sienten ahora".',
       async ejecutar() {
+        // Instrucción explícita (16 dic 2026: nada misterioso).
+        diapo({
+          etiqueta: 'Parte 3 · Probar',
+          titulo: t('Cuánto les incomoda cada figura', 'Cuánto te incomoda cada figura'),
+          cuerpo: [
+            t('Van a ver las seis figuras, una por vez, durante 2 segundos cada una.', 'Vas a ver las seis figuras, una por vez, durante 2 segundos cada una.'),
+            t('Después de cada una, digan **cuánto les incomoda que aparezca**, de 1 (nada) a 5 (muchísimo).', 'Después de cada una, marca **cuánto te incomoda que aparezca**, de 1 (nada) a 5 (muchísimo).'),
+            t('No hay respuestas correctas: respondan lo que sienten ahora.', 'No hay respuestas correctas: responde lo que sientes ahora.'),
+          ],
+          clase: 'diapo--pregunta',
+        });
+        await esperarAvance('→ empezar');
         let orden = barajar(ROLES);
         while (orden[0] === 'suena') orden = barajar(ROLES);
         for (let k = 0; k < orden.length; k++) {
