@@ -759,6 +759,18 @@
 
   async function pasoAprender() {
     const etiqueta = t('Aprendan el símbolo', 'Aprende el símbolo');
+    // Instrucción explícita antes de la primera ronda (16 dic 2026: nada misterioso).
+    diapo({
+      etiqueta,
+      titulo: 'Cómo se aprende el símbolo',
+      cuerpo: [
+        t('Van a ver frases con el símbolo entre dos dibujos. En cada una, decidan si es **verdadera** o **falsa**.', 'Vas a ver frases con el símbolo entre dos dibujos. En cada una, decide si es **verdadera** o **falsa**.'),
+        t('Al principio no saben qué significa: tendrán que adivinar. Después de cada respuesta les diremos si acertaron.', 'Al principio no sabes qué significa: tendrás que adivinar. Después de cada respuesta te diremos si acertaste.'),
+        t('Con esos avisos van a **descubrir qué significa el símbolo**. Para seguir, hay que acertar una ronda completa.', 'Con esos avisos vas a **descubrir qué significa el símbolo**. Para seguir, hay que acertar una ronda completa.'),
+      ],
+      extra: el('div', { class: 'simbolo-solo' }, dibujo('s:crel', 'estimulo--grande')),
+    });
+    await esperarAvance('→ empezar');
     let vuelta = 0;
     for (;;) {
       vuelta++;
