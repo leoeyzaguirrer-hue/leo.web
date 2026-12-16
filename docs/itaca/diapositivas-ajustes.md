@@ -102,13 +102,15 @@ Salen del contenido de los laboratorios; se pueden copiar las tablas y los ejemp
    página 3.
 
 8. **Bloque 7 (lab 06): "Hoy nadie les va a decir si acertaron".** Antes de la pág. 180, el experimento de los seis
-   dibujos en tres cajas, y después una diapositiva con la cifra: **80 de 81 personas usaron una regla que nadie les dio**
-   (Bordieri et al., 2016).
+   dibujos en tres cajas, y después una diapositiva con la cifra: **80 de 81 personas dijeron haber usado alguna regla,
+   aunque nadie les dio una** (Bordieri et al., 2016).
 9. **Bloque 7 (lab 06): ¿sentido o puntos?** Una diapositiva con las dos puertas (tarea con sentido o al azar) y la idea:
    la coherencia pesa, pero compite con otras consecuencias (Wray et al., 2012). Va bien antes de la pág. 184 ("si la
    coherencia se convierte en la única guía…").
-10. **Bloque 7 (lab 06): descartar, reinterpretar, reorganizar**, con la red de la pág. 194 ("Yo = inútil") y las
-    experiencias del lab ("aprobé el examen" → "fue suerte"). Completa la pág. 197.
+10. **Bloque 7 (lab 06): cuando algo no encaja.** La pág. 197 ya lo dice (se restaura la coherencia cambiando la función
+    de lo que no encaja). Se puede ilustrar con la red de la pág. 194 ("Yo = inútil") y las experiencias del lab
+    ("aprobé el examen" → "fue suerte"), o con la invitación de Renata ("me invitaron por lástima"). No usar
+    "descartar, reinterpretar, reorganizar" como tres estrategias: ningún texto las propone así (revisión del 15 dic).
 11. **Bloque 7 (lab 06): de "¿es verdad?" a "¿te sirve?"**, como cierre del bloque y puente a las reglas (bloque 8).
 12. **Bloque 8 (lab 07): el augmenting junto al pliance y el tracking.** Hoy su definición está en las págs. 122 y 123,
     dentro de valores. Traer una diapositiva de augmenting después de la 152 (tracking), con sus dos formas: formativo

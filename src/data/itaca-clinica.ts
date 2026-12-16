@@ -214,12 +214,12 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
       { quien: 'c', texto: 'Por un rato me calmo. Pero estoy agotado, y ya casi no veo a mi hija.', gesto: 'se queda en silencio' },
     ],
     nota:
-      'Cuando la terapeuta discute («eso demuestra que no eres un inútil»), le da a Ignacio otra experiencia que no encaja, y él la reinterpreta en el acto: «lo dices porque es tu trabajo». Es lo mismo que hizo con el examen («fue suerte»). Entonces la terapeuta deja de discutir si la frase es verdadera y pregunta qué hace Ignacio cuando aparece, y para qué le sirve. Así aparece algo que la discusión tapaba: el costo de mantener todo en su lugar.',
+      'Cuando la terapeuta discute («eso demuestra que no eres un inútil»), le da a Ignacio otra experiencia que no encaja, y él le cambia el sentido en el acto: «lo dices porque es tu trabajo». Es lo mismo que hizo con el examen («fue suerte»). Entonces la terapeuta deja de discutir si la frase es verdadera y pregunta qué hace Ignacio cuando aparece, y para qué le sirve. Así aparece algo que la discusión tapaba: el costo de mantener todo en su lugar.',
     tuTurno: [
       {
         pregunta: 'Una semana después, Ignacio cuenta: «Mi jefa me felicitó en la reunión, pero lo dijo porque había gente mirando». Elige la respuesta de la terapeuta.',
         opciones: [
-          { texto: '«Seguro lo dijo en serio. Tienes que creerle.»', pista: 'Es otro dato que discutir. Ignacio ya mostró qué hace con los datos que no encajan: los reinterpreta.' },
+          { texto: '«Seguro lo dijo en serio. Tienes que creerle.»', pista: 'Es otro dato que discutir. Ignacio ya mostró qué hace con los datos que no encajan: les cambia el sentido.' },
           { texto: '«Tiene sentido que lo pienses. No te preocupes.»', pista: 'Validar está bien, pero aquí se queda ahí: no mira qué hace Ignacio con ese pensamiento ni qué le cuesta.' },
           { texto: '«Cuando aparece ese pensamiento, ¿qué haces después? ¿Eso te acerca a lo que te importa?»', ok: true },
         ],
@@ -229,10 +229,10 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
         pregunta: '¿Por qué discutirle a Ignacio que no es inútil suele servir poco?',
         opciones: [
           { texto: 'Porque Ignacio no quiere mejorar.', pista: 'No se trata de voluntad. Piensa en qué hace cualquiera con una experiencia que no encaja con lo que cree.' },
-          { texto: 'Porque el argumento es otra experiencia que no encaja, y lo más probable es que la descarte o la reinterprete.', ok: true },
+          { texto: 'Porque el argumento es otra experiencia que no encaja, y es probable que le cambie el sentido, como hizo con el examen.', ok: true },
           { texto: 'Porque los terapeutas nunca deben dar su opinión.', pista: 'No es una regla sobre opinar. Es lo que pasa con la coherencia: lo que no encaja se acomoda.' },
         ],
-        bien: 'Es lo que viste en el experimento: lo que no encaja se descarta o se reinterpreta, y la red queda igual o más grande. Por eso conviene cambiar la pregunta en lugar de ganar la discusión.',
+        bien: 'Es lo que viste en el experimento: a lo que no encaja se le cambia el sentido, y la frase queda igual. Por eso conviene cambiar la pregunta en lugar de ganar la discusión.',
       },
     ],
     cierre:
