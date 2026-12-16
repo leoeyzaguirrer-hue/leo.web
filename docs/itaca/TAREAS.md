@@ -201,7 +201,10 @@ Avance del lab 07 · contenido en [`contenido/07-reglas.md`](contenido/07-reglas
 - [x] 💻 Teoría (la regla como red, del pliance al tracking, problemas clínicos), glosario, guion del video (4 min aprox.)
 - [x] 💻 Preguntas de repaso (8), ejercicios aplicados (2, uno con el paraguas de tres personas), 3 viñetas clínicas
       ilustrativas y lecturas (APA), con marcas [verificar]
-- [ ] 🎥 Leo revisa el contenido, confirma los segundos de pausa de la ronda 3 y resuelve las marcas [verificar]
+- [x] 💻 Rediseño (15 dic, pedido de Leo): un solo experimento (el botón que cambia en secreto) y tres estaciones
+      (tracking, pliance, augmenting) con escenas de la vida real y de consultorio. Quedan fuera las rondas 2 y 3 (y con
+      ellas los segundos de pausa). Textos: `src/data/itaca-lab07-estaciones.ts`; dibujos: `lab07/Dibujo7.astro`
+- [ ] 🎥 Leo revisa el contenido y resuelve las marcas [verificar]
 - [ ] 💻 Prototipo con el motor del lab 02: modo presentación en `/itaca/docente/lab-07` y versión del alumno en
       `/itaca/07-reglas/experimento` (botones azul y amarillo)
 - [ ] 🎥 Leo prueba el prototipo y dice qué cambiar
@@ -338,9 +341,10 @@ Se migra lab por lab. Regla de escalera: cada lab profundiza solo en lo suyo y a
   `src/styles/itaca-tres-lab06.css`); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Ignacio, «fue suerte»:
   Observa + Tu turno) en `itaca-clinica.ts`. Usa los estímulos y la persona de la versión del alumno (BOLU, KRESA,
   FINDO; Renata). Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab06-plan.md.
-- Lab 07: hecho. Entender en `src/components/itaca/lab07/Entender.astro` (seis tramos: qué es una regla, entender no es
-  seguir, dejar de mirar, tres razones, augmenting formativo y motivador, cuándo atrapan; dibujos con prefijo `ie7-` en
-  `src/styles/itaca-tres-lab07.css`, todos en bucle); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Andrés,
+- Lab 07: hecho; rediseñado el 15 dic. Entender en `src/components/itaca/lab07/Entender.astro` (seis tramos: qué es una
+  regla, dejar de mirar, tracking, pliance, augmenting y la misma regla con tres razones; las estaciones salen de
+  `src/data/itaca-lab07-estaciones.ts`, que también usa la versión docente; dibujos en `lab07/Dibujo7.astro` con
+  `src/styles/itaca-lab07-dibujos.css`, todos en bucle); nueve preguntas en `itaca-aplicar.ts`; escena clínica (Andrés,
   «si no voy, estoy tranquilo»: Observa + Tu turno con «tengo que ir a la cena del domingo») en `itaca-clinica.ts`.
   Plan aprobado: /mnt/project-files/itaca/tres-paradas/lab07-plan.md.
 - Lab 08: hecho. Entender en `src/components/itaca/lab08/Entender.astro` (cinco tramos: un «es» que solo baja, cómo se

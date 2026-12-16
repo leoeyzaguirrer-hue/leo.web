@@ -254,7 +254,7 @@ export const escenasClinicas: Record<string, EscenaClinica> = {
       { quien: 'c', texto: 'Visto así, no me está saliendo tan bien.' },
     ],
     nota:
-      'La regla de Andrés es cierta: las noches que se queda, la angustia baja. Es tracking, pero de corto plazo, y el alivio lo refuerza cada vez. El largo plazo (menos amigos, más miedo a salir) no está en la regla, y por eso no la controla. Es la ronda 1 del experimento en la vida: la regla funcionó un tiempo y ahora tapa lo que cambió. La terapeuta no discute si la regla es verdadera; amplía el plazo.',
+      'La regla de Andrés es cierta: las noches que se queda, la angustia baja. Es tracking, pero de corto plazo, y el alivio lo refuerza cada vez. El largo plazo (menos amigos, más miedo a salir) no está en la regla, y por eso no la controla. Es el experimento del botón, pero en la vida: la regla funcionó un tiempo y ahora tapa lo que cambió. La terapeuta no discute si la regla es verdadera; amplía el plazo.',
     tuTurno: [
       {
         pregunta: '¿Qué sostiene la regla «si no voy, estoy tranquilo»?',

@@ -643,27 +643,27 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
     },
     {
       tipo: 'clasificar',
-      enunciado: 'En la ronda 3 escuchaste dos frases. ¿Qué tipo de augmenting es cada una?',
+      enunciado: 'En «Entender» viste dos frases de augmenting. ¿Qué tipo es cada una?',
       categorias: ['Augmenting formativo', 'Augmenting motivador'],
       items: [
-        { texto: '«Cada 10 puntos que ganes son segundos de pausa»', correcta: 'Augmenting formativo' },
-        { texto: '«Piensa en tu pausa»', correcta: 'Augmenting motivador' },
+        { texto: 'El cartel del súper: «10 puntos = un café gratis»', correcta: 'Augmenting formativo' },
+        { texto: 'El explorador en el agua helada: «esto es para llegar al Polo»', correcta: 'Augmenting motivador' },
       ],
       pista: 'Pregúntate: antes de la frase, ¿esa consecuencia ya te importaba? Si no valía nada y la frase le dio valor, es formativo. Si ya importaba y la frase solo la avivó, es motivador.',
-      bien: 'Los puntos no valían nada: la primera frase les creó un valor (formativo). La pausa ya te importaba: la segunda solo la hizo más presente (motivador).',
+      bien: 'Los puntos no valían nada: el cartel les creó un valor (formativo). El Polo ya le importaba al explorador: la frase solo lo hizo presente en el agua helada (motivador).',
     },
     {
       tipo: 'opcion',
       enunciado: '«Pliance, tracking y augmenting son tres tipos de frases: se distinguen leyendo la regla.» ¿Es cierto?',
       opciones: [
-        { texto: 'Verdadero', pista: 'En el experimento la regla fue casi la misma en las tres rondas. ¿Qué fue lo que cambió?' },
+        { texto: 'Verdadero', pista: 'Piensa en el paraguas: la misma frase y tres personas que la siguen por razones distintas.' },
         { texto: 'Falso', ok: true },
       ],
       bien: 'Son tres funciones, no tres tipos de frase. «Aprieta el azul» puede ser cualquiera de las tres; lo decide qué consecuencia sostiene a quien la sigue.',
     },
     {
       tipo: 'opcion',
-      enunciado: 'En la ronda 1 solo veías los puntos del botón que apretabas, nunca los del otro. ¿Por qué el experimento estaba hecho así?',
+      enunciado: 'En el experimento solo veías los puntos del botón que apretabas, nunca los del otro. ¿Por qué el experimento estaba hecho así?',
       opciones: [
         { texto: 'Para que fuera más difícil ganar.', pista: 'No es por la dificultad. Piensa en qué pasa en la vida cuando sigues una regla.' },
         { texto: 'Porque al seguir una regla casi nunca vemos qué habría pasado con la otra opción.', ok: true },
@@ -700,10 +700,10 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
       opciones: [
         { texto: 'Porque necesita que alguien lo repita muchas veces.', pista: 'Una sola frase basta para cambiar el valor. La pregunta es qué hace falta para llegar a esa consecuencia.' },
         { texto: 'Porque cambia cuánto vale una consecuencia, pero la conducta llega a ella por pliance o por tracking.', ok: true },
-        { texto: 'Porque solo funciona con niños.', pista: 'Funciona a cualquier edad: lo viviste en la ronda 3.' },
-        { texto: 'Porque necesita un premio físico.', pista: 'Los segundos de pausa no eran un premio que tuvieras en la mano: los creó una frase.' },
+        { texto: 'Porque solo funciona con niños.', pista: 'Funciona a cualquier edad: piensa en la tarjeta del súper.' },
+        { texto: 'Porque necesita un premio físico.', pista: 'El café gratis no estaba en la tarjeta: lo unió a los puntos una frase.' },
       ],
-      bien: 'En la ronda 3, la frase hizo que los puntos importaran, y el botón que pagaba te los dio: el augmenting potenció el tracking.',
+      bien: 'El cartel hizo que los puntos del súper importaran, pero juntarlos sigue dependiendo de comprar y ver que suman: el augmenting le dio fuerza al tracking.',
     },
     {
       tipo: 'clasificar',

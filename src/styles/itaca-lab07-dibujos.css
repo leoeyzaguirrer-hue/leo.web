@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Ítaca · Lab 07 (reglas) · Dibujos de las estaciones (tracking, pliance, augmenting), del paraguas y del consultorio.
+   Componente: src/components/itaca/lab07/Dibujo7.astro. Se usa en la parada «Entender» del alumno y en el modo
+   presentación docente. Prefijo .d7-. Sin estilos en línea (CSP).
+   Las animaciones arrancan cuando un antepasado tiene .is-visto y se repiten solas (bucle de 10 s).
+   Sin JavaScript o con movimiento reducido se ve el dibujo quieto, entero.
+   ========================================================================== */
+.d7 {
+  --d7-tinta: #10263f; --d7-hondo: #0a3d75; --d7-azul: #0455a4; --d7-amarillo: #fdc114; --d7-amarillo-borde: #c99200;
+  --d7-morado: #71286e; --d7-celeste: #eaf4fb; --d7-linea: #cfe1f0; --d7-ok: #12805c; --d7-mal: #b4410e;
+  --d7-gris: #dbe5ee; --d7-piel: #f1c9a5; --d7-pelo: #4a2e1f;
+  display: block; width: 100%; height: auto; overflow: visible;
+}
+.d7 text { font-family: inherit; text-anchor: middle; }
+.d7-t { font-size: 15px; font-weight: 600; fill: var(--d7-tinta); }
+.d7-t--chica { font-size: 13px; }
+.d7-t--fuerte { font-weight: 800; font-size: 16px; }
+.d7-t--morado { fill: var(--d7-morado); }
+.d7-t--azul { fill: var(--d7-azul); }
+.d7-t--ok { fill: var(--d7-ok); }
+.d7-fondo { fill: var(--d7-celeste); }
+.d7-suelo { stroke: var(--d7-linea); stroke-width: 4; stroke-linecap: round; }
+.d7-cara { fill: var(--d7-piel); stroke: #c99a75; stroke-width: 1.5; }
+.d7-pelo { fill: var(--d7-pelo); }
+.d7-cuerpo { fill: var(--d7-azul); }
+.d7-cuerpo--tu, .d7-cuerpo--c { fill: var(--d7-morado); }
+.d7-pierna, .d7-brazo { stroke: var(--d7-hondo); stroke-width: 6; stroke-linecap: round; fill: none; }
+.d7-vapor { fill: none; stroke: #9db3c8; stroke-width: 3; stroke-linecap: round; }
+
+/* ---------- Tracking: el GPS ---------- */
+.d7-tel__caja { fill: var(--d7-hondo); }
+.d7-tel__pantalla { fill: #fff; }
+.d7-tel__flecha { fill: none; stroke: var(--d7-azul); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.d7-calle { fill: #b9c7d6; }
+.d7-calle__linea { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 10 10; }
+.d7-bandera__palo { stroke: var(--d7-hondo); stroke-width: 3; }
+.d7-bandera__tela { fill: var(--d7-ok); }
+.d7-bandera__tela--polo { fill: var(--d7-mal); }
+.d7-valla rect { fill: var(--d7-mal); }
+.d7-valla__t { font-size: 12px; font-weight: 800; fill: #fff; letter-spacing: .08em; }
+.d7-valla__pata { stroke: var(--d7-hondo); stroke-width: 4; }
+.d7-auto { transform: translate(170px, 170px); }
+.d7-auto__caja { fill: var(--d7-amarillo); stroke: var(--d7-amarillo-borde); stroke-width: 2.5; }
+.d7-auto__vidrio { fill: var(--d7-hondo); }
+.d7-ok-t { fill: var(--d7-ok); font-weight: 800; opacity: 0; }
+.d7-alerta { font-size: 34px; font-weight: 900; fill: var(--d7-mal); opacity: 0; }
+.d7-etapa--2 { opacity: 0; }
+.is-visto .d7--gps .d7-auto { animation: d7-auto 10s ease-in-out infinite; }
+.is-visto .d7--gps .d7-valla { animation: d7-de-48 10s ease infinite; }
+.is-visto .d7--gps .d7-ok-t { animation: d7-ok 10s ease infinite; }
+.is-visto .d7--gps .d7-alerta { animation: d7-alerta 10s ease infinite; }
+.is-visto .d7 .d7-etapa--1 { animation: d7-hasta-46 10s ease infinite; }
+.is-visto .d7 .d7-etapa--2 { animation: d7-de-48 10s ease infinite; }
+@keyframes d7-auto {
+  0% { transform: translate(170px, 170px) rotate(0); opacity: 1; }
+  20% { transform: translate(368px, 170px) rotate(0); }
+  25% { transform: translate(380px, 156px) rotate(-90deg); }
+  38%, 44% { transform: translate(380px, 50px) rotate(-90deg); opacity: 1; }
+  46% { transform: translate(380px, 50px) rotate(-90deg); opacity: 0; }
+  48% { transform: translate(170px, 170px) rotate(0); opacity: 0; }
+  50% { transform: translate(170px, 170px) rotate(0); opacity: 1; }
+  68% { transform: translate(368px, 170px) rotate(0); }
+  73% { transform: translate(380px, 156px) rotate(-90deg); }
+  80%, 100% { transform: translate(380px, 126px) rotate(-90deg); opacity: 1; }
+}
+@keyframes d7-ok { 0%, 34% { opacity: 0; } 38%, 45% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes d7-alerta { 0%, 80% { opacity: 0; } 83%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d7-hasta-46 { 0%, 45% { opacity: 1; } 48%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes d7-de-48 { 0%, 46% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Pliance: ponte el abrigo ---------- */
+.d7-mirada { fill: rgba(113, 40, 110, .1); }
+.d7-casa__techo { fill: #c0563a; }
+.d7-casa__muro { fill: #f7e8d4; stroke: #d9bf9f; stroke-width: 2; }
+.d7-casa__puerta { fill: #8a6440; }
+.d7-casa__ventana { fill: #fff; stroke: #d9bf9f; stroke-width: 2; }
+.d7-persona--madre .d7-cuerpo { fill: var(--d7-morado); }
+.d7-ojo path { fill: #fff; stroke: var(--d7-morado); stroke-width: 3; }
+.d7-ojo circle { fill: var(--d7-morado); }
+.d7-nino { transform: translate(176px, 220px); }
+.d7-remera { fill: #fff; stroke: var(--d7-linea); stroke-width: 2; }
+.d7-abrigo { fill: var(--d7-amarillo); stroke: var(--d7-amarillo-borde); stroke-width: 2; }
+.d7-abrigo-mano { fill: var(--d7-amarillo); stroke: var(--d7-amarillo-borde); stroke-width: 2; opacity: 0; }
+.d7-edificio rect { fill: #c9d6e3; }
+.d7-edificio .d7-edificio__ventana { fill: #fff; }
+.d7-saca { fill: var(--d7-mal); opacity: 0; }
+.is-visto .d7--abrigo .d7-nino { animation: d7-nino 10s ease-in-out infinite; }
+.is-visto .d7--abrigo .d7-abrigo { animation: d7-quita 10s ease infinite; }
+.is-visto .d7--abrigo .d7-abrigo-mano, .is-visto .d7--abrigo .d7-saca { animation: d7-pone 10s ease infinite; }
+.is-visto .d7--abrigo .d7-mirada, .is-visto .d7--abrigo .d7-ojo { animation: d7-mira 10s ease infinite; }
+@keyframes d7-nino {
+  0%, 8% { transform: translate(176px, 220px); opacity: 1; }
+  44% { transform: translate(300px, 220px); }
+  62%, 94% { transform: translate(462px, 220px); opacity: 1; }
+  98% { transform: translate(462px, 220px); opacity: 0; }
+  100% { transform: translate(176px, 220px); opacity: 0; }
+}
+@keyframes d7-quita { 0%, 66% { opacity: 1; } 70%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes d7-pone { 0%, 66% { opacity: 0; } 70%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes d7-mira { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* ---------- Del pliance al tracking: el restaurante ---------- */
+.d7-panel { fill: #fff; stroke: var(--d7-linea); stroke-width: 2; }
+.d7-local__muro { fill: #fff6d6; stroke: var(--d7-amarillo-borde); stroke-width: 2; }
+.d7-local__toldo { fill: var(--d7-mal); }
+.d7-local__puerta { fill: #8a6440; }
+.d7-globito rect { fill: #f6ecf6; stroke: var(--d7-morado); stroke-width: 2; }
+.d7-flecha-paneles { fill: none; stroke: var(--d7-hondo); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.d7-plato { fill: #fff; stroke: #9db3c8; stroke-width: 3; }
+.d7-plato__centro { fill: var(--d7-celeste); }
+.d7-comida--1 { fill: #e0822f; } .d7-comida--2 { fill: var(--d7-ok); } .d7-comida--3 { fill: var(--d7-mal); }
+.d7-estrella { fill: var(--d7-amarillo); stroke: var(--d7-amarillo-borde); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.is-visto .d7--resto .d7-panel--1 { animation: d7-panel-1 10s ease infinite; }
+.is-visto .d7--resto .d7-panel--2 { animation: d7-panel-2 10s ease infinite; }
+.is-visto .d7--resto .d7-globito { animation: d7-hasta-46 10s ease infinite; }
+.is-visto .d7--resto .d7-flecha-paneles { animation: d7-de-48 10s ease infinite; }
+.is-visto .d7--resto .d7-estrella { animation: d7-estrella 10s ease infinite; }
+.is-visto .d7--resto .d7-estrella--2 { animation-delay: .5s; }
+.is-visto .d7--resto .d7-estrella--3 { animation-delay: 1s; }
+@keyframes d7-panel-1 { 0%, 44% { stroke: var(--d7-morado); stroke-width: 4; } 50%, 100% { stroke: var(--d7-linea); stroke-width: 2; } }
+@keyframes d7-panel-2 { 0%, 48% { stroke: var(--d7-linea); stroke-width: 2; } 54%, 96% { stroke: var(--d7-azul); stroke-width: 4; } 100% { stroke: var(--d7-linea); } }
+@keyframes d7-estrella { 0%, 54% { opacity: 0; transform: scale(.3); } 60%, 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+/* ---------- Augmenting formativo: los puntos del súper ---------- */
+.d7-tarjeta { fill: var(--d7-azul); }
+.d7-tarjeta__t { font-size: 14px; font-weight: 800; fill: #fff; text-anchor: start !important; letter-spacing: .06em; }
+.d7-pto { fill: #7f9cc0; stroke: #fff; stroke-width: 2.5; }
+.d7-cartel rect { fill: #fff; stroke: var(--d7-morado); stroke-width: 3; }
+.d7-cartel__t { font-size: 17px; font-weight: 700; fill: var(--d7-morado); }
+.d7-cartel__t--grande { font-size: 22px; font-weight: 800; }
+.d7-taza__cuerpo { fill: #fff; stroke: var(--d7-hondo); stroke-width: 3; }
+.d7-taza__asa { fill: none; stroke: var(--d7-hondo); stroke-width: 3; }
+.is-visto .d7--super .d7-cartel { animation: d7-cartel 10s ease infinite; }
+.is-visto .d7--super .d7-pto { animation: d7-pto 10s ease infinite; }
+.is-visto .d7--super .d7-taza { animation: d7-taza 10s ease infinite; }
+.is-visto .d7--super .d7-pto--2 { animation-delay: .2s; } .is-visto .d7--super .d7-pto--3 { animation-delay: .4s; }
+.is-visto .d7--super .d7-pto--4 { animation-delay: .6s; } .is-visto .d7--super .d7-pto--5 { animation-delay: .8s; }
+.is-visto .d7--super .d7-pto--6 { animation-delay: 1s; } .is-visto .d7--super .d7-pto--7 { animation-delay: 1.2s; }
+.is-visto .d7--super .d7-pto--8 { animation-delay: 1.4s; } .is-visto .d7--super .d7-pto--9 { animation-delay: 1.6s; }
+.is-visto .d7--super .d7-pto--10 { animation-delay: 1.8s; }
+@keyframes d7-cartel { 0%, 24% { opacity: 0; transform: translateY(-14px); } 30%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes d7-pto { 0%, 40% { fill: #7f9cc0; } 44%, 94% { fill: var(--d7-amarillo); } 100% { fill: #7f9cc0; } }
+@keyframes d7-taza { 0%, 70% { opacity: 0; } 76%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Augmenting motivador: el agua helada ---------- */
+.d7-piel { fill: var(--d7-piel); }
+.d7-boca { fill: none; stroke: #7a4a3a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.d7-agua { fill: #bfe3f7; }
+.d7-tina { fill: #e7eef5; stroke: var(--d7-hondo); stroke-width: 3; stroke-linejoin: round; }
+.d7-cubo { fill: #f4fbff; stroke: #8fc3e3; stroke-width: 2; }
+.d7-brr { font-size: 16px; font-weight: 800; fill: var(--d7-azul); font-style: italic; }
+.d7-nube { fill: #fff; stroke: var(--d7-linea); stroke-width: 2.5; }
+.d7-monte { fill: #cfe1f0; stroke: var(--d7-hondo); stroke-width: 2.5; stroke-linejoin: round; }
+.d7-nieve { fill: #fff; }
+.d7-dice { fill: var(--d7-morado); font-style: italic; }
+.d7-pensamiento { transform-box: fill-box; transform-origin: 20% 80%; }
+.is-visto .d7--hielo .d7-hombre { animation: d7-tirita .25s linear infinite; }
+.is-visto .d7--hielo .d7-pensamiento { animation: d7-piensa 10s ease infinite; }
+.is-visto .d7--hielo .d7-dice { animation: d7-dice 10s ease infinite; }
+@keyframes d7-tirita { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+@keyframes d7-piensa { 0%, 14% { opacity: 0; transform: scale(.5); } 30%, 50% { opacity: 1; transform: scale(1); filter: none; } 62%, 92% { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(253, 193, 20, .9)); } 100% { opacity: 0; transform: scale(.5); } }
+@keyframes d7-dice { 0%, 6% { opacity: 0; } 12%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- La misma regla, tres razones: el paraguas ---------- */
+.d7-col__fondo { fill: #fff; stroke: var(--d7-linea); stroke-width: 2; }
+.d7-paraguas__tela { fill: var(--d7-azul); }
+.d7-paraguas__mango { fill: none; stroke: var(--d7-hondo); stroke-width: 3.5; stroke-linecap: round; }
+.d7-col--1 .d7-cuerpo { fill: var(--d7-morado); }
+.d7-col--3 .d7-cuerpo { fill: var(--d7-ok); }
+.d7-lluvia__nube { fill: #fff; stroke: var(--d7-azul); stroke-width: 3; }
+.d7-lluvia__gotas { stroke: var(--d7-azul); stroke-width: 3; stroke-linecap: round; }
+.d7-corazon { fill: #e0586e; }
+.d7-razon { transform-box: fill-box; transform-origin: center; }
+.d7-tipo--1 { fill: var(--d7-morado); } .d7-tipo--2 { fill: var(--d7-azul); } .d7-tipo--3 { fill: var(--d7-ok); }
+.is-visto .d7--paraguas .d7-col__fondo { animation: d7-col 9s ease infinite; }
+.is-visto .d7--paraguas .d7-razon { animation: d7-razon 9s ease infinite; }
+.is-visto .d7--paraguas .d7-col--2 .d7-col__fondo, .is-visto .d7--paraguas .d7-col--2 .d7-razon { animation-delay: 3s; }
+.is-visto .d7--paraguas .d7-col--3 .d7-col__fondo, .is-visto .d7--paraguas .d7-col--3 .d7-razon { animation-delay: 6s; }
+@keyframes d7-col { 0% { fill: #fff; stroke: var(--d7-linea); } 5%, 30% { fill: #fff9e6; stroke: var(--d7-amarillo-borde); stroke-width: 3; } 36%, 100% { fill: #fff; stroke: var(--d7-linea); stroke-width: 2; } }
+@keyframes d7-razon { 0%, 100% { transform: scale(1); } 8%, 26% { transform: scale(1.35); } 34% { transform: scale(1); } }
+
+/* ---------- El consultorio ---------- */
+.d7-alfombra { fill: var(--d7-celeste); }
+.d7-mesa rect { fill: #c9a37c; }
+.d7-maceta { fill: #c0563a; }
+.d7-hoja { fill: var(--d7-ok); }
+.d7-silla { fill: none; stroke: #9db3c8; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.d7-pierna-sentada { fill: none; stroke: var(--d7-hondo); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d7 *, .d7 { animation: none !important; }
+}
+
+/* Celular (docs/itaca/movil.md): letra mínima legible dentro de los dibujos. */
+@media (max-width: 600px) {
+  .d7-t { font-size: 19px; }
+  .d7-t--chica { font-size: 16px; }
+  .d7-t--fuerte { font-size: 20px; }
+  .d7-cartel__t { font-size: 20px; }
+  .d7-cartel__t--grande { font-size: 26px; }
+  .d7-dice { font-size: 17px; }
+  .d7-tarjeta__t { font-size: 15px; }
+}
