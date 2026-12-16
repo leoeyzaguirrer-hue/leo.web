@@ -374,7 +374,7 @@
     estado.registro.push({ ...dato, respuesta: r.eleccion, texto: r.texto, latencia: Math.round(r.latencia) });
     return r;
   }
-  const textoBoca = () => t('¿Cuánta agua se les hizo la boca?', '¿Cuánta agua se te hizo la boca?');
+  const textoBoca = () => t('¿Cuánta agua se les hizo la boca? (como cuando algo ácido está por tocar la lengua)', '¿Cuánta agua se te hizo la boca? (como cuando algo ácido está por tocar la lengua)');
   async function escalaBoca(fase, contexto, relacion, extra = {}) {
     const r = await preguntar(
       { fase, pregunta: 'boca', contexto, relacion },
@@ -761,7 +761,11 @@
       async ejecutar() {
         diapo({
           etiqueta: 'Una relación, tres contextos',
-          extra: [fraseLimon('frase5--grande frase5--entra'), ALUMNO ? rt('Esta frase no va a cambiar. **Fíjate en qué cambia.**') : null],
+          extra: [
+            fraseLimon('frase5--grande frase5--entra'),
+            rt(`**${W.coord}** es una palabra inventada: no significa nada, salvo lo que dice esta frase.`),
+            rt(t('Van a usar esta frase en **tres situaciones distintas**. La frase no cambia: **fíjense en qué cambia** en lo que les pasa.', 'Vas a usar esta frase en **tres situaciones distintas**. La frase no cambia: **fíjate en qué cambia** en lo que te pasa.')),
+          ],
           clase: 'diapo--frase5',
         });
         await esperarAvance();
