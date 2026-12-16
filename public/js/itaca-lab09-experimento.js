@@ -958,6 +958,19 @@
       fase: 'perspectiva',
       notas: 'Después de cada pregunta marca la mayoría (1 o 2) y, si la clase dudó o se dividió, pulsa D. En la invertida las figuras NO se mueven: la clase tiene que hacer el cambio de lugar sin ayuda visual. Es justo lo que mide el protocolo.',
       async ejecutar() {
+        // Instrucción explícita antes del juego (16 dic 2026: nada misterioso).
+        diapo({
+          etiqueta: 'El juego de perspectiva',
+          titulo: 'Cómo se juega',
+          cuerpo: [
+            t('En las frases, **«yo» es Leo** y **«tú» es cada uno de ustedes**.', 'En las frases, **«yo» es quien habla en la pantalla** y **«tú» eres tú**.'),
+            'Primero vienen preguntas **simples**: se responden tal como está la escena.',
+            'Después, preguntas **invertidas**: piden imaginar que cambiamos de lugar («si yo fuera tú…») y responder desde ese otro lugar.',
+            t('Respondan rápido: vamos a ver en cuáles dudan.', 'Responde rápido: se mide cuánto tardas en cada una.'),
+          ],
+          clase: 'diapo--pregunta',
+        });
+        await esperarAvance('→ empezar');
         const z = pantallaPerspectiva({ etiqueta: 'Yo-tú', titulo: '', escenaSvg: escenaObjetos(), enunciado: `Yo tengo ${CFG.yo.nombre} y tú tienes ${CFG.tu.nombre}.` });
         const op = [CFG.yo.opcion, CFG.tu.opcion];
         await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'yo-tu', nivel: 'simple', pregunta: '¿Qué tengo **yo**?', opciones: op, correcta: 0, total: 2, hecho: 0 });
