@@ -620,8 +620,8 @@
       marco: marcador(),
       pregunta: el('p', { class: 'ensayo-texto-pregunta', text: t('¿Qué puerta eligen?', '¿Qué puerta eliges?') }),
       opciones: [
-        { id: 'azul', nodo: puerta('azul', 'Puerta azul', `Preguntas sobre ${CA}, ${CB} y ${CC}. Se pueden responder.`, 1), clase: 'opcion--puerta', aria: `Puerta azul: preguntas sobre ${CA}, ${CB} y ${CC}, se pueden responder. 1 punto por pregunta.` },
-        { id: 'naranja', nodo: puerta('naranja', 'Puerta naranja', t('Preguntas sobre palabras que nunca vieron. No hay forma de saber la respuesta.', 'Preguntas sobre palabras que nunca viste. No hay forma de saber la respuesta.'), pago), clase: 'opcion--puerta', aria: `Puerta naranja: preguntas sobre palabras nunca vistas, sin forma de saber la respuesta. ${pago} ${pago === 1 ? 'punto' : 'puntos'} por pregunta.` },
+        { id: 'azul', nodo: puerta('azul', 'Puerta azul', `Preguntas sobre ${CA}, ${CB} y ${CC}. Se pueden deducir.`, 1), clase: 'opcion--puerta', aria: `Puerta azul: preguntas sobre ${CA}, ${CB} y ${CC}, se pueden responder. 1 punto por pregunta.` },
+        { id: 'naranja', nodo: puerta('naranja', 'Puerta naranja', t('Preguntas sobre palabras que nunca vieron. Solo se puede adivinar.', 'Preguntas sobre palabras que nunca viste. Solo se puede adivinar.'), pago), clase: 'opcion--puerta', aria: `Puerta naranja: preguntas sobre palabras nunca vistas, sin forma de saber la respuesta. ${pago} ${pago === 1 ? 'punto' : 'puntos'} por pregunta.` },
       ],
       claseOpciones: 'opciones--puertas',
       clase: 'ensayo--puertas',
@@ -1178,15 +1178,25 @@
     // ===== Parte 2 · ¿Sentido o puntos? =====
     {
       parte: 'Estación 2 · Sentido o puntos',
-      nombre: 'Dos tareas, el mismo pago',
+      nombre: 'Dos puertas, el mismo pago',
       notas: 'Los puntos no valen nada fuera de la clase, y eso está bien: lo que interesa es hacia dónde va la elección cuando lo único que cambia es si se puede dar sentido. Patrón esperado: muchos eligen la puerta azul, pero no todos (en Bordieri et al., 2016, menos de la mitad mostró una preferencia clara). Marca 1 (azul) o 2 (naranja).',
       async ejecutar() {
         puntosTotal = 0;
-        diapo({
-          etiqueta: '¿Sentido o puntos?',
-          titulo: 'Dos tareas, el mismo pago',
-          cuerpo: [t('Las dos dan **1 punto por pregunta**, respondan lo que respondan.', 'Las dos dan **1 punto por pregunta**, respondas lo que respondas.')],
-        });
+        const ejemplo = (color, titulo, pregunta, nota) => el('div', { class: `ejemplo6 ejemplo6--${color}` }, el('p', { class: 'ejemplo6__titulo', text: titulo }), el('p', { class: 'ejemplo6__pregunta', text: pregunta }), rt(nota, 'p', 'ejemplo6__nota'));
+        const pasos = [
+          rt(t('Van a elegir **una de dos puertas**. Detrás de cada una hay una tarea con preguntas de sí o no.', 'Vas a elegir **una de dos puertas**. Detrás de cada una hay una tarea con preguntas de sí o no.'), 'p', 'diapo-texto oculto'),
+          el('div', { class: 'ejemplos6 oculto' },
+            ejemplo('azul', 'Puerta azul · por ejemplo', `«¿${CA} es más grande que ${CC}?»`, t('Se puede **deducir** con lo que ya saben.', 'Se puede **deducir** con lo que ya sabes.')),
+            ejemplo('naranja', 'Puerta naranja · por ejemplo', '«¿PRAMO es más grande que TELU?»', t('Nunca vieron esas palabras: solo se puede **adivinar**.', 'Nunca viste esas palabras: solo se puede **adivinar**.')),
+          ),
+          rt(t('Por ahora las dos pagan lo mismo: **1 punto por pregunta**, acierten o no. No hace falta responderlas: lo que se registra es **qué puerta eligen**.', 'Por ahora las dos pagan lo mismo: **1 punto por pregunta**, aciertes o no. No hace falta responderlas: lo que se registra es **qué puerta eliges**.'), 'p', 'diapo-texto oculto'),
+          rt(t('La pregunta del experimento: si ganan lo mismo, **¿qué tarea prefieren, la que tiene sentido o la de adivinar?** Y si la de adivinar paga más, ¿cambian?', 'La pregunta del experimento: si ganas lo mismo, **¿qué tarea prefieres, la que tiene sentido o la de adivinar?** Y si la de adivinar paga más, ¿cambias?'), 'p', 'diapo-texto ejemplos6__pregunta oculto'),
+        ];
+        diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Dos puertas, el mismo pago', extra: pasos });
+        for (const n of pasos) {
+          await esperarAvance('→ siguiente');
+          n.classList.remove('oculto');
+        }
         await esperarAvance('→ las puertas');
         await rondaPuertas(0);
         await esperarAvance();
@@ -1198,7 +1208,7 @@
       notas: 'La misma elección dos veces más, con otro pago para la puerta naranja. Patrón esperado: azul con pago igual; menos azul a medida que sube el pago de la naranja. Buena noticia para la clínica: si la coherencia es una consecuencia más, otras consecuencias (lo que a la persona le importa) pueden pesar más. Se retoma en el paso 16.',
       async ejecutar() {
         if (!estado.datos.puertas) estado.datos.puertas = [SUPUESTOS.puertas[0]];
-        diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Ahora la puerta naranja paga más', cuerpo: ['Primero **2 puntos** por pregunta. Después, **5**.'] });
+        diapo({ etiqueta: '¿Sentido o puntos?', titulo: 'Ahora la puerta naranja paga más', cuerpo: ['Las mismas dos puertas. La azul sigue pagando **1 punto**; la naranja paga primero **2 puntos** por pregunta y después **5**.', t('¿Siguen con la tarea que tiene sentido, o van por los puntos?', '¿Sigues con la tarea que tiene sentido, o vas por los puntos?')] });
         await esperarAvance('→ ronda 2');
         await rondaPuertas(1);
         await rondaPuertas(2);

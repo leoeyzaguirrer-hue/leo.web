@@ -351,3 +351,15 @@
 .ok6 { display: grid; justify-items: center; gap: 0.6em; margin: 0.4em 0 0.8em; }
 .ok6__contexto { margin: 0; font-size: 1.1em; color: var(--ink-muted); text-align: center; }
 .ok6__globo { margin: 0; padding: 0.35em 1.1em; border-radius: 18px 18px 18px 4px; background: var(--plum-soft); color: var(--ink); font-size: 2em; font-weight: 600; }
+
+/* Paso 9 · Dos puertas, el mismo pago: ejemplos de cada tarea (16 dic 2026) */
+.ejemplos6 { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; width: 100%; max-width: 46em; margin: 0.6em auto; }
+.ejemplo6 { padding: 0.7em 1em; border-radius: 14px; border: 2px solid; text-align: center; }
+.ejemplo6--azul { border-color: var(--c6-azul); background: color-mix(in srgb, var(--c6-azul) 10%, transparent); }
+.ejemplo6--naranja { border-color: var(--c6-naranja); background: color-mix(in srgb, var(--c6-naranja) 12%, transparent); }
+.ejemplo6__titulo { margin: 0; font-size: 0.8em; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-muted); }
+.ejemplo6__pregunta { margin: 0.3em 0; font-size: 1.25em; font-weight: 700; color: var(--ink); }
+.ejemplo6__nota { margin: 0; font-size: 1em; font-weight: 400; color: var(--ink); }
+.ejemplo6__nota strong { font-weight: 700; color: var(--plum); }
+.ejemplos6__pregunta strong { color: var(--plum); }
+@media (max-width: 760px) { .ejemplos6 { grid-template-columns: 1fr; gap: 0.6em; } }

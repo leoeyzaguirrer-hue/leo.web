@@ -146,7 +146,7 @@ Orden del 16 dic 2026 (decisión de Leo): experimento corto (pasos 1 a 5) y tres
 | 6 | Estación 1 · Damos sentido | Creando coherencia: rambután y yaca |
 | 7 | Estación 1 · Damos sentido | TAVO, MIRK y SEPA: derivar sin corrección y decir lo que no encaja |
 | 8 | Estación 1 · Damos sentido | Resultados: nadie dijo "correcto" |
-| 9 | Estación 2 · Sentido o puntos | Dos tareas, el mismo pago |
+| 9 | Estación 2 · Sentido o puntos | Dos puertas, el mismo pago (con un ejemplo de pregunta de cada puerta) |
 | 10 | Estación 2 · Sentido o puntos | La tarea al azar paga más |
 | 11 | Estación 3 · Cuando la historia es sobre mí | Soy inútil · siempre fallo · nadie me quiere |
 | 12 | Estación 3 · Cuando la historia es sobre mí | Tres experiencias que no encajan |
