@@ -302,3 +302,28 @@
 [data-lab08] .dos8--arbol .lado8__frase { font-size: 1.25em; }
 [data-lab08] .cimas8[hidden] { display: none; }
 [data-lab08] .opciones--escala-lado .escala8__txt { font-size: 0.66em; }
+
+/* Nombre de cada nivel de la pirámide (16 dic 2026) */
+[data-lab08] .piram8__nivel { font-family: var(--font-sans); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--plum); }
+
+/* «El mismo es, dos veces» dibujado (16 dic 2026) */
+[data-lab08] .es8 { display: block; width: min(100%, 15em); height: auto; overflow: visible; }
+[data-lab08] .es8 text { font-family: var(--font-sans); }
+[data-lab08] .es8__uno { fill: var(--plum-soft); stroke: var(--plum); stroke-width: 3; }
+[data-lab08] .es8__dentro { font-size: 14px; font-weight: 700; fill: var(--plum-strong); }
+[data-lab08] .es8__nombre { font-size: 19px; font-weight: 700; fill: var(--ink); }
+[data-lab08] .es8__flecha { stroke: var(--plum); stroke-width: 3; }
+[data-lab08] .es8__punta { fill: var(--plum); }
+[data-lab08] .es8__pie { font-size: 13px; fill: var(--ink-muted); }
+[data-lab08] .es8__aro { fill: var(--plum-soft); stroke: var(--plum); stroke-width: 2.5; }
+[data-lab08] .es8__aro--grande { fill: var(--surface-alt); stroke: var(--line-strong); }
+[data-lab08] .es8__rotulo { font-size: 14px; font-weight: 700; fill: var(--ink-muted); }
+[data-lab08] .es8__rotulo--fuerte { fill: var(--plum); }
+[data-lab08] .es8__otro { fill: var(--line-strong); }
+[data-lab08] .es8__otro--perro { fill: var(--plum); opacity: 0.45; }
+[data-lab08] .es8__toby { fill: #fff; stroke: var(--plum); stroke-width: 3; }
+[data-lab08] .es8__a1, [data-lab08] .es8__a2, [data-lab08] .es8__a3 { animation: es8-entra 0.5s ease-out backwards; transform-box: fill-box; transform-origin: center; }
+[data-lab08] .es8__a2 { animation-delay: 0.6s; }
+[data-lab08] .es8__a3 { animation-delay: 1.2s; }
+@keyframes es8-entra { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-lab08] .es8 * { animation: none !important; } }

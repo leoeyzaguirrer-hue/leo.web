@@ -39,7 +39,10 @@
         accionCorta: 'Decir que el error fue mío',
         union: 'Decirle a tu equipo que el error fue tuyo es una forma de asumir tu responsabilidad. Asumirla es una forma de vivir con honestidad.',
         pensar: 'Piensa en una situación tuya en la que decir la verdad te costó, o te costaría. No la escribas: solo tenla presente.',
+        imaginaTitulo: '¿Y si decir la verdad estuviera unido a algo muy importante para ti?',
+        imagina: 'Imagina que vivir con honestidad es algo que de verdad te importa. No por lo que piensen los demás, sino porque es la clase de persona que quieres ser, aunque nadie se entere.',
         nueva: 'Decir «no sé» en una reunión en la que todos parecen saber.',
+        nuevaPorque: ['dices lo que de verdad pasa: no sabes, y no lo escondes', 'te haces cargo de lo que te falta, en vez de fingir que lo sabes', 'lo que muestras coincide con lo que sabes, también cuando cuesta'],
         nuevaDestino: [0],
         masDeUna: [0, 2],
         pregValor: '¿es una forma de vivir con honestidad?',
@@ -64,7 +67,10 @@
         accionCorta: 'Dos horas en la sala de espera',
         union: 'Dos horas de sala de espera son una forma de acompañar a esa persona. Acompañarla es una forma de contribuir a su bienestar.',
         pensar: 'Piensen en una persona concreta que les importe mucho. No digan quién.',
+        imaginaTitulo: '¿Y si esas dos horas estuvieran unidas a algo muy importante para ustedes?',
+        imagina: 'Imaginen que contribuir al bienestar de otros es algo que de verdad les importa. No porque alguien los mire, sino porque es la clase de persona que quieren ser.',
         nueva: 'Repasar la tarea con un sobrino sin darle la respuesta.',
+        nuevaPorque: ['cuidas que aprenda, no solo que termine', 'estás a su lado mientras lo resuelve', 'lo ayudas a aprender a pensarla por sí mismo'],
         nuevaDestino: [2],
         masDeUna: [1, 2],
         pregValor: '¿es una forma de contribuir al bienestar de otros?',
@@ -322,6 +328,12 @@
     gValor.append(svg('rect', { x: 320 - 170, y: Y.valor - 42, width: 340, height: 84, rx: 18 }));
     gValor.append(textoSvg(320, Y.valor, E.valor, { max: 20, alto: 28, clase: 'piram8__valor-texto' }).nodo);
     capaCajas.append(parte('valor', gValor));
+    // Nombre de cada nivel, al margen izquierdo (16 dic 2026)
+    [['valor', 'Valor', Y.valor + 5], ['dirUsada', 'Direcciones', 160], ['accion', 'Acción', 338]].forEach(([id, txt, y]) => {
+      const n = svg('text', { x: 8, y, class: 'piram8__nivel' });
+      n.textContent = txt;
+      capaCajas.append(parte(id, n));
+    });
     // Direcciones
     const gDirs = [];
     E.dirs.forEach((d, i) => {
@@ -918,6 +930,43 @@
     }
   }
 
+  // ---------- Dibujos del «es» (16 dic 2026, pedido de Leo: lo abstracto, visual) ----------
+  // Coordinación: dos nombres que señalan a la misma cosa. Jerarquía: un círculo dentro de otro.
+  function textoEn(x, y, txt, clase) {
+    const n = svg('text', { x, y, class: clase, 'text-anchor': 'middle' });
+    n.textContent = txt;
+    return n;
+  }
+  function dibujoCoord() {
+    const uid = ++contadorSvg;
+    const s = svg('svg', { viewBox: '0 0 300 150', class: 'es8 es8--coord', role: 'img', 'aria-label': 'Toby y Pancho son dos nombres que señalan al mismo perro' });
+    const defs = svg('defs');
+    const m = svg('marker', { id: `es8m${uid}`, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    m.append(svg('path', { d: 'M0 0 L10 5 L0 10 Z', class: 'es8__punta' }));
+    defs.append(m);
+    s.append(defs);
+    s.append(svg('circle', { cx: 150, cy: 75, r: 38, class: 'es8__uno es8__a1' }));
+    s.append(textoEn(150, 80, 'el perro', 'es8__dentro es8__a1'));
+    s.append(textoEn(34, 81, 'Toby', 'es8__nombre es8__a2'));
+    s.append(textoEn(270, 81, 'Pancho', 'es8__nombre es8__a2'));
+    s.append(svg('line', { x1: 64, y1: 75, x2: 106, y2: 75, class: 'es8__flecha es8__a2', 'marker-end': `url(#es8m${uid})` }));
+    s.append(svg('line', { x1: 232, y1: 75, x2: 194, y2: 75, class: 'es8__flecha es8__a2', 'marker-end': `url(#es8m${uid})` }));
+    s.append(textoEn(150, 140, 'Dos nombres, el mismo perro', 'es8__pie es8__a3'));
+    return s;
+  }
+  function dibujoAnidado() {
+    const s = svg('svg', { viewBox: '0 0 280 170', class: 'es8 es8--anidado', role: 'img', 'aria-label': 'Toby está dentro del círculo de los perros, y los perros dentro del de los animales' });
+    s.append(svg('ellipse', { cx: 140, cy: 82, rx: 134, ry: 76, class: 'es8__aro es8__aro--grande es8__a1' }));
+    s.append(textoEn(58, 30, 'animales', 'es8__rotulo es8__a1'));
+    [[34, 92], [52, 124], [244, 96]].forEach(([x, y]) => s.append(svg('circle', { cx: x, cy: y, r: 6, class: 'es8__otro es8__a1' })));
+    s.append(svg('circle', { cx: 150, cy: 88, r: 58, class: 'es8__aro es8__a2' }));
+    s.append(textoEn(150, 46, 'perros', 'es8__rotulo es8__rotulo--fuerte es8__a2'));
+    [[180, 68], [190, 106], [166, 132], [112, 62]].forEach(([x, y]) => s.append(svg('circle', { cx: x, cy: y, r: 6, class: 'es8__otro es8__otro--perro es8__a3' })));
+    s.append(svg('circle', { cx: 136, cy: 98, r: 22, class: 'es8__toby es8__a3' }));
+    s.append(textoEn(136, 103, 'Toby', 'es8__dentro es8__a3'));
+    return s;
+  }
+
   const PASOS = [
     {
       parte: 'Experimento',
@@ -972,8 +1021,24 @@
       fase: 'p10',
       notas: 'Las dos horas no cambiaron. No hay premio nuevo ni nadie que mire. Lo único que cambió es a qué pertenece la acción. Es la misma estructura que los ZIMA: la acción es un LUSO; el valor, un ZIMA. Nadie dice en voz alta en quién piensa.',
       async ejecutar() {
+        // Puente (16 dic 2026, pedido de Leo): antes de la pirámide, imaginar que la acción está unida a algo que importa.
+        // Es augmenting motivador ligado al valor mismo, no a la mirada de otros (eso sería pliance).
+        const sola = Number(registroDe('p9')[0]?.eleccion) || 0;
+        const imag = [rt(E.imagina, 'p', 'diapo-texto oculto'), rt(E.pensar, 'p', 'diapo-texto oculto')];
         const barra = el('span', { class: 'respira8__barra' });
-        diapo({ etiqueta: t('Antes de seguir', 'Antes de seguir, piénsalo'), titulo: E.pensar, extra: el('div', { class: 'respira8', role: 'img', 'aria-label': 'Pausa de cinco segundos' }, barra), clase: 'diapo--pregunta diapo8--grande' });
+        const respira = el('div', { class: 'respira8 oculto', role: 'img', 'aria-label': 'Pausa de cinco segundos' });
+        diapo({
+          etiqueta: t('Antes de seguir, imaginen', 'Antes de seguir, imagina'),
+          titulo: E.imaginaTitulo,
+          cuerpo: [sola && sola <= 2 ? rt(t('Hace un momento, a la clase le dio pocas ganas. Es lo esperable: la acción estaba **sola**.', 'Hace un momento te dio pocas ganas. Es lo esperable: la acción estaba **sola**.'), 'p', 'diapo-texto silencio8') : null, ...imag, respira].filter(Boolean),
+          clase: 'diapo--pregunta',
+        });
+        for (const n of imag) {
+          await esperarAvance('→ seguir');
+          n.classList.remove('oculto');
+        }
+        respira.append(barra);
+        respira.classList.remove('oculto');
         await esperar(5000);
         await esperarAvance('→ seguir');
         const p = crearPiramide();
@@ -981,14 +1046,14 @@
         diapo({ etiqueta: 'La pirámide del valor', extra: el('div', { class: 'dos8 dos8--piram' }, el('figure', { class: 'figura8' }, p.svg), lado(texto)), clase: 'diapo--red diapo8--ancha' });
         await esperarAvance('→ arriba: el valor');
         p.mostrar('valor');
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'El valor' }), rt(`**${E.valor}.**`, 'p', 'lado8__frase'));
-        await esperarAvance('→ al medio: la dirección');
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'Arriba · El valor' }), rt(`**${E.valor}.**`, 'p', 'lado8__frase'), rt('Es lo más abstracto de la pirámide: una **cualidad de acción**, una manera de hacer las cosas. No es algo que se termina: se puede vivir hoy y mañana.', 'p', 'lado8__nota'));
+        await esperarAvance('→ al medio: las direcciones');
         p.mostrar('dirUsada', 'dirsOtras');
         p.gris(true);
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La dirección' }), rt(E.dirFrase, 'p', 'lado8__frase'));
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'Al medio · Las direcciones' }), rt(E.dirFrase, 'p', 'lado8__frase'), rt('Son **formas de vivir el valor**. Hay varias, y cada una baja a muchas acciones posibles.', 'p', 'lado8__nota'));
         await esperarAvance('→ abajo: la acción');
         p.mostrar('accion');
-        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'La acción' }), el('div', { class: 'tarjeta8' }, el('p', { text: E.accionPersona })));
+        cambiar(texto, el('p', { class: 'lado8__rotulo', text: 'Abajo · La acción' }), el('div', { class: 'tarjeta8' }, el('p', { text: E.accionPersona })), rt('Algo **concreto**: se hace en un momento y en un lugar.', 'p', 'lado8__nota'));
         await esperarAvance('→ cómo se unen');
         cambiar(texto, rt(E.union, 'p', 'lado8__frase'));
         await esperarAvance('→ la pregunta');
@@ -1047,7 +1112,7 @@
         const resp1 = el('div', { class: 'col8__resp' });
         const resp2 = el('div', { class: 'col8__resp' });
         const zona = el('div', { class: 'zona8' });
-        const cierre = el('p', { class: 'cierre-linea cierre8 oculto' }, 'La misma palabra, «es». En la primera, se puede dar vuelta. En la segunda, ', el('strong', { text: 'no' }), ': no todo perro es Toby.');
+        const cierre = el('p', { class: 'cierre-linea cierre8 oculto' }, 'La misma palabra, «es». En la primera, se puede dar vuelta: es la misma cosa. En la segunda, ', el('strong', { text: 'no' }), ': Toby está dentro del círculo de los perros, pero en ese círculo hay muchos perros más.');
         diapo({
           etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'),
           titulo: 'El mismo «es», dos veces',
@@ -1076,6 +1141,10 @@
           await esperar(450);
           zona.replaceChildren();
         }
+        // Lo mismo, dibujado: en la primera, dos nombres para una sola cosa; en la segunda, un círculo dentro de otro.
+        await esperarAvance('→ dibujarlo');
+        resp1.append(dibujoCoord());
+        resp2.append(dibujoAnidado());
         await esperarAvance('→ seguir');
         cierre.classList.remove('oculto');
         await esperarAvance();
@@ -1222,27 +1291,59 @@
       fase: 'p12',
       notas: 'Es la fase 5 del original ("desde abajo"), pero ahora la clase deriva: nadie le dijo que repasar la tarea fuera contribuir. Si eligen "a más de una", mejor todavía: una acción puede pertenecer a varias direcciones; la pirámide es una red, no un árbol con una sola rama por hoja.',
       async ejecutar() {
+        // 16 dic 2026 (Leo): nada misterioso. Se explica qué es cada nivel antes de preguntar,
+        // y la respuesta se devuelve explicando la unión: acción → dirección → valor, y por qué.
         const p = crearPiramide();
         p.mostrar('valor', 'dirUsada', 'dirsOtras', 'accion');
         const texto = el('div', { class: 'lado8__cuerpo' });
         diapo({ etiqueta: 'Desde abajo', extra: el('div', { class: 'dos8 dos8--piram' }, el('figure', { class: 'figura8' }, p.svg), lado(texto)), clase: 'diapo--red diapo8--ancha' });
+        const minus = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+        const valorMin = minus(E.valor);
+        cambiar(
+          texto,
+          el('p', { class: 'lado8__rotulo', text: 'Antes de la pregunta' }),
+          rt(`Arriba está el **valor**: ${valorMin}.`, 'p', 'lado8__nota'),
+          rt(`Al medio, las **direcciones**: formas distintas de vivir ese valor (${E.dirs.map(minus).join(', ').replace(/, ([^,]*)$/, ' y $1')}).`, 'p', 'lado8__nota'),
+          rt('Abajo, las **acciones**: cosas concretas que se hacen.', 'p', 'lado8__nota'),
+          rt(t('Ahora llega una acción nueva. La tarea: decidir **de qué dirección es un ejemplo**.', 'Ahora llega una acción nueva. Tu tarea: decidir **de qué dirección es un ejemplo**.'), 'p', 'lado8__frase'),
+        );
+        await esperarAvance('→ la acción nueva');
         const tarjeta = el('div', { class: 'tarjeta8 tarjeta8--nueva' }, el('p', { class: 'tarjeta8__rotulo', text: 'Una acción nueva' }), el('p', { text: E.nueva }));
-        const q1 = cambiar(texto, tarjeta, el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: '¿A qué dirección pertenece?' }), el('p', { class: 'lado8__nota', text: 'No hay una sola respuesta: elige la que te parezca.' }));
+        const q1 = cambiar(texto, tarjeta, el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: `¿De qué forma de ${valorMin} es un ejemplo?` }), el('p', { class: 'lado8__nota', text: 'Elige una dirección. No hay una sola respuesta correcta.' }));
         const OPS = [...E.dirs.map((d, i) => ({ id: String(i), texto: d })), { id: 'mas', texto: 'A más de una' }];
         const r1 = await preguntar({ cont: q1, opciones: OPS, clase: 'opciones--lado opciones--cuatro' });
         registrar({ fase: 'p12', tipo: 'ubicar', pregunta: `¿A qué dirección pertenece? ${E.nueva}`, r: r1 });
         await esperar(450);
+        const elegidas = elegidasNueva();
+        const nombres = elegidas.map((i) => `**${minus(E.dirs[i])}**`);
+        const lista = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}` : nombres[0];
+        cambiar(
+          texto,
+          el('div', { class: 'tarjeta8 tarjeta8--nueva tarjeta8--chica' }, el('p', { text: E.nueva })),
+          yaRespondio(r1.texto),
+          rt(`Bien: así, la acción queda unida a ${lista}.`, 'p', 'lado8__frase'),
+          ...elegidas.map((i) => rt(`Es una forma de ${minus(E.dirs[i])} porque ${E.nuevaPorque[i]}.`, 'p', 'lado8__nota')),
+        );
+        await esperarAvance('→ la siguiente pregunta');
         const preg2 = `Entonces, ${E.pregValor}`;
-        const q2 = cambiar(texto, el('div', { class: 'tarjeta8 tarjeta8--nueva tarjeta8--chica' }, el('p', { text: E.nueva })), yaRespondio(r1.texto), el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: preg2 }));
+        const q2 = cambiar(texto, el('div', { class: 'tarjeta8 tarjeta8--nueva tarjeta8--chica' }, el('p', { text: E.nueva })), el('p', { class: 'lado8__nota' }, 'Pista: mira hacia dónde suben las líneas de la pirámide.'), el('p', { class: 'ensayo-texto-pregunta lado8__preg', text: preg2 }));
         const r2 = await preguntar({ cont: q2, opciones: SNX, clase: 'opciones--lado' });
         registrar({ fase: 'p12', tipo: 'derivacion · combinatoria', pregunta: preg2, r: r2, esperado: 'Sí' });
         await esperarAvance('→ colocar la tarjeta');
-        p.ponerNueva(elegidasNueva());
+        p.ponerNueva(elegidas);
         p.mostrar('nueva');
-        cambiar(texto, rt(t('La tarjeta se coloca donde dijo la clase.', 'La tarjeta se coloca donde dijiste.'), 'p', 'lado8__frase'), rt(t('Nadie les dijo que esa acción fuera parte del valor. **Lo derivaron.**', 'Nadie te dijo que esa acción fuera parte del valor. **Lo derivaste.**'), 'p', 'lado8__nota'));
+        const dirTexto = nombres.length > 1 ? `parte de ${lista}` : `parte de ${nombres[0]}`;
+        cambiar(
+          texto,
+          el('p', { class: 'lado8__rotulo', text: 'Cómo se une' }),
+          rt(`La acción es ${dirTexto}. Y ${nombres.length > 1 ? 'esas direcciones son formas' : 'esa dirección es una forma'} de ${valorMin}. **Entonces la acción también es parte del valor.**`, 'p', 'lado8__frase'),
+          rt(r2.texto === 'Sí'
+            ? t('Nadie les dijo esa última parte: **la derivaron**, juntando dos relaciones, como con los ZIMA (implicación combinatoria).', 'Nadie te dijo esa última parte: **la derivaste**, juntando dos relaciones, como con los ZIMA (implicación combinatoria).')
+            : t('La mayoría responde «sí»: juntando las dos relaciones, la acción sube hasta el valor sin que nadie lo diga (implicación combinatoria, como con los ZIMA).', 'La mayoría responde «sí»: juntando las dos relaciones, la acción sube hasta el valor sin que nadie lo diga (implicación combinatoria, como con los ZIMA).'), 'p', 'lado8__nota'),
+        );
         await esperarAvance('→ ¿qué baja hasta ella?');
         p.mostrar('verdeNueva');
-        cambiar(texto, rt('Y lo que vale el valor **baja también hasta ella**.', 'p', 'lado8__frase'));
+        cambiar(texto, rt('Y lo que vale el valor **baja también hasta ella**.', 'p', 'lado8__frase'), rt('Por eso una acción pequeña, como esta, puede valer la pena aunque cueste: pertenece a algo que importa.', 'p', 'lado8__nota'));
         await esperarAvance();
       },
     },
