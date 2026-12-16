@@ -146,7 +146,7 @@ Cambios de la versión del alumno: textos en segunda persona del singular, carte
 Las mismas teclas que en los labs anteriores. Nuevas: **D** marca "la clase se dividió" en la pregunta en pantalla
 (se puede quitar pulsando otra vez). Escala de 1 a 5 con las teclas 1 a 5, como en los labs 04 y 05.
 
-### Los 17 pasos
+### Los 18 pasos
 
 | # | Parte | Paso |
 |---|---|---|
@@ -159,14 +159,15 @@ Las mismas teclas que en los labs anteriores. Nuevas: **D** marca "la clase se d
 | 7 | La palabra que cambia de dueño | Resultados: lo que cuesta es cambiar de lugar |
 | 8 | Tres maneras de decir yo | Dos frases sobre ustedes |
 | 9 | Tres maneras de decir yo | La tercera columna |
-| 10 | Tres maneras de decir yo | Los tres nombres |
-| 11 | Tres maneras de decir yo | Pregunta a la clase: ¿en qué columna va? |
-| 12 | El alfiler | "Usted está aquí" |
-| 13 | El alfiler | Yo a los 8, yo hoy, yo a los 80 |
-| 14 | El alfiler | Ignacio: "soy inútil" en coordinación y en jerarquía |
-| 15 | El alfiler | La misma frase desde tres lugares |
-| 16 | Cierre | Por qué funciona «estoy teniendo el pensamiento de que…» |
-| 17 | Cierre | Desde dónde: el puente a la Matrix |
+| 10 | Tres maneras de decir yo | Tres preguntas desde el mismo lugar (puente) |
+| 11 | Tres maneras de decir yo | Los tres nombres |
+| 12 | Tres maneras de decir yo | Pregunta a la clase: ¿en qué columna va? |
+| 13 | El alfiler | "Usted está aquí" |
+| 14 | El alfiler | Yo a los 8, yo hoy, yo a los 80 |
+| 15 | El alfiler | Ignacio: "soy inútil" en coordinación y en jerarquía |
+| 16 | El alfiler | La misma frase desde tres lugares |
+| 17 | Cierre | Por qué funciona «estoy teniendo el pensamiento de que…» |
+| 18 | Cierre | Desde dónde: el puente a la Matrix |
 
 ### Inicio
 
@@ -310,7 +311,25 @@ señala.
 Intenten llenarla. Todo lo que escriban ahí se cae a una de las otras dos.
 :::
 
-:::fase Paso 10 · Los tres nombres
+:::fase Paso 10 · Tres preguntas desde el mismo lugar (puente)
+**Qué se ve:** a la izquierda, el alfiler del acto 1 ("yo · aquí · ahora", el mismo punto del juego de perspectiva). A la
+derecha, por clics, tres filas, cada una con un dibujo de una cámara:
+1. "¿Cómo eres?" → "Soy profesora". Mira hacia una **etiqueta**: resume muchos momentos y lugares en una frase. Dibujo:
+   una foto de carnet.
+2. "¿Qué notas ahora?" → "Ahora noto hambre". Mira hacia **lo que pasa aquí y ahora**, mientras pasa. Dibujo: un video en
+   vivo.
+3. "¿Desde dónde lo notas?" → (no hay frase). No mira hacia nada: **es desde donde se mira**. Dibujo: quien sostiene la
+   cámara, que nunca sale en su propia foto.
+Por clic: "Los tres dicen «yo» y salen del **mismo alfiler**. Cambia hacia dónde mira: a una etiqueta, a lo que pasa
+ahora, o a ningún lado, porque es desde donde se mira".
+**Para qué:** unir el acto 1 (marcos deícticos) con los tres sentidos del yo antes de nombrarlos. En el paso 11, cada
+nombre lleva su pregunta debajo, y el paso 12 da la pista "¿responde a cómo eres, a qué notas ahora o a desde dónde?".
+**Nota para Leo:** lectura didáctica de McHugh, Stewart y Almada (2019): el yo como contexto como la perspectiva
+yo-aquí-ahora y el yo como proceso como el tacto de lo que ocurre ahora. [verificar: la relación del yo como contenido
+con los marcos deícticos]
+:::
+
+:::fase Paso 11 · Los tres nombres
 **Qué se ve:** las tres columnas reciben su nombre, por clics:
 1. **Yo como contenido** (o yo conceptualizado): lo que digo que soy. Rasgos, roles, historias. "Soy ansioso", "soy
    profesora".
@@ -327,7 +346,7 @@ la propia experiencia ("estoy mal, pero no sé por qué" es un tacto pobre), y l
 acto 1 (McHugh, Stewart y Almada, 2019).
 :::
 
-:::fase Paso 11 · Pregunta a la clase: ¿en qué columna va?
+:::fase Paso 12 · Pregunta a la clase: ¿en qué columna va?
 **Qué se ve:** cuatro frases, una por una. Para cada una, la clase elige la columna: Contenido · Proceso · Contexto.
 1. "Soy una persona ansiosa." (Contenido.)
 2. "Ahora noto que se me acelera el corazón." (Proceso.)
@@ -348,14 +367,15 @@ y que se puede defender igual que "soy inútil".
 
 ### Acto 3 · El alfiler
 
-:::fase Paso 12 · "Usted está aquí"
+:::fase Paso 13 · "Usted está aquí"
 **Qué se ve:** un plano simple de esta sala, con el alfiler rojo "USTED ESTÁ AQUÍ". Por clics, el plano cambia (fundido)
 y el alfiler aparece en cada uno:
 1. El plano de la sala.
 2. El plano de "la casa de cuando tenías 8 años" (un dibujo genérico de una casa por dentro). Texto: "Recuerden esa casa.
    ¿Dónde están parados en el recuerdo?". El alfiler aparece en la casa.
 3. El plano de "tu trabajo, mañana". Texto: "Imaginen que llegan mañana". El alfiler aparece en el trabajo.
-Pregunta a la clase: "¿El alfiler es un lugar?". Opciones: Sí · No · Depende del mapa.
+Pregunta a la clase, escrita en pantalla: "En los tres mapas apareció el alfiler. ¿Qué marca?". Opciones: El mismo
+lugar en los tres mapas · Desde dónde miran ustedes, en cada mapa · Nada.
 Por clic: "El alfiler no es un lugar del mapa. Es la **relación** entre el mapa y quien lo mira. Por eso aparece en
 todos". Y: "El yo como contexto es eso: no está en ningún recuerdo, ninguna sensación, ninguna historia. Aparece en
 todas, porque es desde donde se miran".
@@ -369,19 +389,19 @@ el alfiler "hace" algo: solo marca desde dónde.
 El alfiler no es un lugar del mapa. Aparece en todos.
 :::
 
-:::fase Paso 13 · Yo a los 8, yo hoy, yo a los 80
+:::fase Paso 14 · Yo a los 8, yo hoy, yo a los 80
 **Qué se ve:** una línea de vida con tres puntos: "yo a los 8 años", "yo hoy", "yo a los 80 años". Por clics, debajo de
 cada punto aparecen ejemplos de contenido que cambian por completo (gustos, miedos, cuerpo, lo que "soy"). Arriba de los
 tres, el mismo alfiler: "yo · aquí · ahora".
-Pregunta a la clase: "¿Ustedes a los 8 años y ustedes hoy son la misma persona?". Opciones: Sí · No · En algo sí y en
-algo no.
+Dos preguntas a la clase, escritas en pantalla: "¿Cuánto cambió lo que eran (gustos, miedos, cuerpo, lo que «son»)?"
+(Mucho · Algo · Nada) y "¿Cambió desde dónde decían «yo»?" (Sí · No · No lo sé).
 Por clic: "Casi todo el contenido cambió. Lo que se repite es que el de 8 años también decía «yo, aquí, ahora». **Lo que
 continúa es la perspectiva, no la historia**".
 **Nota para Leo:** el original obligaba a responder "soy la misma persona" y marcaba como error "soy alguien distinto".
 Aquí las tres respuestas sirven: en contenido sí cambiaron, en perspectiva no.
 :::
 
-:::fase Paso 14 · Ignacio: "soy inútil" en coordinación y en jerarquía
+:::fase Paso 15 · Ignacio: "soy inútil" en coordinación y en jerarquía
 **Qué se ve:** la red de Ignacio del lab 06 (SOY INÚTIL · SIEMPRE FALLO · NADIE ME QUIERE), ahora con "YO" en el centro.
 Dos dibujos, por clics:
 1. **Coordinación:** "YO = INÚTIL", como en la diapositiva de Leo ("marco de coordinación"). Un solo círculo con las dos palabras adentro. Las funciones de "inútil" (vergüenza,
@@ -405,12 +425,13 @@ relacionarse con uno mismo (Luciano et al., 2011; Foody et al., 2013; Luciano, 2
   elemento entre otros.
 :::
 
-:::fase Paso 15 · La misma frase desde tres lugares
+:::fase Paso 16 · La misma frase desde tres lugares
 **Qué se hace:** la frase "**Soy un desastre**" en pantalla. La clase la lee tres veces, cada vez desde otro lugar, y
 después de cada una dice de 1 a 5 cuánto le pesa:
 1. "Léanla como si fuera suya, aquí y ahora."
-2. "Ahora imaginen que tienen 8 años y alguien que quieren se la dice a ustedes."
-3. "Ahora imaginen que su mejor amigo, hoy, se la dice sobre sí mismo. ¿Qué le responderían?"
+2. "Ahora imaginen que tienen 8 años y se la dicen a ustedes mismos."
+3. "Ahora imaginen que su mejor amigo, hoy, dice esta frase sobre sí mismo." (¿Cuánto les pesa oírsela?) Después de
+   las tres escalas: "¿Qué le dirían a su amigo?"
 Escala: **1** Nada · **2** Poco · **3** Algo · **4** Bastante · **5** Mucho. Después: tres barras.
 Por clic: "La frase no cambió. Cambió **desde dónde** se respondía a ella: yo-aquí-ahora, yo-entonces, tú-ahora. Y con eso,
 lo que hacía".
@@ -429,7 +450,7 @@ en la 2, validar y no profundizar en clase.
 
 ### Cierre
 
-:::fase Paso 16 · Por qué funciona «estoy teniendo el pensamiento de que…»
+:::fase Paso 17 · Por qué funciona «estoy teniendo el pensamiento de que…»
 **Qué se ve:** las tres versiones del lab 05, una por clic, cada una con su dibujo del paso 14:
 1. "Soy un fracaso." → coordinación (un solo círculo).
 2. "Estoy pensando que soy un fracaso." → el círculo empieza a separarse.
@@ -447,7 +468,7 @@ defusión enmarcan jerárquicamente los contenidos respecto del yo-aquí-ahora.
 "Estoy": yo, aquí, ahora. "Teniendo": el pensamiento es una parte. La frase sigue ahí.
 :::
 
-:::fase Paso 17 · Desde dónde: el puente a la Matrix
+:::fase Paso 18 · Desde dónde: el puente a la Matrix
 **Qué se ve:** la pregunta del paso 1, otra vez: "¿Quién es el que nota que estás pensando?". Por clic, la palabra
 "quién" se tacha y se reemplaza: "¿**Desde dónde** notas que estás pensando?". Respuesta: el alfiler, "aquí, ahora".
 Después, la cruz de la Matrix sin rellenar, con el alfiler en el centro: "Lo que notas con los cinco sentidos · lo que

@@ -188,7 +188,7 @@ solo: "Guárdenla. Volvemos a ella al final".
 - "**Toby es un perro.**"
 Por clics, dos preguntas, una para cada frase:
 1. "Entonces, ¿Pancho es Toby?" Opciones: Sí · No · No se puede saber.
-2. "Entonces, ¿un perro es Toby?" Opciones: Sí · No · No se puede saber.
+2. "Entonces, ¿todos los perros son Toby?" Opciones: Sí · No · No se puede saber.
 Después: "La misma palabra, «es». En la primera, se puede dar vuelta. En la segunda, no: no todo perro es Toby".
 **Nota para Leo:** recordar el lab 02, donde «es» funcionaba como coordinación (va y vuelve igual). Aquí la misma palabra
 hace otra cosa. Mencionar el fallo del original del lab 05 ("SILAC es un tipo de perro" no es coordinación). Es la
@@ -305,6 +305,8 @@ pertenece** la acción. Es la misma estructura que los ZIMA: la acción es un LU
 4. "Y el valor no se ganó con puntos: es una consecuencia **construida con palabras**. Eso es el **augmenting** del lab
    07, organizado en una jerarquía."
 **Patrón esperado:** la barra del paso 10 es más alta que la del paso 9.
+Si no subió, el título cambia a "¿Cambió el valor de la acción?" y la línea 3 dice: "A la clase (A ti) no le cambió
+las ganas. A muchas personas sí: cuando la acción pertenece al valor, lo que vale el valor **puede bajar** hasta ella".
 **Nota para Leo:** citar a Luciano (2017): la función "de arriba" (la que integra) transforma la función de lo que está
 en los niveles de abajo. Por eso, en ACT, el trabajo con valores no busca que la acción sea agradable, sino que tenga
 **sentido**: que pertenezca.
@@ -320,7 +322,7 @@ Lo que vale el valor baja hasta la acción, como el brillo de los ZIMA bajó has
 **Qué se ve:** la pirámide del paso 10, completa, con sus tres direcciones (cuidar, acompañar, formar). Aparece una
 tarjeta nueva, que nunca estuvo en la pirámide: "**Repasar la tarea con un sobrino sin darle la respuesta.**" Dos
 preguntas:
-1. "¿A qué dirección pertenece?" Opciones: Cuidar · Acompañar · Formar · A más de una.
+1. "¿A qué dirección pertenece?" Opciones: Cuidar · Acompañar · Formar · A más de una. Debajo: "No hay una sola respuesta: elige la que te parezca".
 2. "Entonces, ¿es una forma de contribuir al bienestar de otros?" Opciones: Sí · No · No se puede saber.
 Después, la tarjeta se coloca donde dijo la clase y la flecha verde baja hasta ella.
 **Nota para Leo:** es la fase 5 del original ("desde abajo"), pero ahora la clase **deriva**: nadie le dijo que repasar
@@ -332,7 +334,7 @@ pirámide es una red, no un árbol con una sola rama por hoja.
 
 :::fase Paso 13 · Hoy no fuiste
 **Qué se ve:** la pirámide. La tarjeta de la sala de espera se tacha con una línea roja. Texto: "El jueves te quedaste
-dormido y no fuiste a la cita." Pregunta: "¿Dejó de importarte contribuir al bienestar de otros?" Opciones: Sí · No · No
+dormido y no fuiste a la cita." Pregunta: "Lo que falló fue una acción. ¿Esa falla sube hasta el valor y borra que les importe contribuir al bienestar de otros?" Opciones: Sí · No · No
 se puede saber.
 Después, por clics:
 1. El recuerdo del paso 7: "Este LUSO tiene alas → ¿los ZIMA tienen alas? No se puede saber". "Lo que le pasa a un
@@ -599,7 +601,7 @@ valor al entrar en una pirámide, y por qué "no fui" no tendría que volverse "
 grabada en pantalla, abajo Leo a cámara. Lo que se reutiliza está marcado con **[paso N]**.
 
 **0:00 – 0:25 · Gancho**
-"Toby es Pancho. Entonces Pancho es Toby. Toby es un perro. Entonces… ¿un perro es Toby? No. La misma palabra, 'es', y
+"Toby es Pancho. Entonces Pancho es Toby. Toby es un perro. Entonces… ¿todos los perros son Toby? No. La misma palabra, 'es', y
 hace dos cosas completamente distintas. Una de ellas explica por qué haces cosas que no te gustan."
 *Visual: [paso 3] las dos frases.*
 

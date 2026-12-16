@@ -2,7 +2,7 @@
 //   · "clase" (zona docente, /itaca/docente/lab-09): Leo lo proyecta y lo conduce con el teclado o el control remoto.
 //   · "alumno" (/itaca/09-fabrica-yo/experimento): cada alumno lo repite a su ritmo, con otros estímulos.
 // Tres actos: la palabra que cambia de dueño (deícticos), tres maneras de decir yo (las tres columnas) y el alfiler
-// (el yo como contexto). Especificación: docs/itaca/contenido/09-fabrica-yo.md, página "1 · El experimento" (17 pasos).
+// (el yo como contexto). Especificación: docs/itaca/contenido/09-fabrica-yo.md, página "1 · El experimento" (18 pasos).
 // Estructura tomada del motor del lab 02 (public/js/itaca-lab02-experimento.js): mismas teclas, barra de pasos, notas e índice.
 // Respeta la CSP: sin onclick, sin scripts ni estilos en línea (lo que se mueve se asigna por CSSOM o con element.animate).
 // Estilos: src/styles/itaca-lab01.css y itaca-lab02.css (estructura común) y src/styles/itaca-lab09.css (lo propio).
@@ -393,7 +393,7 @@
     });
   }
 
-  // Escala de 1 a 5 (paso 15), con las teclas 1 a 5.
+  // Escala de 1 a 5 (paso 16), con las teclas 1 a 5.
   const ESCALA = ['Nada', 'Poco', 'Algo', 'Bastante', 'Mucho'];
   function escala(zona) {
     return cancelable((listo) => {
@@ -523,6 +523,30 @@
     return s;
   }
 
+  // Tres dibujos de la cámara (paso 10): la foto de carnet, el video en vivo y quien sostiene la cámara.
+  function camara(tipo) {
+    const s = svg('svg', { viewBox: '0 0 160 110', class: `y9-cam y9-cam--${tipo}`, 'aria-hidden': 'true' });
+    const add = (tag, a) => { const n = svg(tag, a); s.append(n); return n; };
+    if (tipo === 'carnet') {
+      add('rect', { x: 18, y: 14, width: 124, height: 82, rx: 8, class: 'y9-cam__marco' });
+      add('circle', { cx: 52, cy: 46, r: 13, class: 'y9-cam__persona' });
+      add('path', { d: 'M30 84c3-16 14-22 22-22s19 6 22 22', class: 'y9-cam__persona' });
+      for (const [y, w] of [[40, 50], [54, 42], [68, 34]]) add('rect', { x: 84, y, width: w, height: 6, rx: 3, class: 'y9-cam__linea' });
+    } else if (tipo === 'vivo') {
+      add('rect', { x: 14, y: 14, width: 132, height: 82, rx: 8, class: 'y9-cam__marco' });
+      add('circle', { cx: 30, cy: 28, r: 5, class: 'y9-cam__rec' });
+      add('path', { d: 'M26 70 Q46 46 66 66 T106 62 T138 56', class: 'y9-cam__onda' });
+      add('rect', { x: 36, y: 80, width: 88, height: 8, rx: 4, class: 'y9-cam__linea' });
+    } else {
+      add('rect', { x: 40, y: 34, width: 80, height: 52, rx: 8, class: 'y9-cam__cuerpo' });
+      add('rect', { x: 62, y: 24, width: 30, height: 12, rx: 3, class: 'y9-cam__cuerpo' });
+      add('rect', { x: 52, y: 44, width: 56, height: 32, rx: 4, class: 'y9-cam__pantalla' });
+      add('path', { d: 'M24 60 L6 60 M14 52 L6 60 L14 68', class: 'y9-cam__flecha' });
+      add('path', { d: 'M136 60 L154 60 M146 52 L154 60 L146 68', class: 'y9-cam__flecha' });
+    }
+    return s;
+  }
+
   // Planos simples, sin personas. Devuelven el SVG con el alfiler ya puesto.
   function plano(id, titulo) {
     const s = svg('svg', { viewBox: '0 0 640 360', class: 'y9-plano', role: 'img', 'aria-label': `Plano: ${titulo}. Un alfiler rojo dice «usted está aquí».` });
@@ -636,7 +660,7 @@
   }
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  // Versión chica para el paso 16: 'uno' (coordinación), 'separando' y 'dentro' (jerarquía).
+  // Versión chica para el paso 17: 'uno' (coordinación), 'separando' y 'dentro' (jerarquía).
   function miniYo(estadoMini, contenido) {
     const s = svg('svg', { viewBox: '0 0 260 150', class: `y9-mini y9-mini--${estadoMini}`, role: 'img' });
     if (estadoMini === 'uno') {
@@ -660,9 +684,9 @@
 
   // ---------- Las tres columnas (acto 2) ----------
   const COLUMNAS = [
-    { id: 'c1', cabeza: 'Yo soy ___', ayuda: 'una palabra o frase corta que te describa', nombre: 'Yo como contenido', otro: 'o yo conceptualizado', define: 'Lo que digo que soy: rasgos, roles, historias.' },
-    { id: 'c2', cabeza: 'Ahora mismo noto ___', ayuda: 'algo que sientes, piensas o percibes ahora', nombre: 'Yo como proceso', otro: 'o conocimiento continuo de uno mismo', define: 'Lo que noto que hago, siento o pienso, mientras ocurre.' },
-    { id: 'c3', cabeza: '¿Desde dónde escribiste las dos anteriores?', ayuda: '', nombre: 'Yo como contexto', otro: '', define: 'El lugar desde el que se dicen las otras dos. No tiene frase propia: solo yo-aquí-ahora.' },
+    { id: 'c1', cabeza: 'Yo soy ___', ayuda: 'una palabra o frase corta que te describa', nombre: 'Yo como contenido', otro: 'o yo conceptualizado', define: 'Lo que digo que soy: rasgos, roles, historias.', pregunta: '¿Cómo eres?' },
+    { id: 'c2', cabeza: 'Ahora mismo noto ___', ayuda: 'algo que sientes, piensas o percibes ahora', nombre: 'Yo como proceso', otro: 'o conocimiento continuo de uno mismo', define: 'Lo que noto que hago, siento o pienso, mientras ocurre.', pregunta: '¿Qué notas ahora?' },
+    { id: 'c3', cabeza: '¿Desde dónde escribiste las dos anteriores?', ayuda: '', nombre: 'Yo como contexto', otro: '', define: 'El lugar desde el que se dicen las otras dos. No tiene frase propia: solo yo-aquí-ahora.', pregunta: '¿Desde dónde lo notas?' },
   ];
   const EJEMPLOS = {
     c1: ['soy profesora', 'soy ansioso', 'soy de Lima'],
@@ -686,14 +710,14 @@
     estado.cols[col].push(c);
     return c;
   }
-  // Dibuja el tablero. tercera: si se ve la tercera columna. nombres: cuántas columnas ya tienen su nombre (paso 10).
+  // Dibuja el tablero. tercera: si se ve la tercera columna. nombres: cuántas columnas ya tienen su nombre (paso 11).
   function tablero({ tercera = false, nombres = 0 } = {}) {
     const listas = {};
     const cajas = {};
     const columnas = COLUMNAS.slice(0, tercera ? 3 : 2).map((c, i) => {
       const lista = el('ul', { class: 'y9-col__lista', 'aria-label': `Tarjetas de la columna ${i + 1}` }, estado.cols[c.id].map(tarjeta));
       listas[c.id] = lista;
-      const nombre = el('p', { class: `y9-col__nombre${i < nombres ? '' : ' oculto'}` }, el('strong', { text: c.nombre }), el('span', { text: ` (${c.otro})` }));
+      const nombre = el('p', { class: `y9-col__nombre${i < nombres ? '' : ' oculto'}` }, el('strong', { text: c.nombre }), c.otro ? el('span', { text: ` (${c.otro})` }) : null);
       const caja = el(
         'section',
         { class: `y9-col y9-col--${c.id}`, 'aria-label': `Columna ${i + 1}: ${c.cabeza}` },
@@ -833,7 +857,7 @@
   }
   const registrosPerspectiva = () => estado.registro.filter((r) => r.tipo === 'perspectiva');
 
-  // ---------- Los 17 pasos ----------
+  // ---------- Los 18 pasos ----------
   const PASOS = [
     {
       parte: 'Inicio',
@@ -1146,12 +1170,40 @@
     },
     {
       parte: 'Tres maneras de decir yo',
+      nombre: 'Tres preguntas desde el mismo lugar',
+      notas: 'Puente entre el acto 1 y los tres nombres. El alfiler es el mismo yo-aquí-ahora del juego de perspectiva. Cambia hacia dónde se mira: a una etiqueta (contenido), a lo que pasa ahora (proceso) o a ningún lado, porque es desde donde se mira (contexto). Lectura didáctica de McHugh, Stewart y Almada (2019) [verificar]. La cámara: quien la sostiene nunca sale en su propia foto; si intenta fotografiarse, sale otra foto.',
+      async ejecutar() {
+        const FILAS = [
+          { preg: '¿Cómo eres?', resp: '«Soy profesora»', mira: 'Mira hacia una **etiqueta**: resume muchos momentos y lugares en una frase.', cam: 'carnet', pie: 'Una foto de carnet' },
+          { preg: '¿Qué notas ahora?', resp: '«Ahora noto hambre»', mira: 'Mira hacia **lo que pasa aquí y ahora**, mientras pasa.', cam: 'vivo', pie: 'Un video en vivo' },
+          { preg: '¿Desde dónde lo notas?', resp: '(no hay frase)', mira: 'No mira hacia nada: **es desde donde se mira**.', cam: 'quien', pie: 'Quien sostiene la cámara: nunca sale en su foto' },
+        ];
+        const filas = FILAS.map((f) => el(
+          'div',
+          { class: 'y9-puente__fila oculto' },
+          el('div', { class: 'y9-puente__dibujo' }, camara(f.cam), el('span', { class: 'y9-puente__pie', text: f.pie })),
+          el('div', { class: 'y9-puente__texto' }, el('p', { class: 'y9-puente__preg', text: f.preg }), el('p', { class: 'y9-puente__resp', text: f.resp }), rt(f.mira, 'p', 'y9-puente__mira')),
+        ));
+        const rotulo = el('div', { class: 'y9-rotulo oculto' });
+        const pin = el('div', { class: 'y9-puente__pin' }, alfilerSuelto('yo · aquí · ahora'), el('p', { class: 'y9-puente__pin-texto', text: t('El mismo punto del juego de perspectiva', 'El mismo punto del juego de perspectiva') }));
+        diapo({ etiqueta: 'Tres maneras de decir yo', titulo: 'Tres preguntas desde el mismo lugar', extra: [el('div', { class: 'y9-puente' }, pin, el('div', { class: 'y9-puente__filas' }, filas)), rotulo], clase: 'diapo--y9-ancha' });
+        for (const f of filas) {
+          await esperarAvance('→ la siguiente pregunta');
+          f.classList.remove('oculto');
+          reanimar(f, 'y9-aparece');
+        }
+        await rotar(rotulo, ['Los tres dicen «yo» y salen del **mismo alfiler**. Cambia hacia dónde mira: a una etiqueta, a lo que pasa ahora, o a ningún lado, porque es desde donde se mira.']);
+        await esperarAvance(t('→ los tres nombres', '→ los tres nombres'));
+      },
+    },
+    {
+      parte: 'Tres maneras de decir yo',
       nombre: 'Los tres nombres',
       notas: 'Son tres cosas que se hacen, no tres partes de una persona: selfing, hacer yo, como verbo (Olaz y Polk, 2021). Los dos aprendizajes de la diapositiva: la columna 2 necesita tactar bien la propia experiencia ("estoy mal, pero no sé por qué" es un tacto pobre), y la columna 3 necesita los deícticos del acto 1 (McHugh, Stewart y Almada, 2019).',
       async ejecutar() {
         for (const k of ['c1', 'c2']) if (!estado.cols[k].length) EJEMPLOS[k].slice(0, 2).forEach((ej) => nuevaTarjeta(k, ej));
         const tab = tablero({ tercera: true, nombres: 0 });
-        const defs = COLUMNAS.map((c) => el('p', { class: 'y9-col__define oculto', text: c.define }));
+        const defs = COLUMNAS.map((c) => el('p', { class: 'y9-col__define oculto' }, el('span', { class: 'y9-col__preg', text: c.pregunta }), c.define));
         COLUMNAS.forEach((c, i) => tab.cajas[c.id].insertBefore(defs[i], tab.listas[c.id]));
         const marco = diapo({ etiqueta: 'Tres maneras de decir yo', titulo: 'Los tres nombres', extra: tab.nodo, clase: 'diapo--y9-ancha diapo--y9-cols' });
         for (let i = 0; i < 3; i++) {
@@ -1207,14 +1259,14 @@
         const zona = el('div', { class: 'y9-zona-voto' });
         const resp = el('div', { class: 'y9-respuesta', 'aria-live': 'polite' });
         const rotulo = el('div', { class: 'y9-rotulo oculto' });
-        diapo({ etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'), titulo: '¿En qué columna va?', extra: [zonaFrase, zona, resp, rotulo] });
+        diapo({ etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'), titulo: '¿En qué columna va?', extra: [el('p', { class: 'y9-pista-col', text: 'Pista: ¿responde a «cómo eres», a «qué notas ahora» o a «desde dónde»?' }), zonaFrase, zona, resp, rotulo] });
         for (let i = 0; i < FRASES.length; i++) {
           const f = FRASES[i];
           zonaFrase.replaceChildren(el('p', { class: 'y9-pregunta y9-pregunta--frase', text: `«${f.txt}»` }));
           reanimar(zonaFrase, 'y9-aparece');
           resp.replaceChildren();
           const r = await votar({ zona, opciones: OPS, total: FRASES.length, hecho: i });
-          estado.registro.push({ paso: 11, tipo: 'columna', frase: f.txt, respuesta: OPS[r.i], correcta: r.i === f.va });
+          estado.registro.push({ paso: 12, tipo: 'columna', frase: f.txt, respuesta: OPS[r.i], correcta: r.i === f.va });
           if (!ALUMNO) await esperarAvance('→ ver en qué columna va');
           resp.replaceChildren(el('p', { class: 'y9-respuesta__texto' }, 'Va con el ', el('strong', { text: `yo como ${OPS[f.va].toLowerCase()}` }), `. ${f.por}`));
           reanimar(resp, 'y9-aparece');
@@ -1236,9 +1288,10 @@
       async ejecutar() {
         const marcoPlano = el('div', { class: 'y9-marco-plano' });
         const leyenda = el('p', { class: 'y9-leyenda-plano', 'aria-live': 'polite' });
+        const pregunta = el('div', { class: 'y9-zona-pregunta', 'aria-live': 'polite' });
         const zona = el('div', { class: 'y9-zona-voto' });
         const rotulo = el('div', { class: 'y9-rotulo oculto' });
-        diapo({ etiqueta: 'El alfiler', titulo: 'Usted está aquí', extra: [leyenda, marcoPlano, zona, rotulo], clase: 'diapo--y9-ancha' });
+        diapo({ etiqueta: 'El alfiler', titulo: 'Usted está aquí', extra: [leyenda, marcoPlano, pregunta, zona, rotulo], clase: 'diapo--y9-ancha' });
         for (let i = 0; i < CFG.planos.length; i++) {
           if (i > 0) await esperarAvance('→ otro plano');
           const p = CFG.planos[i];
@@ -1248,9 +1301,13 @@
           reanimar(marcoPlano, 'y9-fundido');
         }
         await esperarAvance('→ la pregunta');
-        const r = await votar({ zona, opciones: ['Sí', 'No', 'Depende del mapa'] });
-        estado.registro.push({ paso: 12, tipo: 'voto', respuesta: ['Sí', 'No', 'Depende del mapa'][r.i] });
+        pregunta.replaceChildren(el('p', { class: 'y9-pregunta' }, 'En los tres mapas apareció el alfiler. ', el('strong', { text: '¿Qué marca?' })));
+        reanimar(pregunta, 'y9-aparece');
+        const OPS = ['El mismo lugar en los tres mapas', t('Desde dónde miran ustedes, en cada mapa', 'Desde dónde miras tú, en cada mapa'), 'Nada'];
+        const r = await votar({ zona, opciones: OPS });
+        estado.registro.push({ paso: 13, tipo: 'voto', respuesta: OPS[r.i] });
         await esperarAvance('→ seguir');
+        pregunta.replaceChildren();
         zona.replaceChildren();
         await rotar(rotulo, [
           'El alfiler no es un lugar del mapa. Es la **relación** entre el mapa y quien lo mira. Por eso aparece en todos.',
@@ -1284,9 +1341,10 @@
             return li;
           })),
         ));
+        const pregunta = el('div', { class: 'y9-zona-pregunta', 'aria-live': 'polite' });
         const zona = el('div', { class: 'y9-zona-voto' });
         const rotulo = el('div', { class: 'y9-rotulo oculto' });
-        diapo({ etiqueta: 'El alfiler', titulo: 'Yo a los 8, yo hoy, yo a los 80', extra: [el('div', { class: 'y9-vida' }, columnas), zona, rotulo], clase: 'diapo--y9-ancha' });
+        diapo({ etiqueta: 'El alfiler', titulo: 'Yo a los 8, yo hoy, yo a los 80', extra: [el('div', { class: 'y9-vida' }, columnas), pregunta, zona, rotulo], clase: 'diapo--y9-ancha' });
         for (const fila of celdas) {
           await esperarAvance('→ lo que cambia');
           fila.forEach((li, k) => {
@@ -1296,10 +1354,20 @@
           });
         }
         await esperarAvance('→ la pregunta');
-        const OPS = ['Sí', 'No', 'En algo sí y en algo no'];
-        const r = await votar({ zona, opciones: OPS });
-        estado.registro.push({ paso: 13, tipo: 'voto', respuesta: OPS[r.i] });
+        const PREGUNTAS = [
+          { txt: t('¿Cuánto cambió lo que eran (gustos, miedos, cuerpo, lo que «son»)?', '¿Cuánto cambió lo que eras (gustos, miedos, cuerpo, lo que «eres»)?'), ops: ['Mucho', 'Algo', 'Nada'], id: 'contenido' },
+          { txt: t('¿Cambió desde dónde decían «yo»?', '¿Cambió desde dónde decías «yo»?'), ops: ['Sí', 'No', 'No lo sé'], id: 'perspectiva' },
+        ];
+        for (let k = 0; k < PREGUNTAS.length; k++) {
+          const P = PREGUNTAS[k];
+          if (k > 0) await esperarAvance('→ la otra pregunta');
+          pregunta.replaceChildren(el('p', { class: 'y9-pregunta', text: P.txt }));
+          reanimar(pregunta, 'y9-aparece');
+          const r = await votar({ zona, opciones: P.ops, total: PREGUNTAS.length, hecho: k });
+          estado.registro.push({ paso: 14, tipo: 'voto', pregunta: P.id, respuesta: P.ops[r.i] });
+        }
         await esperarAvance('→ seguir');
+        pregunta.replaceChildren();
         zona.replaceChildren();
         await rotar(rotulo, ['Casi todo el contenido cambió. Lo que se repite es que el de 8 años también decía «yo, aquí, ahora». **Lo que continúa es la perspectiva, no la historia.**']);
         await esperarAvance();
@@ -1346,9 +1414,9 @@
       notas: 'Pregunta qué le dirían al amigo, y después: "¿Se lo dicen a ustedes mismos?". Es la base de los ejercicios de toma de perspectiva en ACT. Si alguien se emociona en la segunda lectura, valida y no profundices en clase. Patrón esperado: la 3 pesa menos que la 1; la 2 varía mucho.',
       async ejecutar() {
         const LUGARES = [
-          { id: 'yo-aqui-ahora', corto: 'Yo · aquí · ahora', txt: t('Léanla como si fuera suya, aquí y ahora.', 'Léela como si fuera tuya, aquí y ahora.') },
-          { id: 'yo-entonces', corto: 'Yo · a los 8 años', txt: t('Ahora imaginen que tienen 8 años y alguien que quieren se la dice a ustedes.', 'Ahora imagina que tienes 8 años y alguien que quieres te la dice a ti.') },
-          { id: 'tu-ahora', corto: 'Tu mejor amigo · hoy', txt: t('Ahora imaginen que su mejor amigo, hoy, se la dice sobre sí mismo. ¿Qué le responderían?', 'Ahora imagina que tu mejor amigo, hoy, te la dice sobre sí mismo. ¿Qué le responderías?') },
+          { id: 'yo-aqui-ahora', corto: 'Yo · aquí · ahora', txt: t('Léanla como si fuera suya, aquí y ahora.', 'Léela como si fuera tuya, aquí y ahora.'), pide: ' ¿Cuánto pesa, de 1 a 5?' },
+          { id: 'yo-entonces', corto: 'Yo · a los 8 años', txt: t('Ahora imaginen que tienen 8 años y se la dicen a ustedes mismos.', 'Ahora imagina que tienes 8 años y te la dices a ti mismo.'), pide: ' ¿Cuánto pesa, de 1 a 5?' },
+          { id: 'tu-ahora', corto: 'Tu mejor amigo · hoy', txt: t('Ahora imaginen que su mejor amigo, hoy, dice esta frase sobre sí mismo.', 'Ahora imagina que tu mejor amigo, hoy, dice esta frase sobre sí mismo.'), pide: t(' ¿Cuánto les pesa oírsela, de 1 a 5?', ' ¿Cuánto te pesa oírsela, de 1 a 5?') },
         ];
         const consigna = el('p', { class: 'y9-consigna', 'aria-live': 'polite' });
         const zona = el('div', { class: 'y9-zona-voto' });
@@ -1357,14 +1425,14 @@
         const valores = [];
         for (let i = 0; i < LUGARES.length; i++) {
           const L = LUGARES[i];
-          consigna.replaceChildren(el('span', { class: 'y9-consigna__n', text: String(i + 1) }), L.txt, el('span', { class: 'y9-consigna__pide', text: ' ¿Cuánto pesa, de 1 a 5?' }));
+          consigna.replaceChildren(el('span', { class: 'y9-consigna__n', text: String(i + 1) }), L.txt, el('span', { class: 'y9-consigna__pide', text: L.pide }));
           reanimar(consigna, 'y9-aparece');
           const v = await escala(zona);
           valores.push(v);
-          estado.registro.push({ paso: 15, tipo: 'escala', lugar: L.id, valor: v });
+          estado.registro.push({ paso: 16, tipo: 'escala', lugar: L.id, valor: v });
           await (ALUMNO ? esperar(500) : esperarAvance(i < 2 ? '→ el siguiente lugar' : '→ ver las tres barras'));
         }
-        consigna.replaceChildren();
+        consigna.replaceChildren(el('span', { class: 'y9-consigna__pide', text: t('Y ahora: ¿qué le dirían a su amigo?', 'Y ahora, piensa: ¿qué le dirías a tu amigo?') }));
         zona.replaceChildren(el('div', { class: 'y9-barras y9-barras--escala', role: 'img', 'aria-label': `Cuánto pesó: ${LUGARES.map((L, i) => `${L.corto}, ${valores[i]} de 5`).join('; ')}` }, LUGARES.map((L, i) => {
           const relleno = el('span', { class: 'y9-barra__relleno' });
           relleno.style.setProperty('--y9-valor', String(valores[i] / 5));
@@ -1578,7 +1646,7 @@
 
   function irA(i) {
     abortarTodo();
-    // Al volver a un paso, se olvidan sus respuestas y las de los pasos siguientes (el registro usa el número de paso, de 1 a 17).
+    // Al volver a un paso, se olvidan sus respuestas y las de los pasos siguientes (el registro usa el número de paso, de 1 a 18).
     estado.registro = estado.registro.filter((r) => r.paso <= i);
     setTimeout(() => correr(i), 0);
   }

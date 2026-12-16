@@ -768,7 +768,7 @@
             etiqueta: 'Contexto 1 · La lista del supermercado',
             arriba: fija(),
             escena: lista.nodo,
-            pregunta: rt(t(`Agreguen **${W.coord}** a la lista. ¿Lo anotarían antes o después del arroz?`, `Agrega **${W.coord}** a la lista. ¿Lo anotarías antes o después del arroz?`), 'p', 'ensayo5__pregunta'),
+            pregunta: rt(t(`Agreguen **${W.coord}** a la lista. ¿Lo anotarían antes o después del arroz? (No importa el orden: es solo para que usen la palabra.)`, `Agrega **${W.coord}** a la lista. ¿Lo anotarías antes o después del arroz? (No importa el orden: es solo para que uses la palabra.)`), 'p', 'ensayo5__pregunta'),
             opciones: [
               { id: 'antes', texto: 'Antes' },
               { id: 'despues', texto: 'Después' },

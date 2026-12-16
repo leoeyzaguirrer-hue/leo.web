@@ -302,3 +302,33 @@
   .y9-yo__funciones, .y9-escala__op, .y9-quien--tachado::after, .y9-matrix__eje, .y9-matrix__r { animation: none !important; }
   .y9-yo__marco, .y9-yo__otros, .y9-yo__t-jer, .y9-yo__t-coord, .y9-yo__nucleo, .y9-col__nombre, .y9-col__define, .y9-defusion__fila { transition: none !important; }
 }
+
+/* Paso 10 · Tres preguntas desde el mismo lugar (puente entre el acto 1 y los tres nombres) */
+.y9-puente { display: grid; grid-template-columns: minmax(9em, 0.32fr) 1fr; gap: 1.6em; align-items: center; width: 100%; max-width: 62em; margin: 0.4em auto 0.6em; }
+.y9-puente__pin { display: grid; justify-items: center; gap: 0.4em; text-align: center; }
+.y9-puente__pin .y9-alfiler-svg { width: 8em; }
+.y9-puente__pin-texto { margin: 0; font-size: 0.9em; color: var(--ink-muted); }
+.y9-puente__filas { display: grid; gap: 0.7em; }
+.y9-puente__fila { display: grid; grid-template-columns: 9.5em 1fr; gap: 1em; align-items: center; padding: 0.55em 0.8em; border: 1px solid var(--line, rgba(127, 127, 127, 0.3)); border-radius: 12px; }
+.y9-puente__dibujo { display: grid; justify-items: center; gap: 0.2em; text-align: center; }
+.y9-puente__pie { font-size: 0.75em; line-height: 1.25; color: var(--ink-muted); }
+.y9-puente__texto p { margin: 0; }
+.y9-puente__preg { font-size: 1.15em; font-weight: 700; color: var(--plum); }
+.y9-puente__resp { font-size: 1.05em; color: var(--ink); }
+.y9-puente__mira { font-size: 0.95em; line-height: 1.4; color: var(--ink); }
+.y9-puente__mira strong { color: var(--plum); }
+.y9-cam { width: 7.5em; height: auto; }
+.y9-cam__marco, .y9-cam__cuerpo { fill: none; stroke: var(--ink); stroke-width: 3; }
+.y9-cam__pantalla { fill: var(--plum); opacity: 0.25; }
+.y9-cam__persona { fill: none; stroke: var(--plum); stroke-width: 3; stroke-linecap: round; }
+.y9-cam__linea { fill: var(--ink-muted); opacity: 0.55; }
+.y9-cam__rec { fill: #e5484d; }
+.y9-cam__onda, .y9-cam__flecha { fill: none; stroke: var(--plum); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.y9-col__preg { display: block; font-weight: 700; color: var(--plum); }
+.y9-pista-col { margin: 0 0 0.4em; font-size: 0.95em; color: var(--ink-muted); }
+@media (max-width: 760px) {
+  .y9-puente { grid-template-columns: 1fr; gap: 0.8em; }
+  .y9-puente__pin .y9-alfiler-svg { width: 5em; }
+  .y9-puente__fila { grid-template-columns: 5.5em 1fr; gap: 0.6em; padding: 0.45em 0.6em; }
+  .y9-cam { width: 5em; }
+}
