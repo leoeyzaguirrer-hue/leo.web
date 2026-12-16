@@ -146,28 +146,32 @@ Cambios de la versión del alumno: textos en segunda persona del singular, carte
 Las mismas teclas que en los labs anteriores. Nuevas: **D** marca "la clase se dividió" en la pregunta en pantalla
 (se puede quitar pulsando otra vez). Escala de 1 a 5 con las teclas 1 a 5, como en los labs 04 y 05.
 
-### Los 18 pasos
+### Los 20 pasos (orden del 16 dic 2026)
+
+Decisión de Leo (15-16 dic 2026): un experimento corto al inicio (el juego de perspectiva) y después tres estaciones con escena de consulta. Las fases de abajo conservan su numeración del 15 dic; esta tabla manda en el orden. Nuevos: «¿A quién señala?» (el adulto dice «Yo estoy cocinando» / «Tú estás jugando», el niño dice «Yo estoy jugando» / «La abuela está allí, en su casa»; opciones: al adulto · al niño · a un lugar lejos de quien habla) y Valeria («Eres una inútil, siempre lo arruinas»; opciones de la terapeuta: discutir el contenido · la Valeria de 8 años (correcta) · intentar no pensarlo).
 
 | # | Parte | Paso |
 |---|---|---|
-| 1 | Inicio | Portada: ¿quién es el que nota que estás pensando? |
-| 2 | La palabra que cambia de dueño | Pregunta a la clase: Leo dice «yo», ustedes dicen «yo» |
-| 3 | La palabra que cambia de dueño | Cómo aprende un niño a decir «yo» |
-| 4 | La palabra que cambia de dueño | Yo-tú: simple e invertida |
-| 5 | La palabra que cambia de dueño | Aquí-allí: simple e invertida |
-| 6 | La palabra que cambia de dueño | Ahora-entonces, y la doble inversión |
-| 7 | La palabra que cambia de dueño | Resultados: lo que cuesta es cambiar de lugar |
-| 8 | Tres maneras de decir yo | Dos frases sobre ustedes |
-| 9 | Tres maneras de decir yo | La tercera columna |
-| 10 | Tres maneras de decir yo | Tres preguntas desde el mismo lugar (puente) |
-| 11 | Tres maneras de decir yo | Los tres nombres |
-| 12 | Tres maneras de decir yo | Pregunta a la clase: ¿en qué columna va? |
-| 13 | El alfiler | "Usted está aquí" |
-| 14 | El alfiler | Yo a los 8, yo hoy, yo a los 80 |
-| 15 | El alfiler | Ignacio: "soy inútil" en coordinación y en jerarquía |
-| 16 | El alfiler | La misma frase desde tres lugares |
-| 17 | Cierre | Por qué funciona «estoy teniendo el pensamiento de que…» |
-| 18 | Cierre | Desde dónde: el puente a la Matrix |
+| 1 | Experimento | Portada |
+| 2 | Experimento | Pregunta a la clase: Leo dice «yo», ustedes dicen «yo» |
+| 3 | Experimento | Yo-tú: simple e invertida |
+| 4 | Experimento | Aquí-allí: simple e invertida |
+| 5 | Experimento | Ahora-entonces, y la doble inversión |
+| 6 | Experimento | Resultados: lo que cuesta es cambiar de lugar |
+| 7 | Estación 1 · La palabra que señala | Cómo aprende un niño a decir «yo» |
+| 8 | Estación 1 · La palabra que señala | ¿A quién señala? (cuatro frases del adulto y el niño) |
+| 9 | Estación 2 · Tres maneras de decir yo | Dos frases sobre ustedes |
+| 10 | Estación 2 · Tres maneras de decir yo | La tercera columna |
+| 11 | Estación 2 · Tres maneras de decir yo | Tres preguntas desde el mismo lugar (puente, con la cámara) |
+| 12 | Estación 2 · Tres maneras de decir yo | Los tres nombres |
+| 13 | Estación 2 · Tres maneras de decir yo | Pregunta a la clase: ¿en qué columna va? |
+| 14 | Estación 3 · El alfiler | "Usted está aquí" |
+| 15 | Estación 3 · El alfiler | Yo a los 8, yo hoy, yo a los 80 |
+| 16 | Estación 3 · El alfiler | Ignacio: "soy inútil" en coordinación y en jerarquía |
+| 17 | Estación 3 · El alfiler | La misma frase desde tres lugares |
+| 18 | Estación 3 · El alfiler | En consulta: Valeria (te toca elegir cómo sigue la terapeuta) |
+| 19 | Cierre | Por qué funciona «estoy teniendo el pensamiento de que…» |
+| 20 | Cierre | Desde dónde: el puente a la Matrix |
 
 ### Inicio
 

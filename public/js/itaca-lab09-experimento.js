@@ -2,7 +2,7 @@
 //   · "clase" (zona docente, /itaca/docente/lab-09): Leo lo proyecta y lo conduce con el teclado o el control remoto.
 //   · "alumno" (/itaca/09-fabrica-yo/experimento): cada alumno lo repite a su ritmo, con otros estímulos.
 // Tres actos: la palabra que cambia de dueño (deícticos), tres maneras de decir yo (las tres columnas) y el alfiler
-// (el yo como contexto). Especificación: docs/itaca/contenido/09-fabrica-yo.md, página "1 · El experimento" (18 pasos).
+// (el yo como contexto). Especificación: docs/itaca/contenido/09-fabrica-yo.md, página "1 · El experimento" (20 pasos).
 // Estructura tomada del motor del lab 02 (public/js/itaca-lab02-experimento.js): mismas teclas, barra de pasos, notas e índice.
 // Respeta la CSP: sin onclick, sin scripts ni estilos en línea (lo que se mueve se asigna por CSSOM o con element.animate).
 // Estilos: src/styles/itaca-lab01.css y itaca-lab02.css (estructura común) y src/styles/itaca-lab09.css (lo propio).
@@ -744,7 +744,7 @@
   }
 
   // ---------- Versión del alumno: guardado, bienvenida, pausa y resumen ----------
-  const CLAVE_GUARDADO = 'itaca-lab09-alumno-v1';
+  const CLAVE_GUARDADO = 'itaca-lab09-alumno-v2';
   function guardar(paso) {
     if (!ALUMNO) return;
     try {
@@ -780,9 +780,9 @@
     const guardado = leerGuardado();
     const chipsB = ['Sin ayuda y sin tomar notas', 'Lo que escribes se borra al terminar', 'Tus respuestas se guardan solo en tu navegador'].map((txt) => el('span', { class: 'il-chip il-chip--open', text: txt }));
     const pasos = [
-      ['La palabra que cambia de dueño', 'Preguntas para ponerte en el lugar del otro, cada vez más enredadas. Se mide cuánto tardas.'],
-      ['Tres maneras de decir yo', 'Escribes dos frases sobre ti e intentas escribir una tercera.'],
-      ['El alfiler', 'Un mapa, una línea de vida y una frase que pesa distinto según desde dónde la lees.'],
+      ['Experimento', 'Preguntas para ponerte en el lugar del otro, cada vez más enredadas. Se mide cuánto tardas.'],
+      ['Estaciones 1 y 2', 'A quién señala «yo» y tres maneras de decir yo: escribes dos frases sobre ti e intentas una tercera.'],
+      ['Estación 3', 'El alfiler: un mapa, una línea de vida, una frase que pesa distinto según desde dónde la lees, y una escena de consulta.'],
     ].map(([titulo, txt]) => el('li', {}, el('strong', { text: titulo }), txt));
     const acciones = [];
     if (guardado) {
@@ -857,10 +857,52 @@
   }
   const registrosPerspectiva = () => estado.registro.filter((r) => r.tipo === 'perspectiva');
 
-  // ---------- Los 18 pasos ----------
+  // ---------- Los 20 pasos ----------
+  // ---------- Escena de consultorio (estaciones): dos personas sentadas y globos que aparecen por clics ----------
+  // Estilos: src/styles/itaca-consultorio.css. lineas: [['t' | 'c', texto]]. cierre: texto con **negritas**.
+  function figuraSentada(nombre, quien) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 100 120');
+    s.setAttribute('aria-hidden', 'true');
+    const p = (d, clase) => { const n = document.createElementNS(NS, 'path'); n.setAttribute('d', d); n.setAttribute('class', clase); s.append(n); };
+    const espejo = quien === 'c';
+    const x = (v) => (espejo ? 100 - v : v);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x(46)); c.setAttribute('cy', 22); c.setAttribute('r', 12); c.setAttribute('class', 'cons__cuerpo');
+    s.append(c);
+    p(`M${x(46)} 36 L${x(44)} 72 L${x(70)} 74 L${x(72)} 108`, 'cons__cuerpo');
+    p(`M${x(45)} 48 L${x(64)} 62`, 'cons__cuerpo');
+    p(`M${x(30)} 60 L${x(32)} 80 L${x(76)} 80 M${x(34)} 80 L${x(34)} 112 M${x(74)} 80 L${x(74)} 112`, 'cons__silla');
+    return el('div', { class: `cons__figura cons__figura--${quien}` }, s, el('span', { class: 'cons__nombre', text: nombre }));
+  }
+  async function consultorio({ etiqueta, titulo, persona, lineas, cierre, turno = null }) {
+    const dialogo = el('div', { class: 'cons__dialogo', 'aria-live': 'polite' });
+    const final = el('div', { class: 'cons__cierre oculto' });
+    const zonaTurno = el('div', { class: 'cons__turno' });
+    diapo({ etiqueta, titulo, extra: [el('div', { class: 'cons' }, figuraSentada('Terapeuta', 't'), dialogo, figuraSentada(persona, 'c')), zonaTurno, final], clase: 'diapo--cons' });
+    const globo = (quien, texto) => {
+      const g = el('p', { class: `cons__globo cons__globo--${quien}` }, el('span', { class: 'cons__quien', text: quien === 't' ? 'Terapeuta' : persona }));
+      rt(texto, 'span', '').childNodes.forEach((n) => g.append(n.cloneNode(true)));
+      dialogo.append(g);
+      while (dialogo.children.length > 4) dialogo.firstChild.remove();
+    };
+    for (let i = 0; i < lineas.length; i++) {
+      if (i > 0) await esperarAvance('→ sigue la sesión');
+      globo(...lineas[i]);
+    }
+    if (turno) await turno({ zona: zonaTurno, globo });
+    if (cierre) {
+      await esperarAvance('→ qué pasó aquí');
+      final.replaceChildren(rt(cierre, 'p', ''));
+      final.classList.remove('oculto');
+    }
+    await esperarAvance();
+  }
+
   const PASOS = [
     {
-      parte: 'Inicio',
+      parte: 'Experimento',
       nombre: 'Portada: ¿quién es el que nota que estás pensando?',
       notas: 'Deja la pregunta sin responder. Di: "Al final del lab vamos a volver a esta pregunta, y la respuesta no va a ser un \'quién\'". Une con la serie: "En el lab 03 dijimos que había una familia de marcos que dejábamos para el final. Es esta".',
       async ejecutar() {
@@ -876,7 +918,7 @@
       },
     },
     {
-      parte: 'La palabra que cambia de dueño',
+      parte: 'Experimento',
       nombre: t('Pregunta a la clase: Leo dice «yo», ustedes dicen «yo»', 'Piénsalo: alguien dice «yo», tú dices «yo»'),
       notas: 'Di en voz alta: "Yo estoy aquí, ahora". Pide que cada uno lo repita en voz alta. Marca lo que dice la mayoría. Compáralo con «mesa» o «limón», que se aprenden señalando un objeto. «Yo» no: si un niño aprendiera «yo» señalando a la mamá cuando ella dice «yo», llamaría «yo» a la mamá.',
       async ejecutar() {
@@ -889,7 +931,7 @@
           extra: [zona, rotulo],
         });
         const r = await votar({ zona, opciones: ['Sí', 'No', 'Depende de quién lo dice'] });
-        estado.registro.push({ paso: 2, tipo: 'voto', respuesta: ['Sí', 'No', 'Depende de quién lo dice'][r.i] });
+        estado.registro.push({ paso: actual + 1, tipo: 'voto', respuesta: ['Sí', 'No', 'Depende de quién lo dice'][r.i] });
         await rotar(rotulo, [
           'La palabra fue la misma. **La persona, no.**',
           '«Yo», «aquí» y «ahora» no nombran a nadie ni a ningún lugar fijo. **Señalan desde dónde se habla.**',
@@ -899,79 +941,48 @@
       },
     },
     {
-      parte: 'La palabra que cambia de dueño',
-      nombre: 'Cómo aprende un niño a decir «yo»',
-      notas: 'La respuesta correcta cambia según quién pregunta: cuando el adulto dice «yo», el niño tiene que responder «tú». Eso no se aprende con un ejemplo: se aprende con muchos, en las dos direcciones, como la clave «es» del lab 02 (Barnes-Holmes, Hayes y Dymond, 2001).',
-      async ejecutar() {
-        const s = svg('svg', { viewBox: '0 0 420 270', class: 'y9-escena y9-escena--nino', role: 'img', 'aria-label': 'Un adulto y un niño, frente a frente' });
-        s.append(svg('line', { x1: 10, y1: 240, x2: 410, y2: 240, class: 'esc-suelo' }));
-        s.append(entra('izq', persona(110, 240, 26, 104, 'papa'), rotuloFig(110, 266, 'Adulto')));
-        s.append(entra('der', persona(310, 240, 19, 60, 'nico'), rotuloFig(310, 266, 'Niño')));
-        const caja = el('div', { class: 'dialogo y9-dialogo' });
-        const final = el('div', { class: 'y9-rotulo oculto' });
-        diapo({ etiqueta: 'Cómo se aprende', titulo: 'Cómo aprende un niño a decir «yo»', extra: [el('div', { class: 'nino y9-nino' }, s, caja), final], clase: 'diapo--nino diapo--y9-ancha' });
-        const PARES = [
-          ['¿Qué estás haciendo **tú**?', '**Yo** estoy jugando.'],
-          ['¿Y qué estoy haciendo **yo**?', '**Tú** estás cocinando.'],
-          ['¿Dónde estabas **ayer**?', '**Allí**, en la casa de la abuela.'],
-          ['¿Y dónde estás **ahora**?', '**Aquí**, contigo.'],
-        ];
-        const linea = (quien, txt) => el('p', { class: `dialogo__linea dialogo__linea--${quien === 'Adulto' ? 'papa' : 'nico'}` }, el('span', { class: 'dialogo__quien', text: quien }), rt(txt, 'span', 'dialogo__texto'));
-        for (const [a, n] of PARES) {
-          await esperarAvance('→ siguiente pregunta del adulto');
-          const la = linea('Adulto', a);
-          const ln = linea('Niño', n);
-          ln.classList.add('y9-dialogo__resp');
-          caja.append(la, ln);
-          if (caja.children.length > 4) caja.firstElementChild.remove(), caja.firstElementChild.remove();
-        }
-        await rotar(final, ['Miles de preguntas como estas. Lo que cambia es la respuesta. Lo que se aprende es **desde dónde** se responde.']);
-        await esperarAvance();
-      },
-    },
-    {
-      parte: 'La palabra que cambia de dueño',
+      parte: 'Experimento',
       nombre: 'Yo-tú: simple e invertida',
       fase: 'perspectiva',
       notas: 'Después de cada pregunta marca la mayoría (1 o 2) y, si la clase dudó o se dividió, pulsa D. En la invertida las figuras NO se mueven: la clase tiene que hacer el cambio de lugar sin ayuda visual. Es justo lo que mide el protocolo.',
       async ejecutar() {
         const z = pantallaPerspectiva({ etiqueta: 'Yo-tú', titulo: '', escenaSvg: escenaObjetos(), enunciado: `Yo tengo ${CFG.yo.nombre} y tú tienes ${CFG.tu.nombre}.` });
         const op = [CFG.yo.opcion, CFG.tu.opcion];
-        await preguntaPerspectiva({ ...z, paso: 4, eje: 'yo-tu', nivel: 'simple', pregunta: '¿Qué tengo **yo**?', opciones: op, correcta: 0, total: 2, hecho: 0 });
-        await preguntaPerspectiva({ ...z, paso: 4, eje: 'yo-tu', nivel: 'invertida', pregunta: '**Si yo fuera tú y tú fueras yo**, ¿qué tendría yo?', opciones: op, correcta: 1, total: 2, hecho: 1 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'yo-tu', nivel: 'simple', pregunta: '¿Qué tengo **yo**?', opciones: op, correcta: 0, total: 2, hecho: 0 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'yo-tu', nivel: 'invertida', pregunta: '**Si yo fuera tú y tú fueras yo**, ¿qué tendría yo?', opciones: op, correcta: 1, total: 2, hecho: 1 });
         if (ALUMNO) await esperarAvance();
       },
     },
     {
-      parte: 'La palabra que cambia de dueño',
+      parte: 'Experimento',
       nombre: 'Aquí-allí: simple e invertida',
       fase: 'perspectiva',
       notas: 'Mayoría y D, como en el paso anterior. Las figuras siguen quietas en la invertida.',
       async ejecutar() {
         const z = pantallaPerspectiva({ etiqueta: 'Aquí-allí', titulo: '', escenaSvg: escenaAsientos(), enunciado: `Yo estoy sentado aquí, en ${CFG.aqui.nombre}. Tú estás sentado allí, en ${CFG.alli.nombre}.` });
         const op = [CFG.aqui.opcion, CFG.alli.opcion];
-        await preguntaPerspectiva({ ...z, paso: 5, eje: 'aqui-alli', nivel: 'simple', pregunta: '¿Dónde estás **tú** sentado?', opciones: op, correcta: 1, total: 2, hecho: 0 });
-        await preguntaPerspectiva({ ...z, paso: 5, eje: 'aqui-alli', nivel: 'invertida', pregunta: '**Si aquí fuera allí y allí fuera aquí**, ¿dónde estarías tú sentado?', opciones: op, correcta: 0, total: 2, hecho: 1 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'aqui-alli', nivel: 'simple', pregunta: '¿Dónde estás **tú** sentado?', opciones: op, correcta: 1, total: 2, hecho: 0 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'aqui-alli', nivel: 'invertida', pregunta: '**Si aquí fuera allí y allí fuera aquí**, ¿dónde estarías tú sentado?', opciones: op, correcta: 0, total: 2, hecho: 1 });
         if (ALUMNO) await esperarAvance();
       },
     },
     {
-      parte: 'La palabra que cambia de dueño',
+      parte: 'Experimento',
       nombre: 'Ahora-entonces, y la doble inversión',
       fase: 'perspectiva',
       notas: 'Mayoría y D. En la doble inversión deja unos segundos más antes de pedir la respuesta. Casi siempre la clase se divide o tarda: no corrijas enseguida, pide que dos personas que respondieron distinto expliquen cómo llegaron. Se oye a la gente "moverse" de lugar en voz alta. (Respuesta: el asiento de aquí, porque las dos inversiones se anulan. [verificar: redacción exacta en McHugh et al., 2004])',
       async ejecutar() {
         let z = pantallaPerspectiva({ etiqueta: 'Ahora-entonces', titulo: '', escenaSvg: escenaMomentos(), enunciado: `${CFG.ayer.texto}. ${CFG.hoy.texto}.` });
         const op = [CFG.ayer.opcion, CFG.hoy.opcion];
-        await preguntaPerspectiva({ ...z, paso: 6, eje: 'ahora-entonces', nivel: 'simple', pregunta: '¿Qué estoy haciendo **ahora**?', opciones: op, correcta: 1, total: 3, hecho: 0 });
-        await preguntaPerspectiva({ ...z, paso: 6, eje: 'ahora-entonces', nivel: 'invertida', pregunta: '**Si ahora fuera entonces y entonces fuera ahora**, ¿qué estaría haciendo ahora?', opciones: op, correcta: 0, total: 3, hecho: 1 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'ahora-entonces', nivel: 'simple', pregunta: '¿Qué estoy haciendo **ahora**?', opciones: op, correcta: 1, total: 3, hecho: 0 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'ahora-entonces', nivel: 'invertida', pregunta: '**Si ahora fuera entonces y entonces fuera ahora**, ¿qué estaría haciendo ahora?', opciones: op, correcta: 0, total: 3, hecho: 1 });
         z = pantallaPerspectiva({ etiqueta: 'La doble inversión', titulo: '', escenaSvg: escenaAsientos(), enunciado: `Vuelven ${CFG.asiento === 'banco' ? 'los bancos' : 'las sillas'}. Yo estoy sentado aquí, en ${CFG.aqui.nombre}. Tú estás sentado allí, en ${CFG.alli.nombre}.` });
-        await preguntaPerspectiva({ ...z, paso: 6, eje: 'yo-tu + aqui-alli', nivel: 'doble', pregunta: '**Si yo fuera tú y tú fueras yo, y si aquí fuera allí y allí fuera aquí**, ¿dónde estaría yo sentado?', opciones: [CFG.aqui.opcion, CFG.alli.opcion], correcta: 0, total: 3, hecho: 2 });
+        await preguntaPerspectiva({ ...z, paso: actual + 1, eje: 'yo-tu + aqui-alli', nivel: 'doble', pregunta: '**Si yo fuera tú y tú fueras yo, y si aquí fuera allí y allí fuera aquí**, ¿dónde estaría yo sentado?', opciones: [CFG.aqui.opcion, CFG.alli.opcion], correcta: 0, total: 3, hecho: 2 });
         if (ALUMNO) await esperarAvance();
       },
     },
     {
-      parte: 'La palabra que cambia de dueño',
+      parte: 'Experimento',
       nombre: 'Resultados: lo que cuesta es cambiar de lugar',
       notas: 'Patrón esperado: simples sin división; invertidas con alguna duda; doble invertida con la clase dividida. Si la clase no se dividió en nada, también sirve: "Para ustedes es fácil porque llevan treinta años practicando. Un niño de cinco años, no". Y una pregunta extra en voz alta a un alumno concreto: "Si yo fuera tú, y ahora fuera ayer, ¿qué estaría haciendo yo?". [verificar: resultado exacto por edades en McHugh et al., 2004]',
       async ejecutar() {
@@ -1032,7 +1043,76 @@
       },
     },
     {
-      parte: 'Tres maneras de decir yo',
+      parte: 'Estación 1 · La palabra que señala',
+      nombre: 'Cómo aprende un niño a decir «yo»',
+      notas: 'La respuesta correcta cambia según quién pregunta: cuando el adulto dice «yo», el niño tiene que responder «tú». Eso no se aprende con un ejemplo: se aprende con muchos, en las dos direcciones, como la clave «es» del lab 02 (Barnes-Holmes, Hayes y Dymond, 2001).',
+      async ejecutar() {
+        const s = svg('svg', { viewBox: '0 0 420 270', class: 'y9-escena y9-escena--nino', role: 'img', 'aria-label': 'Un adulto y un niño, frente a frente' });
+        s.append(svg('line', { x1: 10, y1: 240, x2: 410, y2: 240, class: 'esc-suelo' }));
+        s.append(entra('izq', persona(110, 240, 26, 104, 'papa'), rotuloFig(110, 266, 'Adulto')));
+        s.append(entra('der', persona(310, 240, 19, 60, 'nico'), rotuloFig(310, 266, 'Niño')));
+        const caja = el('div', { class: 'dialogo y9-dialogo' });
+        const final = el('div', { class: 'y9-rotulo oculto' });
+        diapo({ etiqueta: 'Cómo se aprende', titulo: 'Cómo aprende un niño a decir «yo»', extra: [el('div', { class: 'nino y9-nino' }, s, caja), final], clase: 'diapo--nino diapo--y9-ancha' });
+        const PARES = [
+          ['¿Qué estás haciendo **tú**?', '**Yo** estoy jugando.'],
+          ['¿Y qué estoy haciendo **yo**?', '**Tú** estás cocinando.'],
+          ['¿Dónde estabas **ayer**?', '**Allí**, en la casa de la abuela.'],
+          ['¿Y dónde estás **ahora**?', '**Aquí**, contigo.'],
+        ];
+        const linea = (quien, txt) => el('p', { class: `dialogo__linea dialogo__linea--${quien === 'Adulto' ? 'papa' : 'nico'}` }, el('span', { class: 'dialogo__quien', text: quien }), rt(txt, 'span', 'dialogo__texto'));
+        for (const [a, n] of PARES) {
+          await esperarAvance('→ siguiente pregunta del adulto');
+          const la = linea('Adulto', a);
+          const ln = linea('Niño', n);
+          ln.classList.add('y9-dialogo__resp');
+          caja.append(la, ln);
+          if (caja.children.length > 4) caja.firstElementChild.remove(), caja.firstElementChild.remove();
+        }
+        await rotar(final, ['Miles de preguntas como estas. Lo que cambia es la respuesta. Lo que se aprende es **desde dónde** se responde.']);
+        await esperarAvance();
+      },
+    },
+    {
+      parte: 'Estación 1 · La palabra que señala',
+      nombre: '¿A quién señala?',
+      notas: 'Misma escena del niño y el adulto, ahora al revés: la clase dice a quién señala cada palabra según quién la dice. La palabra no cambia; cambia a quién señala.',
+      async ejecutar() {
+        const ITEMS = [
+          { quien: 'El adulto', dice: '«**Yo** estoy cocinando.»', palabra: 'yo', va: 0 },
+          { quien: 'El adulto', dice: '«**Tú** estás jugando.»', palabra: 'tú', va: 1 },
+          { quien: 'El niño', dice: '«**Yo** estoy jugando.»', palabra: 'yo', va: 1 },
+          { quien: 'El niño', dice: '«La abuela está **allí**, en su casa.»', palabra: 'allí', va: 2 },
+        ];
+        const OPS = ['Al adulto', 'Al niño', 'A un lugar lejos de quien habla'];
+        const zonaFrase = el('div', { class: 'y9-zona-pregunta', 'aria-live': 'polite' });
+        const zona = el('div', { class: 'y9-zona-voto' });
+        const resp = el('div', { class: 'y9-respuesta', 'aria-live': 'polite' });
+        const rotulo = el('div', { class: 'y9-rotulo oculto' });
+        diapo({ etiqueta: t('Pregunta a la clase', 'Antes de seguir, piénsalo'), titulo: '¿A quién señala la palabra?', extra: [zonaFrase, zona, resp, rotulo] });
+        for (let i = 0; i < ITEMS.length; i++) {
+          const it = ITEMS[i];
+          zonaFrase.replaceChildren(el('p', { class: 'y9-pista-col', text: `${it.quien} dice:` }), rt(it.dice, 'p', 'y9-pregunta y9-pregunta--frase'), el('p', { class: 'y9-pista-col', text: `¿A quién o a dónde señala «${it.palabra}»?` }));
+          reanimar(zonaFrase, 'y9-aparece');
+          resp.replaceChildren();
+          const r = await votar({ zona, opciones: OPS, total: ITEMS.length, hecho: i });
+          estado.registro.push({ paso: actual + 1, tipo: 'senala', frase: it.dice.replace(/\*\*/g, ''), respuesta: OPS[r.i], correcta: r.i === it.va });
+          if (!ALUMNO) await esperarAvance('→ ver a quién señala');
+          resp.replaceChildren(rt(`Señala ${OPS[it.va].toLowerCase()}: «${it.palabra}» depende de **quién habla y desde dónde**.`, 'p', 'y9-respuesta__texto'));
+          reanimar(resp, 'y9-aparece');
+          await esperarAvance(i < ITEMS.length - 1 ? '→ la siguiente frase' : '→ seguir');
+        }
+        zonaFrase.replaceChildren();
+        zona.replaceChildren();
+        resp.replaceChildren();
+        rotulo.replaceChildren(rt('La palabra fue la misma. **Lo que señalaba cambió con quien hablaba.** Eso es un marco deíctico.', 'p', 'y9-rotulo__texto y9-rotulo__texto--grande'));
+        rotulo.classList.remove('oculto');
+        reanimar(rotulo, 'y9-aparece');
+        await esperarAvance();
+      },
+    },
+    {
+      parte: 'Estación 2 · Tres maneras de decir yo',
       nombre: t('Dos frases sobre ustedes', 'Dos frases sobre ti'),
       fase: 'columnas',
       notas: 'Cada alumno completa las dos frases en papel o en el teléfono. Pide cuatro o cinco respuestas en voz alta y escríbelas (Enter) o elígelas de los ejemplos. Si alguien no quiere decir lo suyo, sirve cualquier ejemplo. Lo que hace falta es que las dos columnas tengan cosas distintas: rasgos y roles en la primera; eventos del momento en la segunda.',
@@ -1083,7 +1163,7 @@
       },
     },
     {
-      parte: 'Tres maneras de decir yo',
+      parte: 'Estación 2 · Tres maneras de decir yo',
       nombre: 'La tercera columna',
       fase: 'tercera',
       notas: 'Este es el momento clave del laboratorio. No lo apures. Pide que escriban algo en la tercera columna y lo digan en voz alta; elige de la lista lo que más se parezca. Cada tarjeta se cae a las otras columnas a los dos segundos. Si alguien se frustra ("¿entonces qué va ahí?"), mejor: esa frustración es lo que hay que entender. "Desde aquí, ahora" no describe nada: solo señala.',
@@ -1134,7 +1214,7 @@
             area.value = '';
             const n = sinAcentos(txt);
             const esAlfiler = /\baqui\b/.test(n) && /\bahora\b/.test(n);
-            estado.registro.push({ paso: 9, tipo: 'tercera', alfiler: esAlfiler });
+            estado.registro.push({ paso: actual + 1, tipo: 'tercera', alfiler: esAlfiler });
             aviso.textContent = '';
             silencio(caer(txt, esAlfiler ? 'alfiler' : 'c1', esAlfiler ? 'Eso no describe nada: solo señala desde dónde.' : 'Es una descripción: va con la columna 1.').then(() => {
               aviso.textContent = esAlfiler ? 'Fíjate: «aquí» y «ahora» no dicen nada sobre ti. Solo señalan.' : 'Lo que escribiste es una descripción: va con el yo como contenido. ¿Se puede escribir algo ahí que no sea otra descripción u otra cosa que notas?';
@@ -1155,7 +1235,7 @@
             b.addEventListener('click', (e) => {
               soltarFoco(e);
               b.disabled = true;
-              estado.registro.push({ paso: 9, tipo: 'tercera', respuesta: r.texto });
+              estado.registro.push({ paso: actual + 1, tipo: 'tercera', respuesta: r.texto });
               silencio(caer(r.texto, r.va, r.razon));
             });
             return b;
@@ -1169,7 +1249,7 @@
       },
     },
     {
-      parte: 'Tres maneras de decir yo',
+      parte: 'Estación 2 · Tres maneras de decir yo',
       nombre: 'Tres preguntas desde el mismo lugar',
       notas: 'Puente entre el acto 1 y los tres nombres. El alfiler es el mismo yo-aquí-ahora del juego de perspectiva. Cambia hacia dónde se mira: a una etiqueta (contenido), a lo que pasa ahora (proceso) o a ningún lado, porque es desde donde se mira (contexto). Lectura didáctica de McHugh, Stewart y Almada (2019) [verificar]. La cámara: quien la sostiene nunca sale en su propia foto; si intenta fotografiarse, sale otra foto.',
       async ejecutar() {
@@ -1197,7 +1277,7 @@
       },
     },
     {
-      parte: 'Tres maneras de decir yo',
+      parte: 'Estación 2 · Tres maneras de decir yo',
       nombre: 'Los tres nombres',
       notas: 'Son tres cosas que se hacen, no tres partes de una persona: selfing, hacer yo, como verbo (Olaz y Polk, 2021). Los dos aprendizajes de la diapositiva: la columna 2 necesita tactar bien la propia experiencia ("estoy mal, pero no sé por qué" es un tacto pobre), y la columna 3 necesita los deícticos del acto 1 (McHugh, Stewart y Almada, 2019).',
       async ejecutar() {
@@ -1244,7 +1324,7 @@
       },
     },
     {
-      parte: 'Tres maneras de decir yo',
+      parte: 'Estación 2 · Tres maneras de decir yo',
       nombre: t('Pregunta a la clase: ¿en qué columna va?', 'Piénsalo: ¿en qué columna va?'),
       notas: 'La frase 3 es la trampa. Muchos la ponen en "contexto". Es el error más común en clínica y en la formación en ACT: convertir el yo como contexto en una identidad nueva ("soy el observador"), que es otro contenido más, y que se puede defender igual que "soy inútil".',
       async ejecutar() {
@@ -1266,7 +1346,7 @@
           reanimar(zonaFrase, 'y9-aparece');
           resp.replaceChildren();
           const r = await votar({ zona, opciones: OPS, total: FRASES.length, hecho: i });
-          estado.registro.push({ paso: 12, tipo: 'columna', frase: f.txt, respuesta: OPS[r.i], correcta: r.i === f.va });
+          estado.registro.push({ paso: actual + 1, tipo: 'columna', frase: f.txt, respuesta: OPS[r.i], correcta: r.i === f.va });
           if (!ALUMNO) await esperarAvance('→ ver en qué columna va');
           resp.replaceChildren(el('p', { class: 'y9-respuesta__texto' }, 'Va con el ', el('strong', { text: `yo como ${OPS[f.va].toLowerCase()}` }), `. ${f.por}`));
           reanimar(resp, 'y9-aparece');
@@ -1282,7 +1362,7 @@
       },
     },
     {
-      parte: 'El alfiler',
+      parte: 'Estación 3 · El alfiler',
       nombre: '"Usted está aquí"',
       notas: 'El alfiler es la imagen que reemplaza al "observador" del original. La ventaja es que nadie piensa que el alfiler "hace" algo: solo marca desde dónde.',
       async ejecutar() {
@@ -1305,7 +1385,7 @@
         reanimar(pregunta, 'y9-aparece');
         const OPS = ['El mismo lugar en los tres mapas', t('Desde dónde miran ustedes, en cada mapa', 'Desde dónde miras tú, en cada mapa'), 'Nada'];
         const r = await votar({ zona, opciones: OPS });
-        estado.registro.push({ paso: 13, tipo: 'voto', respuesta: OPS[r.i] });
+        estado.registro.push({ paso: actual + 1, tipo: 'voto', respuesta: OPS[r.i] });
         await esperarAvance('→ seguir');
         pregunta.replaceChildren();
         zona.replaceChildren();
@@ -1317,7 +1397,7 @@
       },
     },
     {
-      parte: 'El alfiler',
+      parte: 'Estación 3 · El alfiler',
       nombre: 'Yo a los 8, yo hoy, yo a los 80',
       notas: 'El original obligaba a responder "soy la misma persona" y marcaba como error "soy alguien distinto". Aquí las tres respuestas sirven: en contenido sí cambiaron, en perspectiva no.',
       async ejecutar() {
@@ -1364,7 +1444,7 @@
           pregunta.replaceChildren(el('p', { class: 'y9-pregunta', text: P.txt }));
           reanimar(pregunta, 'y9-aparece');
           const r = await votar({ zona, opciones: P.ops, total: PREGUNTAS.length, hecho: k });
-          estado.registro.push({ paso: 14, tipo: 'voto', pregunta: P.id, respuesta: P.ops[r.i] });
+          estado.registro.push({ paso: actual + 1, tipo: 'voto', pregunta: P.id, respuesta: P.ops[r.i] });
         }
         await esperarAvance('→ seguir');
         pregunta.replaceChildren();
@@ -1374,7 +1454,7 @@
       },
     },
     {
-      parte: 'El alfiler',
+      parte: 'Estación 3 · El alfiler',
       nombre: `${CFG.persona}: "${CFG.pensamiento}" en coordinación y en jerarquía`,
       notas: 'La coordinación no es un error ni algo que haya que eliminar: todos tenemos un yo como contenido, y lo necesitamos (para decir cómo nos llamamos o qué nos gusta). El problema clínico es cuando es la ÚNICA forma de relacionarse con uno mismo (Luciano et al., 2011; Foody et al., 2013; Luciano, 2017). Las funciones de "inútil" pasan a todo el yo, como KESU y BRIM en el lab 04; en la jerarquía, lo que es parte no le pasa sus propiedades al todo (lab 08).',
       async ejecutar() {
@@ -1409,7 +1489,7 @@
       },
     },
     {
-      parte: 'El alfiler',
+      parte: 'Estación 3 · El alfiler',
       nombre: 'La misma frase desde tres lugares',
       notas: 'Pregunta qué le dirían al amigo, y después: "¿Se lo dicen a ustedes mismos?". Es la base de los ejercicios de toma de perspectiva en ACT. Si alguien se emociona en la segunda lectura, valida y no profundices en clase. Patrón esperado: la 3 pesa menos que la 1; la 2 varía mucho.',
       async ejecutar() {
@@ -1429,7 +1509,7 @@
           reanimar(consigna, 'y9-aparece');
           const v = await escala(zona);
           valores.push(v);
-          estado.registro.push({ paso: 16, tipo: 'escala', lugar: L.id, valor: v });
+          estado.registro.push({ paso: actual + 1, tipo: 'escala', lugar: L.id, valor: v });
           await (ALUMNO ? esperar(500) : esperarAvance(i < 2 ? '→ el siguiente lugar' : '→ ver las tres barras'));
         }
         consigna.replaceChildren(el('span', { class: 'y9-consigna__pide', text: t('Y ahora: ¿qué le dirían a su amigo?', 'Y ahora, piensa: ¿qué le dirías a tu amigo?') }));
@@ -1440,6 +1520,46 @@
         })));
         await rotar(rotulo, ['La frase no cambió. Cambió **desde dónde** se respondía a ella: yo-aquí-ahora, yo-entonces, tú-ahora. Y con eso, lo que hacía.']);
         await esperarAvance();
+      },
+    },
+    {
+      parte: 'Estación 3 · El alfiler',
+      nombre: 'En consulta: Valeria',
+      notas: 'Escena inventada para la clase. Valeria se habla en yo como contenido ("eres una inútil"). La respuesta que ayuda no discute el contenido: invierte yo-tú y ahora-entonces (la Valeria de 8 años). Discutir agrega datos a la historia; suprimir no cambia desde dónde responde.',
+      async ejecutar() {
+        const OPS = [
+          { txt: '«No eres inútil, mira todo lo que logras.»', pista: 'Discutir el contenido le agrega datos a la historia, y «inútil» sigue en el centro.' },
+          { txt: '«Imagina a la Valeria de 8 años cometiendo ese error. ¿Qué necesitaba oír?»', ok: true },
+          { txt: '«Intenta no pensar eso.»', pista: 'Suprimir no cambia desde dónde responde: la frase vuelve.' },
+        ];
+        await consultorio({
+          etiqueta: 'En consulta',
+          titulo: t('Le toca a la clase', 'Te toca'),
+          persona: 'Valeria',
+          lineas: [
+            ['c', 'Cada vez que me equivoco me digo: «**Eres una inútil**, siempre lo arruinas».'],
+            ['t', 'Y cuando te lo dices, ¿qué pasa después?'],
+            ['c', 'Me quedo callada todo el día. No intento nada más.'],
+          ],
+          turno: async ({ zona, globo }) => {
+            await esperarAvance(t('→ ¿cómo sigue la terapeuta?', '→ ¿cómo sigue la terapeuta?'));
+            const preg = el('p', { class: 'y9-pista-col', text: '¿Cómo sigue la terapeuta?' });
+            const caja = el('div');
+            const pista = el('p', { class: 'y9-pista-col', 'aria-live': 'polite' });
+            zona.replaceChildren(preg, caja, pista);
+            for (;;) {
+              const r = await votar({ zona: caja, opciones: OPS.map((o) => o.txt) });
+              estado.registro.push({ paso: actual + 1, tipo: 'turno', respuesta: OPS[r.i].txt, correcta: !!OPS[r.i].ok });
+              if (OPS[r.i].ok) break;
+              pista.textContent = OPS[r.i].pista + (ALUMNO ? ' Prueba otra.' : '');
+              if (!ALUMNO) break;
+              await esperar(700);
+            }
+            zona.replaceChildren();
+            globo('t', OPS[1].txt);
+          },
+          cierre: 'La terapeuta no discute «inútil». Invierte **yo-tú** y **ahora-entonces**: Valeria responde desde otro lugar, y la frase pesa distinto.',
+        });
       },
     },
     {
@@ -1646,7 +1766,7 @@
 
   function irA(i) {
     abortarTodo();
-    // Al volver a un paso, se olvidan sus respuestas y las de los pasos siguientes (el registro usa el número de paso, de 1 a 18).
+    // Al volver a un paso, se olvidan sus respuestas y las de los pasos siguientes (el registro usa el número de paso, de 1 a 20).
     estado.registro = estado.registro.filter((r) => r.paso <= i);
     setTimeout(() => correr(i), 0);
   }

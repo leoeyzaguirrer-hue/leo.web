@@ -140,26 +140,30 @@ situación propia, sin escribirla: la web no guarda ningún texto.
 Las mismas teclas que en los labs anteriores. Escala de 1 a 5 con las teclas 1 a 5, como en los labs 04 y 05. Las
 preguntas de tres opciones (Sí · No · No se puede saber) con las teclas S, N y X.
 
-### Los 16 pasos
+### Los 18 pasos (orden del 16 dic 2026)
+
+Decisión de Leo (15-16 dic 2026): un experimento corto al inicio y después tres estaciones con escena de consulta. Las fases de abajo conservan su numeración original (paso N = fase pN del motor); esta tabla manda en el orden. Escenas de consulta: Marcos («Le volví a gritar a mi hija. Supongo que no me importa ser un buen padre») y Carla («Debo ser una buena madre» y la pregunta «si nadie fuera a enterarse nunca»).
 
 | # | Parte | Paso |
 |---|---|---|
-| 1 | Inicio | Portada |
-| 2 | Inicio | Pregunta a la clase: si nadie fuera a enterarse nunca… |
-| 3 | Inicio | El mismo «es», dos veces |
-| 4 | El marco de jerarquía | Cuatro frases sobre los ZIMA |
-| 5 | El marco de jerarquía | ¿Qué se deduce? |
-| 6 | El marco de jerarquía | Una propiedad para los ZIMA |
-| 7 | El marco de jerarquía | Una propiedad para un LUSO |
-| 8 | El marco de jerarquía | Resultados: el árbol y las flechas que solo bajan |
-| 9 | La pirámide del valor | Una acción sola |
-| 10 | La pirámide del valor | La misma acción, dentro de la pirámide |
-| 11 | La pirámide del valor | Resultados: la acción cambió de valor |
-| 12 | La pirámide del valor | Desde abajo: una acción nueva |
-| 13 | Lo que no sube | Hoy no fuiste |
-| 14 | Lo que no sube | La meta se tacha, el valor no |
-| 15 | Lo que no sube | Si nadie fuera a enterarse nunca (otra vez) |
-| 16 | Cierre | Adelanto: ¿dónde estás tú en la pirámide? |
+| 1 | Experimento | Portada |
+| 2 | Experimento | Pregunta a la clase: si nadie fuera a enterarse nunca… |
+| 3 | Experimento | Una acción sola |
+| 4 | Experimento | La misma acción, dentro de la pirámide |
+| 5 | Experimento | Resultados: la acción cambió de valor (el texto depende del dato) |
+| 6 | Estación 1 · Lo de arriba baja | El mismo «es», dos veces |
+| 7 | Estación 1 · Lo de arriba baja | Cuatro frases sobre los ZIMA |
+| 8 | Estación 1 · Lo de arriba baja | ¿Qué se deduce? |
+| 9 | Estación 1 · Lo de arriba baja | Una propiedad para los ZIMA |
+| 10 | Estación 1 · Lo de arriba baja | Una propiedad para un LUSO |
+| 11 | Estación 1 · Lo de arriba baja | Resultados: el árbol y las flechas que solo bajan, y la vuelta a la acción del experimento |
+| 12 | Estación 2 · Tu pirámide | Desde abajo: una acción nueva |
+| 13 | Estación 2 · Tu pirámide | Hoy no fuiste |
+| 14 | Estación 2 · Tu pirámide | En consulta: «no me importa» (Marcos) |
+| 15 | Estación 3 · Meta o valor | La meta se tacha, el valor no |
+| 16 | Estación 3 · Meta o valor | Si nadie fuera a enterarse nunca (otra vez) |
+| 17 | Estación 3 · Meta o valor | En consulta: ¿valor o regla? (Carla) |
+| 18 | Cierre | Adelanto: ¿dónde estás tú en la pirámide? |
 
 ### Inicio
 
