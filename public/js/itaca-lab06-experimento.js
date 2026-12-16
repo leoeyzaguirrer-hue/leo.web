@@ -500,7 +500,7 @@
         'div',
         { class: 'ensayo ensayo--cajas' },
         el('div', { class: 'ensayo-cabecera' }, el('p', { class: 'diapo-etiqueta', text: t('Seis dibujos, tres cajas', 'Seis dibujos, tres cajas') }), el('div', { class: 'ensayo-cabecera__fila' }, puntos(DIBUJOS.length, hecho))),
-        el('p', { class: 'consigna6', text: t('Pongan cada dibujo en una caja. No hay respuesta correcta.', ALUMNO ? 'Pon cada dibujo en una caja (tócala o arrastra el dibujo). No hay respuesta correcta.' : '') }),
+        el('p', { class: 'consigna6', text: t('Pongan cada dibujo en una de las tres cajas, agrupándolos como les parezca. No hay respuesta correcta y nadie les dirá nada.', ALUMNO ? 'Pon cada dibujo en una de las tres cajas (tócala o arrastra el dibujo), agrupándolos como te parezca. No hay respuesta correcta y nadie te dirá nada.' : '') }),
         zona,
         vista,
         feedback,
@@ -1099,7 +1099,7 @@
         diapo({
           etiqueta: 'Creando coherencia',
           titulo: 'Un rambután es más pequeño que una yaca.',
-          extra: [el('div', { class: 'frutas6 frutas6--revela' }, fruta('rambutan', 'chica'), el('span', { class: 'frutas6__menor', text: '<' }), fruta('yaca', 'enorme')), el('p', { class: 'encaja6__sello', text: 'Encaja' })],
+          extra: [el('div', { class: 'frutas6 frutas6--revela' }, fruta('rambutan', 'chica'), el('span', { class: 'frutas6__menor', text: '<' }), fruta('yaca', 'enorme')), el('p', { class: 'encaja6__sello', text: 'Encaja' }), rt(t('Casi nadie conoce estas frutas, y aun así supieron cuál era más grande: **lo sacaron de la frase**, no de mirarlas. Y cuando por fin las vieron, encajaba. Esa sensación de «tiene sentido» es lo que este lab estudia.', 'Quizá nunca viste estas frutas, y aun así pudiste saber cuál era más grande: **lo sacaste de la frase**, no de mirarlas. Y cuando por fin las viste, encajaba. Esa sensación de «tiene sentido» es lo que este lab estudia.'), 'p', 'diapo-texto')],
         });
         await esperarAvance();
       },
@@ -1112,6 +1112,12 @@
         const fijas = () => el('div', { class: 'frases6' }, rt(`**${CA}** es más grande que **${CB}**.`, 'p', 'frase6 frase6--fija'), rt(`**${CB}** es más grande que **${CC}**.`, 'p', 'frase6 frase6--fija'));
         const preguntas = [`¿${CA} es más grande que ${CC}?`, `¿${CC} es más pequeño que ${CB}?`];
         const deriv = [];
+        diapo({
+          etiqueta: 'Sin corrección',
+          titulo: 'Dos frases sobre palabras inventadas',
+          extra: [fijas(), rt(t('Con solo estas dos frases, respondan dos preguntas. Algunas cosas no están dichas: piensen si se pueden **deducir**. Nadie les dirá si acertaron.', 'Con solo estas dos frases, responde dos preguntas. Algunas cosas no están dichas: piensa si se pueden **deducir**. Nadie te dirá si acertaste.'))],
+        });
+        await esperarAvance('→ las preguntas');
         for (let i = 0; i < preguntas.length; i++) {
           const r = await preguntar({
             etiqueta: 'Sin corrección',
@@ -1135,7 +1141,7 @@
         diapo({
           etiqueta: t('Todos juntos, en voz alta', 'En voz alta, aunque estés solo'),
           titulo: null,
-          extra: [fijas(), rt(t('Ahora, todos juntos y en voz alta:', 'Ahora, en voz alta:')), grande],
+          extra: [fijas(), rt(t('Esta frase **contradice** lo que acaban de aprender. Díganla igual, todos juntos y en voz alta, y fíjense en cómo se siente:', 'Esta frase **contradice** lo que acabas de aprender. Dila igual, en voz alta, y fíjate en cómo se siente:')), grande],
           clase: 'diapo--decir',
         });
         await esperarAvance('→ ¿cuánto incomodó?');
@@ -1277,6 +1283,17 @@
         'Orden aleatorio para el alumno.',
       ),
       async ejecutar() {
+        diapo({
+          etiqueta: `La red de ${P}`,
+          titulo: `Tres cosas que le pasan a ${P}`,
+          cuerpo: [
+            `Ahora le pasan tres cosas que **no encajan** con lo que ${P} cree de sí.`,
+            t(`En cada una, elijan qué pensaría ${P}. Una opción le **cambia el sentido** a lo que pasó para que encaje; la otra **deja que cuente**.`, `En cada una, elige qué pensaría ${P}. Una opción le **cambia el sentido** a lo que pasó para que encaje; la otra **deja que cuente**.`),
+            t('Después van a ver qué le pasa a su red con cada respuesta.', 'Después vas a ver qué le pasa a su red con cada respuesta.'),
+          ],
+          clase: 'diapo--pregunta',
+        });
+        await esperarAvance('→ la primera');
         const estr = [];
         estado.datos.red = estr;
         for (let i = 0; i < CFG.experiencias.length; i++) {
