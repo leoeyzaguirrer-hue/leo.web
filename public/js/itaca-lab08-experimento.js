@@ -719,6 +719,18 @@
   };
   async function rondaPrueba({ fase, etiqueta, nueva = null }) {
     const lista = ENSAYOS[fase];
+    // Instrucción explícita antes de cada ronda (16 dic 2026: nada misterioso).
+    diapo({
+      etiqueta,
+      titulo: nueva ? 'Una frase nueva' : `${lista.length} preguntas sobre las cuatro frases`,
+      cuerpo: [
+        nueva ? 'Ahora se agrega una frase nueva: está abajo, en amarillo.' : t('Respondan con lo que se puede **deducir** de las cuatro frases, que quedan a la vista.', 'Responde con lo que se puede **deducir** de las cuatro frases, que quedan a la vista.'),
+        nueva ? t('Las preguntas son si eso **vale también para otros** del árbol.', 'Las preguntas son si eso **vale también para otros** del árbol.') : 'Algunas preguntas no están dichas: piensa si salen juntando o dando vuelta las frases.',
+        t('Si las frases no alcanzan para saberlo, elijan «No se puede saber». La respuesta se ve al final.', 'Si las frases no alcanzan para saberlo, elige «No se puede saber». La respuesta se ve al final.'),
+      ],
+      extra: marcoFrases(nueva),
+    });
+    await esperarAvance('→ empezar');
     for (let i = 0; i < lista.length; i++) {
       const e = lista[i];
       const r = await ensayo({ etiqueta, total: lista.length, hecho: i, marco: marcoFrases(nueva), pregunta: e.pregunta, clase: 'ensayo8--nombres' });
@@ -1157,7 +1169,7 @@
       notas: 'Léelas una vez, sin dibujar nada en la pizarra. El árbol lo construye la clase en el paso 8. Después, dos ensayos de repaso con retroalimentación.',
       async ejecutar() {
         const nodos = FRASES.map((f) => rt(f, 'li', 'frases8__frase oculto'));
-        diapo({ etiqueta: 'El marco de jerarquía', titulo: t(`Cuatro frases sobre los ${E.Z}`, `Cuatro frases sobre los ${E.Z}`), cuerpo: [t('Solo texto. Sin dibujo.', 'Solo texto. Sin dibujo: léelas con calma.')], extra: el('ul', { class: 'frases8' }, nodos) });
+        diapo({ etiqueta: 'El marco de jerarquía', titulo: t(`Cuatro frases sobre los ${E.Z}`, `Cuatro frases sobre los ${E.Z}`), cuerpo: [t(`${E.Z}, ${E.V}, ${E.P}, ${E.L} y ${E.N} son palabras inventadas: solo sabemos lo que dicen estas frases. Léanlas con calma y apréndanlas: después hay un repaso y preguntas.`, `${E.Z}, ${E.V}, ${E.P}, ${E.L} y ${E.N} son palabras inventadas: solo sabes lo que dicen estas frases. Léelas con calma y apréndelas: después hay un repaso y preguntas. No hay dibujo a propósito.`)], extra: el('ul', { class: 'frases8' }, nodos) });
         await revelar(nodos, '→ mostrar la siguiente frase');
         await esperarAvance('→ repaso');
         const repaso = [
