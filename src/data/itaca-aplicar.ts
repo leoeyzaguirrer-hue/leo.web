@@ -621,11 +621,11 @@ export const preguntasAplicar: Record<string, Pregunta[]> = {
   '07': [
     {
       tipo: 'opcion',
-      enunciado: 'Ana aprieta el botón azul cada vez que su jefa la ve, aunque el amarillo pague más. ¿Qué tendría que pasar para saber que lo suyo es pliance?',
+      enunciado: 'Cada viernes, Ana completa un informe extra porque su jefa se lo pidió. Ana sigue la regla «hay que entregar el informe los viernes». ¿Qué tendría que pasar para saber que lo suyo es pliance (seguir la regla por quien mira)?',
       opciones: [
-        { texto: 'Que Ana diga que obedece a su jefa.', pista: 'Lo que alguien dice de sí mismo no basta. Hay que cambiar algo y mirar qué hace.' },
-        { texto: 'Que su jefa se vaya de vacaciones y Ana pase al amarillo, sin que cambien los puntos.', ok: true },
-        { texto: 'Que el azul deje de pagar y Ana pase al amarillo.', pista: 'Eso cambia el mundo, no a quien mira. Es la prueba del tracking.' },
+        { texto: 'Que Ana diga que lo hace por su jefa.', pista: 'Lo que alguien dice de sí mismo no basta. Hay que cambiar algo y mirar qué hace.' },
+        { texto: 'Que la jefa deje de revisar quién lo entrega (el informe sigue siendo igual de útil) y Ana deje de hacerlo.', ok: true },
+        { texto: 'Que el informe deje de servir para el trabajo y Ana deje de hacerlo.', pista: 'Eso cambia lo que consigue la regla en el mundo, no a quien mira. Es la prueba del tracking.' },
         { texto: 'Que la regla se la haya dado una persona.', pista: 'Muchas reglas que da una persona se siguen porque funcionan. Quién la dijo no decide el tipo.' },
       ],
       bien: 'El pliance se pone a prueba quitando a quien mira y dejando todo lo demás igual. Si la conducta cae, la sostenía la mirada de la jefa.',
