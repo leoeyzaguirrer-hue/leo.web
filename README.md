@@ -57,3 +57,17 @@ conéctalo en Vercel y actualiza esa variable.
   Por eso no hay estilos ni scripts en línea; si agregas un servicio externo (analítica, mapas, videos),
   hay que autorizarlo en la CSP.
 - HSTS, anti-clickjacking, `nosniff`, `Referrer-Policy` y `Permissions-Policy` activados.
+
+## App de entrenamiento (`/entreno`)
+
+App para el celular (PWA) en `public/entreno/`: se instala desde `leoeyzaguirre.com/entreno` con Chrome.
+No pasa por Astro: son archivos estáticos (sin estilos ni scripts en línea, por la CSP).
+
+| Qué | Archivo |
+|---|---|
+| Plan de 12 semanas (ejercicios, cargas, reglas) | `public/entreno/plan.json` |
+| Lógica: ajuste automático de pesos, registro, descanso, exportar | `public/entreno/app.js` |
+| Estilos | `public/entreno/app.css` |
+| Página para instalarla | `public/entreno.html` |
+
+Al publicar cambios en la app, sube `VERSION` en `public/entreno/sw.js` para que el celular baje la versión nueva.

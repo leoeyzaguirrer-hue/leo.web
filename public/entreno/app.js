@@ -1,0 +1,943 @@
+// App Entreno: "¿qué me toca hoy?" y un plan de 12 semanas que se ajusta solo con lo que anotas.
+// Todo se guarda en el celular (localStorage). Sin estilos ni scripts en línea: lo exige la CSP del sitio.
+'use strict';
+(() => {
+  const CLAVE = 'entreno.v1';
+  const $app = document.getElementById('app');
+  const $toast = document.getElementById('toast');
+  let PLAN = null;
+  let S = null;
+  const EJ = {};
+  let PROGRESO = new Set();
+  let MEJORA = 0.01;
+  let cache = new Map();
+  const ui = { diaIso: null, semana: null, borrador: null, progresoSel: null, reloj: null, wake: null, audio: null };
+
+  // ---------- Utilidades ----------
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (n, d = 1) => {
+    if (n == null || Number.isNaN(n)) return '–';
+    const f = 10 ** d; const r = Math.round(n * f) / f;
+    return (Number.isInteger(r) ? String(r) : r.toFixed(d)).replace('.', ',');
+  };
+  const z = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+  const parseISO = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+  const lunes = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const diaIso = (d) => ((d.getDay() + 6) % 7) + 1;
+  const sumarDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const DIAS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const DIAS_C = ['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const fechaLarga = (d) => `${DIAS[diaIso(d)]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+  const fechaCorta = (s) => { const d = parseISO(s); return `${z(d.getDate())}/${z(d.getMonth() + 1)}`; };
+  const hoy = () => new Date();
+  const hoyISO = () => iso(hoy());
+  const mediana = (xs) => { const a = [...xs].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const moda = (xs) => { const c = new Map(); let best = xs[0], k = 0; for (const x of xs) { const v = (c.get(x) || 0) + 1; c.set(x, v); if (v > k) { k = v; best = x; } } return best; };
+  const corto = (nombre) => nombre.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const segundosDe = (txt) => {
+    const t = String(txt || '').toLowerCase();
+    if (t.startsWith('sin pausa')) return 0;
+    const ns = (t.match(/\d+/g) || []).map(Number);
+    if (!ns.length) return 90;
+    const n = ns[ns.length - 1];
+    return t.includes('min') ? n * 60 : n;
+  };
+  const reloj = (s) => `${Math.floor(s / 60)}:${z(Math.max(0, s) % 60)}`;
+
+  const ICO = {
+    atras: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+    sig: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    flecha: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
+    graf: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>',
+    ajustes: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+    arriba: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    abajo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>',
+    info: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>',
+    rayo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>',
+  };
+
+  function toast(msg) {
+    $toast.textContent = msg; $toast.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(() => { $toast.hidden = true; }, 2800);
+  }
+
+  // ---------- Estado guardado ----------
+  function nuevoEstado() {
+    return {
+      v: 1,
+      ajustes: { inicio: null, semanaInicio: 2, peso: PLAN.atleta.peso_corporal_kg, modo: 'moderado', avisos: true, escalones: {} },
+      registros: [], banderas: {}, descanso: null, ajustePendiente: null, creado: new Date().toISOString(),
+    };
+  }
+  function cargar() {
+    try { S = JSON.parse(localStorage.getItem(CLAVE)); } catch { S = null; }
+    if (!S || !S.ajustes) S = nuevoEstado();
+    S.registros ||= []; S.banderas ||= {}; S.ajustes.escalones ||= {};
+  }
+  function guardar() {
+    cache = new Map();
+    try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch { toast('No se pudo guardar en el celular. Exporta tus datos.'); }
+  }
+
+  // ---------- Plan y calendario ----------
+  function indexar() {
+    for (const dia of PLAN.dias) for (const ej of dia.ejercicios) EJ[ej.id] = { ej, dia };
+    PROGRESO = new Set(PLAN.reglas.semanas_que_suman_progreso);
+    MEJORA = PLAN.reglas.mejora_semanal_1rm;
+  }
+  const esRIR = (ej) => ej.progresion === 'doble_progresion_rir';
+  const esExplosivo = (ej) => ej.tipo === 'Potencia' || ej.tipo === 'Pliometría';
+  const escalon = (ej) => Number(S.ajustes.escalones[ej.id]) || ej.escalon_kg || 2.5;
+  const corporal = (ej) => (ej.peso_corporal ? Number(S.ajustes.peso) || PLAN.atleta.peso_corporal_kg : 0);
+  const diaPorIso = (n) => PLAN.dias.find((d) => d.dia_semana_iso === n) || null;
+  const esBasquet = (n) => (PLAN.programa.dias_fijos_no_gimnasio || []).some((d) => d.dia_semana_iso === n);
+
+  function semanaDe(fecha) {
+    if (!S.ajustes.inicio) return null;
+    const a = lunes(parseISO(S.ajustes.inicio)); const b = lunes(fecha);
+    return Number(S.ajustes.semanaInicio) + Math.round((b - a) / (7 * 864e5));
+  }
+
+  // ---------- Motor de progresión ----------
+  const avanzar = (est, desde, hasta) => { let e = est; for (let w = desde; w < hasta; w++) if (PROGRESO.has(w)) e *= 1 + MEJORA; return e; };
+  const e1rm = (kgTotal, reps, rir) => kgTotal * (1 + (reps + rir) / 30);
+  const repsPara = (E, kgTotal, rir) => Math.floor(30 * (E / Math.max(kgTotal, 0.5) - 1) - rir + 1e-9);
+  const red = (x) => Math.round(x * 100) / 100;
+
+  function registrosDe(id, excluir) {
+    return S.registros
+      .filter((r) => r.ejercicio_id === id && !r.ignorar_ajuste && r !== excluir && r.series && r.series.length)
+      .sort((a, b) => a.semana - b.semana || a.fecha.localeCompare(b.fecha));
+  }
+  function piernasCansadas(r) {
+    if (r.dia_id !== 'miercoles') return false;
+    const ayer = iso(sumarDias(parseISO(r.fecha), -1));
+    return S.banderas[ayer]?.piernas === 'Cansadas';
+  }
+
+  // Devuelve las 12 semanas de un ejercicio con lo que corresponde hoy, según el plan y tus registros.
+  function calcular(id, excluir = null) {
+    const k0 = id + (excluir ? '|x' : '');
+    if (!excluir && cache.has(k0)) return cache.get(k0);
+    const { ej } = EJ[id]; const plan = ej.semanas;
+    if (!esRIR(ej)) {
+      const out = { fija: true, semanas: [null, ...plan.map((p) => ({ ...p, ajustado: false }))] };
+      if (!excluir) cache.set(k0, out);
+      return out;
+    }
+    const bw = corporal(ej); const paso = escalon(ej); const [rmin, rmax] = ej.rango_reps;
+    const tope = S.ajustes.modo === 'conservador' ? 1 : 2;
+    const inicial = ej['1rm_estimado_inicial_kg'] + bw;
+    let est = inicial; let estSem = 1; let malos = 0; let n = 0; let desviado = false; let ult = null;
+    const hist = [];
+    const regs = registrosDe(id, excluir);
+    for (const r of regs) {
+      const s = r.semana; const fase = plan[s - 1]?.fase;
+      const exp = avanzar(est, estSem, s);
+      const conRir = r.series.filter((x) => x.rir_real != null && x.reps > 0);
+      let nuevo = exp; let retener = false;
+      if (conRir.length) {
+        const obs = mediana(conRir.map((x) => e1rm(Number(x.kg) + bw, Number(x.reps), Number(x.rir_real))));
+        const alfa = n < 3 ? 0.35 : 0.5; n++;
+        if (obs > exp * 1.03) { nuevo = exp + alfa * (obs - exp); malos = 0; desviado = true; }
+        else if (obs < exp * 0.97) {
+          if (!piernasCansadas(r)) {
+            malos++; desviado = true;
+            if (malos >= 2) nuevo = exp + alfa * (obs - exp); else retener = true;
+          }
+        } else malos = 0;
+      }
+      est = nuevo; estSem = s;
+      hist.push({ semana: s, est, fecha: r.fecha });
+      const s1 = r.series[0];
+      const alLimite = conRir.some((x) => Number(x.rir_real) < 1);
+      const subir = s1 && s1.rir_real != null && Number(s1.rir_real) >= 4;
+      if (alLimite || subir) desviado = true;
+      if (fase === 'Carga' || fase === 'Reentrada') {
+        const kg = moda(r.series.map((x) => Number(x.kg)));
+        const reps = Number((r.series.find((x) => Number(x.kg) === kg) || s1).reps);
+        ult = { semana: s, kg, reps, retener: retener || alLimite, subir };
+      }
+    }
+    const ultSem = regs.length ? regs[regs.length - 1].semana : 0;
+    const out = [null];
+    if (!desviado) {
+      for (const p of plan) out.push({ ...p, ajustado: false });
+    } else {
+      const ancla = typeof plan[0].carga === 'number' ? plan[0].carga : 0;
+      const ajustar = (x, f = Math.round) => Math.max(0, red(ancla + f((x - ancla) / paso + 1e-9) * paso));
+      let base = ult ? { kg: ult.kg, reps: ult.reps } : null;
+      if (!base) {
+        const pc = plan.filter((p) => p.semana <= Math.max(ultSem, 1) && (p.fase === 'Carga' || p.fase === 'Reentrada')).pop() || plan[0];
+        base = { kg: pc.carga, reps: pc.reps };
+      }
+      let primera = true;
+      for (const p of plan) {
+        const w = p.semana;
+        if (w <= ultSem) { out.push({ ...p, ajustado: false }); continue; }
+        let kg; let reps; let rir = p.rir;
+        if (p.fase === 'Carga' || p.fase === 'Reentrada') {
+          const E = avanzar(est, estSem, w); rir = p.rir ?? ej.rir_objetivo;
+          const R = (k) => repsPara(E, k + bw, rir);
+          const retiene = primera && ult?.retener;
+          const max = retiene ? base.kg : base.kg + tope * paso;
+          const min = Math.max(0, base.kg - paso);
+          kg = base.kg;
+          while (R(kg) > rmax && kg + paso <= max + 1e-9) kg = red(kg + paso);
+          while (R(kg) < rmin && kg - paso >= min - 1e-9) kg = red(kg - paso);
+          if (primera && ult?.subir && !retiene && kg < base.kg + paso && base.kg + paso <= max + 1e-9) kg = red(base.kg + paso);
+          reps = Math.max(1, Math.min(rmax, R(kg)));
+          if (retiene) reps = Math.min(reps, base.reps);
+          base = { kg, reps }; primera = false;
+        } else if (p.fase === 'Descarga') {
+          kg = ej.peso_corporal ? Math.max(0, base.kg - 5) : ajustar(base.kg * 0.9);
+          reps = base.reps; rir = 4;
+        } else {
+          const E = avanzar(est, estSem, 12);
+          kg = ajustar(E / (1 + (rmin + 2) / 30) - bw, Math.floor);
+          reps = Math.max(1, Math.min(rmax, repsPara(E, kg + bw, 2))); rir = 2;
+        }
+        const ajustado = Math.abs(kg - Number(p.carga)) > 0.01 || reps !== p.reps;
+        out.push({ ...p, carga: kg, reps, rir, ajustado, cargaPlan: p.carga, repsPlan: p.reps });
+      }
+    }
+    const res = { semanas: out, est, estSem, hist, inicial, bw, ultSem, desviado };
+    if (!excluir) cache.set(k0, res);
+    return res;
+  }
+  const presc = (id, semana) => calcular(id).semanas[Math.min(12, Math.max(1, semana))];
+  const semanaMeta = (ej) => (ej.tipo === 'Básico' ? 12 : 11);
+
+  // ---------- Textos de carga ----------
+  function cargaTxt(ej, carga) {
+    if (typeof carga !== 'number') return String(carga);
+    if (ej.peso_corporal) return carga > 0 ? `tu peso + ${num(carga)} kg` : 'tu peso';
+    return `${num(carga)} kg`;
+  }
+  const dosis = (ej, p) => `${p.series} × ${p.reps} · ${cargaTxt(ej, p.carga)}`;
+  const cortaDosis = (ej, p) => (ej.peso_corporal ? `${p.carga > 0 ? '+' + num(p.carga) : '0'} kg × ${p.reps}` : `${num(p.carga)} kg × ${p.reps}`);
+
+  // ---------- Sesión del día ----------
+  function bloquesDe(dia) {
+    const ejs = [...dia.ejercicios].sort((a, b) => a.orden - b.orden);
+    const bloques = [];
+    for (let i = 0; i < ejs.length; i++) {
+      const e = ejs[i]; const f = ejs[i + 1];
+      if (e.superserie && f && f.superserie && e.superserie[0] === f.superserie[0]) { bloques.push([e, f]); i++; } else bloques.push([e]);
+    }
+    return { ejs, bloques };
+  }
+  function ctx() {
+    const fecha = hoy();
+    const semanaActual = semanaDe(fecha);
+    const semana = ui.semana ?? Math.min(12, Math.max(1, semanaActual ?? 1));
+    const dIso = ui.diaIso ?? diaIso(fecha);
+    return { fecha: hoyISO(), semanaActual, semana, diaIso: dIso, dia: diaPorIso(dIso) };
+  }
+  const registroDe = (id, c) => S.registros.find((r) => r.ejercicio_id === id && r.fecha === c.fecha && r.dia_id === c.dia.id);
+  function huecos(c) {
+    const out = [];
+    for (const b of bloquesDe(c.dia).bloques) {
+      const ns = b.map((e) => presc(e.id, c.semana).series);
+      for (let n = 1; n <= Math.max(...ns); n++) {
+        b.forEach((e, i) => { if (n <= ns[i]) out.push({ id: e.id, n, par: b.length > 1, ultimoDelPar: i === b.length - 1 }); });
+      }
+    }
+    return out;
+  }
+  const hecho = (h, c) => !!registroDe(h.id, c)?.series.some((s) => s.n === h.n);
+  const siguiente = (c) => huecos(c).find((h) => !hecho(h, c)) || null;
+
+  // ---------- Navegación ----------
+  function ir(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  function ruta() {
+    const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    return { nombre: p[0] || 'hoy', args: p.slice(1) };
+  }
+
+  // ---------- Pantalla: primera vez ----------
+  function vistaInicio() {
+    const sel = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
+    const f = S.ajustes.inicio || iso(lunes(hoy()));
+    const opcion = (n, t, s) => `<button class="opcion${sel === n ? ' on' : ''}" data-a="inicioSemana" data-n="${n}" aria-pressed="${sel === n}">
+        <span class="radio" aria-hidden="true"></span><span class="pila"><b>${t}</b><span class="nota">${s}</span></span></button>`;
+    return `
+      <span class="etiqueta">Antes de empezar</span>
+      <h1 class="titulo">La única pregunta: ¿cuántas te sobraban?</h1>
+      <div class="tarjeta pila g8">
+        <div class="reps-dibujo" aria-hidden="true">${'<span></span>'.repeat(6)}<span class="reserva"></span><span class="reserva"></span></div>
+        <div class="fila entre nota"><b>6 hechas</b><b class="naranja-txt">2 en reserva</b></div>
+        <p class="nota">Al terminar cada serie, piensa cuántas más podrías haber hecho <b>con buena técnica</b>. El plan busca que te sobren 2: esfuerzo de verdad, sin llegar al fallo. Al principio cuesta calcularlo; mejora en pocas semanas, y mientras tanto la app no se fía de un solo día.</p>
+      </div>
+      <h2 class="h2">¿Desde qué semana arrancas?</h2>
+      ${opcion(1, 'Semana 1 · Reentrada', 'Un poco más suave (te sobran 3). Si vienes de una pausa.')}
+      ${opcion(2, 'Semana 2 · Carga', 'Directo al plan (te sobran 2). Si ya vienes entrenando.')}
+      <div class="campos">
+        <label class="campo">Lunes de esa semana<input type="date" id="inicioFecha" value="${esc(f)}"></label>
+        <label class="campo">Peso corporal (kg)<input type="number" inputmode="decimal" step="0.5" id="inicioPeso" value="${esc(S.ajustes.peso)}"></label>
+      </div>
+      <p class="nota">Si eliges semana ${sel}, la semana que empieza el lunes que pongas será tu semana ${sel}.</p>
+      <div class="empuje"></div>
+      <button class="boton" data-a="empezar">Empezar</button>`;
+  }
+
+  // ---------- Pantalla: hoy ----------
+  function vistaHoy() {
+    const c = ctx();
+    const ahora = hoy();
+    const chips = [1, 2, 3, 4, 5, 6, 7].map((n) => {
+      const d = diaPorIso(n);
+      const sub = d ? 'gym' : esBasquet(n) ? 'básquet' : '';
+      return `<button class="dia${n === c.diaIso ? ' sel' : ''}${n === diaIso(ahora) ? ' hoy' : ''}" data-a="dia" data-n="${n}" aria-pressed="${n === c.diaIso}" aria-label="${DIAS[n]}">${DIAS_C[n]}<small>${sub}</small></button>`;
+    }).join('');
+    const fase = PLAN.dias[0].ejercicios[1].semanas[c.semana - 1]?.fase || '';
+    const objetivo = fase === 'Descarga' ? 'Suave: que te sobren 4' : fase === 'Reentrada' ? 'Que te sobren 3' : 'Que te sobren 2';
+    const tira = Array.from({ length: 12 }, (_, i) => {
+      const w = i + 1; const f = PLAN.dias[0].ejercicios[1].semanas[i].fase;
+      const cl = w === c.semana ? 'actual' : c.semanaActual && w < c.semanaActual ? 'hecha' : f === 'Descarga' ? 'descarga' : f === 'Prueba' ? 'prueba' : '';
+      return `<span class="${cl}"></span>`;
+    }).join('');
+    let fueraDePlan = '';
+    if (c.semanaActual != null && c.semanaActual < 1) fueraDePlan = `<div class="aviso">${ICO.info}<span>Tu plan empieza el ${esc(fechaLarga(lunes(parseISO(S.ajustes.inicio))))}. Mientras, puedes mirar las semanas.</span></div>`;
+    if (c.semanaActual != null && c.semanaActual > 12) fueraDePlan = `<div class="aviso">${ICO.info}<span>¡Terminaste las 12 semanas! Mira tu progreso y pásale tus datos a Claude para armar el siguiente bloque.</span></div>`;
+    const cab = `
+      <div class="barra">
+        <span class="fecha">${esc(fechaLarga(ahora))}</span>
+        <div class="fila"><a class="icono" href="#/progreso" aria-label="Progreso">${ICO.graf}</a><a class="icono" href="#/datos" aria-label="Datos y ajustes">${ICO.ajustes}</a></div>
+      </div>
+      <div class="dias" role="group" aria-label="Elegir día">${chips}</div>`;
+    const semanaCtl = `
+      <div class="fila envuelve">
+        <button class="pastilla tinta" data-a="semana" data-d="-1" aria-label="Semana anterior">‹</button>
+        <span class="pastilla tinta">Semana ${c.semana} de 12</span>
+        <button class="pastilla tinta" data-a="semana" data-d="1" aria-label="Semana siguiente">›</button>
+        <span class="pastilla">${esc(fase)}</span>
+        <span class="pastilla durazno">${objetivo}</span>
+      </div>
+      <div class="pila"><div class="tira" aria-hidden="true">${tira}</div><span class="nota">Semanas 4 y 8: descarga · Semana 12: prueba${c.semanaActual !== c.semana && c.semanaActual >= 1 && c.semanaActual <= 12 ? ` · <button class="pastilla lavanda" data-a="semanaHoy">Volver a la semana ${c.semanaActual}</button>` : ''}</span></div>`;
+
+    if (!c.dia) {
+      if (esBasquet(c.diaIso)) return cab + vistaBasquet(c);
+      return cab + vistaDescansoDia(c);
+    }
+    const hs = huecos(c);
+    const hechos = hs.filter((h) => hecho(h, c));
+    const sig = hs.find((h) => !hecho(h, c));
+    const { ejs } = bloquesDe(c.dia);
+    const items = ejs.map((ej, i) => {
+      const p = presc(ej.id, c.semana);
+      const r = registroDe(ej.id, c);
+      const nHechas = r ? r.series.length : 0;
+      const listo = nHechas >= p.series;
+      const ahoraEs = sig && sig.id === ej.id;
+      const nDest = listo ? p.series : nHechas + 1;
+      let marca = '';
+      if (p.ajustado) {
+        const sube = Number(p.carga) > Number(p.cargaPlan) || (Number(p.carga) === Number(p.cargaPlan) && p.reps > p.repsPlan);
+        marca = `<span class="marca ${sube ? 'sube' : 'baja'}">${sube ? 'Subió' : 'Bajó'} por tus registros · antes ${esc(cortaDosis(ej, { carga: p.cargaPlan, reps: p.repsPlan }))}</span>`;
+      }
+      const par = ej.superserie ? `<span class="etiqueta-par">Superserie ${esc(ej.superserie)}</span>` : '';
+      const numero = listo ? `<span class="num ok" aria-label="Hecho">${ICO.check}</span>` : `<span class="num${ahoraEs && hechos.length ? ' ahora' : ej.tipo === 'Básico' ? ' basico' : ''}">${i + 1}</span>`;
+      const progreso = nHechas && !listo ? ` · ${nHechas}/${p.series} series` : '';
+      return `<a class="item${listo ? ' hecho' : ''}${ahoraEs && hechos.length ? ' ahora' : ''}" href="#/serie/${encodeURIComponent(ej.id)}/${nDest}">
+          ${numero}
+          <span class="item-texto"><span class="item-nombre">${esc(ej.nombre)}</span><span class="item-dosis">${esc(dosis(ej, p))}${progreso}</span>${marca}</span>
+          ${par}
+        </a>`;
+    }).join('');
+    const avance = hechos.length
+      ? `<div class="pila"><div class="fila entre nota"><b>${hechos.length} de ${hs.length} series</b><span>${ejs.filter((e) => (registroDe(e.id, c)?.series.length || 0) >= presc(e.id, c.semana).series).length} de ${ejs.length} ejercicios</span></div>
+         <div class="avance" data-cols="${hs.length}" aria-hidden="true">${hs.map((h) => `<span class="${hecho(h, c) ? 'ok' : sig && h === sig ? 'ahora' : ''}"></span>`).join('')}</div></div>`
+      : '';
+    const cta = sig
+      ? `<a class="boton" href="#/serie/${encodeURIComponent(sig.id)}/${sig.n}">${hechos.length ? `Seguir: ${esc(corto(EJ[sig.id].ej.nombre))}` : 'Empezar'} ${ICO.flecha}</a>`
+      : `<a class="boton tinta" href="#/resumen">Ver el resumen de hoy</a>`;
+    return `${cab}
+      <div class="pila"><span class="etiqueta">${c.diaIso === diaIso(ahora) ? 'Hoy te toca' : `El ${minus(DIAS[c.diaIso])} toca`}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1></div>
+      ${semanaCtl}${fueraDePlan}${avance}
+      <div class="lista">${items}</div>
+      <div class="empuje"></div>${cta}`;
+  }
+
+  function vistaBasquet(c) {
+    const f = c.diaIso === diaIso(hoy()) ? hoyISO() : null;
+    const actual = f ? S.banderas[f]?.piernas : null;
+    const manana = diaPorIso(c.diaIso + 1);
+    const btn = (t) => `<button class="chico${actual === t ? ' on' : ''}" data-a="piernas" data-v="${t}" aria-pressed="${actual === t}">${t}</button>`;
+    return `
+      <div class="pelota"><svg viewBox="0 0 100 100" role="img" aria-label="Pelota de básquet" fill="#FF8A57" stroke="#15192B" stroke-width="3.2" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M6 50h88" fill="none"/><path d="M50 6v88" fill="none"/><path d="M19 18c12 10 18 20 18 32s-6 22-18 32" fill="none"/><path d="M81 18c-12 10-18 20-18 32s6 22 18 32" fill="none"/></svg></div>
+      <div class="pila"><b>${f ? 'Hoy no hay gimnasio' : 'Ese día no hay gimnasio'}</b><h1 class="titulo">Básquet</h1><span>${esc(PLAN.programa.dias_fijos_no_gimnasio[0].actividad)}. A disfrutarlo.</span></div>
+      ${f ? `<div class="tarjeta tinta pila g8"><b>¿Cómo quedaron tus piernas?</b><span class="nota">Mañana toca pierna. Si llegas cansado, la app no tomará un día pesado como retroceso.</span><div class="botones3">${btn('Frescas')}${btn('Normal')}${btn('Cansadas')}</div></div>` : ''}
+      <div class="empuje"></div>
+      ${manana ? `<button class="tarjeta fila entre item" data-a="dia" data-n="${c.diaIso + 1}"><span class="pila"><span class="nota">${f ? 'Mañana' : 'Al día siguiente'}</span><b class="h2">${esc(manana.nombre)}</b><span class="nota">${manana.ejercicios.length} ejercicios</span></span>${ICO.flecha}</button>` : ''}`;
+  }
+
+  function vistaDescansoDia(c) {
+    let n = c.diaIso; let prox = null;
+    for (let i = 1; i <= 7 && !prox; i++) { n = (n % 7) + 1; prox = diaPorIso(n); }
+    return `
+      <div class="pila"><span class="etiqueta">${c.diaIso === diaIso(hoy()) ? 'Hoy' : DIAS[c.diaIso]}</span><h1 class="titulo">Descanso</h1>
+      <p class="nota">Hoy no hay sesión. Descansar también es parte del plan: es cuando el cuerpo asienta lo que entrenaste.</p></div>
+      <div class="aviso">${ICO.info}<span>¿Se te movió un día? Toca arriba el día que quieras hacer y regístralo hoy.</span></div>
+      <div class="empuje"></div>
+      ${prox ? `<button class="tarjeta fila entre item" data-a="dia" data-n="${n}"><span class="pila"><span class="nota">Próxima sesión · ${DIAS[n]}</span><b class="h2">${esc(prox.nombre)}</b><span class="nota">${prox.ejercicios.length} ejercicios</span></span>${ICO.flecha}</button>` : ''}`;
+  }
+
+  // ---------- Pantalla: registrar una serie ----------
+  const SENS = {
+    mf: { t: 'Muy fácil', s: 'Me quedaban 4 o más', rir: 4, p: 4, msg: 'Anotado: te sobraban 4 o más. Si se repite, la app te sube el peso.' },
+    b: { t: 'Bien', s: 'Me quedaban 3', rir: 3, p: 3, msg: 'Anotado: te sobraban 3. Un poco por encima del plan; la app lo tiene en cuenta.' },
+    j: { t: 'Justo', s: 'Me quedaban 2 · lo ideal', rir: 2, p: 2, msg: 'Perfecto: te sobraban 2. Justo lo que pide el plan.' },
+    l: { t: 'Al límite', s: 'Me quedaban 0 o 1', rir: 0.5, p: 0, msg: 'Anotado: casi al fallo. La próxima vez se mantiene el peso; si se repite, baja.' },
+  };
+  const EXPL = {
+    ok: { t: 'Explosiva hasta el final', s: 'Todas rápidas y altas' },
+    corte: { t: 'Corté antes', s: 'Bajó la altura o la velocidad' },
+  };
+
+  function borrador(id, n, c) {
+    const k = `${c.fecha}|${c.dia.id}|${id}|${n}|${c.semana}`;
+    if (ui.borrador && ui.borrador.k === k) return ui.borrador;
+    const { ej } = EJ[id]; const p = presc(id, c.semana);
+    const r = registroDe(id, c);
+    const previa = r?.series.find((s) => s.n === n) || r?.series.filter((s) => s.n < n).pop();
+    const ya = r?.series.find((s) => s.n === n);
+    ui.borrador = {
+      k, kg: previa ? Number(previa.kg) : (typeof p.carga === 'number' ? p.carga : null),
+      reps: previa ? Number(previa.reps) : p.reps, sens: ya?.sensacion ?? null,
+    };
+    if (!esRIR(ej) && !esExplosivo(ej)) ui.borrador.sens = 'hecho';
+    return ui.borrador;
+  }
+
+  function vistaSerie(id, n) {
+    const c = ctx();
+    if (!EJ[id] || !c.dia || EJ[id].dia.id !== c.dia.id) { ui.diaIso = EJ[id]?.dia.dia_semana_iso ?? null; if (!EJ[id]) return vistaHoy(); }
+    const c2 = ctx(); const { ej } = EJ[id]; const p = presc(id, c2.semana);
+    n = Math.max(1, Math.min(p.series, Number(n) || 1));
+    const b = borrador(id, n, c2);
+    const r = registroDe(id, c2);
+    const hs = huecos(c2); const h = hs.find((x) => x.id === id && x.n === n);
+    const puntos = Array.from({ length: p.series }, (_, i) => `<span class="${r?.series.some((s) => s.n === i + 1) ? 'ok' : i + 1 === n ? 'ahora' : ''}"></span>`).join('');
+    const paso = esRIR(ej) ? escalon(ej) : (ej.escalon_kg || 2.5);
+    let medidas = '';
+    if (b.kg != null) {
+      const valor = ej.peso_corporal ? (b.kg > 0 ? `+ ${num(b.kg)} kg<small>además de tu peso · total ${num(b.kg + corporal(ej))} kg</small>` : `Sin lastre<small>solo tu peso</small>`) : `${num(b.kg)} kg`;
+      medidas += `<div class="medida${ej.peso_corporal ? ' ancha' : ''}"><span class="medida-nombre">${ej.peso_corporal ? 'Lastre colgado' : 'Peso'}</span>
+        <div class="medida-fila"><button class="mas-menos" data-a="kg" data-d="-${paso}" aria-label="Bajar ${num(paso)} kg">−</button><span class="medida-valor">${valor}</span><button class="mas-menos" data-a="kg" data-d="${paso}" aria-label="Subir ${num(paso)} kg">+</button></div></div>`;
+    } else {
+      medidas += `<div class="medida"><span class="medida-nombre">Carga</span><span class="medida-valor h2">${esc(p.carga)}</span></div>`;
+    }
+    medidas += `<div class="medida"><span class="medida-nombre">${esExplosivo(ej) ? 'Hechas' : 'Reps hechas'}</span>
+      <div class="medida-fila"><button class="mas-menos" data-a="reps" data-d="-1" aria-label="Una menos">−</button><span class="medida-valor">${b.reps}</span><button class="mas-menos" data-a="reps" data-d="1" aria-label="Una más">+</button></div></div>`;
+
+    let pregunta = '';
+    if (esRIR(ej)) {
+      const ops = Object.entries(SENS).map(([k, o]) => `<button class="sensacion s-${k}${b.sens === k ? ' on' : ''}" data-a="sens" data-v="${k}" aria-pressed="${b.sens === k}">
+          <span class="s-texto"><b>${o.t}</b><span class="s-sub">${o.s}</span></span>
+          <span class="puntos" aria-hidden="true">${Array.from({ length: 4 }, (_, i) => `<i class="${i < o.p ? 'lleno' : ''}"></i>`).join('')}</span></button>`).join('');
+      pregunta = `<div class="pila"><h2 class="h2">¿Cómo te sentiste?</h2><span class="nota">Al terminar, ¿cuántas reps más podrías haber hecho bien?</span></div>
+        <div class="sensaciones${b.sens ? ' elegido' : ''}">${ops}</div>
+        ${b.sens ? `<p class="tarjeta nota">${SENS[b.sens].msg}</p>` : ''}`;
+    } else if (esExplosivo(ej)) {
+      const ops = Object.entries(EXPL).map(([k, o]) => `<button class="sensacion s-${k === 'ok' ? 'ok' : 'corte'}${b.sens === k ? ' on' : ''}" data-a="sens" data-v="${k}" aria-pressed="${b.sens === k}">
+          <span class="s-texto"><b>${o.t}</b><span class="s-sub">${o.s}</span></span></button>`).join('');
+      pregunta = `<h2 class="h2">¿Cómo salió la serie?</h2><div class="sensaciones${b.sens ? ' elegido' : ''}">${ops}</div>
+        <p class="nota centro">Sin "cuántas te sobraban": si baja la velocidad o la altura, corta la serie. Este ejercicio no sube de peso solo; queda anotado.</p>`;
+    } else {
+      pregunta = `<p class="nota">Sin llegar al fallo. Este ejercicio no sube de peso solo; queda anotado.</p>`;
+    }
+
+    const sigH = (() => { const i = hs.indexOf(h); return hs.slice(i + 1).find((x) => !hecho(x, c2) && !(x.id === id && x.n === n)) || null; })();
+    let txt;
+    if (!sigH) txt = 'Guardar y terminar';
+    else if (h && h.par && !h.ultimoDelPar) txt = `Guardar y pasar a ${corto(EJ[sigH.id].ej.nombre)}`;
+    else { const sec = segundosDe(ej.descanso); txt = sec ? `Guardar y descansar ${reloj(sec)}` : 'Guardar y seguir'; }
+    const listo = b.sens != null;
+    const deshacer = r?.series.length ? `<button class="boton blanco" data-a="deshacer" data-id="${esc(id)}">Borrar la última serie anotada</button>` : '';
+    return `
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
+      <div class="pila"><span class="etiqueta">Serie ${n} de ${p.series}${ej.superserie ? ` · Superserie ${esc(ej.superserie)}` : ''}${p.fase !== 'Carga' ? ` · ${esc(p.fase)}` : ''}</span>
+        <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1><span class="sub">Plan: ${esc(dosis(ej, p))} · descanso ${esc(minus(ej.descanso))}</span></div>
+      ${ej.nota ? `<div class="aviso">${esExplosivo(ej) ? ICO.rayo : ICO.info}<span>${esc(ej.nota)}</span></div>` : ''}
+      <div class="medidas">${medidas}</div>
+      ${pregunta}
+      <div class="empuje"></div>
+      <button class="boton" data-a="guardarSerie" data-id="${esc(id)}" data-n="${n}" ${listo ? '' : 'disabled'}>${listo ? esc(txt) : esExplosivo(ej) ? 'Elige cómo salió' : 'Elige cómo te sentiste'}</button>
+      ${deshacer}`;
+  }
+
+  function guardarSerie(id, n) {
+    const c = ctx(); const { ej } = EJ[id]; const b = ui.borrador; const p = presc(id, c.semana);
+    if (!b || b.sens == null) return;
+    despertarAudio();
+    let r = registroDe(id, c);
+    if (!r) { r = { fecha: c.fecha, semana: c.semana, dia_id: c.dia.id, ejercicio_id: id, series: [], comentario: null }; S.registros.push(r); }
+    const serie = { n, kg: b.kg ?? null, reps: b.reps, rir_real: esRIR(ej) ? SENS[b.sens].rir : null, hora: Date.now() };
+    if (esRIR(ej)) serie.sensacion = SENS[b.sens].t;
+    if (esExplosivo(ej)) serie.explosiva = b.sens === 'ok';
+    r.series = r.series.filter((s) => s.n !== n).concat(serie).sort((a, x) => a.n - x.n);
+    r.semana = c.semana;
+    guardar();
+    ui.borrador = null;
+    const hs = huecos(c); const h = hs.find((x) => x.id === id && x.n === n);
+    const sig = siguiente(c);
+    let destino;
+    if (!sig) destino = '#/resumen';
+    else if (h && h.par && !h.ultimoDelPar && sig.id !== id) destino = `#/serie/${encodeURIComponent(sig.id)}/${sig.n}`;
+    else {
+      const sec = segundosDe(ej.descanso);
+      if (sec > 0) { S.descanso = { fin: Date.now() + sec * 1000, total: sec, sig, pausa: null, avisado: false, de: id }; guardar(); destino = '#/descanso'; }
+      else destino = `#/serie/${encodeURIComponent(sig.id)}/${sig.n}`;
+    }
+    const terminado = r.series.length >= p.series;
+    const aj = terminado && esRIR(ej) && S.ajustes.avisos ? calcularAjuste(id, r, c) : null;
+    if (aj) { S.ajustePendiente = { ...aj, destino }; guardar(); ir('#/ajuste'); } else ir(destino);
+  }
+
+  // ---------- Aviso: el plan se ajustó ----------
+  function calcularAjuste(id, r, c) {
+    const { ej } = EJ[id];
+    const antes = calcular(id, r); const ahora = calcular(id);
+    const filas = [];
+    for (let w = c.semana + 1; w <= 12 && filas.length < 3; w++) {
+      const a = antes.semanas[w]; const d = ahora.semanas[w];
+      if (d.fase !== 'Carga') continue;
+      if (Math.abs(a.carga - d.carga) > 0.01 || a.reps !== d.reps) filas.push({ semana: w, antes: cortaDosis(ej, a), ahora: cortaDosis(ej, d) });
+    }
+    const wm = semanaMeta(ej);
+    const ma = antes.semanas[wm]; const md = ahora.semanas[wm];
+    const metaCambia = Math.abs(ma.carga - md.carga) > 0.01 || ma.reps !== md.reps;
+    if (!filas.length && !metaCambia) return null;
+    const estAntes = avanzar(antes.est, antes.estSem, c.semana); const estAhora = ahora.est;
+    const sube = md.carga > ma.carga || (md.carga === ma.carga && md.reps > ma.reps) || (!metaCambia && estAhora >= estAntes);
+    const sens = r.series.map((s) => s.sensacion).filter(Boolean);
+    const comun = sens.length ? moda(sens) : null;
+    return {
+      id, fecha: r.fecha, sube, filas, comun, veces: sens.filter((s) => s === comun).length, total: r.series.length,
+      estAntes: estAntes - antes.bw, estAhora: estAhora - ahora.bw, bw: !!ej.peso_corporal,
+      metaSemana: wm, metaAntes: cortaDosis(ej, ma), metaAhora: cortaDosis(ej, md), metaCambia,
+    };
+  }
+
+  function vistaAjuste() {
+    const a = S.ajustePendiente;
+    if (!a || !EJ[a.id]) { ir('#/hoy'); return ''; }
+    const { ej } = EJ[a.id];
+    const fuerza = (x) => (a.bw ? `tu peso + ${num(x)} kg` : `${num(x)} kg`);
+    const filas = a.filas.map((f) => `<div class="cambio"><span class="c-sem">Semana ${f.semana}</span><span class="c-antes">${esc(f.antes)}</span><span class="c-ahora">${esc(f.ahora)}</span></div>`).join('');
+    return `
+      <div class="fila"><span class="icono-grande${a.sube ? '' : ' baja'}">${a.sube ? ICO.arriba : ICO.abajo}</span><span class="etiqueta">Plan ajustado automáticamente</span></div>
+      <div class="pila g8"><h1 class="titulo">${a.sube ? `Tu ${esc(minus(corto(ej.nombre)))} subió` : `Ajustamos tu ${esc(minus(corto(ej.nombre)))}`}</h1>
+        <p class="sub">${a.comun ? `Marcaste <b>${esc(a.comun)}</b> en ${a.veces} de ${a.total} series. ` : ''}Tu fuerza estimada pasó de ${fuerza(a.estAntes)} a <b>${fuerza(a.estAhora)}</b>, así que las semanas que faltan ya están recalculadas.</p></div>
+      <div class="tarjeta cambios"><span class="nota"><b>Lo que cambia</b></span>${filas || '<span class="nota">Las próximas semanas quedan igual; cambia la meta.</span>'}
+        <div class="meta"><span class="m-txt">Meta de la semana ${a.metaSemana}</span>${a.metaCambia ? `<span class="m-antes">${esc(a.metaAntes)}</span>` : ''}<span class="m-ahora">${esc(a.metaAhora)}</span></div></div>
+      <div class="aviso">${ICO.info}<span><b>Modo ${S.ajustes.modo}.</b> Sube como máximo ${S.ajustes.modo === 'conservador' ? '1 escalón' : '2 escalones'} por semana. Un mal día mantiene el peso; dos seguidos lo bajan.</span></div>
+      <div class="empuje"></div>
+      <button class="boton" data-a="ajusteOk">¡Vamos!</button>
+      <button class="boton borde" data-a="ajusteNo">Prefiero mantener el plan anterior</button>`;
+  }
+
+  // ---------- Descanso ----------
+  function restante() {
+    const d = S.descanso; if (!d) return 0;
+    return Math.max(0, Math.ceil(((d.pausa ?? d.fin) - (d.pausa != null ? 0 : Date.now())) / 1000));
+  }
+  function vistaDescanso() {
+    const d = S.descanso;
+    if (!d) { ir('#/hoy'); return ''; }
+    const c = ctx(); const s = d.sig; const ej = s ? EJ[s.id]?.ej : null;
+    const p = ej ? presc(s.id, c.semana) : null;
+    return `
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a><span class="etiqueta">${esc(corto(EJ[d.de]?.ej.nombre || ''))} · descanso ${reloj(d.total)}</span></div>
+      <div class="reloj"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="120" fill="none" stroke="#232842" stroke-width="18"/><circle id="aro" cx="140" cy="140" r="120" fill="none" stroke="#FF6B2C" stroke-width="18" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="0"/></svg>
+        <div class="reloj-texto"><span class="reloj-num" id="relojNum" role="timer">${reloj(restante())}</span><span class="reloj-sub" id="relojSub">de ${reloj(d.total)}</span></div></div>
+      <div class="botones3"><button class="chico" data-a="tiempo" data-d="-15">−15 s</button><button class="chico" data-a="pausa" id="pausaBtn">${d.pausa != null ? 'Seguir' : 'Pausa'}</button><button class="chico" data-a="tiempo" data-d="30">+30 s</button></div>
+      <div class="empuje"></div>
+      ${ej ? `<div class="tarjeta pila"><span class="nota"><b>Próxima</b></span><b class="h2">${esc(ej.nombre)}</b><span class="nota">Serie ${s.n} de ${p.series} · ${esc(cortaDosis(ej, p))}</span></div>` : ''}
+      <span class="nota centro">Vibra al terminar si tienes la app abierta.</span>
+      <button class="boton" data-a="listo">Ya estoy listo</button>`;
+  }
+  function tic() {
+    const d = S.descanso; const $n = document.getElementById('relojNum');
+    if (!d || !$n) { clearInterval(ui.reloj); ui.reloj = null; return; }
+    const s = d.pausa != null ? Math.ceil(d.pausa / 1000) : restante();
+    $n.textContent = reloj(s);
+    const aro = document.getElementById('aro');
+    if (aro) aro.setAttribute('stroke-dashoffset', String(754 * (1 - Math.min(s, d.total) / d.total)));
+    document.getElementById('relojSub').textContent = s === 0 ? '¡A la siguiente serie!' : d.pausa != null ? 'En pausa' : `de ${reloj(d.total)}`;
+    if (s === 0 && !d.avisado) { d.avisado = true; guardar(); avisarFin(); }
+  }
+  function despertarAudio() {
+    try { ui.audio ||= new (window.AudioContext || window.webkitAudioContext)(); if (ui.audio.state === 'suspended') ui.audio.resume(); } catch { /* sin audio */ }
+  }
+  function avisarFin() {
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 500]);
+    try {
+      const a = ui.audio; if (!a) return;
+      [0, 0.35].forEach((t) => {
+        const o = a.createOscillator(); const g = a.createGain();
+        o.frequency.value = 880; g.gain.setValueAtTime(0.0001, a.currentTime + t);
+        g.gain.exponentialRampToValueAtTime(0.3, a.currentTime + t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t + 0.25);
+        o.connect(g).connect(a.destination); o.start(a.currentTime + t); o.stop(a.currentTime + t + 0.3);
+      });
+    } catch { /* sin audio */ }
+  }
+
+  // ---------- Resumen de la sesión ----------
+  function vistaResumen() {
+    const c = ctx();
+    if (!c.dia) { ir('#/hoy'); return ''; }
+    const regs = S.registros.filter((r) => r.fecha === c.fecha && r.dia_id === c.dia.id);
+    const series = regs.flatMap((r) => r.series);
+    const horas = series.map((s) => s.hora).filter(Boolean);
+    const minutos = horas.length > 1 ? Math.max(1, Math.round((Math.max(...horas) - Math.min(...horas)) / 60000)) : 0;
+    const sesiones = new Set(S.registros.map((r) => r.fecha + r.dia_id)).size;
+    const conteo = { mf: 0, b: 0, j: 0, l: 0 };
+    for (const s of series) for (const [k, o] of Object.entries(SENS)) if (s.sensacion === o.t) conteo[k]++;
+    const totalS = Object.values(conteo).reduce((a, b) => a + b, 0);
+    const filas = bloquesDe(c.dia).ejs.map((ej) => {
+      const r = regs.find((x) => x.ejercicio_id === ej.id);
+      if (!r) return `<div class="cambio"><span class="flecha">–</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">No se hizo</span></div>`;
+      if (!esRIR(ej)) return `<div class="cambio"><span class="flecha">✓</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">Anotado</span></div>`;
+      const antes = calcular(ej.id, r); const ahora = calcular(ej.id);
+      const difiere = (w) => Math.abs(antes.semanas[w].carga - ahora.semanas[w].carga) > 0.01 || antes.semanas[w].reps !== ahora.semanas[w].reps;
+      let w = c.semana + 1; while (w <= 12 && !(ahora.semanas[w].fase === 'Carga' && difiere(w))) w++;
+      const wm = semanaMeta(ej);
+      if (w > 12 && difiere(wm)) w = wm;
+      const cambio = w <= 12;
+      const a = cambio ? antes.semanas[w] : null; const d = cambio ? ahora.semanas[w] : null;
+      const sube = cambio && (d.carga > a.carga || (d.carga === a.carga && d.reps > a.reps));
+      const ign = r.ignorar_ajuste;
+      const txt = ign ? 'Plan anterior' : !cambio ? 'Sigue igual' : `${w === wm && ahora.semanas[w].fase !== 'Carga' ? 'Meta' : 'S' + w}: ${esc(cortaDosis(ej, d))}`;
+      return `<div class="cambio"><span class="flecha${cambio && sube && !ign ? ' sube' : ''}">${ign || !cambio ? '=' : sube ? '↑' : '↓'}</span><span class="c-nombre">${esc(corto(ej.nombre))}</span>
+        <span class="c-nota${cambio && sube && !ign ? ' sube' : ''}">${txt}</span></div>`;
+    }).join('');
+    const rep = (k, cl) => `<span class="${cl}" data-flex="${conteo[k]}"></span>`;
+    return `
+      <div class="tarjeta azul pila g8"><span class="nota">${esc(DIAS[c.diaIso])} · ${esc(c.dia.nombre)} · Semana ${c.semana}</span>
+        <h1 class="titulo">${series.length ? '¡Sesión terminada!' : 'Aún no hay series hoy'}</h1>
+        <div class="cifras"><div class="cifra"><b>${series.length}</b><span>series</span></div><div class="cifra"><b>${minutos || '–'}</b><span>minutos</span></div><div class="cifra"><b>${sesiones}</b><span>${sesiones === 1 ? 'sesión en total' : 'sesiones en total'}</span></div></div></div>
+      ${totalS ? `<div class="tarjeta pila g8"><b>Cómo te sentiste en ${totalS} series</b>
+        <div class="reparto" aria-hidden="true">${rep('mf', 's-mf')}${rep('b', 's-b')}${rep('j', 's-j')}${rep('l', 's-l')}</div>
+        <div class="leyenda"><span><i class="s-mf"></i>Muy fácil · ${conteo.mf}</span><span><i class="s-b"></i>Bien · ${conteo.b}</span><span><i class="s-j"></i>Justo · ${conteo.j}</span><span><i class="s-l"></i>Al límite · ${conteo.l}</span></div></div>` : ''}
+      <div class="tarjeta cambios"><b>Cambios en tu plan</b>${filas}</div>
+      <div class="empuje"></div>
+      <button class="boton" data-a="copiar">Copiar resumen para Claude</button>
+      <a class="boton blanco" href="#/hoy">Listo</a>`;
+  }
+
+  // ---------- Progreso ----------
+  function vistaProgreso() {
+    const basicos = Object.values(EJ).map((x) => x.ej).filter((e) => e.tipo === 'Básico');
+    const sel = ui.progresoSel && EJ[ui.progresoSel] ? ui.progresoSel : basicos[0].id;
+    const { ej } = EJ[sel]; const k = calcular(sel); const bw = k.bw;
+    const chips = basicos.map((e) => `<button class="pastilla${e.id === sel ? ' tinta' : ''}" data-a="progreso" data-id="${esc(e.id)}" aria-pressed="${e.id === sel}">${esc(corto(e.nombre).replace('Peso muerto rumano', 'P. muerto rumano').replace(' de pie', ''))}</button>`).join('');
+    const ultimo = k.hist.length ? k.hist[k.hist.length - 1] : null;
+    const actual = ultimo ? avanzar(ultimo.est, ultimo.semana, Math.min(12, (ctx().semanaActual || 1))) : k.inicial;
+    const delta = actual - k.inicial;
+    const val = (x) => (bw ? `+${num(x - bw)} kg` : `${num(x)} kg`);
+    // Gráfico
+    const planY = Array.from({ length: 12 }, (_, i) => avanzar(k.inicial, 1, i + 1));
+    const reales = k.hist.map((h) => ({ x: h.semana, y: h.est }));
+    const proy = ultimo ? Array.from({ length: 13 - ultimo.semana }, (_, i) => ({ x: ultimo.semana + i, y: avanzar(ultimo.est, ultimo.semana, ultimo.semana + i) })) : [];
+    const todos = [...planY, ...reales.map((p) => p.y), ...proy.map((p) => p.y)];
+    let lo = Math.min(...todos); let hi = Math.max(...todos); const pad = Math.max(1, (hi - lo) * 0.15); lo -= pad; hi += pad;
+    const X = (w) => 36 + (w - 1) * ((332 - 36) / 11); const Y = (v) => 172 - ((v - lo) / (hi - lo)) * 150;
+    const pts = (arr) => arr.map((p) => `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
+    const grid = [0, 1, 2, 3].map((i) => { const v = lo + ((hi - lo) * i) / 3; return `<line x1="34" y1="${Y(v).toFixed(1)}" x2="336" y2="${Y(v).toFixed(1)}" stroke="#E8EBF1"/><text x="0" y="${(Y(v) + 4).toFixed(1)}" font-size="11" fill="#5A6072">${num(bw ? v - bw : v, 0)}</text>`; }).join('');
+    const desc = [4, 8].map((w) => `<rect x="${(X(w) - 9).toFixed(1)}" y="18" width="18" height="156" fill="#F2F4F7"/>`).join('');
+    const svg = `<svg class="grafico" viewBox="0 0 340 200" role="img" aria-label="Fuerza estimada por semana de ${esc(ej.nombre)}">
+      ${grid}${desc}
+      <polyline fill="none" stroke="#9AA0B0" stroke-width="2" stroke-dasharray="5 5" points="${pts(planY.map((y, i) => ({ x: i + 1, y })))}"/>
+      ${proy.length > 1 ? `<polyline fill="none" stroke="#FF6B2C" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round" points="${pts(proy)}"/>` : ''}
+      ${reales.length > 1 ? `<polyline fill="none" stroke="#FF6B2C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(reales)}"/>` : ''}
+      ${reales.map((p) => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5" fill="#FF6B2C" stroke="#FFFFFF" stroke-width="2"/>`).join('')}
+      ${[1, 4, 8, 12].map((w) => `<text x="${(X(w) - 8).toFixed(1)}" y="196" font-size="11" fill="#5A6072">S${w}</text>`).join('')}
+    </svg>`;
+    const meta = k.semanas[12]; const metaPlan = ej.semanas[11];
+    const otros = basicos.filter((e) => e.id !== sel).map((e) => {
+      const m = calcular(e.id).semanas[12];
+      return `<div class="cambio"><span class="c-nombre">${esc(corto(e.nombre))}</span><span class="c-nota${m.ajustado ? ' sube' : ''}">Meta ${esc(cortaDosis(e, m))}</span></div>`;
+    }).join('');
+    return `
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a></div>
+      <h1 class="titulo">Progreso</h1>
+      <div class="fila envuelve">${chips}</div>
+      <div class="tarjeta pila g8">
+        <div class="fila entre"><div class="pila"><span class="nota"><b>Fuerza estimada hoy (1RM)${bw ? ' · con lastre' : ''}</b></span><span class="grande">${val(actual)}</span></div>
+          <span class="delta${delta < 0 ? ' baja' : ''}">${delta >= 0 ? '+' : ''}${num(delta)} kg</span></div>
+        ${svg}
+        <div class="leyenda-graf"><span><i class="l-tu"></i>Tú</span><span><i class="l-va"></i>Hacia dónde vas</span><span><i class="l-plan"></i>Plan original</span><span>Gris: descarga</span></div>
+        ${k.hist.length ? '' : '<span class="nota">Aún no hay registros de este ejercicio: ves el plan original.</span>'}
+      </div>
+      <div class="meta"><span class="m-txt">Meta semana 12 · prueba</span>${meta.ajustado ? `<span class="m-antes">${esc(cortaDosis(ej, metaPlan))}</span>` : ''}<span class="m-ahora">${esc(cortaDosis(ej, meta))}</span></div>
+      <p class="nota">La meta no es un techo: se mueve con cada registro.</p>
+      <div class="tarjeta cambios"><b>Los otros básicos</b>${otros}</div>`;
+  }
+
+  // ---------- Datos y ajustes ----------
+  function textoClaude() {
+    const c = ctx(); const L = [];
+    L.push(`Resumen de mi entrenamiento (app Entreno) · ${fechaCorta(hoyISO())}/${hoy().getFullYear()}`);
+    L.push(`Plan: ${PLAN.programa.nombre} (versión ${PLAN.version}). Semana actual: ${c.semanaActual ?? '–'} de 12. Peso corporal: ${num(S.ajustes.peso)} kg. Ajuste automático: ${S.ajustes.modo}.`);
+    L.push('Cómo leer: "sobraban" = reps en reserva (RIR) que marqué. Muy fácil = 4+, Bien = 3, Justo = 2, Al límite = 0–1.');
+    L.push('');
+    L.push('Básicos · 1RM estimado al inicio → hoy · meta semana 12 (plan original → ahora):');
+    for (const { ej } of Object.values(EJ)) {
+      if (ej.tipo !== 'Básico') continue;
+      const k = calcular(ej.id); const f = (x) => (ej.peso_corporal ? `peso+${num(x - k.bw)}` : num(x));
+      L.push(`- ${ej.nombre}: ${f(k.inicial)} → ${f(k.est)} kg · meta ${cortaDosis(ej, ej.semanas[11])} → ${cortaDosis(ej, k.semanas[12])}`);
+    }
+    const ajustados = Object.values(EJ).filter(({ ej }) => esRIR(ej) && calcular(ej.id).desviado);
+    if (ajustados.length) {
+      L.push(''); L.push('Ejercicios con el plan ajustado (próximas semanas de carga):');
+      for (const { ej } of ajustados) {
+        const k = calcular(ej.id); const prox = [];
+        for (let w = (c.semanaActual || 1); w <= 12 && prox.length < 3; w++) if (k.semanas[w].fase === 'Carga' && k.semanas[w].ajustado) prox.push(`S${w} ${cortaDosis(ej, k.semanas[w])} (antes ${cortaDosis(ej, { carga: k.semanas[w].cargaPlan, reps: k.semanas[w].repsPlan })})`);
+        if (prox.length) L.push(`- ${ej.nombre}: ${prox.join('; ')}`);
+      }
+    }
+    L.push(''); L.push('Registros (más recientes primero, hasta 60):');
+    const regs = [...S.registros].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 60);
+    for (const r of regs) {
+      const ej = EJ[r.ejercicio_id]?.ej; if (!ej) continue;
+      const s = r.series.map((x) => `${x.kg != null ? (ej.peso_corporal ? '+' + num(x.kg) : num(x.kg)) : '-'}×${x.reps}${x.rir_real != null ? ` (sobraban ${x.rir_real >= 4 ? '4+' : x.rir_real < 1 ? '0-1' : num(x.rir_real)})` : x.explosiva === false ? ' (corté antes)' : x.explosiva ? ' (explosiva)' : ''}`).join(', ');
+      L.push(`${fechaCorta(r.fecha)} S${r.semana} ${r.dia_id} · ${ej.nombre}: ${s}${r.ignorar_ajuste ? ' [mantuve el plan anterior]' : ''}`);
+    }
+    const ban = Object.entries(S.banderas).filter(([, v]) => v.piernas).map(([f, v]) => `${fechaCorta(f)}: piernas ${v.piernas.toLowerCase()} tras el básquet`);
+    if (ban.length) { L.push(''); L.push('Notas: ' + ban.join('; ')); }
+    return L.join('\n');
+  }
+  async function copiar(txt) {
+    try { await navigator.clipboard.writeText(txt); toast('Copiado. Pégalo en un chat con Claude.'); }
+    catch {
+      const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('Copiado. Pégalo en un chat con Claude.'); } catch { toast('No se pudo copiar. Usa "Bajar JSON".'); }
+      t.remove();
+    }
+  }
+  function descargar(nombre, tipo, texto) {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = document.createElement('a'); a.href = url; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+    S.ajustes.ultimoRespaldo = new Date().toISOString(); guardar();
+  }
+  const COLS = ['fecha', 'semana', 'dia_id', 'ejercicio_id', 'ejercicio', 'serie', 'kg', 'reps', 'rir_real', 'sensacion', 'explosiva', 'ignorar_ajuste', 'comentario'];
+  const csvCampo = (v) => { const s = v == null ? '' : String(v); return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  function aCSV() {
+    const filas = [COLS.join(',')];
+    for (const r of S.registros) for (const s of r.series) {
+      filas.push([r.fecha, r.semana, r.dia_id, r.ejercicio_id, EJ[r.ejercicio_id]?.ej.nombre || '', s.n, s.kg, s.reps, s.rir_real, s.sensacion, s.explosiva, r.ignorar_ajuste ? 'true' : '', r.comentario].map(csvCampo).join(','));
+    }
+    return filas.join('\n');
+  }
+  function leerCSV(texto) {
+    const filas = []; let fila = []; let campo = ''; let q = false;
+    for (let i = 0; i < texto.length; i++) {
+      const ch = texto[i];
+      if (q) { if (ch === '"' && texto[i + 1] === '"') { campo += '"'; i++; } else if (ch === '"') q = false; else campo += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { fila.push(campo); campo = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && texto[i + 1] === '\n') i++; fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+      else campo += ch;
+    }
+    if (campo || fila.length) { fila.push(campo); filas.push(fila); }
+    const cab = filas.shift().map((x) => x.trim());
+    const idx = (k) => cab.indexOf(k);
+    const regs = new Map();
+    for (const f of filas) {
+      if (!f[idx('fecha')]) continue;
+      const key = `${f[idx('fecha')]}|${f[idx('dia_id')]}|${f[idx('ejercicio_id')]}`;
+      if (!regs.has(key)) regs.set(key, { fecha: f[idx('fecha')], semana: Number(f[idx('semana')]), dia_id: f[idx('dia_id')], ejercicio_id: f[idx('ejercicio_id')], series: [], comentario: f[idx('comentario')] || null, ignorar_ajuste: f[idx('ignorar_ajuste')] === 'true' });
+      const nb = (x) => (x === '' || x == null ? null : Number(x));
+      const s = { n: Number(f[idx('serie')]), kg: nb(f[idx('kg')]), reps: Number(f[idx('reps')]), rir_real: nb(f[idx('rir_real')]) };
+      if (f[idx('sensacion')]) s.sensacion = f[idx('sensacion')];
+      if (f[idx('explosiva')] === 'true' || f[idx('explosiva')] === 'false') s.explosiva = f[idx('explosiva')] === 'true';
+      regs.get(key).series.push(s);
+    }
+    return [...regs.values()];
+  }
+  function importar(archivo) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const txt = String(fr.result);
+        let nuevos; let ajustes = null; let banderas = null;
+        if (archivo.name.toLowerCase().endsWith('.csv')) nuevos = leerCSV(txt);
+        else { const d = JSON.parse(txt); nuevos = d.registros; ajustes = d.ajustes; banderas = d.banderas; }
+        if (!Array.isArray(nuevos)) throw new Error('formato');
+        if (!confirm(`Se reemplazarán tus registros por los ${nuevos.length} del archivo. ¿Seguir?`)) return;
+        S.registros = nuevos.filter((r) => r && r.ejercicio_id && Array.isArray(r.series));
+        if (ajustes) S.ajustes = { ...S.ajustes, ...ajustes };
+        if (banderas) S.banderas = banderas;
+        guardar(); toast('Datos importados.'); render();
+      } catch { toast('No pude leer ese archivo. Usa uno exportado desde esta app.'); }
+    };
+    fr.readAsText(archivo);
+  }
+  function exportarJSON() {
+    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, registros: S.registros }, null, 2);
+  }
+  function vistaDatos() {
+    const a = S.ajustes;
+    const ult = a.ultimoRespaldo ? `Último respaldo: ${fechaCorta(iso(new Date(a.ultimoRespaldo)))}.` : 'Aún no has hecho un respaldo.';
+    const pasos = Object.values(EJ).map((x) => x.ej).filter(esRIR).map((e) => `<label class="ajuste"><span>${esc(e.nombre)}</span><input type="number" inputmode="decimal" step="0.5" min="0.5" data-c="escalon" data-id="${esc(e.id)}" value="${esc(escalon(e))}" aria-label="Escalón de ${esc(e.nombre)} en kg"></label>`).join('');
+    const vista = textoClaude().split('\n').slice(0, 7).join('\n');
+    return `
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a></div>
+      <h1 class="titulo">Tus datos</h1>
+      <div class="tarjeta tinta pila g8"><b class="h2">Pásaselos a Claude</b>
+        <span class="nota">Copia un resumen de tu plan, tus registros y los ajustes. Pégalo en un chat con Claude y pregúntale lo que quieras.</span>
+        <pre class="codigo">${esc(vista)}</pre>
+        <button class="boton" data-a="copiar">Copiar resumen para Claude</button></div>
+      <div class="botones3"><button class="chico" data-a="bajarJSON">Bajar JSON</button><button class="chico" data-a="bajarCSV">Bajar CSV</button><button class="chico" data-a="importar">Importar</button></div>
+      <input type="file" id="archivo" accept=".json,.csv,application/json,text/csv" hidden>
+      <span class="nota">Todo se guarda solo en este celular. ${ult} Si borras los datos de Chrome, se pierden: baja un respaldo de vez en cuando.</span>
+      <h2 class="h2">Ajustes</h2>
+      <div class="ajustes">
+        <label class="ajuste"><span>Lunes de inicio</span><input type="date" data-c="inicio" value="${esc(a.inicio || '')}"></label>
+        <label class="ajuste"><span>Esa semana fue la</span><select data-c="semanaInicio">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${Number(a.semanaInicio) === i + 1 ? ' selected' : ''}>Semana ${i + 1}</option>`).join('')}</select></label>
+        <label class="ajuste"><span>Peso corporal (kg)</span><input type="number" inputmode="decimal" step="0.5" data-c="peso" value="${esc(a.peso)}"></label>
+        <label class="ajuste"><span>Ajuste automático</span><select data-c="modo"><option value="moderado"${a.modo === 'moderado' ? ' selected' : ''}>Moderado</option><option value="conservador"${a.modo === 'conservador' ? ' selected' : ''}>Conservador</option></select></label>
+        <label class="ajuste"><span>Avisarme cuando cambie el plan</span><input type="checkbox" data-c="avisos"${a.avisos ? ' checked' : ''}></label>
+      </div>
+      <details class="desplegable"><summary>Escalones de peso por ejercicio</summary><p class="nota">Lo mínimo que puedes subir con tus discos o la máquina.</p>${pasos}</details>
+      <button class="boton peligro" data-a="borrarTodo">Borrar todos mis datos</button>
+      <p class="nota centro">Plan versión ${esc(PLAN.version)} · ${esc((PLAN.cambios || []).join(' '))}</p>`;
+  }
+
+  // ---------- Pintar ----------
+  function render() {
+    if (!PLAN) return;
+    const r = ruta();
+    if (!S.ajustes.inicio && r.nombre !== 'inicio') { location.replace('#/inicio'); return; }
+    let html = ''; let tema = '';
+    switch (r.nombre) {
+      case 'inicio': html = vistaInicio(); break;
+      case 'serie': html = vistaSerie(r.args[0], r.args[1]); break;
+      case 'descanso': html = vistaDescanso(); tema = 'oscuro'; break;
+      case 'ajuste': html = vistaAjuste(); tema = 'oscuro'; break;
+      case 'resumen': html = vistaResumen(); break;
+      case 'progreso': html = vistaProgreso(); break;
+      case 'datos': html = vistaDatos(); break;
+      default: html = vistaHoy();
+        if (!ctx().dia && esBasquet(ctx().diaIso)) tema = 'naranja';
+    }
+    if (!html) return;
+    $app.className = `app ${tema}`; document.body.className = tema;
+    $app.innerHTML = html;
+    $app.querySelectorAll('[data-flex]').forEach((el) => { el.style.flexGrow = el.dataset.flex; });
+    $app.querySelectorAll('.avance[data-cols]').forEach((el) => { el.style.gridTemplateColumns = `repeat(${el.dataset.cols}, minmax(0, 1fr))`; });
+    clearInterval(ui.reloj); ui.reloj = null;
+    if (r.nombre === 'descanso') { tic(); ui.reloj = setInterval(tic, 250); }
+    pantallaEncendida(r.nombre === 'serie' || r.nombre === 'descanso');
+    if (render.ultima !== location.hash) { window.scrollTo(0, 0); render.ultima = location.hash; }
+  }
+  async function pantallaEncendida(si) {
+    try {
+      if (si && !ui.wake && 'wakeLock' in navigator && document.visibilityState === 'visible') { ui.wake = await navigator.wakeLock.request('screen'); ui.wake.addEventListener('release', () => { ui.wake = null; }); }
+      if (!si && ui.wake) { await ui.wake.release(); ui.wake = null; }
+    } catch { /* el navegador no lo permite */ }
+  }
+
+  // ---------- Acciones ----------
+  const acciones = {
+    inicioSemana: (d) => { ui.inicioSemana = Number(d.n); render(); },
+    empezar: () => {
+      const f = document.getElementById('inicioFecha').value; const p = Number(String(document.getElementById('inicioPeso').value).replace(',', '.'));
+      if (!f) { toast('Elige la fecha de inicio.'); return; }
+      S.ajustes.inicio = iso(lunes(parseISO(f))); S.ajustes.semanaInicio = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
+      if (p > 30 && p < 250) S.ajustes.peso = p;
+      guardar(); ui.semana = null; ui.diaIso = null; ir('#/hoy');
+      if (navigator.storage?.persist) navigator.storage.persist();
+    },
+    dia: (d) => { ui.diaIso = Number(d.n) === diaIso(hoy()) ? null : Number(d.n); if (location.hash !== '#/hoy') ir('#/hoy'); else render(); },
+    semana: (d) => { const c = ctx(); ui.semana = Math.min(12, Math.max(1, c.semana + Number(d.d))); render(); },
+    semanaHoy: () => { ui.semana = null; render(); },
+    piernas: (d) => { const f = hoyISO(); S.banderas[f] = { ...(S.banderas[f] || {}), piernas: d.v }; guardar(); render(); },
+    kg: (d) => { const b = ui.borrador; if (!b) return; b.kg = Math.max(0, red((b.kg || 0) + Number(d.d))); render(); },
+    reps: (d) => { const b = ui.borrador; if (!b) return; b.reps = Math.max(0, b.reps + Number(d.d)); render(); },
+    sens: (d) => { if (ui.borrador) { ui.borrador.sens = d.v; render(); } },
+    guardarSerie: (d) => guardarSerie(d.id, Number(d.n)),
+    deshacer: (d) => {
+      const r = registroDe(d.id, ctx()); if (!r || !r.series.length) return;
+      const ult = r.series[r.series.length - 1];
+      if (!confirm(`¿Borrar la serie ${ult.n} (${num(ult.kg)} kg × ${ult.reps})?`)) return;
+      r.series.pop(); if (!r.series.length) S.registros.splice(S.registros.indexOf(r), 1);
+      guardar(); ui.borrador = null; ir(`#/serie/${encodeURIComponent(d.id)}/${ult.n}`);
+    },
+    ajusteOk: () => { const dest = S.ajustePendiente?.destino || '#/hoy'; S.ajustePendiente = null; guardar(); ir(dest); },
+    ajusteNo: () => {
+      const a = S.ajustePendiente; const r = a && S.registros.find((x) => x.ejercicio_id === a.id && x.fecha === a.fecha);
+      if (r) r.ignorar_ajuste = true;
+      const dest = a?.destino || '#/hoy'; S.ajustePendiente = null; guardar(); toast('Listo: se mantiene el plan anterior.'); ir(dest);
+    },
+    tiempo: (d) => {
+      const x = S.descanso; if (!x) return; const ms = Number(d.d) * 1000;
+      if (x.pausa != null) x.pausa = Math.max(0, x.pausa + ms); else x.fin = Math.max(Date.now(), x.fin + ms);
+      x.avisado = false; guardar(); tic();
+    },
+    pausa: () => {
+      const x = S.descanso; if (!x) return;
+      if (x.pausa != null) { x.fin = Date.now() + x.pausa; x.pausa = null; } else x.pausa = Math.max(0, x.fin - Date.now());
+      guardar(); const b = document.getElementById('pausaBtn'); if (b) b.textContent = x.pausa != null ? 'Seguir' : 'Pausa'; tic();
+    },
+    listo: () => { const s = S.descanso?.sig; S.descanso = null; guardar(); ir(s ? `#/serie/${encodeURIComponent(s.id)}/${s.n}` : '#/hoy'); },
+    progreso: (d) => { ui.progresoSel = d.id; render(); },
+    copiar: () => copiar(textoClaude()),
+    bajarJSON: () => descargar(`entreno-${hoyISO()}.json`, 'application/json', exportarJSON()),
+    bajarCSV: () => descargar(`entreno-${hoyISO()}.csv`, 'text/csv', aCSV()),
+    importar: () => document.getElementById('archivo')?.click(),
+    borrarTodo: () => {
+      if (!confirm('Se borrarán tus registros y ajustes de este celular. ¿Seguro? (Baja un respaldo antes.)')) return;
+      S = nuevoEstado(); guardar(); ir('#/inicio');
+    },
+  };
+  const cambios = {
+    inicio: (v) => { if (v) S.ajustes.inicio = iso(lunes(parseISO(v))); },
+    semanaInicio: (v) => { S.ajustes.semanaInicio = Number(v); },
+    peso: (v) => { const p = Number(String(v).replace(',', '.')); if (p > 30 && p < 250) S.ajustes.peso = p; },
+    modo: (v) => { S.ajustes.modo = v; },
+    avisos: (v, el) => { S.ajustes.avisos = el.checked; },
+    escalon: (v, el) => { const p = Number(String(v).replace(',', '.')); if (p > 0) S.ajustes.escalones[el.dataset.id] = p; },
+  };
+
+  $app.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+    const f = acciones[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset, b); }
+  });
+  $app.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'archivo' && el.files?.[0]) { importar(el.files[0]); el.value = ''; return; }
+    const f = cambios[el.dataset?.c]; if (f) { f(el.value, el); guardar(); toast('Guardado.'); }
+  });
+  window.addEventListener('hashchange', render);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    const r = ruta().nombre;
+    if (r === 'descanso') tic(); else if (r === 'hoy') render();
+    pantallaEncendida(r === 'serie' || r === 'descanso');
+  });
+
+  // ---------- Arranque ----------
+  async function arrancar() {
+    try {
+      const res = await fetch('/entreno/plan.json', { cache: 'no-cache' });
+      PLAN = await res.json();
+    } catch {
+      $app.innerHTML = '<p class="cargando">No pude cargar el plan. Abre la app una vez con internet.</p>'; return;
+    }
+    indexar(); cargar(); render();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/entreno/sw.js', { scope: '/entreno/' }).catch(() => {});
+  }
+  arrancar();
+
+  // Solo para pruebas automáticas: expone el motor de cálculo sin tocar la interfaz.
+  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN };
+})();
