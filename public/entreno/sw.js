@@ -1,10 +1,11 @@
 // Service worker de la app Entreno: guarda la app en el celular para que abra sin internet.
 // Cambia VERSION cada vez que se publique una versión nueva de los archivos.
-const VERSION = 'entreno-v1';
+const VERSION = 'entreno-v2';
 const ARCHIVOS = [
   '/entreno/app',
   '/entreno/app.css',
   '/entreno/app.js',
+  '/entreno/guias.js',
   '/entreno/plan.json',
   '/entreno/manifest.webmanifest',
   '/entreno/icons/icon-192.png',
@@ -16,7 +17,8 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  // cache: 'reload' para no guardar una copia vieja que el navegador tuviera a mano.
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

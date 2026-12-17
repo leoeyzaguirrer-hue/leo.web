@@ -67,7 +67,10 @@ No pasa por Astro: son archivos estáticos (sin estilos ni scripts en línea, po
 |---|---|
 | Plan de 12 semanas (ejercicios, cargas, reglas) | `public/entreno/plan.json` |
 | Lógica: ajuste automático de pesos, registro, descanso, exportar | `public/entreno/app.js` |
+| Guías de técnica y muñeco animado de cada ejercicio | `public/entreno/guias.js` |
 | Estilos | `public/entreno/app.css` |
 | Página para instalarla | `public/entreno.html` |
 
-Al publicar cambios en la app, sube `VERSION` en `public/entreno/sw.js` para que el celular baje la versión nueva.
+Al publicar cambios en la app, sube `VERSION` en `public/entreno/sw.js` y `APP_VERSION` en `app.js` (con sus `NOVEDADES`): el celular baja la versión nueva, muestra el aviso «Hay una versión nueva» y luego las novedades.
+
+La semana no depende de la fecha: cada semana son 4 sesiones en orden y se pasa a la siguiente al completarlas (o saltarlas).
