@@ -3,6 +3,28 @@
 'use strict';
 (() => {
   const CLAVE = 'entreno.v1';
+  // Versión de la app: súbela (y VERSION en sw.js) cada vez que publiques cambios, y anota las novedades.
+  const APP_VERSION = 2;
+  const NOVEDADES = {
+    2: [
+      'Sin días fijos: cada semana son 4 sesiones en orden y avanzas al completarlas. Entrena el día que puedas.',
+      'Cada ejercicio tiene su guía con un dibujo animado: toca «Cómo se hace».',
+      'Pantalla de bienvenida al abrir la app.',
+      'Cuando haya una versión nueva, la app te avisa para actualizar.',
+    ],
+  };
+  const CONSEJOS = [
+    'Que te sobren 2: esfuerzo de verdad, sin llegar al fallo.',
+    'Un mal día no cuenta como retroceso. Si se repite, la app ajusta.',
+    'Dormir bien también es entrenar.',
+    'Primero la técnica; el peso llega solo.',
+    'Respeta el descanso entre series: la siguiente te sale mejor.',
+    'Anota con honestidad: la app aprende de lo que marcas.',
+    'La meta de la semana 12 no es un techo: se mueve contigo.',
+    'Antes del primer básico, haz 2 o 3 series ligeras para calentar.',
+    'Si algo duele (no es cansancio), para y anótalo.',
+    'Constancia le gana a intensidad.',
+  ];
   const $app = document.getElementById('app');
   const $toast = document.getElementById('toast');
   let PLAN = null;
@@ -11,7 +33,7 @@
   let PROGRESO = new Set();
   let MEJORA = 0.01;
   let cache = new Map();
-  const ui = { diaIso: null, semana: null, borrador: null, progresoSel: null, reloj: null, wake: null, audio: null };
+  const ui = { diaId: null, semana: null, previo: null, borrador: null, progresoSel: null, reloj: null, wake: null, audio: null };
 
   // ---------- Utilidades ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,11 +45,9 @@
   const z = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
   const parseISO = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
-  const lunes = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
   const diaIso = (d) => ((d.getDay() + 6) % 7) + 1;
   const sumarDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const DIAS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-  const DIAS_C = ['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fechaLarga = (d) => `${DIAS[diaIso(d)]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
   const fechaCorta = (s) => { const d = parseISO(s); return `${z(d.getDate())}/${z(d.getMonth() + 1)}`; };
@@ -58,6 +78,8 @@
     abajo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>',
     info: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>',
     rayo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>',
+    play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>',
+    alerta: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>',
   };
 
   function toast(msg) {
@@ -70,13 +92,15 @@
     return {
       v: 1,
       ajustes: { inicio: null, semanaInicio: 2, peso: PLAN.atleta.peso_corporal_kg, modo: 'moderado', avisos: true, escalones: {} },
-      registros: [], banderas: {}, descanso: null, ajustePendiente: null, creado: new Date().toISOString(),
+      registros: [], banderas: {}, cerradas: {}, descanso: null, ajustePendiente: null, creado: new Date().toISOString(),
+      versionVista: APP_VERSION,
     };
   }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(CLAVE)); } catch { S = null; }
     if (!S || !S.ajustes) S = nuevoEstado();
-    S.registros ||= []; S.banderas ||= {}; S.ajustes.escalones ||= {};
+    S.registros ||= []; S.banderas ||= {}; S.cerradas ||= {}; S.ajustes.escalones ||= {};
+    if (S.versionVista == null) S.versionVista = S.ajustes.inicio ? 1 : APP_VERSION;
   }
   function guardar() {
     cache = new Map();
@@ -93,14 +117,12 @@
   const esExplosivo = (ej) => ej.tipo === 'Potencia' || ej.tipo === 'Pliometría';
   const escalon = (ej) => Number(S.ajustes.escalones[ej.id]) || ej.escalon_kg || 2.5;
   const corporal = (ej) => (ej.peso_corporal ? Number(S.ajustes.peso) || PLAN.atleta.peso_corporal_kg : 0);
-  const diaPorIso = (n) => PLAN.dias.find((d) => d.dia_semana_iso === n) || null;
-  const esBasquet = (n) => (PLAN.programa.dias_fijos_no_gimnasio || []).some((d) => d.dia_semana_iso === n);
-
-  function semanaDe(fecha) {
-    if (!S.ajustes.inicio) return null;
-    const a = lunes(parseISO(S.ajustes.inicio)); const b = lunes(fecha);
-    return Number(S.ajustes.semanaInicio) + Math.round((b - a) / (7 * 864e5));
-  }
+  // Cada semana son 4 sesiones en orden; no hay días fijos.
+  const sesiones = () => [...PLAN.dias].sort((a, b) => (a.sesion || a.dia_semana_iso) - (b.sesion || b.dia_semana_iso));
+  const nSesion = (dia) => sesiones().indexOf(dia) + 1;
+  const nombreCorto = (dia) => corto(dia.nombre).replace(' fuerza', '').replace(' y salto', '');
+  const esDePierna = (dia) => /pierna|salto/i.test(dia.nombre);
+  const claveSes = (w, diaId) => `${w}|${diaId}`;
 
   // ---------- Motor de progresión ----------
   const avanzar = (est, desde, hasta) => { let e = est; for (let w = desde; w < hasta; w++) if (PROGRESO.has(w)) e *= 1 + MEJORA; return e; };
@@ -114,6 +136,8 @@
       .sort((a, b) => a.semana - b.semana || a.fecha.localeCompare(b.fecha));
   }
   function piernasCansadas(r) {
+    const b = S.banderas[`s${claveSes(r.semana, r.dia_id)}`];
+    if (b) return b.piernas === 'Cansadas';
     if (r.dia_id !== 'miercoles') return false;
     const ayer = iso(sumarDias(parseISO(r.fecha), -1));
     return S.banderas[ayer]?.piernas === 'Cansadas';
@@ -231,14 +255,39 @@
     }
     return { ejs, bloques };
   }
-  function ctx() {
-    const fecha = hoy();
-    const semanaActual = semanaDe(fecha);
-    const semana = ui.semana ?? Math.min(12, Math.max(1, semanaActual ?? 1));
-    const dIso = ui.diaIso ?? diaIso(fecha);
-    return { fecha: hoyISO(), semanaActual, semana, diaIso: dIso, dia: diaPorIso(dIso) };
+  const registroDe = (id, c) => S.registros.find((r) => r.ejercicio_id === id && r.semana === c.semana && r.dia_id === c.dia.id);
+  // Estado de una sesión: pendiente, curso (empezada hoy), hecha o saltada.
+  // Una sesión empezada otro día y no terminada cuenta como hecha: se avanza a la siguiente.
+  function estadoSesion(w, dia) {
+    const marca = S.cerradas[claveSes(w, dia.id)];
+    if (marca === 'saltada') return 'saltada';
+    if (marca) return 'hecha';
+    const regs = S.registros.filter((r) => r.semana === w && r.dia_id === dia.id && r.series.length);
+    if (!regs.length) return 'pendiente';
+    const c = { semana: w, dia };
+    if (huecos(c).every((h) => hecho(h, c))) return 'hecha';
+    if (regs.every((r) => r.fecha < hoyISO())) return 'hecha';
+    return 'curso';
   }
-  const registroDe = (id, c) => S.registros.find((r) => r.ejercicio_id === id && r.fecha === c.fecha && r.dia_id === c.dia.id);
+  const cerrada = (e) => e === 'hecha' || e === 'saltada';
+  const semanaCompleta = (w) => sesiones().every((d) => cerrada(estadoSesion(w, d)));
+  // La semana en curso: la primera (desde la de inicio) que aún tiene sesiones sin hacer. 13 = plan terminado.
+  function semanaActual() {
+    if (!S.ajustes.inicio) return null;
+    for (let w = Math.max(1, Number(S.ajustes.semanaInicio) || 1); w <= 12; w++) if (!semanaCompleta(w)) return w;
+    return 13;
+  }
+  function proximaSesion(w) {
+    const ds = sesiones();
+    return ds.find((d) => estadoSesion(w, d) === 'curso') || ds.find((d) => estadoSesion(w, d) === 'pendiente') || null;
+  }
+  function ctx() {
+    const sa = semanaActual();
+    const semana = ui.semana ?? Math.min(12, Math.max(1, sa ?? 1));
+    const elegida = ui.diaId ? PLAN.dias.find((d) => d.id === ui.diaId) : null;
+    const dia = elegida || proximaSesion(semana) || sesiones()[sesiones().length - 1];
+    return { fecha: hoyISO(), semanaActual: sa, semana, dia, elegida: !!elegida };
+  }
   function huecos(c) {
     const out = [];
     for (const b of bloquesDe(c.dia).bloques) {
@@ -262,7 +311,6 @@
   // ---------- Pantalla: primera vez ----------
   function vistaInicio() {
     const sel = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
-    const f = S.ajustes.inicio || iso(lunes(hoy()));
     const opcion = (n, t, s) => `<button class="opcion${sel === n ? ' on' : ''}" data-a="inicioSemana" data-n="${n}" aria-pressed="${sel === n}">
         <span class="radio" aria-hidden="true"></span><span class="pila"><b>${t}</b><span class="nota">${s}</span></span></button>`;
     return `
@@ -276,23 +324,23 @@
       <h2 class="h2">¿Desde qué semana arrancas?</h2>
       ${opcion(1, 'Semana 1 · Reentrada', 'Un poco más suave (te sobran 3). Si vienes de una pausa.')}
       ${opcion(2, 'Semana 2 · Carga', 'Directo al plan (te sobran 2). Si ya vienes entrenando.')}
-      <div class="campos">
-        <label class="campo">Lunes de esa semana<input type="date" id="inicioFecha" value="${esc(f)}"></label>
-        <label class="campo">Peso corporal (kg)<input type="number" inputmode="decimal" step="0.5" id="inicioPeso" value="${esc(S.ajustes.peso)}"></label>
-      </div>
-      <p class="nota">Si eliges semana ${sel}, la semana que empieza el lunes que pongas será tu semana ${sel}.</p>
+      <label class="campo">Peso corporal (kg)<input type="number" inputmode="decimal" step="0.5" id="inicioPeso" value="${esc(S.ajustes.peso)}"></label>
+      <div class="aviso">${ICO.info}<span>Sin días fijos: cada semana son <b>4 sesiones en orden</b>. Entrena el día que puedas; cuando completas las 4, pasas a la semana siguiente.</span></div>
       <div class="empuje"></div>
       <button class="boton" data-a="empezar">Empezar</button>`;
   }
 
-  // ---------- Pantalla: hoy ----------
+  // ---------- Pantalla: hoy (la próxima sesión) ----------
   function vistaHoy() {
     const c = ctx();
     const ahora = hoy();
-    const chips = [1, 2, 3, 4, 5, 6, 7].map((n) => {
-      const d = diaPorIso(n);
-      const sub = d ? 'gym' : esBasquet(n) ? 'básquet' : '';
-      return `<button class="dia${n === c.diaIso ? ' sel' : ''}${n === diaIso(ahora) ? ' hoy' : ''}" data-a="dia" data-n="${n}" aria-pressed="${n === c.diaIso}" aria-label="${DIAS[n]}">${DIAS_C[n]}<small>${sub}</small></button>`;
+    const ds = sesiones();
+    const estados = ds.map((d) => estadoSesion(c.semana, d));
+    const chips = ds.map((d, i) => {
+      const e = estados[i];
+      const sub = e === 'hecha' ? 'Hecha' : e === 'saltada' ? 'Saltada' : e === 'curso' ? 'En curso' : 'Pendiente';
+      return `<button class="ses ${e}${d.id === c.dia.id ? ' sel' : ''}" data-a="sesion" data-id="${esc(d.id)}" aria-pressed="${d.id === c.dia.id}">
+          <span class="ses-n">${e === 'hecha' ? ICO.check : i + 1}</span><span class="ses-nombre">${esc(nombreCorto(d))}</span><small>${sub}</small></button>`;
     }).join('');
     const fase = PLAN.dias[0].ejercicios[1].semanas[c.semana - 1]?.fase || '';
     const objetivo = fase === 'Descarga' ? 'Suave: que te sobren 4' : fase === 'Reentrada' ? 'Que te sobren 3' : 'Que te sobren 2';
@@ -301,15 +349,21 @@
       const cl = w === c.semana ? 'actual' : c.semanaActual && w < c.semanaActual ? 'hecha' : f === 'Descarga' ? 'descarga' : f === 'Prueba' ? 'prueba' : '';
       return `<span class="${cl}"></span>`;
     }).join('');
-    let fueraDePlan = '';
-    if (c.semanaActual != null && c.semanaActual < 1) fueraDePlan = `<div class="aviso">${ICO.info}<span>Tu plan empieza el ${esc(fechaLarga(lunes(parseISO(S.ajustes.inicio))))}. Mientras, puedes mirar las semanas.</span></div>`;
-    if (c.semanaActual != null && c.semanaActual > 12) fueraDePlan = `<div class="aviso">${ICO.info}<span>¡Terminaste las 12 semanas! Mira tu progreso y pásale tus datos a Claude para armar el siguiente bloque.</span></div>`;
+    const enCurso = c.semanaActual >= 1 && c.semanaActual <= 12;
+    let avisos = '';
+    if (c.semanaActual > 12) avisos += `<div class="aviso">${ICO.info}<span>¡Terminaste las 12 semanas! Mira tu progreso y pásale tus datos a Claude para armar el siguiente bloque.</span></div>`;
+    else if (c.semana !== c.semanaActual) avisos += `<div class="aviso">${ICO.info}<span>Estás mirando la semana ${c.semana}; tu semana en curso es la ${c.semanaActual}. Lo que anotes aquí se guarda en la semana ${c.semana}.</span></div>`;
+    if (S.versionVista < APP_VERSION && S.ajustes.inicio) {
+      const items = Object.entries(NOVEDADES).filter(([v]) => Number(v) > S.versionVista).flatMap(([, xs]) => xs);
+      avisos = `<div class="tarjeta tinta pila g8"><span class="etiqueta">Novedades · versión ${APP_VERSION}</span>
+        <ul class="novedades">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <button class="chico" data-a="novedadesOk">Entendido</button></div>` + avisos;
+    }
     const cab = `
       <div class="barra">
         <span class="fecha">${esc(fechaLarga(ahora))}</span>
         <div class="fila"><a class="icono" href="#/progreso" aria-label="Progreso">${ICO.graf}</a><a class="icono" href="#/datos" aria-label="Datos y ajustes">${ICO.ajustes}</a></div>
-      </div>
-      <div class="dias" role="group" aria-label="Elegir día">${chips}</div>`;
+      </div>`;
     const semanaCtl = `
       <div class="fila envuelve">
         <button class="pastilla tinta" data-a="semana" data-d="-1" aria-label="Semana anterior">‹</button>
@@ -318,12 +372,11 @@
         <span class="pastilla">${esc(fase)}</span>
         <span class="pastilla durazno">${objetivo}</span>
       </div>
-      <div class="pila"><div class="tira" aria-hidden="true">${tira}</div><span class="nota">Semanas 4 y 8: descarga · Semana 12: prueba${c.semanaActual !== c.semana && c.semanaActual >= 1 && c.semanaActual <= 12 ? ` · <button class="pastilla lavanda" data-a="semanaHoy">Volver a la semana ${c.semanaActual}</button>` : ''}</span></div>`;
+      <div class="pila"><div class="tira" aria-hidden="true">${tira}</div><span class="nota">Semanas 4 y 8: descarga · Semana 12: prueba${enCurso && c.semanaActual !== c.semana ? ` · <button class="pastilla lavanda" data-a="semanaHoy">Volver a la semana ${c.semanaActual}</button>` : ''}</span></div>
+      <div class="sesiones" role="group" aria-label="Sesiones de la semana ${c.semana}">${chips}</div>`;
 
-    if (!c.dia) {
-      if (esBasquet(c.diaIso)) return cab + vistaBasquet(c);
-      return cab + vistaDescansoDia(c);
-    }
+    const estado = estadoSesion(c.semana, c.dia);
+    const proxima = proximaSesion(c.semana);
     const hs = huecos(c);
     const hechos = hs.filter((h) => hecho(h, c));
     const sig = hs.find((h) => !hecho(h, c));
@@ -353,38 +406,30 @@
       ? `<div class="pila"><div class="fila entre nota"><b>${hechos.length} de ${hs.length} series</b><span>${ejs.filter((e) => (registroDe(e.id, c)?.series.length || 0) >= presc(e.id, c.semana).series).length} de ${ejs.length} ejercicios</span></div>
          <div class="avance" data-cols="${hs.length}" aria-hidden="true">${hs.map((h) => `<span class="${hecho(h, c) ? 'ok' : sig && h === sig ? 'ahora' : ''}"></span>`).join('')}</div></div>`
       : '';
-    const cta = sig
-      ? `<a class="boton" href="#/serie/${encodeURIComponent(sig.id)}/${sig.n}">${hechos.length ? `Seguir: ${esc(corto(EJ[sig.id].ej.nombre))}` : 'Empezar'} ${ICO.flecha}</a>`
-      : `<a class="boton tinta" href="#/resumen">Ver el resumen de hoy</a>`;
+    const bandera = S.banderas[`s${claveSes(c.semana, c.dia.id)}`]?.piernas;
+    const btnP = (t) => `<button class="chico${bandera === t ? ' on' : ''}" data-a="piernas" data-v="${t}" aria-pressed="${bandera === t}">${t}</button>`;
+    const basquet = esDePierna(c.dia) && !cerrada(estado)
+      ? `<div class="tarjeta durazno pila g8"><b>¿Vienes de jugar básquet?</b><span class="nota">Cuéntale a la app cómo llegan tus piernas. Si llegas cansado, no tomará un día pesado como retroceso.</span><div class="botones3">${btnP('Frescas')}${btnP('Normal')}${btnP('Cansadas')}</div></div>`
+      : '';
+    let etiqueta;
+    if (estado === 'hecha') etiqueta = `Sesión ${nSesion(c.dia)} de 4 · ya la hiciste`;
+    else if (estado === 'saltada') etiqueta = `Sesión ${nSesion(c.dia)} de 4 · la saltaste`;
+    else if (proxima && proxima.id === c.dia.id) etiqueta = `Te toca · sesión ${nSesion(c.dia)} de 4`;
+    else etiqueta = `Sesión ${nSesion(c.dia)} de 4 · fuera de orden`;
+    let cta;
+    if (estado === 'saltada') cta = `<button class="boton" data-a="noSaltar" data-id="${esc(c.dia.id)}">Ya no saltarla</button>`;
+    else if (sig && estado !== 'hecha') cta = `<a class="boton" href="#/serie/${encodeURIComponent(sig.id)}/${sig.n}">${hechos.length ? `Seguir: ${esc(corto(EJ[sig.id].ej.nombre))}` : 'Empezar'} ${ICO.flecha}</a>`;
+    else cta = `<a class="boton tinta" href="#/resumen">Ver el resumen</a>`;
+    let extra = '';
+    if (estado === 'hecha' && proxima) extra = `<button class="boton blanco" data-a="sesion" data-id="${esc(proxima.id)}">Ir a la próxima: ${esc(proxima.nombre)}</button>`;
+    else if (estado === 'curso') extra = `<button class="boton blanco" data-a="terminarSesion" data-id="${esc(c.dia.id)}">Terminar la sesión aquí</button>`;
+    else if (estado === 'pendiente') extra = `<button class="boton blanco" data-a="saltar" data-id="${esc(c.dia.id)}">Saltar esta sesión</button>`;
     return `${cab}
-      <div class="pila"><span class="etiqueta">${c.diaIso === diaIso(ahora) ? 'Hoy te toca' : `El ${minus(DIAS[c.diaIso])} toca`}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1></div>
-      ${semanaCtl}${fueraDePlan}${avance}
+      ${avisos}
+      <div class="pila"><span class="etiqueta">${etiqueta}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1></div>
+      ${semanaCtl}${basquet}${avance}
       <div class="lista">${items}</div>
-      <div class="empuje"></div>${cta}`;
-  }
-
-  function vistaBasquet(c) {
-    const f = c.diaIso === diaIso(hoy()) ? hoyISO() : null;
-    const actual = f ? S.banderas[f]?.piernas : null;
-    const manana = diaPorIso(c.diaIso + 1);
-    const btn = (t) => `<button class="chico${actual === t ? ' on' : ''}" data-a="piernas" data-v="${t}" aria-pressed="${actual === t}">${t}</button>`;
-    return `
-      <div class="pelota"><svg viewBox="0 0 100 100" role="img" aria-label="Pelota de básquet" fill="#FF8A57" stroke="#15192B" stroke-width="3.2" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M6 50h88" fill="none"/><path d="M50 6v88" fill="none"/><path d="M19 18c12 10 18 20 18 32s-6 22-18 32" fill="none"/><path d="M81 18c-12 10-18 20-18 32s6 22 18 32" fill="none"/></svg></div>
-      <div class="pila"><b>${f ? 'Hoy no hay gimnasio' : 'Ese día no hay gimnasio'}</b><h1 class="titulo">Básquet</h1><span>${esc(PLAN.programa.dias_fijos_no_gimnasio[0].actividad)}. A disfrutarlo.</span></div>
-      ${f ? `<div class="tarjeta tinta pila g8"><b>¿Cómo quedaron tus piernas?</b><span class="nota">Mañana toca pierna. Si llegas cansado, la app no tomará un día pesado como retroceso.</span><div class="botones3">${btn('Frescas')}${btn('Normal')}${btn('Cansadas')}</div></div>` : ''}
-      <div class="empuje"></div>
-      ${manana ? `<button class="tarjeta fila entre item" data-a="dia" data-n="${c.diaIso + 1}"><span class="pila"><span class="nota">${f ? 'Mañana' : 'Al día siguiente'}</span><b class="h2">${esc(manana.nombre)}</b><span class="nota">${manana.ejercicios.length} ejercicios</span></span>${ICO.flecha}</button>` : ''}`;
-  }
-
-  function vistaDescansoDia(c) {
-    let n = c.diaIso; let prox = null;
-    for (let i = 1; i <= 7 && !prox; i++) { n = (n % 7) + 1; prox = diaPorIso(n); }
-    return `
-      <div class="pila"><span class="etiqueta">${c.diaIso === diaIso(hoy()) ? 'Hoy' : DIAS[c.diaIso]}</span><h1 class="titulo">Descanso</h1>
-      <p class="nota">Hoy no hay sesión. Descansar también es parte del plan: es cuando el cuerpo asienta lo que entrenaste.</p></div>
-      <div class="aviso">${ICO.info}<span>¿Se te movió un día? Toca arriba el día que quieras hacer y regístralo hoy.</span></div>
-      <div class="empuje"></div>
-      ${prox ? `<button class="tarjeta fila entre item" data-a="dia" data-n="${n}"><span class="pila"><span class="nota">Próxima sesión · ${DIAS[n]}</span><b class="h2">${esc(prox.nombre)}</b><span class="nota">${prox.ejercicios.length} ejercicios</span></span>${ICO.flecha}</button>` : ''}`;
+      <div class="empuje"></div>${cta}${extra}`;
   }
 
   // ---------- Pantalla: registrar una serie ----------
@@ -416,7 +461,8 @@
 
   function vistaSerie(id, n) {
     const c = ctx();
-    if (!EJ[id] || !c.dia || EJ[id].dia.id !== c.dia.id) { ui.diaIso = EJ[id]?.dia.dia_semana_iso ?? null; if (!EJ[id]) return vistaHoy(); }
+    if (!EJ[id]) return vistaHoy();
+    if (EJ[id].dia.id !== c.dia.id) ui.diaId = EJ[id].dia.id;
     const c2 = ctx(); const { ej } = EJ[id]; const p = presc(id, c2.semana);
     n = Math.max(1, Math.min(p.series, Number(n) || 1));
     const b = borrador(id, n, c2);
@@ -463,6 +509,7 @@
       <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
       <div class="pila"><span class="etiqueta">Serie ${n} de ${p.series}${ej.superserie ? ` · Superserie ${esc(ej.superserie)}` : ''}${p.fase !== 'Carga' ? ` · ${esc(p.fase)}` : ''}</span>
         <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1><span class="sub">Plan: ${esc(dosis(ej, p))} · descanso ${esc(minus(ej.descanso))}</span></div>
+      ${window.ENTRENO_GUIAS?.guia(id) ? `<a class="como" href="#/guia/${encodeURIComponent(id)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}
       ${ej.nota ? `<div class="aviso">${esExplosivo(ej) ? ICO.rayo : ICO.info}<span>${esc(ej.nota)}</span></div>` : ''}
       <div class="medidas">${medidas}</div>
       ${pregunta}
@@ -477,6 +524,7 @@
     despertarAudio();
     let r = registroDe(id, c);
     if (!r) { r = { fecha: c.fecha, semana: c.semana, dia_id: c.dia.id, ejercicio_id: id, series: [], comentario: null }; S.registros.push(r); }
+    ui.diaId = c.dia.id;
     const serie = { n, kg: b.kg ?? null, reps: b.reps, rir_real: esRIR(ej) ? SENS[b.sens].rir : null, hora: Date.now() };
     if (esRIR(ej)) serie.sensacion = SENS[b.sens].t;
     if (esExplosivo(ej)) serie.explosiva = b.sens === 'ok';
@@ -558,7 +606,12 @@
         <div class="reloj-texto"><span class="reloj-num" id="relojNum" role="timer">${reloj(restante())}</span><span class="reloj-sub" id="relojSub">de ${reloj(d.total)}</span></div></div>
       <div class="botones3"><button class="chico" data-a="tiempo" data-d="-15">−15 s</button><button class="chico" data-a="pausa" id="pausaBtn">${d.pausa != null ? 'Seguir' : 'Pausa'}</button><button class="chico" data-a="tiempo" data-d="30">+30 s</button></div>
       <div class="empuje"></div>
-      ${ej ? `<div class="tarjeta pila"><span class="nota"><b>Próxima</b></span><b class="h2">${esc(ej.nombre)}</b><span class="nota">Serie ${s.n} de ${p.series} · ${esc(cortaDosis(ej, p))}</span></div>` : ''}
+      ${ej ? (() => {
+        const g = window.ENTRENO_GUIAS?.guia(s.id);
+        return `<div class="tarjeta fila g12">${g ? `<svg class="figura mini" data-figura="${esc(g.fig)}" aria-hidden="true"></svg>` : ''}
+          <div class="pila"><span class="nota"><b>Próxima</b></span><b class="h2">${esc(ej.nombre)}</b><span class="nota">Serie ${s.n} de ${p.series} · ${esc(cortaDosis(ej, p))}</span>
+          ${g ? `<a class="como" href="#/guia/${encodeURIComponent(s.id)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}</div></div>`;
+      })() : ''}
       <span class="nota centro">Vibra al terminar si tienes la app abierta.</span>
       <button class="boton" data-a="listo">Ya estoy listo</button>`;
   }
@@ -589,15 +642,36 @@
     } catch { /* sin audio */ }
   }
 
+  // ---------- Guía de técnica ----------
+  function vistaGuia(id) {
+    if (!EJ[id]) { ir('#/hoy'); return ''; }
+    const { ej } = EJ[id]; const g = window.ENTRENO_GUIAS?.guia(id);
+    const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${ej.nombre} técnica`)}`;
+    return `
+      <div class="barra"><button class="volver" data-a="volverGuia">${ICO.atras} Volver</button><span class="etiqueta">Cómo se hace</span></div>
+      <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1>
+      ${g ? `<div class="tarjeta figura-caja"><svg class="figura" data-figura="${esc(g.fig)}" role="img" aria-label="Dibujo animado de ${esc(ej.nombre)}"></svg></div>
+        <p class="sub"><b>Trabaja:</b> ${esc(g.trabaja)}</p>
+        <ol class="pasos">${g.pasos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+        <div class="aviso evita">${ICO.alerta}<span><b>Evita:</b> ${esc(g.evita)}</span></div>` : '<p class="nota">Aún no hay guía para este ejercicio.</p>'}
+      ${ej.nota ? `<div class="aviso">${ICO.info}<span>${esc(ej.nota)}</span></div>` : ''}
+      <a class="boton blanco" href="${esc(video)}" target="_blank" rel="noopener">Ver videos en YouTube ${ICO.flecha}</a>
+      <div class="empuje"></div>
+      <button class="boton" data-a="volverGuia">Entendido</button>`;
+  }
+
   // ---------- Resumen de la sesión ----------
   function vistaResumen() {
     const c = ctx();
     if (!c.dia) { ir('#/hoy'); return ''; }
-    const regs = S.registros.filter((r) => r.fecha === c.fecha && r.dia_id === c.dia.id);
+    const regs = S.registros.filter((r) => r.semana === c.semana && r.dia_id === c.dia.id);
     const series = regs.flatMap((r) => r.series);
     const horas = series.map((s) => s.hora).filter(Boolean);
     const minutos = horas.length > 1 ? Math.max(1, Math.round((Math.max(...horas) - Math.min(...horas)) / 60000)) : 0;
-    const sesiones = new Set(S.registros.map((r) => r.fecha + r.dia_id)).size;
+    const total = new Set(S.registros.map((r) => claveSes(r.semana, r.dia_id))).size;
+    const completa = semanaCompleta(c.semana);
+    const sigSem = c.semana + 1;
+    const faseSig = sigSem <= 12 ? PLAN.dias[0].ejercicios[1].semanas[sigSem - 1].fase : '';
     const conteo = { mf: 0, b: 0, j: 0, l: 0 };
     for (const s of series) for (const [k, o] of Object.entries(SENS)) if (s.sensacion === o.t) conteo[k]++;
     const totalS = Object.values(conteo).reduce((a, b) => a + b, 0);
@@ -620,16 +694,17 @@
     }).join('');
     const rep = (k, cl) => `<span class="${cl}" data-flex="${conteo[k]}"></span>`;
     return `
-      <div class="tarjeta azul pila g8"><span class="nota">${esc(DIAS[c.diaIso])} · ${esc(c.dia.nombre)} · Semana ${c.semana}</span>
+      <div class="tarjeta azul pila g8"><span class="nota">Sesión ${nSesion(c.dia)} de 4 · ${esc(c.dia.nombre)} · Semana ${c.semana}</span>
         <h1 class="titulo">${series.length ? '¡Sesión terminada!' : 'Aún no hay series hoy'}</h1>
-        <div class="cifras"><div class="cifra"><b>${series.length}</b><span>series</span></div><div class="cifra"><b>${minutos || '–'}</b><span>minutos</span></div><div class="cifra"><b>${sesiones}</b><span>${sesiones === 1 ? 'sesión en total' : 'sesiones en total'}</span></div></div></div>
+        <div class="cifras"><div class="cifra"><b>${series.length}</b><span>series</span></div><div class="cifra"><b>${minutos || '–'}</b><span>minutos</span></div><div class="cifra"><b>${total}</b><span>${total === 1 ? 'sesión en total' : 'sesiones en total'}</span></div></div></div>
+      ${completa && series.length ? `<div class="tarjeta durazno pila"><b class="h2">¡Semana ${c.semana} completa!</b><span class="nota">${sigSem <= 12 ? `Tu próxima sesión ya es de la semana ${sigSem}${faseSig ? ` (${esc(minus(faseSig))})` : ''}.` : 'Terminaste las 12 semanas. ¡Enorme!'}</span></div>` : ''}
       ${totalS ? `<div class="tarjeta pila g8"><b>Cómo te sentiste en ${totalS} series</b>
         <div class="reparto" aria-hidden="true">${rep('mf', 's-mf')}${rep('b', 's-b')}${rep('j', 's-j')}${rep('l', 's-l')}</div>
         <div class="leyenda"><span><i class="s-mf"></i>Muy fácil · ${conteo.mf}</span><span><i class="s-b"></i>Bien · ${conteo.b}</span><span><i class="s-j"></i>Justo · ${conteo.j}</span><span><i class="s-l"></i>Al límite · ${conteo.l}</span></div></div>` : ''}
       <div class="tarjeta cambios"><b>Cambios en tu plan</b>${filas}</div>
       <div class="empuje"></div>
       <button class="boton" data-a="copiar">Copiar resumen para Claude</button>
-      <a class="boton blanco" href="#/hoy">Listo</a>`;
+      <button class="boton blanco" data-a="listoResumen">Listo</button>`;
   }
 
   // ---------- Progreso ----------
@@ -685,7 +760,7 @@
   function textoClaude() {
     const c = ctx(); const L = [];
     L.push(`Resumen de mi entrenamiento (app Entreno) · ${fechaCorta(hoyISO())}/${hoy().getFullYear()}`);
-    L.push(`Plan: ${PLAN.programa.nombre} (versión ${PLAN.version}). Semana actual: ${c.semanaActual ?? '–'} de 12. Peso corporal: ${num(S.ajustes.peso)} kg. Ajuste automático: ${S.ajustes.modo}.`);
+    L.push(`Plan: ${PLAN.programa.nombre} (versión ${PLAN.version}), 4 sesiones por semana en orden, sin días fijos. Semana actual: ${c.semanaActual ?? '–'} de 12. Peso corporal: ${num(S.ajustes.peso)} kg. Ajuste automático: ${S.ajustes.modo}.`);
     L.push('Cómo leer: "sobraban" = reps en reserva (RIR) que marqué. Muy fácil = 4+, Bien = 3, Justo = 2, Al límite = 0–1.');
     L.push('');
     L.push('Básicos · 1RM estimado al inicio → hoy · meta semana 12 (plan original → ahora):');
@@ -708,10 +783,15 @@
     for (const r of regs) {
       const ej = EJ[r.ejercicio_id]?.ej; if (!ej) continue;
       const s = r.series.map((x) => `${x.kg != null ? (ej.peso_corporal ? '+' + num(x.kg) : num(x.kg)) : '-'}×${x.reps}${x.rir_real != null ? ` (sobraban ${x.rir_real >= 4 ? '4+' : x.rir_real < 1 ? '0-1' : num(x.rir_real)})` : x.explosiva === false ? ' (corté antes)' : x.explosiva ? ' (explosiva)' : ''}`).join(', ');
-      L.push(`${fechaCorta(r.fecha)} S${r.semana} ${r.dia_id} · ${ej.nombre}: ${s}${r.ignorar_ajuste ? ' [mantuve el plan anterior]' : ''}`);
+      L.push(`${fechaCorta(r.fecha)} S${r.semana} ${EJ[r.ejercicio_id].dia.nombre} · ${ej.nombre}: ${s}${r.ignorar_ajuste ? ' [mantuve el plan anterior]' : ''}`);
     }
-    const ban = Object.entries(S.banderas).filter(([, v]) => v.piernas).map(([f, v]) => `${fechaCorta(f)}: piernas ${v.piernas.toLowerCase()} tras el básquet`);
+    const ban = Object.entries(S.banderas).filter(([, v]) => v.piernas).map(([k, v]) => {
+      if (k.startsWith('s')) { const [w, d] = k.slice(1).split('|'); return `S${w} ${PLAN.dias.find((x) => x.id === d)?.nombre || d}: piernas ${v.piernas.toLowerCase()} por el básquet`; }
+      return `${fechaCorta(k)}: piernas ${v.piernas.toLowerCase()} tras el básquet`;
+    });
     if (ban.length) { L.push(''); L.push('Notas: ' + ban.join('; ')); }
+    const salt = Object.entries(S.cerradas).filter(([, v]) => v === 'saltada').map(([k]) => { const [w, d] = k.split('|'); return `S${w} ${PLAN.dias.find((x) => x.id === d)?.nombre || d}`; });
+    if (salt.length) L.push('Sesiones saltadas: ' + salt.join('; '));
     return L.join('\n');
   }
   async function copiar(txt) {
@@ -753,7 +833,7 @@
     const regs = new Map();
     for (const f of filas) {
       if (!f[idx('fecha')]) continue;
-      const key = `${f[idx('fecha')]}|${f[idx('dia_id')]}|${f[idx('ejercicio_id')]}`;
+      const key = `${f[idx('semana')]}|${f[idx('dia_id')]}|${f[idx('ejercicio_id')]}`;
       if (!regs.has(key)) regs.set(key, { fecha: f[idx('fecha')], semana: Number(f[idx('semana')]), dia_id: f[idx('dia_id')], ejercicio_id: f[idx('ejercicio_id')], series: [], comentario: f[idx('comentario')] || null, ignorar_ajuste: f[idx('ignorar_ajuste')] === 'true' });
       const nb = (x) => (x === '' || x == null ? null : Number(x));
       const s = { n: Number(f[idx('serie')]), kg: nb(f[idx('kg')]), reps: Number(f[idx('reps')]), rir_real: nb(f[idx('rir_real')]) };
@@ -776,13 +856,14 @@
         S.registros = nuevos.filter((r) => r && r.ejercicio_id && Array.isArray(r.series));
         if (ajustes) S.ajustes = { ...S.ajustes, ...ajustes };
         if (banderas) S.banderas = banderas;
+        if (!archivo.name.toLowerCase().endsWith('.csv')) S.cerradas = JSON.parse(txt).cerradas || S.cerradas;
         guardar(); toast('Datos importados.'); render();
       } catch { toast('No pude leer ese archivo. Usa uno exportado desde esta app.'); }
     };
     fr.readAsText(archivo);
   }
   function exportarJSON() {
-    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, registros: S.registros }, null, 2);
+    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, cerradas: S.cerradas, registros: S.registros }, null, 2);
   }
   function vistaDatos() {
     const a = S.ajustes;
@@ -800,16 +881,16 @@
       <input type="file" id="archivo" accept=".json,.csv,application/json,text/csv" hidden>
       <span class="nota">Todo se guarda solo en este celular. ${ult} Si borras los datos de Chrome, se pierden: baja un respaldo de vez en cuando.</span>
       <h2 class="h2">Ajustes</h2>
+      <span class="nota">Vas en la semana ${Math.min(12, semanaActual() || 1)}. Avanza sola cuando completas (o saltas) las 4 sesiones.</span>
       <div class="ajustes">
-        <label class="ajuste"><span>Lunes de inicio</span><input type="date" data-c="inicio" value="${esc(a.inicio || '')}"></label>
-        <label class="ajuste"><span>Esa semana fue la</span><select data-c="semanaInicio">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${Number(a.semanaInicio) === i + 1 ? ' selected' : ''}>Semana ${i + 1}</option>`).join('')}</select></label>
+        <label class="ajuste"><span>Empezaste en la</span><select data-c="semanaInicio">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${Number(a.semanaInicio) === i + 1 ? ' selected' : ''}>Semana ${i + 1}</option>`).join('')}</select></label>
         <label class="ajuste"><span>Peso corporal (kg)</span><input type="number" inputmode="decimal" step="0.5" data-c="peso" value="${esc(a.peso)}"></label>
         <label class="ajuste"><span>Ajuste automático</span><select data-c="modo"><option value="moderado"${a.modo === 'moderado' ? ' selected' : ''}>Moderado</option><option value="conservador"${a.modo === 'conservador' ? ' selected' : ''}>Conservador</option></select></label>
         <label class="ajuste"><span>Avisarme cuando cambie el plan</span><input type="checkbox" data-c="avisos"${a.avisos ? ' checked' : ''}></label>
       </div>
       <details class="desplegable"><summary>Escalones de peso por ejercicio</summary><p class="nota">Lo mínimo que puedes subir con tus discos o la máquina.</p>${pasos}</details>
       <button class="boton peligro" data-a="borrarTodo">Borrar todos mis datos</button>
-      <p class="nota centro">Plan versión ${esc(PLAN.version)} · ${esc((PLAN.cambios || []).join(' '))}</p>`;
+      <p class="nota centro">App versión ${APP_VERSION} · Plan versión ${esc(PLAN.version)}<br>${esc((PLAN.cambios || []).join(' '))}</p>`;
   }
 
   // ---------- Pintar ----------
@@ -826,12 +907,14 @@
       case 'resumen': html = vistaResumen(); break;
       case 'progreso': html = vistaProgreso(); break;
       case 'datos': html = vistaDatos(); break;
+      case 'guia': html = vistaGuia(r.args[0]); break;
       default: html = vistaHoy();
-        if (!ctx().dia && esBasquet(ctx().diaIso)) tema = 'naranja';
     }
     if (!html) return;
     $app.className = `app ${tema}`; document.body.className = tema;
     $app.innerHTML = html;
+    if (r.nombre !== 'guia') ui.previo = location.hash || '#/hoy';
+    window.ENTRENO_GUIAS?.iniciar($app);
     $app.querySelectorAll('[data-flex]').forEach((el) => { el.style.flexGrow = el.dataset.flex; });
     $app.querySelectorAll('.avance[data-cols]').forEach((el) => { el.style.gridTemplateColumns = `repeat(${el.dataset.cols}, minmax(0, 1fr))`; });
     clearInterval(ui.reloj); ui.reloj = null;
@@ -850,17 +933,30 @@
   const acciones = {
     inicioSemana: (d) => { ui.inicioSemana = Number(d.n); render(); },
     empezar: () => {
-      const f = document.getElementById('inicioFecha').value; const p = Number(String(document.getElementById('inicioPeso').value).replace(',', '.'));
-      if (!f) { toast('Elige la fecha de inicio.'); return; }
-      S.ajustes.inicio = iso(lunes(parseISO(f))); S.ajustes.semanaInicio = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
+      const p = Number(String(document.getElementById('inicioPeso').value).replace(',', '.'));
+      S.ajustes.inicio = hoyISO(); S.ajustes.semanaInicio = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
       if (p > 30 && p < 250) S.ajustes.peso = p;
-      guardar(); ui.semana = null; ui.diaIso = null; ir('#/hoy');
+      guardar(); ui.semana = null; ui.diaId = null; ir('#/hoy');
       if (navigator.storage?.persist) navigator.storage.persist();
     },
-    dia: (d) => { ui.diaIso = Number(d.n) === diaIso(hoy()) ? null : Number(d.n); if (location.hash !== '#/hoy') ir('#/hoy'); else render(); },
-    semana: (d) => { const c = ctx(); ui.semana = Math.min(12, Math.max(1, c.semana + Number(d.d))); render(); },
-    semanaHoy: () => { ui.semana = null; render(); },
-    piernas: (d) => { const f = hoyISO(); S.banderas[f] = { ...(S.banderas[f] || {}), piernas: d.v }; guardar(); render(); },
+    sesion: (d) => { ui.diaId = d.id; if (location.hash !== '#/hoy') ir('#/hoy'); else { render(); window.scrollTo(0, 0); } },
+    semana: (d) => { const c = ctx(); ui.semana = Math.min(12, Math.max(1, c.semana + Number(d.d))); ui.diaId = null; render(); },
+    semanaHoy: () => { ui.semana = null; ui.diaId = null; render(); },
+    piernas: (d) => { const c = ctx(); const k = `s${claveSes(c.semana, c.dia.id)}`; S.banderas[k] = { ...(S.banderas[k] || {}), piernas: d.v }; guardar(); render(); },
+    saltar: (d) => {
+      const c = ctx(); const dia = PLAN.dias.find((x) => x.id === d.id);
+      if (!dia || !confirm(`¿Saltar «${dia.nombre}» de la semana ${c.semana}? Si era la última que faltaba, pasas a la semana siguiente.`)) return;
+      S.cerradas[claveSes(c.semana, dia.id)] = 'saltada'; guardar(); ui.diaId = null; toast('Sesión saltada.'); render();
+    },
+    noSaltar: (d) => { const c = ctx(); delete S.cerradas[claveSes(c.semana, d.id)]; guardar(); ui.diaId = d.id; render(); },
+    terminarSesion: (d) => {
+      const c = ctx();
+      if (!confirm('¿Terminar la sesión aquí? Lo que anotaste queda guardado y pasas a la siguiente.')) return;
+      S.cerradas[claveSes(c.semana, d.id)] = 'hecha'; guardar(); ir('#/resumen');
+    },
+    listoResumen: () => { ui.diaId = null; ui.semana = null; ir('#/hoy'); },
+    novedadesOk: () => { S.versionVista = APP_VERSION; guardar(); render(); },
+    volverGuia: () => ir(ui.previo && ui.previo !== location.hash ? ui.previo : '#/hoy'),
     kg: (d) => { const b = ui.borrador; if (!b) return; b.kg = Math.max(0, red((b.kg || 0) + Number(d.d))); render(); },
     reps: (d) => { const b = ui.borrador; if (!b) return; b.reps = Math.max(0, b.reps + Number(d.d)); render(); },
     sens: (d) => { if (ui.borrador) { ui.borrador.sens = d.v; render(); } },
@@ -900,7 +996,6 @@
     },
   };
   const cambios = {
-    inicio: (v) => { if (v) S.ajustes.inicio = iso(lunes(parseISO(v))); },
     semanaInicio: (v) => { S.ajustes.semanaInicio = Number(v); },
     peso: (v) => { const p = Number(String(v).replace(',', '.')); if (p > 30 && p < 250) S.ajustes.peso = p; },
     modo: (v) => { S.ajustes.modo = v; },
@@ -920,10 +1015,59 @@
   window.addEventListener('hashchange', render);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
+    // Al volver a la app, busca una versión nueva (como mucho cada 30 minutos).
+    if (ui.sw && Date.now() - (ui.swRevisado || 0) > 30 * 60e3) { ui.swRevisado = Date.now(); ui.sw.update().catch(() => {}); }
     const r = ruta().nombre;
     if (r === 'descanso') tic(); else if (r === 'hoy') render();
     pantallaEncendida(r === 'serie' || r === 'descanso');
   });
+
+  // ---------- Bienvenida ----------
+  function bienvenida() {
+    const ultima = Math.max(0, ...S.registros.flatMap((r) => r.series.map((x) => x.hora || 0)));
+    if (Date.now() - ultima < 2 * 3600e3) return; // en plena sesión: directo a lo tuyo
+    const h = hoy().getHours();
+    const saludo = h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+    const nombre = PLAN.atleta?.nombre ? `, ${esc(PLAN.atleta.nombre)}` : '';
+    let tarjeta;
+    if (!S.ajustes.inicio) tarjeta = '<span class="bv-sub">Tu plan de 12 semanas que se ajusta solo con lo que anotas.</span>';
+    else {
+      const sa = semanaActual();
+      if (sa > 12) tarjeta = '<b class="bv-grande">¡Plan terminado!</b><span class="bv-sub">Mira tu progreso y arma el siguiente bloque con Claude.</span>';
+      else {
+        const d = proximaSesion(sa) || sesiones()[0];
+        const fase = PLAN.dias[0].ejercicios[1].semanas[sa - 1]?.fase || '';
+        const hechas = sesiones().filter((x) => cerrada(estadoSesion(sa, x))).length;
+        tarjeta = `<span class="bv-sub">Te toca</span><b class="bv-grande">${esc(d.nombre)}</b>
+          <span class="bv-sub">Semana ${sa} de 12 · ${esc(fase)} · sesión ${nSesion(d)} de 4</span>
+          <span class="bv-puntos" aria-hidden="true">${sesiones().map((_, i) => `<i class="${i < hechas ? 'lleno' : ''}"></i>`).join('')}</span>`;
+      }
+    }
+    const div = document.createElement('div');
+    div.className = 'bienvenida'; div.setAttribute('role', 'dialog'); div.setAttribute('aria-label', 'Bienvenida');
+    div.innerHTML = `
+      <img class="bv-logo" src="/entreno/icons/icon-192.png" alt="" width="96" height="96">
+      <p class="bv-hola">${saludo}${nombre}</p>
+      <div class="bv-tarjeta">${tarjeta}</div>
+      <p class="bv-tip">${ICO.rayo}<span>${esc(CONSEJOS[Math.floor(Math.random() * CONSEJOS.length)])}</span></p>
+      <button class="boton" type="button">${S.ajustes.inicio ? 'Vamos' : 'Empezar'} ${ICO.flecha}</button>
+      <span class="bv-barra" aria-hidden="true"><span></span></span>`;
+    document.body.appendChild(div);
+    let fuera = false;
+    const cerrar = () => { if (fuera) return; fuera = true; div.classList.add('fuera'); setTimeout(() => div.remove(), 350); };
+    div.addEventListener('click', cerrar);
+    setTimeout(cerrar, 5000);
+  }
+
+  // ---------- Versión nueva ----------
+  function avisoVersion() {
+    if (document.getElementById('nuevaVersion')) return;
+    const d = document.createElement('div');
+    d.id = 'nuevaVersion'; d.className = 'version-nueva'; d.setAttribute('role', 'status');
+    d.innerHTML = '<span><b>Hay una versión nueva de la app.</b> Tus datos se mantienen.</span><button class="chico" type="button">Actualizar</button>';
+    d.querySelector('button').addEventListener('click', () => location.reload());
+    document.body.appendChild(d);
+  }
 
   // ---------- Arranque ----------
   async function arrancar() {
@@ -933,11 +1077,16 @@
     } catch {
       $app.innerHTML = '<p class="cargando">No pude cargar el plan. Abre la app una vez con internet.</p>'; return;
     }
-    indexar(); cargar(); render();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/entreno/sw.js', { scope: '/entreno/' }).catch(() => {});
+    indexar(); cargar(); render(); bienvenida();
+    if ('serviceWorker' in navigator) {
+      // Si ya había una versión instalada y entra otra, se avisa para recargar.
+      const habia = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia) avisoVersion(); });
+      navigator.serviceWorker.register('/entreno/sw.js', { scope: '/entreno/' }).then((reg) => { ui.sw = reg; ui.swRevisado = Date.now(); }).catch(() => {});
+    }
   }
   arrancar();
 
   // Solo para pruebas automáticas: expone el motor de cálculo sin tocar la interfaz.
-  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN };
+  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN, semanaActual: () => semanaActual(), avisoVersion };
 })();

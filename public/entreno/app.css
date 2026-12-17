@@ -259,3 +259,68 @@ button.tarjeta { border: none; width: 100%; text-align: left; }
 .naranja .fecha { color: var(--tinta); }
 .naranja .dia small { color: var(--tenue); }
 .naranja .dia.sel small { color: var(--lila); }
+
+/* Muñeco de las guías */
+svg.figura { width: 100%; height: auto; display: block; }
+.f-suelo { stroke: var(--gris); stroke-width: 3; stroke-linecap: round; }
+.f-fijo { fill: var(--gris); }
+.f-fijo.suave { fill: var(--linea); }
+.f-barra-fija { stroke: #9AA0B0; stroke-linecap: round; }
+.f-cuerpo, .f-lejos { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.f-lejos { stroke: #9AA0B0; }
+.f-torso { stroke-width: 13; }
+.f-cabeza { fill: var(--tinta); }
+.f-disco { fill: var(--naranja); stroke: var(--tinta); stroke-width: 2.5; }
+.f-balon { fill: var(--azul); stroke: var(--tinta); stroke-width: 2.5; }
+.f-agarre { fill: var(--naranja); }
+.f-cable { stroke: var(--naranja); stroke-width: 2.5; stroke-linecap: round; }
+.f-polea { fill: var(--blanco); stroke: var(--tinta); stroke-width: 2.5; }
+.figura-caja { padding: 8px; }
+svg.figura.mini { width: 84px; flex: none; }
+.fila.g12 { gap: 12px; align-items: center; }
+
+/* Sesiones de la semana */
+.sesiones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ses { min-height: 76px; border-radius: 14px; border: 3px solid transparent; background: var(--blanco); padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; }
+.ses-n { width: 26px; height: 26px; border-radius: 9px; background: var(--linea); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.ses-n svg.ico { width: 16px; height: 16px; stroke-width: 3; }
+.ses-nombre { font-size: 13px; font-weight: 600; text-align: center; }
+.ses small { font-size: 11px; color: var(--suave); }
+.ses.hecha .ses-n { background: var(--azul); color: var(--blanco); }
+.ses.curso .ses-n { background: var(--naranja); }
+.ses.saltada { opacity: 0.7; }
+.ses.saltada .ses-nombre { text-decoration: line-through; }
+.ses.sel { border-color: var(--tinta); }
+
+/* Guía */
+.como { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--lavanda); color: var(--azul-osc); font-size: 14px; font-weight: 700; }
+.como svg.ico { width: 20px; height: 20px; }
+.aviso.evita { background: var(--durazno); }
+.aviso.evita svg.ico { color: var(--naranja-osc); }
+.novedades { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.4; }
+
+/* Bienvenida */
+.bienvenida { position: fixed; inset: 0; z-index: 20; background: var(--tinta); color: var(--blanco); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom)); text-align: center; animation: bv-entra 0.3s ease-out; transition: opacity 0.35s ease, transform 0.35s ease; }
+.bienvenida.fuera { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.bv-logo { width: 96px; height: 96px; border-radius: 26px; animation: bv-salta 1.4s ease-in-out infinite; box-shadow: 0 10px 30px rgba(255, 107, 44, 0.35); }
+.bv-hola { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.bv-tarjeta { width: 100%; max-width: 380px; background: var(--noche); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bv-sub { font-size: 14px; color: #DDE2EE; }
+.bv-grande { font-size: 26px; font-weight: 700; line-height: 1.15; color: var(--naranja); }
+.bv-puntos { display: flex; gap: 6px; margin-top: 4px; }
+.bv-puntos i { width: 28px; height: 8px; border-radius: 4px; background: #3A4060; }
+.bv-puntos i.lleno { background: var(--naranja); }
+.bv-tip { display: flex; gap: 8px; align-items: flex-start; max-width: 380px; font-size: 14px; color: var(--lila); text-align: left; }
+.bv-tip svg.ico { color: var(--naranja); width: 20px; height: 20px; }
+.bienvenida .boton { max-width: 380px; }
+.bv-barra { width: 100%; max-width: 380px; height: 4px; border-radius: 2px; background: #3A4060; overflow: hidden; }
+.bv-barra span { display: block; height: 100%; background: var(--naranja); transform-origin: left; animation: bv-tiempo 5s linear forwards; }
+@keyframes bv-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bv-salta { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-4deg); } }
+@keyframes bv-tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .bv-logo, .bv-barra span, .bienvenida { animation: none; } }
+
+/* Aviso de versión nueva */
+.version-nueva { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; z-index: 15; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 18px; background: var(--azul); color: var(--blanco); font-size: 14px; line-height: 1.35; box-shadow: 0 8px 24px rgba(21, 25, 43, 0.3); }
+.version-nueva span { flex: 1; }
+.version-nueva .chico { background: var(--blanco); color: var(--tinta); padding: 0 16px; flex: none; }
