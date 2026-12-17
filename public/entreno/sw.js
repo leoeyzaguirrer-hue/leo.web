@@ -1,6 +1,6 @@
 // Service worker de la app Entreno: guarda la app en el celular para que abra sin internet.
 // Cambia VERSION cada vez que se publique una versión nueva de los archivos.
-const VERSION = 'entreno-v2';
+const VERSION = 'entreno-v3';
 const ARCHIVOS = [
   '/entreno/app',
   '/entreno/app.css',

@@ -4,13 +4,18 @@
 (() => {
   const CLAVE = 'entreno.v1';
   // Versión de la app: súbela (y VERSION en sw.js) cada vez que publiques cambios, y anota las novedades.
-  const APP_VERSION = 2;
+  const APP_VERSION = 3;
   const NOVEDADES = {
     2: [
       'Sin días fijos: cada semana son 4 sesiones en orden y avanzas al completarlas. Entrena el día que puedas.',
       'Cada ejercicio tiene su guía con un dibujo animado: toca «Cómo se hace».',
       'Pantalla de bienvenida al abrir la app.',
       'Cuando haya una versión nueva, la app te avisa para actualizar.',
+    ],
+    3: [
+      'Nueva pantalla de inicio: tu semana, tu progreso y lo que te toca, todo a la vista.',
+      'Entras a cada sesión desde el inicio, y siempre puedes volver.',
+      'Nueva sección «Guías»: todos los ejercicios con su dibujo, para repasarlos cuando quieras.',
     ],
   };
   const CONSEJOS = [
@@ -79,6 +84,7 @@
     info: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>',
     rayo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>',
     play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>',
+    copiar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
     alerta: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>',
   };
 
@@ -305,7 +311,7 @@
   function ir(hash) { if (location.hash === hash) render(); else location.hash = hash; }
   function ruta() {
     const p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-    return { nombre: p[0] || 'hoy', args: p.slice(1) };
+    return { nombre: p[0] || 'menu', args: p.slice(1) };
   }
 
   // ---------- Pantalla: primera vez ----------
@@ -330,10 +336,105 @@
       <button class="boton" data-a="empezar">Empezar</button>`;
   }
 
-  // ---------- Pantalla: hoy (la próxima sesión) ----------
+  // ---------- Pantalla: inicio (menú principal) ----------
+  const minutosSesion = (w, dia) => {
+    const c = { semana: w, dia };
+    const seg = huecos(c).reduce((t, h) => t + 45 + (h.par && !h.ultimoDelPar ? 0 : segundosDe(EJ[h.id].ej.descanso)), 0);
+    return Math.max(15, Math.round(seg / 60 / 5) * 5);
+  };
+  function vistaMenu() {
+    const ahora = hoy(); const h = ahora.getHours();
+    const saludo = h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+    const nombre = PLAN.atleta?.nombre || '';
+    const sa = semanaActual(); const w = Math.min(12, Math.max(1, sa || 1));
+    const ds = sesiones(); const est = ds.map((d) => estadoSesion(w, d));
+    const ini = Math.max(1, Number(S.ajustes.semanaInicio) || 1);
+    let hechasTot = 0;
+    for (let x = ini; x <= 12; x++) for (const d of ds) if (cerrada(estadoSesion(x, d))) hechasTot++;
+    const totalSes = (13 - ini) * 4; const pct = Math.round((100 * hechasTot) / totalSes);
+    const fase = PLAN.dias[0].ejercicios[1].semanas[w - 1]?.fase || '';
+    const objetivo = fase === 'Descarga' ? 'Semana suave: que te sobren 4' : fase === 'Reentrada' ? 'Que te sobren 3' : fase === 'Prueba' ? 'Semana de prueba de tus básicos' : 'Que te sobren 2';
+    const prox = sa > 12 ? null : proximaSesion(w);
+    const tira = Array.from({ length: 12 }, (_, i) => {
+      const x = i + 1; const f = PLAN.dias[0].ejercicios[1].semanas[i].fase;
+      return `<span class="${x === w && sa <= 12 ? 'actual' : sa && x < sa ? 'hecha' : f === 'Descarga' ? 'descarga' : f === 'Prueba' ? 'prueba' : ''}"></span>`;
+    }).join('');
+    const anillo = `<svg class="anillo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#3A4060" stroke-width="12"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#FF6B2C" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="${(314.2 * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg>`;
+    let novedades = '';
+    if (S.versionVista < APP_VERSION) {
+      const items = Object.entries(NOVEDADES).filter(([v]) => Number(v) > S.versionVista).flatMap(([, xs]) => xs);
+      novedades = `<div class="tarjeta lavanda pila g8"><span class="etiqueta">Novedades · versión ${APP_VERSION}</span>
+        <ul class="novedades">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <button class="chico" data-a="novedadesOk">Entendido</button></div>`;
+    }
+    let toca;
+    if (!prox) {
+      toca = `<div class="tarjeta naranja-t pila g8"><span class="nota-t">Plan terminado</span><b class="titulo">¡12 semanas completas!</b>
+        <span class="nota-t">Mira tu progreso y pásale tus datos a Claude para armar el siguiente bloque.</span></div>`;
+    } else {
+      const e = estadoSesion(w, prox);
+      const c = { semana: w, dia: prox };
+      const hs = huecos(c); const hechas = hs.filter((x) => hecho(x, c)).length;
+      const nombres = bloquesDe(prox).ejs.slice(0, 3).map((x) => corto(x.nombre)).join(' · ');
+      toca = `<button class="tarjeta naranja-t pila g8 toca" data-a="abrirSesion" data-id="${esc(prox.id)}">
+        <span class="nota-t">${e === 'curso' ? 'Sesión a medias' : 'Te toca'} · sesión ${nSesion(prox)} de 4</span>
+        <b class="titulo">${esc(prox.nombre)}</b>
+        <span class="nota-t">${prox.ejercicios.length} ejercicios · unos ${minutosSesion(w, prox)} min${e === 'curso' ? ` · ${hechas} de ${hs.length} series` : ''}</span>
+        <span class="nota-t chica">${esc(nombres)}…</span>
+        <span class="toca-boton">${e === 'curso' ? 'Seguir' : 'Empezar'} ${ICO.flecha}</span></button>`;
+    }
+    const filas = ds.map((d, i) => {
+      const e = est[i];
+      const sub = e === 'hecha' ? 'Hecha' : e === 'saltada' ? 'Saltada' : e === 'curso' ? 'En curso' : prox && d.id === prox.id ? 'Te toca' : 'Pendiente';
+      return `<button class="item fila-ses ${e}" data-a="abrirSesion" data-id="${esc(d.id)}">
+        <span class="num${e === 'hecha' ? ' ok' : e === 'curso' || (prox && d.id === prox.id) ? ' ahora' : ''}">${e === 'hecha' ? ICO.check : i + 1}</span>
+        <span class="item-texto"><span class="item-nombre">${esc(d.nombre)}</span><span class="item-dosis">${d.ejercicios.length} ejercicios · ${sub}</span></span>${ICO.sig}</button>`;
+    }).join('');
+    const consejo = CONSEJOS[(Math.floor(ahora.getTime() / 864e5) + 3) % CONSEJOS.length];
+    return `
+      <div class="barra"><span class="fecha">${esc(fechaLarga(ahora))}</span><a class="icono" href="#/datos" aria-label="Datos y ajustes">${ICO.ajustes}</a></div>
+      <div class="saludo"><img class="logo-salta" src="/entreno/icons/icon-192.png" alt="" width="56" height="56">
+        <div class="pila"><span class="etiqueta">${saludo}</span><h1 class="titulo">Bienvenido${nombre ? `, ${esc(nombre)}` : ''}</h1></div></div>
+      ${novedades}
+      <div class="tarjeta tinta tablero">
+        <div class="anillo-caja">${anillo}<div class="anillo-texto"><b>${pct}%</b><span>del plan</span></div></div>
+        <div class="pila g8 tablero-texto">
+          <span class="nota">${sa > 12 ? 'Plan terminado' : `Semana ${w} de 12 · ${esc(fase)}`}</span>
+          <b class="h2">${sa > 12 ? '48 de 48' : `${est.filter(cerrada).length} de 4 sesiones`}</b>
+          <span class="nota">${sa > 12 ? '¡Lo lograste!' : esc(objetivo)}</span>
+          <div class="tira" aria-hidden="true">${tira}</div>
+        </div>
+      </div>
+      ${toca}
+      <h2 class="h2">Esta semana</h2>
+      <div class="lista">${filas}</div>
+      <div class="menu-grid">
+        <a class="menu-item" href="#/progreso">${ICO.graf}<b>Progreso</b><span>Tu fuerza y metas</span></a>
+        <a class="menu-item" href="#/guias">${ICO.play}<b>Guías</b><span>Cómo se hace cada ejercicio</span></a>
+        <a class="menu-item" href="#/datos">${ICO.ajustes}<b>Tus datos</b><span>Respaldo y ajustes</span></a>
+        <button class="menu-item" data-a="copiar">${ICO.copiar}<b>Para Claude</b><span>Copia tu resumen</span></button>
+      </div>
+      <p class="consejo">${ICO.rayo}<span>${esc(consejo)}</span></p>`;
+  }
+
+  function vistaGuias() {
+    const G = window.ENTRENO_GUIAS;
+    const grupos = sesiones().map((d) => `<h2 class="h2">${nSesion(d)} · ${esc(d.nombre)}</h2><div class="lista">${bloquesDe(d).ejs.map((ej) => {
+      const g = G?.guia(ej.id);
+      return `<a class="item" href="#/guia/${encodeURIComponent(ej.id)}">${g ? `<svg class="figura ficha" data-figura="${esc(g.fig)}" data-quieto="1" aria-hidden="true"></svg>` : ''}
+        <span class="item-texto"><span class="item-nombre">${esc(ej.nombre)}</span><span class="item-dosis">${esc(g ? g.trabaja : '')}</span></span>${ICO.sig}</a>`;
+    }).join('')}</div>`).join('');
+    return `
+      <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
+      <h1 class="titulo">Guías</h1>
+      <p class="sub">Toca un ejercicio para ver cómo se hace, con su dibujo animado.</p>
+      ${grupos}`;
+  }
+
+  // ---------- Pantalla: una sesión ----------
   function vistaHoy() {
     const c = ctx();
-    const ahora = hoy();
     const ds = sesiones();
     const estados = ds.map((d) => estadoSesion(c.semana, d));
     const chips = ds.map((d, i) => {
@@ -353,15 +454,9 @@
     let avisos = '';
     if (c.semanaActual > 12) avisos += `<div class="aviso">${ICO.info}<span>¡Terminaste las 12 semanas! Mira tu progreso y pásale tus datos a Claude para armar el siguiente bloque.</span></div>`;
     else if (c.semana !== c.semanaActual) avisos += `<div class="aviso">${ICO.info}<span>Estás mirando la semana ${c.semana}; tu semana en curso es la ${c.semanaActual}. Lo que anotes aquí se guarda en la semana ${c.semana}.</span></div>`;
-    if (S.versionVista < APP_VERSION && S.ajustes.inicio) {
-      const items = Object.entries(NOVEDADES).filter(([v]) => Number(v) > S.versionVista).flatMap(([, xs]) => xs);
-      avisos = `<div class="tarjeta tinta pila g8"><span class="etiqueta">Novedades · versión ${APP_VERSION}</span>
-        <ul class="novedades">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <button class="chico" data-a="novedadesOk">Entendido</button></div>` + avisos;
-    }
     const cab = `
       <div class="barra">
-        <span class="fecha">${esc(fechaLarga(ahora))}</span>
+        <a class="volver" href="#/menu">${ICO.atras} Inicio</a>
         <div class="fila"><a class="icono" href="#/progreso" aria-label="Progreso">${ICO.graf}</a><a class="icono" href="#/datos" aria-label="Datos y ajustes">${ICO.ajustes}</a></div>
       </div>`;
     const semanaCtl = `
@@ -506,7 +601,7 @@
     const listo = b.sens != null;
     const deshacer = r?.series.length ? `<button class="boton blanco" data-a="deshacer" data-id="${esc(id)}">Borrar la última serie anotada</button>` : '';
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
       <div class="pila"><span class="etiqueta">Serie ${n} de ${p.series}${ej.superserie ? ` · Superserie ${esc(ej.superserie)}` : ''}${p.fase !== 'Carga' ? ` · ${esc(p.fase)}` : ''}</span>
         <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1><span class="sub">Plan: ${esc(dosis(ej, p))} · descanso ${esc(minus(ej.descanso))}</span></div>
       ${window.ENTRENO_GUIAS?.guia(id) ? `<a class="como" href="#/guia/${encodeURIComponent(id)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}
@@ -601,7 +696,7 @@
     const c = ctx(); const s = d.sig; const ej = s ? EJ[s.id]?.ej : null;
     const p = ej ? presc(s.id, c.semana) : null;
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a><span class="etiqueta">${esc(corto(EJ[d.de]?.ej.nombre || ''))} · descanso ${reloj(d.total)}</span></div>
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><span class="etiqueta">${esc(corto(EJ[d.de]?.ej.nombre || ''))} · descanso ${reloj(d.total)}</span></div>
       <div class="reloj"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="120" fill="none" stroke="#232842" stroke-width="18"/><circle id="aro" cx="140" cy="140" r="120" fill="none" stroke="#FF6B2C" stroke-width="18" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="0"/></svg>
         <div class="reloj-texto"><span class="reloj-num" id="relojNum" role="timer">${reloj(restante())}</span><span class="reloj-sub" id="relojSub">de ${reloj(d.total)}</span></div></div>
       <div class="botones3"><button class="chico" data-a="tiempo" data-d="-15">−15 s</button><button class="chico" data-a="pausa" id="pausaBtn">${d.pausa != null ? 'Seguir' : 'Pausa'}</button><button class="chico" data-a="tiempo" data-d="30">+30 s</button></div>
@@ -741,7 +836,7 @@
       return `<div class="cambio"><span class="c-nombre">${esc(corto(e.nombre))}</span><span class="c-nota${m.ajustado ? ' sube' : ''}">Meta ${esc(cortaDosis(e, m))}</span></div>`;
     }).join('');
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a></div>
+      <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
       <h1 class="titulo">Progreso</h1>
       <div class="fila envuelve">${chips}</div>
       <div class="tarjeta pila g8">
@@ -871,7 +966,7 @@
     const pasos = Object.values(EJ).map((x) => x.ej).filter(esRIR).map((e) => `<label class="ajuste"><span>${esc(e.nombre)}</span><input type="number" inputmode="decimal" step="0.5" min="0.5" data-c="escalon" data-id="${esc(e.id)}" value="${esc(escalon(e))}" aria-label="Escalón de ${esc(e.nombre)} en kg"></label>`).join('');
     const vista = textoClaude().split('\n').slice(0, 7).join('\n');
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Hoy</a></div>
+      <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
       <h1 class="titulo">Tus datos</h1>
       <div class="tarjeta tinta pila g8"><b class="h2">Pásaselos a Claude</b>
         <span class="nota">Copia un resumen de tu plan, tus registros y los ajustes. Pégalo en un chat con Claude y pregúntale lo que quieras.</span>
@@ -908,12 +1003,14 @@
       case 'progreso': html = vistaProgreso(); break;
       case 'datos': html = vistaDatos(); break;
       case 'guia': html = vistaGuia(r.args[0]); break;
-      default: html = vistaHoy();
+      case 'guias': html = vistaGuias(); break;
+      case 'hoy': html = vistaHoy(); break;
+      default: html = vistaMenu();
     }
     if (!html) return;
     $app.className = `app ${tema}`; document.body.className = tema;
     $app.innerHTML = html;
-    if (r.nombre !== 'guia') ui.previo = location.hash || '#/hoy';
+    if (r.nombre !== 'guia') ui.previo = location.hash || '#/menu';
     window.ENTRENO_GUIAS?.iniciar($app);
     $app.querySelectorAll('[data-flex]').forEach((el) => { el.style.flexGrow = el.dataset.flex; });
     $app.querySelectorAll('.avance[data-cols]').forEach((el) => { el.style.gridTemplateColumns = `repeat(${el.dataset.cols}, minmax(0, 1fr))`; });
@@ -936,7 +1033,7 @@
       const p = Number(String(document.getElementById('inicioPeso').value).replace(',', '.'));
       S.ajustes.inicio = hoyISO(); S.ajustes.semanaInicio = ui.inicioSemana ?? Number(S.ajustes.semanaInicio) ?? 2;
       if (p > 30 && p < 250) S.ajustes.peso = p;
-      guardar(); ui.semana = null; ui.diaId = null; ir('#/hoy');
+      guardar(); ui.semana = null; ui.diaId = null; ir('#/menu');
       if (navigator.storage?.persist) navigator.storage.persist();
     },
     sesion: (d) => { ui.diaId = d.id; if (location.hash !== '#/hoy') ir('#/hoy'); else { render(); window.scrollTo(0, 0); } },
@@ -954,9 +1051,10 @@
       if (!confirm('¿Terminar la sesión aquí? Lo que anotaste queda guardado y pasas a la siguiente.')) return;
       S.cerradas[claveSes(c.semana, d.id)] = 'hecha'; guardar(); ir('#/resumen');
     },
-    listoResumen: () => { ui.diaId = null; ui.semana = null; ir('#/hoy'); },
+    listoResumen: () => { ui.diaId = null; ui.semana = null; ir('#/menu'); },
+    abrirSesion: (d) => { ui.diaId = d.id || null; ui.semana = null; ir('#/hoy'); },
     novedadesOk: () => { S.versionVista = APP_VERSION; guardar(); render(); },
-    volverGuia: () => ir(ui.previo && ui.previo !== location.hash ? ui.previo : '#/hoy'),
+    volverGuia: () => ir(ui.previo && ui.previo !== location.hash ? ui.previo : '#/menu'),
     kg: (d) => { const b = ui.borrador; if (!b) return; b.kg = Math.max(0, red((b.kg || 0) + Number(d.d))); render(); },
     reps: (d) => { const b = ui.borrador; if (!b) return; b.reps = Math.max(0, b.reps + Number(d.d)); render(); },
     sens: (d) => { if (ui.borrador) { ui.borrador.sens = d.v; render(); } },
@@ -1018,46 +1116,9 @@
     // Al volver a la app, busca una versión nueva (como mucho cada 30 minutos).
     if (ui.sw && Date.now() - (ui.swRevisado || 0) > 30 * 60e3) { ui.swRevisado = Date.now(); ui.sw.update().catch(() => {}); }
     const r = ruta().nombre;
-    if (r === 'descanso') tic(); else if (r === 'hoy') render();
+    if (r === 'descanso') tic(); else if (r === 'hoy' || r === 'menu') render();
     pantallaEncendida(r === 'serie' || r === 'descanso');
   });
-
-  // ---------- Bienvenida ----------
-  function bienvenida() {
-    const ultima = Math.max(0, ...S.registros.flatMap((r) => r.series.map((x) => x.hora || 0)));
-    if (Date.now() - ultima < 2 * 3600e3) return; // en plena sesión: directo a lo tuyo
-    const h = hoy().getHours();
-    const saludo = h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
-    const nombre = PLAN.atleta?.nombre ? `, ${esc(PLAN.atleta.nombre)}` : '';
-    let tarjeta;
-    if (!S.ajustes.inicio) tarjeta = '<span class="bv-sub">Tu plan de 12 semanas que se ajusta solo con lo que anotas.</span>';
-    else {
-      const sa = semanaActual();
-      if (sa > 12) tarjeta = '<b class="bv-grande">¡Plan terminado!</b><span class="bv-sub">Mira tu progreso y arma el siguiente bloque con Claude.</span>';
-      else {
-        const d = proximaSesion(sa) || sesiones()[0];
-        const fase = PLAN.dias[0].ejercicios[1].semanas[sa - 1]?.fase || '';
-        const hechas = sesiones().filter((x) => cerrada(estadoSesion(sa, x))).length;
-        tarjeta = `<span class="bv-sub">Te toca</span><b class="bv-grande">${esc(d.nombre)}</b>
-          <span class="bv-sub">Semana ${sa} de 12 · ${esc(fase)} · sesión ${nSesion(d)} de 4</span>
-          <span class="bv-puntos" aria-hidden="true">${sesiones().map((_, i) => `<i class="${i < hechas ? 'lleno' : ''}"></i>`).join('')}</span>`;
-      }
-    }
-    const div = document.createElement('div');
-    div.className = 'bienvenida'; div.setAttribute('role', 'dialog'); div.setAttribute('aria-label', 'Bienvenida');
-    div.innerHTML = `
-      <img class="bv-logo" src="/entreno/icons/icon-192.png" alt="" width="96" height="96">
-      <p class="bv-hola">${saludo}${nombre}</p>
-      <div class="bv-tarjeta">${tarjeta}</div>
-      <p class="bv-tip">${ICO.rayo}<span>${esc(CONSEJOS[Math.floor(Math.random() * CONSEJOS.length)])}</span></p>
-      <button class="boton" type="button">${S.ajustes.inicio ? 'Vamos' : 'Empezar'} ${ICO.flecha}</button>
-      <span class="bv-barra" aria-hidden="true"><span></span></span>`;
-    document.body.appendChild(div);
-    let fuera = false;
-    const cerrar = () => { if (fuera) return; fuera = true; div.classList.add('fuera'); setTimeout(() => div.remove(), 350); };
-    div.addEventListener('click', cerrar);
-    setTimeout(cerrar, 5000);
-  }
 
   // ---------- Versión nueva ----------
   function avisoVersion() {
@@ -1077,7 +1138,7 @@
     } catch {
       $app.innerHTML = '<p class="cargando">No pude cargar el plan. Abre la app una vez con internet.</p>'; return;
     }
-    indexar(); cargar(); render(); bienvenida();
+    indexar(); cargar(); render();
     if ('serviceWorker' in navigator) {
       // Si ya había una versión instalada y entra otra, se avisa para recargar.
       const habia = !!navigator.serviceWorker.controller;

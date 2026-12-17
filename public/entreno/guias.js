@@ -485,7 +485,7 @@
       const m = montar(svg, svg.dataset.figura); if (!m) return;
       m.svg = svg;
       const per = m.fig.periodo || 2.6;
-      if (quieto()) { pintar(m, per / 2); return; }
+      if (quieto() || svg.dataset.quieto) { pintar(m, per / 2); return; }
       activas.add(m);
     });
     if (activas.size && !bucle) bucle = requestAnimationFrame(animar);
