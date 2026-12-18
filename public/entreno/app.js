@@ -188,7 +188,7 @@
       const s = r.semana; const fase = plan[s - 1]?.fase;
       const exp = avanzar(est, estSem, s);
       const conRir = r.series.filter((x) => x.rir_real != null && x.reps > 0);
-      let nuevo = exp; let retener = false;
+      let nuevo = exp; let retener = false; let bajo = false;
       if (conRir.length) {
         const obs = mediana(conRir.map((x) => e1rm(total(x), Number(x.reps), Number(x.rir_real))));
         const alfa = n < 3 ? 0.35 : 0.5; n++;
@@ -196,7 +196,7 @@
         else if (obs < exp * 0.97) {
           if (!piernasCansadas(r)) {
             malos++; desviado = true;
-            if (malos >= 2) nuevo = exp + alfa * (obs - exp); else retener = true;
+            if (malos >= 2) { nuevo = exp + alfa * (obs - exp); bajo = true; } else retener = true;
           }
         } else malos = 0;
       }
@@ -204,7 +204,9 @@
       hist.push({ semana: s, est, fecha: r.fecha });
       const s1 = r.series[0];
       const alLimite = conRir.some((x) => Number(x.rir_real) < 1);
-      const subir = s1 && s1.rir_real != null && Number(s1.rir_real) >= 4;
+      // «Muy fácil» en la 1.ª serie sube un escalón, salvo que esa serie fuera más liviana que las demás (calentamiento).
+      const kgTrab = moda(r.series.map((x) => Number(x.kg)));
+      const subir = s1 && s1.rir_real != null && Number(s1.rir_real) >= 4 && Number(s1.kg) >= kgTrab;
       if (alLimite || subir) desviado = true;
       if (fase === 'Carga' || fase === 'Reentrada') {
         // El peso de partida sale solo de series del ejercicio original; con un reemplazo se mantiene el anterior.
@@ -212,10 +214,10 @@
         if (propias.length) {
           const kg = moda(propias.map((x) => Number(x.kg)));
           const reps = Number((propias.find((x) => Number(x.kg) === kg) || propias[0]).reps);
-          ult = { semana: s, kg, reps, retener: retener || alLimite, subir };
+          ult = { semana: s, kg, reps, retener: retener || alLimite, subir, ok: !retener && !alLimite && !bajo };
         } else {
           const prev = ult || { kg: plan[s - 1].carga, reps: plan[s - 1].reps };
-          ult = { semana: s, kg: prev.kg, reps: prev.reps, retener: retener || alLimite, subir };
+          ult = { semana: s, kg: prev.kg, reps: prev.reps, retener: retener || alLimite, subir, ok: !retener && !alLimite && !bajo };
         }
       }
     }
@@ -240,13 +242,21 @@
           const E = avanzar(est, estSem, w); rir = p.rir ?? ej.rir_objetivo;
           const R = (k) => repsPara(E, k + bw, rir);
           const retiene = primera && ult?.retener;
+          // Tras una sesión buena no se receta menos de lo que ya hiciste: mismo peso con las mismas reps o más.
+          const piso = !!ult?.ok;
           const max = retiene ? base.kg : base.kg + tope * paso;
-          const min = Math.max(0, base.kg - paso);
+          const min = piso ? base.kg : Math.max(0, base.kg - paso);
           kg = base.kg;
           while (R(kg) > rmax && kg + paso <= max + 1e-9) kg = red(kg + paso);
           while (R(kg) < rmin && kg - paso >= min - 1e-9) kg = red(kg - paso);
-          if (primera && ult?.subir && !retiene && kg < base.kg + paso && base.kg + paso <= max + 1e-9) kg = red(base.kg + paso);
+          let empuje = false;
+          if (primera && ult?.subir && !retiene && kg < base.kg + paso) {
+            // Solo se sube el escalón si con él sigues dentro del rango de reps; si no, se suma una rep.
+            if (base.kg + paso <= max + 1e-9 && R(base.kg + paso) >= rmin) kg = red(base.kg + paso);
+            else empuje = true;
+          }
           reps = Math.max(1, Math.min(rmax, R(kg)));
+          if (piso && Math.abs(kg - base.kg) < 1e-9) reps = Math.min(rmax, Math.max(reps, base.reps + (empuje ? 1 : 0)));
           if (retiene) reps = Math.min(reps, base.reps);
           base = { kg, reps }; primera = false;
         } else if (p.fase === 'Descarga') {
