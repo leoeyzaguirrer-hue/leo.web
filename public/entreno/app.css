@@ -337,3 +337,36 @@ svg.figura.ficha { width: 54px; flex: none; }
 .version-nueva { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; z-index: 15; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 18px; background: var(--azul); color: var(--blanco); font-size: 14px; line-height: 1.35; box-shadow: 0 8px 24px rgba(21, 25, 43, 0.3); }
 .version-nueva span { flex: 1; }
 .version-nueva .chico { background: var(--blanco); color: var(--tinta); padding: 0 16px; flex: none; }
+
+/* v4: reemplazos y niveles de salto */
+.como.cambia { background: var(--durazno); color: var(--naranja-osc); }
+.marca.alt { display: inline-flex; align-items: center; gap: 4px; background: var(--durazno); color: var(--naranja-osc); }
+.marca.alt svg.ico { width: 14px; height: 14px; }
+.item-texto .marca + .marca { margin-left: 4px; }
+.etiqueta-par.nivel { background: var(--durazno); color: var(--naranja-osc); }
+.tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; background: var(--lavanda); color: var(--azul-osc); font-size: 12px; font-weight: 700; }
+.tag.fijo { background: var(--naranja); color: var(--tinta); }
+.tag.gris { background: var(--linea); color: var(--tenue); }
+a.tag.enlace { min-height: 32px; font-weight: 600; }
+.alts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 4px 6px 12px; }
+.alt-op { align-items: center; }
+.alt-op .pila { flex: 1; min-width: 0; gap: 4px; }
+.alt-op .fila { gap: 4px; }
+.saltos-t { color: var(--tinta); }
+.saltos-t .pila { flex: 1; }
+.nivel-n { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--tinta); color: var(--blanco); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+.nivel-n svg.ico { width: 20px; height: 20px; }
+.tarjeta.nivel { border: 3px solid transparent; }
+.tarjeta.nivel.actual { border-color: var(--naranja); }
+.tarjeta.nivel.actual .nivel-n { background: var(--naranja); color: var(--tinta); }
+.tarjeta.nivel.cerrado { background: var(--linea); }
+.tarjeta.nivel.cerrado .nivel-n { background: var(--gris); color: var(--tenue); }
+.tarjeta.nivel .nota svg.ico { width: 14px; height: 14px; vertical-align: -2px; }
+.nivel-ej { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 14px; background: var(--fondo); color: var(--tinta); }
+.tarjeta.nivel.cerrado .nivel-ej { background: var(--blanco); opacity: 0.7; }
+.nivel-ej .pila { gap: 0; }
+.tarjeta.nivel .chico { width: 100%; background: var(--tinta); color: var(--blanco); }
+.naranja-t .chico { background: var(--tinta); color: var(--blanco); }
+.naranja-t .chico.claro { background: rgba(255, 255, 255, 0.55); color: var(--tinta); }
+.nota-t svg.ico { width: 16px; height: 16px; vertical-align: -3px; }
+.nota-t.enlace { text-decoration: underline; font-weight: 600; }
