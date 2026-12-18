@@ -4,7 +4,7 @@
 (() => {
   const CLAVE = 'entreno.v1';
   // Versión de la app: súbela (y VERSION en sw.js) cada vez que publiques cambios, y anota las novedades.
-  const APP_VERSION = 3;
+  const APP_VERSION = 4;
   const NOVEDADES = {
     2: [
       'Sin días fijos: cada semana son 4 sesiones en orden y avanzas al completarlas. Entrena el día que puedas.',
@@ -16,6 +16,11 @@
       'Nueva pantalla de inicio: tu semana, tu progreso y lo que te toca, todo a la vista.',
       'Entras a cada sesión desde el inicio, y siempre puedes volver.',
       'Nueva sección «Guías»: todos los ejercicios con su dibujo, para repasarlos cuando quieras.',
+    ],
+    4: [
+      'Reemplazos: si una máquina está ocupada o malograda, toca «Cambiar ejercicio» y elige otro que trabaja lo mismo, con su peso equivalente.',
+      'Puedes usar el reemplazo solo esa sesión o dejarlo fijo; cuenta para tu progreso igual que el original.',
+      'Niveles de salto (1 a 4): empiezas en el 2. Cuando tus saltos salgan explosivos 2 sesiones seguidas, se desbloquea el siguiente.',
     ],
   };
   const CONSEJOS = [
@@ -35,6 +40,9 @@
   let PLAN = null;
   let S = null;
   const EJ = {};
+  const ALT = {}; // id de reemplazo -> datos
+  const VAR = {}; // id de variante de pliometría -> { v, slot, nivel }
+  let PLIO = null;
   let PROGRESO = new Set();
   let MEJORA = 0.01;
   let cache = new Map();
@@ -73,6 +81,9 @@
   const reloj = (s) => `${Math.floor(s / 60)}:${z(Math.max(0, s) % 60)}`;
 
   const ICO = {
+    cambiar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13"/><path d="M14 4l4 4-4 4"/><path d="M20 16H7"/><path d="M10 12l-4 4 4 4"/></svg>',
+    candado: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    nivel: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5H4z"/><path d="M10 20h4V10h-4z"/><path d="M16 20h4V4h-4z"/></svg>',
     atras: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
     sig: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     flecha: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
@@ -99,13 +110,15 @@
       v: 1,
       ajustes: { inicio: null, semanaInicio: 2, peso: PLAN.atleta.peso_corporal_kg, modo: 'moderado', avisos: true, escalones: {} },
       registros: [], banderas: {}, cerradas: {}, descanso: null, ajustePendiente: null, creado: new Date().toISOString(),
-      versionVista: APP_VERSION,
+      versionVista: APP_VERSION, reemplazos: { fijo: {}, ses: {} }, plio: null,
     };
   }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(CLAVE)); } catch { S = null; }
     if (!S || !S.ajustes) S = nuevoEstado();
     S.registros ||= []; S.banderas ||= {}; S.cerradas ||= {}; S.ajustes.escalones ||= {};
+    S.reemplazos ||= {}; S.reemplazos.fijo ||= {}; S.reemplazos.ses ||= {};
+    if (!S.plio) { const n = PLIO?.nivel_inicial || 2; S.plio = { nivel: n, max: n, pospuesto: null, historial: [] }; }
     if (S.versionVista == null) S.versionVista = S.ajustes.inicio ? 1 : APP_VERSION;
   }
   function guardar() {
@@ -116,13 +129,17 @@
   // ---------- Plan y calendario ----------
   function indexar() {
     for (const dia of PLAN.dias) for (const ej of dia.ejercicios) EJ[ej.id] = { ej, dia };
+    for (const lista of Object.values(PLAN.reemplazos || {})) for (const a of lista) ALT[a.id] = a;
+    PLIO = PLAN.pliometria || null;
+    for (const nv of PLIO?.niveles || []) for (const [slot, v] of Object.entries(nv.ejercicios || {})) VAR[v.id] = { v, slot, nivel: nv.n };
     PROGRESO = new Set(PLAN.reglas.semanas_que_suman_progreso);
     MEJORA = PLAN.reglas.mejora_semanal_1rm;
   }
   const esRIR = (ej) => ej.progresion === 'doble_progresion_rir';
   const esExplosivo = (ej) => ej.tipo === 'Potencia' || ej.tipo === 'Pliometría';
   const escalon = (ej) => Number(S.ajustes.escalones[ej.id]) || ej.escalon_kg || 2.5;
-  const corporal = (ej) => (ej.peso_corporal ? Number(S.ajustes.peso) || PLAN.atleta.peso_corporal_kg : 0);
+  const pesoC = () => Number(S.ajustes.peso) || PLAN.atleta.peso_corporal_kg;
+  const corporal = (ej) => (ej.peso_corporal ? pesoC() : 0);
   // Cada semana son 4 sesiones en orden; no hay días fijos.
   const sesiones = () => [...PLAN.dias].sort((a, b) => (a.sesion || a.dia_semana_iso) - (b.sesion || b.dia_semana_iso));
   const nSesion = (dia) => sesiones().indexOf(dia) + 1;
@@ -160,6 +177,8 @@
       return out;
     }
     const bw = corporal(ej); const paso = escalon(ej); const [rmin, rmax] = ej.rango_reps;
+    // Una serie hecha con un reemplazo se convierte a su equivalente del original para estimar tu fuerza.
+    const total = (x) => { const a = x.alt && altDe(id, x.alt); return a ? (Number(x.kg) + (a.peso_corporal ? pesoC() : 0)) / factorAlt(ej, a) : Number(x.kg) + bw; };
     const tope = S.ajustes.modo === 'conservador' ? 1 : 2;
     const inicial = ej['1rm_estimado_inicial_kg'] + bw;
     let est = inicial; let estSem = 1; let malos = 0; let n = 0; let desviado = false; let ult = null;
@@ -171,7 +190,7 @@
       const conRir = r.series.filter((x) => x.rir_real != null && x.reps > 0);
       let nuevo = exp; let retener = false;
       if (conRir.length) {
-        const obs = mediana(conRir.map((x) => e1rm(Number(x.kg) + bw, Number(x.reps), Number(x.rir_real))));
+        const obs = mediana(conRir.map((x) => e1rm(total(x), Number(x.reps), Number(x.rir_real))));
         const alfa = n < 3 ? 0.35 : 0.5; n++;
         if (obs > exp * 1.03) { nuevo = exp + alfa * (obs - exp); malos = 0; desviado = true; }
         else if (obs < exp * 0.97) {
@@ -188,9 +207,16 @@
       const subir = s1 && s1.rir_real != null && Number(s1.rir_real) >= 4;
       if (alLimite || subir) desviado = true;
       if (fase === 'Carga' || fase === 'Reentrada') {
-        const kg = moda(r.series.map((x) => Number(x.kg)));
-        const reps = Number((r.series.find((x) => Number(x.kg) === kg) || s1).reps);
-        ult = { semana: s, kg, reps, retener: retener || alLimite, subir };
+        // El peso de partida sale solo de series del ejercicio original; con un reemplazo se mantiene el anterior.
+        const propias = r.series.filter((x) => !(x.alt && altDe(id, x.alt)));
+        if (propias.length) {
+          const kg = moda(propias.map((x) => Number(x.kg)));
+          const reps = Number((propias.find((x) => Number(x.kg) === kg) || propias[0]).reps);
+          ult = { semana: s, kg, reps, retener: retener || alLimite, subir };
+        } else {
+          const prev = ult || { kg: plan[s - 1].carga, reps: plan[s - 1].reps };
+          ult = { semana: s, kg: prev.kg, reps: prev.reps, retener: retener || alLimite, subir };
+        }
       }
     }
     const ultSem = regs.length ? regs[regs.length - 1].semana : 0;
@@ -241,6 +267,113 @@
   }
   const presc = (id, semana) => calcular(id).semanas[Math.min(12, Math.max(1, semana))];
   const semanaMeta = (ej) => (ej.tipo === 'Básico' ? 12 : 11);
+
+  // ---------- Reemplazos ----------
+  // Cada reemplazo trabaja lo mismo que el original. Su peso sale de un factor (o de tu propia fuerza en el
+  // ejercicio de referencia) y lo que anotes con él se convierte de vuelta al original: cuenta igual.
+  const alternativas = (id) => PLAN.reemplazos?.[id] || [];
+  // El mismo reemplazo puede servir a dos ejercicios con distinta conversión: se busca en la lista de ese ejercicio.
+  const altDe = (id, altId) => alternativas(id).find((a) => a.id === altId) || null;
+  const totIni = (e) => e['1rm_estimado_inicial_kg'] + corporal(e);
+  function factorAlt(ej, a) {
+    const ref = a.ref && EJ[a.ref]?.ej;
+    if (ref && ej['1rm_estimado_inicial_kg']) return (totIni(ref) / totIni(ej)) * (a.x || 1);
+    return a.factor || 1;
+  }
+  // Lo que toca con el reemplazo: mismo esfuerzo, peso convertido y reps ajustadas al redondeo.
+  function convertir(ej, a, p) {
+    if (!a) return p;
+    const una = (carga, reps) => {
+      if (typeof carga !== 'number') return { carga: a.carga ?? carga, reps: a.reps ?? reps };
+      if (a.carga != null && a.factor == null && !a.ref) return { carga: a.carga, reps };
+      const f = factorAlt(ej, a); const bwO = corporal(ej); const bwA = a.peso_corporal ? pesoC() : 0;
+      const paso = a.escalon_kg || 2.5;
+      const meta = ((carga + bwO) * f - bwA) / paso;
+      if (!esRIR(ej)) return { carga: Math.max(0, red(Math.round(meta) * paso)), reps };
+      // Entre el peso disponible justo por debajo y el de arriba, el que deja las reps más cerca del plan.
+      const rir = p.rir ?? ej.rir_objetivo ?? 2;
+      const E = (carga + bwO) * (1 + (reps + rir) / 30) * f;
+      const repsCon = (kg) => Math.floor(30 * (E / Math.max(kg + bwA, 0.5) - 1) - rir + 1e-9);
+      const lo = Math.max(0, red(Math.floor(meta + 1e-9) * paso)); const hi = red(lo + paso);
+      const kg = Math.abs(repsCon(hi) - reps) < Math.abs(repsCon(lo) - reps) ? hi : lo;
+      return { carga: kg, reps: Math.max(1, Math.min(reps + 4, repsCon(kg))) };
+    };
+    const ahora = una(p.carga, p.reps);
+    const out = { ...p, ...ahora };
+    if (p.cargaPlan != null) { const antes = una(p.cargaPlan, p.repsPlan); out.cargaPlan = antes.carga; out.repsPlan = antes.reps; }
+    return out;
+  }
+  const efectivoAlt = (ej, a) => ({ ...ej, nombre: a.nombre, nota: a.nota || null, escalon_kg: a.escalon_kg || 2.5, peso_corporal: !!a.peso_corporal, guia: a.id, base: ej, alt: a });
+  const claveEj = (w, diaId, id) => `${w}|${diaId}|${id}`;
+  // Qué versión toca en una sesión: lo elegido para esa sesión, lo que ya anotaste en ella o el reemplazo fijo.
+  function eleccion(id, w, diaId) {
+    const vale = (x) => (x && alternativas(id).some((a) => a.id === x) ? x : null);
+    const k = claveEj(w, diaId, id);
+    if (k in S.reemplazos.ses) return vale(S.reemplazos.ses[k]);
+    const r = S.registros.find((x) => x.ejercicio_id === id && x.semana === w && x.dia_id === diaId);
+    if (r?.series.length) return vale(r.series[r.series.length - 1].alt);
+    return vale(S.reemplazos.fijo[id]);
+  }
+
+  // ---------- Niveles de pliometría ----------
+  const esSlotPlio = (id) => !!PLIO?.ejercicios?.includes(id);
+  const nivelDe = (n) => PLIO?.niveles.find((x) => x.n === n) || null;
+  const variante = (id, n) => nivelDe(n)?.ejercicios?.[id] || null;
+  function nivelEn(id, w, diaId) {
+    const r = S.registros.find((x) => x.ejercicio_id === id && x.semana === w && x.dia_id === diaId);
+    if (r?.series.length) return r.series[r.series.length - 1].nivel ?? PLIO.nivel_inicial;
+    return S.plio.nivel;
+  }
+  // Sesiones de saltos ya hechas, con su nivel y cuántas series salieron explosivas.
+  function sesionesPlio() {
+    const por = new Map();
+    for (const r of S.registros) {
+      if (!esSlotPlio(r.ejercicio_id)) continue;
+      const k = claveSes(r.semana, r.dia_id);
+      const x = por.get(k) || { semana: r.semana, fecha: r.fecha, n: 0, corte: 0, niveles: [] };
+      for (const s of r.series) { x.n++; if (s.explosiva === false) x.corte++; x.niveles.push(s.nivel ?? PLIO.nivel_inicial); }
+      if (r.fecha > x.fecha) x.fecha = r.fecha;
+      por.set(k, x);
+    }
+    return [...por.values()].map((x) => ({ ...x, nivel: moda(x.niveles) })).sort((a, b) => a.semana - b.semana || a.fecha.localeCompare(b.fecha));
+  }
+  // ¿Se desbloquea el siguiente nivel? 2 sesiones seguidas en tu nivel con todo explosivo (se perdona 1 serie).
+  function estadoPlio() {
+    if (!PLIO) return null;
+    const { nivel, max } = S.plio;
+    const enNivel = sesionesPlio().filter((x) => x.nivel === nivel && x.n >= 4);
+    const ult = enNivel.slice(-2);
+    let racha = 0;
+    if (ult.length && ult[ult.length - 1].corte <= 1) racha = 1;
+    if (ult.length === 2 && ult[0].corte + ult[1].corte <= 1) racha = 2;
+    const tope = PLIO.niveles.length;
+    const ultima = enNivel[enNivel.length - 1];
+    return {
+      nivel, max, tope, racha, sesiones: enNivel.length,
+      puedeSubir: nivel === max && max < tope && racha >= 2 && S.plio.pospuesto !== enNivel.length,
+      bajar: !!ultima && nivel > 1 && ultima.corte * 2 > ultima.n && S.plio.pospuestoBajar !== enNivel.length,
+    };
+  }
+
+  // Cómo se ve un ejercicio en una sesión: el original, su reemplazo o la variante de su nivel de salto.
+  function ver(id, w, diaId) {
+    const { ej } = EJ[id]; const p = presc(id, w);
+    if (esSlotPlio(id)) {
+      const n = nivelEn(id, w, diaId); const v = variante(id, n);
+      if (v) return { ej: { ...ej, nombre: v.nombre, nota: v.nota, guia: v.id, base: ej }, p: { ...p, reps: v.reps, carga: v.carga }, alt: null, nivel: n };
+      return { ej: { ...ej, guia: id, base: ej }, p, alt: null, nivel: n };
+    }
+    const altId = eleccion(id, w, diaId); const a = altId ? altDe(id, altId) : null;
+    if (!a) return { ej: { ...ej, guia: id, base: ej }, p, alt: null, nivel: null };
+    return { ej: efectivoAlt(ej, a), p: convertir(ej, a, p), alt: a, nivel: null };
+  }
+  // Nombre, nota y guía de cualquier ejercicio: original, reemplazo o variante de salto.
+  function ficha(id) {
+    if (EJ[id]) return { nombre: EJ[id].ej.nombre, nota: EJ[id].ej.nota };
+    if (ALT[id]) return { nombre: ALT[id].nombre, nota: ALT[id].nota };
+    if (VAR[id]) return { nombre: VAR[id].v.nombre, nota: VAR[id].v.nota };
+    return null;
+  }
 
   // ---------- Textos de carga ----------
   function cargaTxt(ej, carga) {
@@ -407,11 +540,14 @@
         </div>
       </div>
       ${toca}
+      ${(() => { const e = estadoPlio(); return e && (e.puedeSubir || e.bajar) ? tarjetaSaltos(false) : ''; })()}
       <h2 class="h2">Esta semana</h2>
       <div class="lista">${filas}</div>
       <div class="menu-grid">
         <a class="menu-item" href="#/progreso">${ICO.graf}<b>Progreso</b><span>Tu fuerza y metas</span></a>
         <a class="menu-item" href="#/guias">${ICO.play}<b>Guías</b><span>Cómo se hace cada ejercicio</span></a>
+        ${PLIO ? `<a class="menu-item" href="#/niveles">${ICO.nivel}<b>Saltos</b><span>Nivel ${S.plio.nivel}: ${esc(nivelDe(S.plio.nivel)?.nombre || '')}</span></a>` : ''}
+        <a class="menu-item" href="#/reemplazos">${ICO.cambiar}<b>Reemplazos</b><span>${(() => { const n = Object.values(S.reemplazos.fijo).filter((x) => ALT[x]).length; return n ? `${n} ${n === 1 ? 'fijo' : 'fijos'}` : 'Si una máquina está ocupada'; })()}</span></a>
         <a class="menu-item" href="#/datos">${ICO.ajustes}<b>Tus datos</b><span>Respaldo y ajustes</span></a>
         <button class="menu-item" data-a="copiar">${ICO.copiar}<b>Para Claude</b><span>Copia tu resumen</span></button>
       </div>
@@ -422,14 +558,139 @@
     const G = window.ENTRENO_GUIAS;
     const grupos = sesiones().map((d) => `<h2 class="h2">${nSesion(d)} · ${esc(d.nombre)}</h2><div class="lista">${bloquesDe(d).ejs.map((ej) => {
       const g = G?.guia(ej.id);
+      const extra = esSlotPlio(ej.id)
+        ? PLIO.niveles.filter((nv) => variante(ej.id, nv.n)).map((nv) => ({ id: variante(ej.id, nv.n).id, t: `N${nv.n} · ${variante(ej.id, nv.n).nombre}` }))
+        : alternativas(ej.id).map((a) => ({ id: a.id, t: a.nombre }));
       return `<a class="item" href="#/guia/${encodeURIComponent(ej.id)}">${g ? `<svg class="figura ficha" data-figura="${esc(g.fig)}" data-quieto="1" aria-hidden="true"></svg>` : ''}
-        <span class="item-texto"><span class="item-nombre">${esc(ej.nombre)}</span><span class="item-dosis">${esc(g ? g.trabaja : '')}</span></span>${ICO.sig}</a>`;
+        <span class="item-texto"><span class="item-nombre">${esc(ej.nombre)}${esSlotPlio(ej.id) ? ` <span class="tag">Nivel ${PLIO.nivel_inicial}</span>` : ''}</span><span class="item-dosis">${esc(g ? g.trabaja : '')}</span></span>${ICO.sig}</a>
+        ${extra.length ? `<div class="alts"><span class="nota">${esSlotPlio(ej.id) ? 'Otros niveles:' : 'Reemplazos:'}</span>${extra.map((x) => `<a class="tag enlace" href="#/guia/${encodeURIComponent(x.id)}">${esc(x.t)}</a>`).join('')}</div>` : ''}`;
     }).join('')}</div>`).join('');
     return `
       <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
       <h1 class="titulo">Guías</h1>
       <p class="sub">Toca un ejercicio para ver cómo se hace, con su dibujo animado.</p>
       ${grupos}`;
+  }
+
+  // ---------- Pantalla: cambiar un ejercicio por su reemplazo ----------
+  function vistaCambiar(id, n) {
+    if (!EJ[id] || !alternativas(id).length) { ir('#/menu'); return ''; }
+    const desdeSesion = n != null && n !== '';
+    const c = ctx(); const { ej } = EJ[id];
+    const fijo = S.reemplazos.fijo[id] || null;
+    const actual = desdeSesion ? eleccion(id, c.semana, c.dia.id) : fijo;
+    if (ui.altDe !== id) { ui.altDe = id; ui.altSel = actual || ''; }
+    const sel = ui.altSel || null;
+    const w = desdeSesion ? c.semana : Math.min(12, Math.max(1, semanaActual() || 1));
+    const p = presc(id, w);
+    const G = window.ENTRENO_GUIAS;
+    const opciones = [null, ...alternativas(id)].map((a) => {
+      const e = a ? efectivoAlt(ej, a) : ej; const pa = a ? convertir(ej, a, p) : p;
+      const g = G?.guia(a ? a.id : id);
+      const marcas = [];
+      if ((a?.id || null) === actual) marcas.push(desdeSesion ? 'Ahora' : 'Elegido');
+      if (a && a.id === fijo) marcas.push('Fijo');
+      if (!a) marcas.push('Original');
+      return `<button class="opcion alt-op${(a?.id || null) === sel ? ' on' : ''}" data-a="altSel" data-v="${esc(a?.id || '')}" aria-pressed="${(a?.id || null) === sel}">
+          ${g ? `<svg class="figura ficha" data-figura="${esc(g.fig)}" data-quieto="1" aria-hidden="true"></svg>` : ''}
+          <span class="pila"><b>${esc(e.nombre)}</b>
+            <span class="nota">${esc(a ? a.equipo : 'Lo del plan')} · Semana ${w}: ${esc(dosis(e, pa))}</span>
+            <span class="fila envuelve">${marcas.map((m) => `<span class="tag${m === 'Fijo' ? ' fijo' : ''}">${m}</span>`).join('')}${a?.calibrar ? '<span class="tag gris">Peso aproximado</span>' : ''}</span></span>
+          <span class="radio" aria-hidden="true"></span></button>`;
+    }).join('');
+    let botones = '';
+    const nombreSel = sel ? ALT[sel].nombre : ej.nombre;
+    if (desdeSesion) {
+      if (sel !== actual) botones += `<button class="boton" data-a="altAplicar" data-modo="ses" data-id="${esc(id)}" data-n="${esc(n)}">Solo en esta sesión</button>`;
+      if (sel !== fijo) botones += `<button class="boton ${sel !== actual ? 'blanco' : ''}" data-a="altAplicar" data-modo="fijo" data-id="${esc(id)}" data-n="${esc(n)}">${sel ? 'Desde ahora, siempre' : 'Volver al original siempre'}</button>`;
+      if (!botones) botones = `<a class="boton tinta" href="#/serie/${encodeURIComponent(id)}/${esc(n)}">Seguir con ${esc(corto(nombreSel))}</a>`;
+    } else if (sel !== fijo) {
+      botones = `<button class="boton" data-a="altAplicar" data-modo="fijo" data-id="${esc(id)}">${sel ? `Dejar fijo: ${esc(corto(nombreSel))}` : 'Volver al original siempre'}</button>`;
+    }
+    const volver = desdeSesion ? `#/serie/${encodeURIComponent(id)}/${esc(n)}` : '#/reemplazos';
+    return `
+      <div class="barra"><a class="volver" href="${volver}">${ICO.atras} ${desdeSesion ? 'Serie' : 'Reemplazos'}</a><span class="etiqueta">Cambiar ejercicio</span></div>
+      <div class="pila"><span class="etiqueta">${esc(EJ[id].dia.nombre)}</span><h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1></div>
+      <p class="sub">Todos trabajan la misma parte del músculo. El peso es el equivalente al tuyo; lo que anotes con el reemplazo cuenta igual para tu progreso.</p>
+      <div class="lista">${opciones}</div>
+      ${sel && sel !== actual && G?.guia(sel) ? `<a class="como" href="#/guia/${encodeURIComponent(sel)}">${ICO.play}<span>Cómo se hace: ${esc(corto(nombreSel))}</span></a>` : ''}
+      <div class="empuje"></div>
+      ${botones}`;
+  }
+
+  // ---------- Pantalla: reemplazos fijos ----------
+  function vistaReemplazos() {
+    const grupos = sesiones().map((d) => {
+      const filas = bloquesDe(d).ejs.filter((e) => alternativas(e.id).length).map((e) => {
+        const f = ALT[S.reemplazos.fijo[e.id]];
+        return `<a class="item" href="#/cambiar/${encodeURIComponent(e.id)}"><span class="item-texto"><span class="item-nombre">${esc(f ? f.nombre : e.nombre)}</span>
+          <span class="item-dosis">${f ? `Fijo en lugar de ${esc(minus(corto(e.nombre)))}` : `${alternativas(e.id).length} ${alternativas(e.id).length === 1 ? 'reemplazo posible' : 'reemplazos posibles'}`}</span></span>
+          ${f ? '<span class="tag fijo">Fijo</span>' : ''}${ICO.sig}</a>`;
+      }).join('');
+      return filas ? `<h2 class="h2">${nSesion(d)} · ${esc(d.nombre)}</h2><div class="lista">${filas}</div>` : '';
+    }).join('');
+    const n = Object.keys(S.reemplazos.fijo).filter((k) => ALT[S.reemplazos.fijo[k]]).length;
+    return `
+      <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
+      <h1 class="titulo">Reemplazos</h1>
+      <p class="sub">Si una máquina está ocupada o malograda, cambia el ejercicio desde la serie («Cambiar ejercicio»). Aquí puedes dejar un reemplazo fijo para todas las sesiones.</p>
+      ${n ? `<div class="aviso">${ICO.info}<span>Tienes ${n} ${n === 1 ? 'reemplazo fijo' : 'reemplazos fijos'}.</span></div>` : ''}
+      ${grupos}
+      <p class="nota">Los saltos no se reemplazan: suben o bajan por niveles. <a href="#/niveles">Ver niveles de salto</a>.</p>`;
+  }
+
+  // ---------- Niveles de pliometría ----------
+  function tarjetaSaltos(conEnlace) {
+    const e = estadoPlio(); if (!e) return '';
+    const nv = nivelDe(e.nivel);
+    if (e.puedeSubir) {
+      const sig = nivelDe(e.nivel + 1);
+      return `<div class="tarjeta naranja-t pila g8"><span class="nota-t">${ICO.nivel} Saltos</span><b class="h2">¡Desbloqueaste el nivel ${sig.n}: ${esc(sig.nombre)}!</b>
+        <span class="nota-t">Tus últimas 2 sesiones de saltos fueron explosivas de principio a fin. ${esc(sig.resumen)}</span>
+        <div class="botones2"><button class="chico" data-a="nivelSubir">Subir al nivel ${sig.n}</button><button class="chico claro" data-a="nivelPosponer">Ahora no</button></div>
+        <a class="nota-t enlace" href="#/niveles">Ver qué cambia</a></div>`;
+    }
+    if (e.bajar) {
+      return `<div class="tarjeta durazno pila g8"><b>Saltos: ¿bajamos un nivel?</b>
+        <span class="nota">En tu última sesión cortaste más de la mitad de las series de saltos. Puede ser un mal día; si se repite, conviene bajar al nivel ${e.nivel - 1} un tiempo.</span>
+        <div class="botones2"><button class="chico" data-a="nivelBajar">Bajar al nivel ${e.nivel - 1}</button><button class="chico" data-a="nivelSeguir">Sigo en el ${e.nivel}</button></div></div>`;
+    }
+    if (!conEnlace) {
+      return e.max < e.tope && e.nivel === e.max ? `<div class="tarjeta lavanda pila g8"><b>Saltos · nivel ${e.nivel}</b><span class="nota">Racha explosiva: ${e.racha} de 2 sesiones para desbloquear el nivel ${e.nivel + 1}.</span></div>` : '';
+    }
+    return `<a class="tarjeta lavanda fila g12 saltos-t" href="#/niveles"><span class="nivel-n">${e.nivel}</span>
+      <span class="pila"><b>Saltos · nivel ${e.nivel}: ${esc(nv?.nombre || '')}</b><span class="nota">${e.nivel === e.max && e.max < e.tope ? `Racha explosiva: ${e.racha} de 2 para el nivel ${e.nivel + 1}` : e.nivel < e.max ? `Tienes hasta el nivel ${e.max} desbloqueado` : 'Nivel máximo'}</span></span>${ICO.sig}</a>`;
+  }
+  function vistaNiveles() {
+    const e = estadoPlio();
+    if (!e) { ir('#/menu'); return ''; }
+    const sab = EJ[PLIO.ejercicios[0]].dia;
+    const w = Math.min(12, Math.max(1, semanaActual() || 1));
+    const G = window.ENTRENO_GUIAS;
+    const tarjetas = PLIO.niveles.map((nv) => {
+      const abierto = nv.n <= e.max; const actual = nv.n === e.nivel;
+      const ejs = PLIO.ejercicios.map((id) => {
+        const v = variante(id, nv.n); const base = EJ[id].ej; const p = presc(id, w);
+        const nombre = v ? v.nombre : base.nombre; const gid = v ? v.id : id;
+        const reps = v ? v.reps : p.reps; const carga = v ? v.carga : p.carga;
+        const g = G?.guia(gid);
+        return `<a class="nivel-ej" href="#/guia/${encodeURIComponent(gid)}">${g ? `<svg class="figura ficha" data-figura="${esc(g.fig)}" data-quieto="1" aria-hidden="true"></svg>` : ''}
+          <span class="pila"><b>${esc(nombre)}</b><span class="nota">${p.series} × ${reps} · ${esc(carga)}</span></span></a>`;
+      }).join('');
+      const pie = actual ? '<span class="tag fijo">Tu nivel</span>'
+        : abierto ? `<button class="chico" data-a="nivelUsar" data-n="${nv.n}">Usar el nivel ${nv.n}</button>`
+        : `<span class="nota">${ICO.candado} Se abre con 2 sesiones explosivas seguidas en el nivel ${nv.n - 1}.</span>`;
+      return `<div class="tarjeta pila g8 nivel${actual ? ' actual' : ''}${abierto ? '' : ' cerrado'}">
+        <div class="fila g12"><span class="nivel-n">${abierto ? nv.n : ICO.candado}</span><div class="pila"><b class="h2">Nivel ${nv.n} · ${esc(nv.nombre)}</b><span class="nota">${esc(nv.resumen)}</span></div></div>
+        ${abierto || nv.n === e.max + 1 ? `<div class="pila g8">${ejs}</div>` : ''}${pie}</div>`;
+    }).join('');
+    return `
+      <div class="barra"><a class="volver" href="#/menu">${ICO.atras} Inicio</a></div>
+      <h1 class="titulo">Niveles de salto</h1>
+      <p class="sub">Los 3 ejercicios de pliometría de «${esc(sab.nombre)}» cambian según tu nivel. Todo se hace con cajón, vallas y poco espacio para correr.</p>
+      ${tarjetaSaltos(false)}
+      <div class="aviso">${ICO.rayo}<span><b>Cómo se sube:</b> en cada serie de saltos marca si salió explosiva hasta el final. Con 2 sesiones seguidas así (se perdona 1 serie), se abre el nivel siguiente. Puedes bajar cuando quieras.</span></div>
+      ${tarjetas}`;
   }
 
   // ---------- Pantalla: una sesión ----------
@@ -477,7 +738,7 @@
     const sig = hs.find((h) => !hecho(h, c));
     const { ejs } = bloquesDe(c.dia);
     const items = ejs.map((ej, i) => {
-      const p = presc(ej.id, c.semana);
+      const v = ver(ej.id, c.semana, c.dia.id); const p = v.p;
       const r = registroDe(ej.id, c);
       const nHechas = r ? r.series.length : 0;
       const listo = nHechas >= p.series;
@@ -486,14 +747,15 @@
       let marca = '';
       if (p.ajustado) {
         const sube = Number(p.carga) > Number(p.cargaPlan) || (Number(p.carga) === Number(p.cargaPlan) && p.reps > p.repsPlan);
-        marca = `<span class="marca ${sube ? 'sube' : 'baja'}">${sube ? 'Subió' : 'Bajó'} por tus registros · antes ${esc(cortaDosis(ej, { carga: p.cargaPlan, reps: p.repsPlan }))}</span>`;
+        marca = `<span class="marca ${sube ? 'sube' : 'baja'}">${sube ? 'Subió' : 'Bajó'} por tus registros · antes ${esc(cortaDosis(v.ej, { carga: p.cargaPlan, reps: p.repsPlan }))}</span>`;
       }
-      const par = ej.superserie ? `<span class="etiqueta-par">Superserie ${esc(ej.superserie)}</span>` : '';
+      if (v.alt) marca += `<span class="marca alt">${ICO.cambiar}En lugar de ${esc(minus(corto(ej.nombre)))}${S.reemplazos.fijo[ej.id] === v.alt.id ? ' · fijo' : ''}</span>`;
+      const par = ej.superserie ? `<span class="etiqueta-par">Superserie ${esc(ej.superserie)}</span>` : v.nivel ? `<span class="etiqueta-par nivel">Nivel ${v.nivel}</span>` : '';
       const numero = listo ? `<span class="num ok" aria-label="Hecho">${ICO.check}</span>` : `<span class="num${ahoraEs && hechos.length ? ' ahora' : ej.tipo === 'Básico' ? ' basico' : ''}">${i + 1}</span>`;
       const progreso = nHechas && !listo ? ` · ${nHechas}/${p.series} series` : '';
       return `<a class="item${listo ? ' hecho' : ''}${ahoraEs && hechos.length ? ' ahora' : ''}" href="#/serie/${encodeURIComponent(ej.id)}/${nDest}">
           ${numero}
-          <span class="item-texto"><span class="item-nombre">${esc(ej.nombre)}</span><span class="item-dosis">${esc(dosis(ej, p))}${progreso}</span>${marca}</span>
+          <span class="item-texto"><span class="item-nombre">${esc(v.ej.nombre)}</span><span class="item-dosis">${esc(dosis(v.ej, p))}${progreso}</span>${marca}</span>
           ${par}
         </a>`;
     }).join('');
@@ -513,16 +775,17 @@
     else etiqueta = `Sesión ${nSesion(c.dia)} de 4 · fuera de orden`;
     let cta;
     if (estado === 'saltada') cta = `<button class="boton" data-a="noSaltar" data-id="${esc(c.dia.id)}">Ya no saltarla</button>`;
-    else if (sig && estado !== 'hecha') cta = `<a class="boton" href="#/serie/${encodeURIComponent(sig.id)}/${sig.n}">${hechos.length ? `Seguir: ${esc(corto(EJ[sig.id].ej.nombre))}` : 'Empezar'} ${ICO.flecha}</a>`;
+    else if (sig && estado !== 'hecha') cta = `<a class="boton" href="#/serie/${encodeURIComponent(sig.id)}/${sig.n}">${hechos.length ? `Seguir: ${esc(corto(ver(sig.id, c.semana, c.dia.id).ej.nombre))}` : 'Empezar'} ${ICO.flecha}</a>`;
     else cta = `<a class="boton tinta" href="#/resumen">Ver el resumen</a>`;
     let extra = '';
     if (estado === 'hecha' && proxima) extra = `<button class="boton blanco" data-a="sesion" data-id="${esc(proxima.id)}">Ir a la próxima: ${esc(proxima.nombre)}</button>`;
     else if (estado === 'curso') extra = `<button class="boton blanco" data-a="terminarSesion" data-id="${esc(c.dia.id)}">Terminar la sesión aquí</button>`;
     else if (estado === 'pendiente') extra = `<button class="boton blanco" data-a="saltar" data-id="${esc(c.dia.id)}">Saltar esta sesión</button>`;
+    const saltos = PLIO && c.dia.ejercicios.some((e) => esSlotPlio(e.id)) && !cerrada(estado) ? tarjetaSaltos(true) : '';
     return `${cab}
       ${avisos}
       <div class="pila"><span class="etiqueta">${etiqueta}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1></div>
-      ${semanaCtl}${basquet}${avance}
+      ${semanaCtl}${basquet}${saltos}${avance}
       <div class="lista">${items}</div>
       <div class="empuje"></div>${cta}${extra}`;
   }
@@ -540,14 +803,16 @@
   };
 
   function borrador(id, n, c) {
-    const k = `${c.fecha}|${c.dia.id}|${id}|${n}|${c.semana}`;
+    const v = ver(id, c.semana, c.dia.id);
+    const k = `${c.fecha}|${c.dia.id}|${id}|${n}|${c.semana}|${v.alt?.id || ''}|${v.nivel || ''}`;
     if (ui.borrador && ui.borrador.k === k) return ui.borrador;
-    const { ej } = EJ[id]; const p = presc(id, c.semana);
+    const { ej } = EJ[id]; const p = v.p;
     const r = registroDe(id, c);
-    const previa = r?.series.find((s) => s.n === n) || r?.series.filter((s) => s.n < n).pop();
+    const misma = (s) => (s.alt || null) === (v.alt?.id || null);
+    const previa = r?.series.find((s) => s.n === n && misma(s)) || r?.series.filter((s) => s.n < n && misma(s)).pop();
     const ya = r?.series.find((s) => s.n === n);
     ui.borrador = {
-      k, kg: previa ? Number(previa.kg) : (typeof p.carga === 'number' ? p.carga : null),
+      k, kg: previa && previa.kg != null ? Number(previa.kg) : (typeof p.carga === 'number' ? p.carga : null),
       reps: previa ? Number(previa.reps) : p.reps, sens: ya?.sensacion ?? null,
     };
     if (!esRIR(ej) && !esExplosivo(ej)) ui.borrador.sens = 'hecho';
@@ -558,13 +823,13 @@
     const c = ctx();
     if (!EJ[id]) return vistaHoy();
     if (EJ[id].dia.id !== c.dia.id) ui.diaId = EJ[id].dia.id;
-    const c2 = ctx(); const { ej } = EJ[id]; const p = presc(id, c2.semana);
+    const c2 = ctx(); const v = ver(id, c2.semana, c2.dia.id); const ej = v.ej; const p = v.p;
     n = Math.max(1, Math.min(p.series, Number(n) || 1));
     const b = borrador(id, n, c2);
     const r = registroDe(id, c2);
     const hs = huecos(c2); const h = hs.find((x) => x.id === id && x.n === n);
     const puntos = Array.from({ length: p.series }, (_, i) => `<span class="${r?.series.some((s) => s.n === i + 1) ? 'ok' : i + 1 === n ? 'ahora' : ''}"></span>`).join('');
-    const paso = esRIR(ej) ? escalon(ej) : (ej.escalon_kg || 2.5);
+    const paso = v.alt ? v.alt.escalon_kg || 2.5 : esRIR(ej) ? escalon(ej) : (ej.escalon_kg || 2.5);
     let medidas = '';
     if (b.kg != null) {
       const valor = ej.peso_corporal ? (b.kg > 0 ? `+ ${num(b.kg)} kg<small>además de tu peso · total ${num(b.kg + corporal(ej))} kg</small>` : `Sin lastre<small>solo tu peso</small>`) : `${num(b.kg)} kg`;
@@ -596,7 +861,7 @@
     const sigH = (() => { const i = hs.indexOf(h); return hs.slice(i + 1).find((x) => !hecho(x, c2) && !(x.id === id && x.n === n)) || null; })();
     let txt;
     if (!sigH) txt = 'Guardar y terminar';
-    else if (h && h.par && !h.ultimoDelPar) txt = `Guardar y pasar a ${corto(EJ[sigH.id].ej.nombre)}`;
+    else if (h && h.par && !h.ultimoDelPar) txt = `Guardar y pasar a ${corto(ver(sigH.id, c2.semana, c2.dia.id).ej.nombre)}`;
     else { const sec = segundosDe(ej.descanso); txt = sec ? `Guardar y descansar ${reloj(sec)}` : 'Guardar y seguir'; }
     const listo = b.sens != null;
     const deshacer = r?.series.length ? `<button class="boton blanco" data-a="deshacer" data-id="${esc(id)}">Borrar la última serie anotada</button>` : '';
@@ -604,7 +869,10 @@
       <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
       <div class="pila"><span class="etiqueta">Serie ${n} de ${p.series}${ej.superserie ? ` · Superserie ${esc(ej.superserie)}` : ''}${p.fase !== 'Carga' ? ` · ${esc(p.fase)}` : ''}</span>
         <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1><span class="sub">Plan: ${esc(dosis(ej, p))} · descanso ${esc(minus(ej.descanso))}</span></div>
-      ${window.ENTRENO_GUIAS?.guia(id) ? `<a class="como" href="#/guia/${encodeURIComponent(id)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}
+      <div class="fila envuelve">${window.ENTRENO_GUIAS?.guia(ej.guia) ? `<a class="como" href="#/guia/${encodeURIComponent(ej.guia)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}
+        ${v.nivel ? `<a class="como cambia" href="#/niveles">${ICO.nivel}<span>Nivel ${v.nivel} · cambiar</span></a>` : alternativas(id).length ? `<a class="como cambia" href="#/cambiar/${encodeURIComponent(id)}/${n}">${ICO.cambiar}<span>${v.alt ? 'Cambiar o volver' : 'Cambiar ejercicio'}</span></a>` : ''}</div>
+      ${v.alt ? `<p class="nota">En lugar de <b>${esc(EJ[id].ej.nombre)}</b>. Trabaja lo mismo y cuenta igual para tu progreso.</p>` : ''}
+      ${v.alt?.calibrar && !S.registros.some((x) => x.series.some((s) => s.alt === v.alt.id)) ? `<div class="aviso">${ICO.info}<span><b>Peso aproximado:</b> cada máquina pesa distinto. Haz la 1.ª serie, marca cómo te sentiste y ajusta con − y +. Desde ahí la app lo calcula con tus datos.</span></div>` : ''}
       ${ej.nota ? `<div class="aviso">${esExplosivo(ej) ? ICO.rayo : ICO.info}<span>${esc(ej.nota)}</span></div>` : ''}
       <div class="medidas">${medidas}</div>
       ${pregunta}
@@ -614,7 +882,7 @@
   }
 
   function guardarSerie(id, n) {
-    const c = ctx(); const { ej } = EJ[id]; const b = ui.borrador; const p = presc(id, c.semana);
+    const c = ctx(); const { ej } = EJ[id]; const b = ui.borrador; const v = ver(id, c.semana, c.dia.id); const p = v.p;
     if (!b || b.sens == null) return;
     despertarAudio();
     let r = registroDe(id, c);
@@ -623,6 +891,8 @@
     const serie = { n, kg: b.kg ?? null, reps: b.reps, rir_real: esRIR(ej) ? SENS[b.sens].rir : null, hora: Date.now() };
     if (esRIR(ej)) serie.sensacion = SENS[b.sens].t;
     if (esExplosivo(ej)) serie.explosiva = b.sens === 'ok';
+    if (v.alt) serie.alt = v.alt.id;
+    if (v.nivel) serie.nivel = v.nivel;
     r.series = r.series.filter((s) => s.n !== n).concat(serie).sort((a, x) => a.n - x.n);
     r.semana = c.semana;
     guardar();
@@ -645,12 +915,15 @@
   // ---------- Aviso: el plan se ajustó ----------
   function calcularAjuste(id, r, c) {
     const { ej } = EJ[id];
+    const alt = altDe(id, S.reemplazos.fijo[id]);
+    const ve = alt ? efectivoAlt(ej, alt) : ej;
+    const cd = (x) => cortaDosis(ve, convertir(ej, alt, x));
     const antes = calcular(id, r); const ahora = calcular(id);
     const filas = [];
     for (let w = c.semana + 1; w <= 12 && filas.length < 3; w++) {
       const a = antes.semanas[w]; const d = ahora.semanas[w];
       if (d.fase !== 'Carga') continue;
-      if (Math.abs(a.carga - d.carga) > 0.01 || a.reps !== d.reps) filas.push({ semana: w, antes: cortaDosis(ej, a), ahora: cortaDosis(ej, d) });
+      if (Math.abs(a.carga - d.carga) > 0.01 || a.reps !== d.reps) filas.push({ semana: w, antes: cd(a), ahora: cd(d) });
     }
     const wm = semanaMeta(ej);
     const ma = antes.semanas[wm]; const md = ahora.semanas[wm];
@@ -663,7 +936,7 @@
     return {
       id, fecha: r.fecha, sube, filas, comun, veces: sens.filter((s) => s === comun).length, total: r.series.length,
       estAntes: estAntes - antes.bw, estAhora: estAhora - ahora.bw, bw: !!ej.peso_corporal,
-      metaSemana: wm, metaAntes: cortaDosis(ej, ma), metaAhora: cortaDosis(ej, md), metaCambia,
+      metaSemana: wm, metaAntes: cd(ma), metaAhora: cd(md), metaCambia, nombre: ve.nombre,
     };
   }
 
@@ -675,7 +948,7 @@
     const filas = a.filas.map((f) => `<div class="cambio"><span class="c-sem">Semana ${f.semana}</span><span class="c-antes">${esc(f.antes)}</span><span class="c-ahora">${esc(f.ahora)}</span></div>`).join('');
     return `
       <div class="fila"><span class="icono-grande${a.sube ? '' : ' baja'}">${a.sube ? ICO.arriba : ICO.abajo}</span><span class="etiqueta">Plan ajustado automáticamente</span></div>
-      <div class="pila g8"><h1 class="titulo">${a.sube ? `Tu ${esc(minus(corto(ej.nombre)))} subió` : `Ajustamos tu ${esc(minus(corto(ej.nombre)))}`}</h1>
+      <div class="pila g8"><h1 class="titulo">${a.sube ? `Tu ${esc(minus(corto(a.nombre || ej.nombre)))} subió` : `Ajustamos tu ${esc(minus(corto(a.nombre || ej.nombre)))}`}</h1>
         <p class="sub">${a.comun ? `Marcaste <b>${esc(a.comun)}</b> en ${a.veces} de ${a.total} series. ` : ''}Tu fuerza estimada pasó de ${fuerza(a.estAntes)} a <b>${fuerza(a.estAhora)}</b>, así que las semanas que faltan ya están recalculadas.</p></div>
       <div class="tarjeta cambios"><span class="nota"><b>Lo que cambia</b></span>${filas || '<span class="nota">Las próximas semanas quedan igual; cambia la meta.</span>'}
         <div class="meta"><span class="m-txt">Meta de la semana ${a.metaSemana}</span>${a.metaCambia ? `<span class="m-antes">${esc(a.metaAntes)}</span>` : ''}<span class="m-ahora">${esc(a.metaAhora)}</span></div></div>
@@ -693,19 +966,19 @@
   function vistaDescanso() {
     const d = S.descanso;
     if (!d) { ir('#/hoy'); return ''; }
-    const c = ctx(); const s = d.sig; const ej = s ? EJ[s.id]?.ej : null;
-    const p = ej ? presc(s.id, c.semana) : null;
+    const c = ctx(); const s = d.sig; const vs = s && EJ[s.id] ? ver(s.id, c.semana, c.dia.id) : null;
+    const ej = vs?.ej || null; const p = vs?.p || null;
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><span class="etiqueta">${esc(corto(EJ[d.de]?.ej.nombre || ''))} · descanso ${reloj(d.total)}</span></div>
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><span class="etiqueta">${esc(corto(EJ[d.de] ? ver(d.de, c.semana, c.dia.id).ej.nombre : ''))} · descanso ${reloj(d.total)}</span></div>
       <div class="reloj"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="120" fill="none" stroke="#232842" stroke-width="18"/><circle id="aro" cx="140" cy="140" r="120" fill="none" stroke="#FF6B2C" stroke-width="18" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="0"/></svg>
         <div class="reloj-texto"><span class="reloj-num" id="relojNum" role="timer">${reloj(restante())}</span><span class="reloj-sub" id="relojSub">de ${reloj(d.total)}</span></div></div>
       <div class="botones3"><button class="chico" data-a="tiempo" data-d="-15">−15 s</button><button class="chico" data-a="pausa" id="pausaBtn">${d.pausa != null ? 'Seguir' : 'Pausa'}</button><button class="chico" data-a="tiempo" data-d="30">+30 s</button></div>
       <div class="empuje"></div>
       ${ej ? (() => {
-        const g = window.ENTRENO_GUIAS?.guia(s.id);
+        const g = window.ENTRENO_GUIAS?.guia(ej.guia);
         return `<div class="tarjeta fila g12">${g ? `<svg class="figura mini" data-figura="${esc(g.fig)}" aria-hidden="true"></svg>` : ''}
-          <div class="pila"><span class="nota"><b>Próxima</b></span><b class="h2">${esc(ej.nombre)}</b><span class="nota">Serie ${s.n} de ${p.series} · ${esc(cortaDosis(ej, p))}</span>
-          ${g ? `<a class="como" href="#/guia/${encodeURIComponent(s.id)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}</div></div>`;
+          <div class="pila"><span class="nota"><b>Próxima</b></span><b class="h2">${esc(ej.nombre)}</b><span class="nota">Serie ${s.n} de ${p.series} · ${esc(typeof p.carga === 'number' ? cortaDosis(ej, p) : `${p.reps} · ${p.carga}`)}</span>
+          ${g ? `<a class="como" href="#/guia/${encodeURIComponent(ej.guia)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}</div></div>`;
       })() : ''}
       <span class="nota centro">Vibra al terminar si tienes la app abierta.</span>
       <button class="boton" data-a="listo">Ya estoy listo</button>`;
@@ -739,8 +1012,9 @@
 
   // ---------- Guía de técnica ----------
   function vistaGuia(id) {
-    if (!EJ[id]) { ir('#/hoy'); return ''; }
-    const { ej } = EJ[id]; const g = window.ENTRENO_GUIAS?.guia(id);
+    const ej = ficha(id);
+    if (!ej) { ir('#/menu'); return ''; }
+    const g = window.ENTRENO_GUIAS?.guia(id);
     const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${ej.nombre} técnica`)}`;
     return `
       <div class="barra"><button class="volver" data-a="volverGuia">${ICO.atras} Volver</button><span class="etiqueta">Cómo se hace</span></div>
@@ -770,17 +1044,19 @@
     const conteo = { mf: 0, b: 0, j: 0, l: 0 };
     for (const s of series) for (const [k, o] of Object.entries(SENS)) if (s.sensacion === o.t) conteo[k]++;
     const totalS = Object.values(conteo).reduce((a, b) => a + b, 0);
-    const filas = bloquesDe(c.dia).ejs.map((ej) => {
-      const r = regs.find((x) => x.ejercicio_id === ej.id);
+    const filas = bloquesDe(c.dia).ejs.map((ej0) => {
+      const r = regs.find((x) => x.ejercicio_id === ej0.id);
+      const ej = ver(ej0.id, c.semana, c.dia.id).ej;
       if (!r) return `<div class="cambio"><span class="flecha">–</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">No se hizo</span></div>`;
       if (!esRIR(ej)) return `<div class="cambio"><span class="flecha">✓</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">Anotado</span></div>`;
-      const antes = calcular(ej.id, r); const ahora = calcular(ej.id);
+      const antes = calcular(ej0.id, r); const ahora = calcular(ej0.id);
+      const conv = (x) => (ej.alt ? convertir(ej0, ej.alt, x) : x);
       const difiere = (w) => Math.abs(antes.semanas[w].carga - ahora.semanas[w].carga) > 0.01 || antes.semanas[w].reps !== ahora.semanas[w].reps;
       let w = c.semana + 1; while (w <= 12 && !(ahora.semanas[w].fase === 'Carga' && difiere(w))) w++;
       const wm = semanaMeta(ej);
       if (w > 12 && difiere(wm)) w = wm;
       const cambio = w <= 12;
-      const a = cambio ? antes.semanas[w] : null; const d = cambio ? ahora.semanas[w] : null;
+      const a = cambio ? conv(antes.semanas[w]) : null; const d = cambio ? conv(ahora.semanas[w]) : null;
       const sube = cambio && (d.carga > a.carga || (d.carga === a.carga && d.reps > a.reps));
       const ign = r.ignorar_ajuste;
       const txt = ign ? 'Plan anterior' : !cambio ? 'Sigue igual' : `${w === wm && ahora.semanas[w].fase !== 'Carga' ? 'Meta' : 'S' + w}: ${esc(cortaDosis(ej, d))}`;
@@ -797,6 +1073,7 @@
         <div class="reparto" aria-hidden="true">${rep('mf', 's-mf')}${rep('b', 's-b')}${rep('j', 's-j')}${rep('l', 's-l')}</div>
         <div class="leyenda"><span><i class="s-mf"></i>Muy fácil · ${conteo.mf}</span><span><i class="s-b"></i>Bien · ${conteo.b}</span><span><i class="s-j"></i>Justo · ${conteo.j}</span><span><i class="s-l"></i>Al límite · ${conteo.l}</span></div></div>` : ''}
       <div class="tarjeta cambios"><b>Cambios en tu plan</b>${filas}</div>
+      ${PLIO && c.dia.ejercicios.some((e) => esSlotPlio(e.id)) && series.length ? tarjetaSaltos(false) : ''}
       <div class="empuje"></div>
       <button class="boton" data-a="copiar">Copiar resumen para Claude</button>
       <button class="boton blanco" data-a="listoResumen">Listo</button>`;
@@ -864,6 +1141,9 @@
       const k = calcular(ej.id); const f = (x) => (ej.peso_corporal ? `peso+${num(x - k.bw)}` : num(x));
       L.push(`- ${ej.nombre}: ${f(k.inicial)} → ${f(k.est)} kg · meta ${cortaDosis(ej, ej.semanas[11])} → ${cortaDosis(ej, k.semanas[12])}`);
     }
+    const fijos = Object.entries(S.reemplazos.fijo).filter(([id, a]) => EJ[id] && ALT[a]);
+    if (fijos.length) { L.push(''); L.push('Reemplazos fijos (el peso se convierte al ejercicio original): ' + fijos.map(([id, a]) => `${EJ[id].ej.nombre} → ${ALT[a].nombre}`).join('; ')); }
+    if (PLIO) { const e = estadoPlio(); L.push(`Pliometría: nivel ${e.nivel} de ${e.tope} (${nivelDe(e.nivel)?.nombre}); desbloqueado hasta el ${e.max}.`); }
     const ajustados = Object.values(EJ).filter(({ ej }) => esRIR(ej) && calcular(ej.id).desviado);
     if (ajustados.length) {
       L.push(''); L.push('Ejercicios con el plan ajustado (próximas semanas de carga):');
@@ -877,8 +1157,9 @@
     const regs = [...S.registros].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 60);
     for (const r of regs) {
       const ej = EJ[r.ejercicio_id]?.ej; if (!ej) continue;
-      const s = r.series.map((x) => `${x.kg != null ? (ej.peso_corporal ? '+' + num(x.kg) : num(x.kg)) : '-'}×${x.reps}${x.rir_real != null ? ` (sobraban ${x.rir_real >= 4 ? '4+' : x.rir_real < 1 ? '0-1' : num(x.rir_real)})` : x.explosiva === false ? ' (corté antes)' : x.explosiva ? ' (explosiva)' : ''}`).join(', ');
-      L.push(`${fechaCorta(r.fecha)} S${r.semana} ${EJ[r.ejercicio_id].dia.nombre} · ${ej.nombre}: ${s}${r.ignorar_ajuste ? ' [mantuve el plan anterior]' : ''}`);
+      const s = r.series.map((x) => `${x.kg != null ? ((x.alt ? ALT[x.alt]?.peso_corporal : ej.peso_corporal) ? '+' + num(x.kg) : num(x.kg)) : '-'}×${x.reps}${x.rir_real != null ? ` (sobraban ${x.rir_real >= 4 ? '4+' : x.rir_real < 1 ? '0-1' : num(x.rir_real)})` : x.explosiva === false ? ' (corté antes)' : x.explosiva ? ' (explosiva)' : ''}`).join(', ');
+      const como = [...new Set(r.series.map((x) => (x.alt && ALT[x.alt] ? `hecho como ${ALT[x.alt].nombre}` : x.nivel && variante(r.ejercicio_id, x.nivel) ? `nivel ${x.nivel}: ${variante(r.ejercicio_id, x.nivel).nombre}` : x.nivel ? `nivel ${x.nivel}` : '')).filter(Boolean))];
+      L.push(`${fechaCorta(r.fecha)} S${r.semana} ${EJ[r.ejercicio_id].dia.nombre} · ${ej.nombre}${como.length ? ` (${como.join('; ')})` : ''}: ${s}${r.ignorar_ajuste ? ' [mantuve el plan anterior]' : ''}`);
     }
     const ban = Object.entries(S.banderas).filter(([, v]) => v.piernas).map(([k, v]) => {
       if (k.startsWith('s')) { const [w, d] = k.slice(1).split('|'); return `S${w} ${PLAN.dias.find((x) => x.id === d)?.nombre || d}: piernas ${v.piernas.toLowerCase()} por el básquet`; }
@@ -903,12 +1184,12 @@
     setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
     S.ajustes.ultimoRespaldo = new Date().toISOString(); guardar();
   }
-  const COLS = ['fecha', 'semana', 'dia_id', 'ejercicio_id', 'ejercicio', 'serie', 'kg', 'reps', 'rir_real', 'sensacion', 'explosiva', 'ignorar_ajuste', 'comentario'];
+  const COLS = ['fecha', 'semana', 'dia_id', 'ejercicio_id', 'ejercicio', 'serie', 'kg', 'reps', 'rir_real', 'sensacion', 'explosiva', 'ignorar_ajuste', 'comentario', 'reemplazo', 'nivel'];
   const csvCampo = (v) => { const s = v == null ? '' : String(v); return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   function aCSV() {
     const filas = [COLS.join(',')];
     for (const r of S.registros) for (const s of r.series) {
-      filas.push([r.fecha, r.semana, r.dia_id, r.ejercicio_id, EJ[r.ejercicio_id]?.ej.nombre || '', s.n, s.kg, s.reps, s.rir_real, s.sensacion, s.explosiva, r.ignorar_ajuste ? 'true' : '', r.comentario].map(csvCampo).join(','));
+      filas.push([r.fecha, r.semana, r.dia_id, r.ejercicio_id, EJ[r.ejercicio_id]?.ej.nombre || '', s.n, s.kg, s.reps, s.rir_real, s.sensacion, s.explosiva, r.ignorar_ajuste ? 'true' : '', r.comentario, s.alt || '', s.nivel ?? ''].map(csvCampo).join(','));
     }
     return filas.join('\n');
   }
@@ -934,6 +1215,8 @@
       const s = { n: Number(f[idx('serie')]), kg: nb(f[idx('kg')]), reps: Number(f[idx('reps')]), rir_real: nb(f[idx('rir_real')]) };
       if (f[idx('sensacion')]) s.sensacion = f[idx('sensacion')];
       if (f[idx('explosiva')] === 'true' || f[idx('explosiva')] === 'false') s.explosiva = f[idx('explosiva')] === 'true';
+      if (idx('reemplazo') >= 0 && f[idx('reemplazo')]) s.alt = f[idx('reemplazo')];
+      if (idx('nivel') >= 0 && f[idx('nivel')]) s.nivel = Number(f[idx('nivel')]);
       regs.get(key).series.push(s);
     }
     return [...regs.values()];
@@ -951,14 +1234,19 @@
         S.registros = nuevos.filter((r) => r && r.ejercicio_id && Array.isArray(r.series));
         if (ajustes) S.ajustes = { ...S.ajustes, ...ajustes };
         if (banderas) S.banderas = banderas;
-        if (!archivo.name.toLowerCase().endsWith('.csv')) S.cerradas = JSON.parse(txt).cerradas || S.cerradas;
+        if (!archivo.name.toLowerCase().endsWith('.csv')) {
+          const d = JSON.parse(txt);
+          S.cerradas = d.cerradas || S.cerradas;
+          if (d.reemplazos) S.reemplazos = { fijo: d.reemplazos.fijo || {}, ses: d.reemplazos.ses || {} };
+          if (d.plio) S.plio = { ...S.plio, ...d.plio };
+        }
         guardar(); toast('Datos importados.'); render();
       } catch { toast('No pude leer ese archivo. Usa uno exportado desde esta app.'); }
     };
     fr.readAsText(archivo);
   }
   function exportarJSON() {
-    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, cerradas: S.cerradas, registros: S.registros }, null, 2);
+    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, cerradas: S.cerradas, reemplazos: S.reemplazos, plio: S.plio, registros: S.registros }, null, 2);
   }
   function vistaDatos() {
     const a = S.ajustes;
@@ -1004,10 +1292,14 @@
       case 'datos': html = vistaDatos(); break;
       case 'guia': html = vistaGuia(r.args[0]); break;
       case 'guias': html = vistaGuias(); break;
+      case 'cambiar': html = vistaCambiar(r.args[0], r.args[1]); break;
+      case 'reemplazos': html = vistaReemplazos(); break;
+      case 'niveles': html = vistaNiveles(); break;
       case 'hoy': html = vistaHoy(); break;
       default: html = vistaMenu();
     }
     if (!html) return;
+    if (r.nombre !== 'cambiar') ui.altDe = null;
     $app.className = `app ${tema}`; document.body.className = tema;
     $app.innerHTML = html;
     if (r.nombre !== 'guia') ui.previo = location.hash || '#/menu';
@@ -1054,6 +1346,28 @@
     listoResumen: () => { ui.diaId = null; ui.semana = null; ir('#/menu'); },
     abrirSesion: (d) => { ui.diaId = d.id || null; ui.semana = null; ir('#/hoy'); },
     novedadesOk: () => { S.versionVista = APP_VERSION; guardar(); render(); },
+    altSel: (d) => { ui.altSel = d.v; render(); },
+    altAplicar: (d) => {
+      const id = d.id; const sel = ui.altSel || null; const enSesion = d.n != null && d.n !== '';
+      const nombre = sel ? ALT[sel].nombre : EJ[id].ej.nombre;
+      if (enSesion) { const c = ctx(); S.reemplazos.ses[claveEj(c.semana, c.dia.id, id)] = sel || ''; }
+      if (d.modo === 'fijo') { if (sel) S.reemplazos.fijo[id] = sel; else delete S.reemplazos.fijo[id]; }
+      guardar(); ui.altDe = null; ui.borrador = null;
+      toast(d.modo === 'fijo' ? (sel ? `Listo: desde ahora haces ${minus(corto(nombre))}.` : 'Listo: vuelves al ejercicio original.') : `Listo: en esta sesión haces ${minus(corto(nombre))}.`);
+      ir(enSesion ? `#/serie/${encodeURIComponent(id)}/${d.n}` : '#/reemplazos');
+    },
+    nivelSubir: () => {
+      const n = Math.min(PLIO.niveles.length, S.plio.nivel + 1);
+      S.plio.nivel = n; S.plio.max = Math.max(S.plio.max, n); S.plio.historial.push({ nivel: n, fecha: hoyISO() });
+      guardar(); toast(`¡Nivel ${n} de saltos! Lo verás en tu próxima sesión de Potencia.`); render();
+    },
+    nivelPosponer: () => { S.plio.pospuesto = estadoPlio().sesiones; guardar(); toast('Sigues en tu nivel. Te lo vuelvo a ofrecer tras otra buena sesión.'); render(); },
+    nivelUsar: (d) => {
+      const n = Number(d.n); if (!(n >= 1 && n <= S.plio.max)) return;
+      S.plio.nivel = n; S.plio.historial.push({ nivel: n, fecha: hoyISO() }); guardar(); toast(`Listo: saltos en nivel ${n}.`); render();
+    },
+    nivelBajar: () => { S.plio.nivel = Math.max(1, S.plio.nivel - 1); S.plio.historial.push({ nivel: S.plio.nivel, fecha: hoyISO() }); guardar(); toast(`Bajaste al nivel ${S.plio.nivel}. Cuando vuelvan a salir explosivos, subes otra vez.`); render(); },
+    nivelSeguir: () => { S.plio.pospuestoBajar = estadoPlio().sesiones; guardar(); render(); },
     volverGuia: () => ir(ui.previo && ui.previo !== location.hash ? ui.previo : '#/menu'),
     kg: (d) => { const b = ui.borrador; if (!b) return; b.kg = Math.max(0, red((b.kg || 0) + Number(d.d))); render(); },
     reps: (d) => { const b = ui.borrador; if (!b) return; b.reps = Math.max(0, b.reps + Number(d.d)); render(); },
@@ -1149,5 +1463,5 @@
   arrancar();
 
   // Solo para pruebas automáticas: expone el motor de cálculo sin tocar la interfaz.
-  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN, semanaActual: () => semanaActual(), avisoVersion };
+  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN, semanaActual: () => semanaActual(), avisoVersion, ver: (id, w, d) => ver(id, w, d), estadoPlio: () => estadoPlio() };
 })();

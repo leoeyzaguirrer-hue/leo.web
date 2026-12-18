@@ -154,6 +154,141 @@
       ], objetos: [{ t: 'rodillo', en: 'tobillo' }] },
   };
 
+
+  // ---------- Figuras de reemplazos y niveles de salto ----------
+  const RIEL = { t: 'linea', x1: 150, y1: 6, x2: 150, y2: 188, g: 4 };
+  const con = (base, extra) => ({ ...FIG[base], ...extra });
+  const VALLA = (x, h = 24) => [{ t: 'rect', x: x - 2, y: SUELO - h, w: 4, h }, { t: 'linea', x1: x - 9, y1: SUELO - h, x2: x + 9, y2: SUELO - h, g: 4 }];
+  const AIRE = (x, y) => ({ ...PIE, x, y, sh: 55, th: -45, to: 12, ar: 40, fo: 30 });
+  Object.assign(FIG, {
+    banca_mancuerna: con('banca', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    banca_smith: con('banca', { fijos: [...FIG.banca.fijos, RIEL] }),
+    inclinado_barra: con('inclinado', { objetos: [{ t: 'disco', en: 'mano', r: 12 }] }),
+    inclinado_smith: con('inclinado', { fijos: [...FIG.inclinado.fijos, RIEL], objetos: [{ t: 'disco', en: 'mano', r: 12 }] }),
+    curl_mancuerna: con('curl', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    curl_polea: con('curl', { objetos: [{ t: 'cable', desde: [112, 186], en: 'mano' }, { t: 'barra', en: 'mano' }] }),
+    frances_mancuerna: con('frances', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    lateral_mancuerna: con('lateral', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    sentadilla_smith: con('sentadilla', { fijos: [RIEL] }),
+    rumano_mancuerna: con('rumano', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    militar_mancuerna: con('militar', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    militar_smith: con('militar', { fijos: [RIEL] }),
+    salto_mancuernas: con('hex', { objetos: [{ t: 'mancuerna', en: 'mano' }] }),
+    bulgara_smith: { fijos: [...FIG.bulgara.fijos, RIEL], poses: FIG.bulgara.poses.map((p) => ({ ...p, ar: -140, fo: 15 })), objetos: [{ t: 'disco', en: 'nuca', r: 14 }] },
+    cajon_barra: { fijos: FIG.cajon.fijos, poses: FIG.cajon.poses.map((p) => ({ ...p, ar: -140, fo: 15 })), objetos: [{ t: 'disco', en: 'nuca', r: 14 }] },
+
+    hex_peso: { poses: [
+      { ...PIE, ar: 180, fo: 180 },
+      { ...PIE, sh: 30, th: -62, to: 48, ar: 180, fo: 180 },
+    ], objetos: [{ t: 'disco', en: 'mano', r: 12 }] },
+
+    zancada: { poses: [
+      { ...PIE, x: 112, ar: 180, fo: 180, atras: [100, SUELO], rodilla2: 'adelante', pie2: 0 },
+      { ...PIE, x: 124, sh: 18, th: -70, to: 6, ar: 180, fo: 180, atras: [58, SUELO], rodilla2: 'abajo', pie2: 160 },
+    ], objetos: [{ t: 'mancuerna', en: 'mano' }] },
+
+    prensa: { fijos: [{ t: 'linea', x1: 36, y1: 104, x2: 78, y2: 160, g: 8 }, { t: 'rect', x: 66, y: 158, w: 40, h: 7 }, { t: 'rect', x: 80, y: 165, w: 6, h: 23 }],
+      poses: [
+        { raiz: 'cadera', x: 78, y: 154, th: 172, sh: -78, to: -36, ar: 150, fo: 150, pie: -45, cab: 10 },
+        { raiz: 'cadera', x: 78, y: 154, th: -135, sh: -135, to: -36, ar: 150, fo: 150, pie: -45, cab: 10 },
+      ], objetos: [{ t: 'placa', en: 'tobillo', mas: [5, -5], d: [16, 16] }] },
+
+    gemelos_prensa: { fijos: [{ t: 'linea', x1: 36, y1: 104, x2: 78, y2: 160, g: 8 }, { t: 'rect', x: 66, y: 158, w: 40, h: 7 }, { t: 'rect', x: 80, y: 165, w: 6, h: 23 }],
+      poses: [
+        { raiz: 'cadera', x: 78, y: 154, th: -135, sh: -135, to: -36, ar: 150, fo: 150, pie: -20, cab: 10 },
+        { raiz: 'cadera', x: 78, y: 154, th: -135, sh: -135, to: -36, ar: 150, fo: 150, pie: -75, cab: 10 },
+      ], objetos: [{ t: 'placa', en: 'punta', mas: [3, -3], d: [16, 16] }] },
+
+    remo_mancuerna: { fijos: [{ t: 'rect', x: 132, y: 150, w: 62, h: 7 }, { t: 'rect', x: 182, y: 157, w: 6, h: 31 }],
+      poses: [
+        { ...PIE, x: 92, sh: 8, th: -18, to: 78, ar: 180, fo: 180, ar2: 178, fo2: 178 },
+        { ...PIE, x: 92, sh: 8, th: -18, to: 78, ar: -118, fo: 172, ar2: 178, fo2: 178 },
+      ], objetos: [{ t: 'mancuerna', en: 'mano' }] },
+
+    jalon_triceps: { poses: [
+      { ...PIE, ar: 172, fo: 20 },
+      { ...PIE, ar: 176, fo: 176 },
+    ], objetos: [{ t: 'cable', desde: [124, -6], en: 'mano' }, { t: 'agarre', en: 'mano' }] },
+
+    triceps_mancuerna: { poses: [
+      { ...PIE, ar: -12, fo: -160 },
+      { ...PIE, ar: -6, fo: -2 },
+    ], objetos: [{ t: 'mancuerna', en: 'mano' }] },
+
+    high_pull: { periodo: 2.2, poses: [
+      { ...PIE, sh: 10, th: -24, to: 34, ar: -178, fo: -178 },
+      { ...PIE, y: 182, pie: 30, to: -4, ar: -110, fo: 95 },
+    ], objetos: [{ t: 'disco', en: 'mano', r: 14 }] },
+
+    femoral_acostado: { fijos: [{ t: 'rect', x: 30, y: 150, w: 128, h: 7 }, { t: 'rect', x: 44, y: 157, w: 6, h: 31 }, { t: 'rect', x: 140, y: 157, w: 6, h: 31 }],
+      poses: [
+        { raiz: 'cadera', x: 96, y: 143, th: -90, sh: -90, to: -88, ar: 180, fo: 150, pie: 90, cab: -20 },
+        { raiz: 'cadera', x: 96, y: 143, th: -90, sh: 175, to: -88, ar: 180, fo: 150, pie: 0, cab: -20 },
+      ], objetos: [{ t: 'rodillo', en: 'tobillo' }] },
+
+    pase_pecho: { periodo: 1.6, fijos: [{ t: 'rect', x: 184, y: 10, w: 10, h: 178 }],
+      poses: [
+        { ...PIE, x: 96, sh: 8, th: -14, to: 8, ar: -160, fo: 60 },
+        { ...PIE, x: 96, sh: 4, th: -6, to: 14, ar: 86, fo: 88 },
+      ], objetos: [{ t: 'balon', en: 'mano', hasta: [173, 92] }] },
+
+    press_maquina: { fijos: [{ t: 'rect', x: 70, y: 80, w: 8, h: 66 }, { t: 'rect', x: 70, y: 146, w: 50, h: 7 }, { t: 'rect', x: 92, y: 153, w: 6, h: 35 }],
+      poses: [
+        { raiz: 'cadera', x: 86, y: 141, th: -90, sh: 0, to: -4, ar: -160, fo: 62, pie: 0 },
+        { raiz: 'cadera', x: 86, y: 141, th: -90, sh: 0, to: -4, ar: 86, fo: 88, pie: 0 },
+      ], objetos: [{ t: 'agarre', en: 'mano' }] },
+
+    cruce: { vista: 'frente', poses: [
+      { x: 100, y: 110, ar: 120, fo: 116, arI: 120, foI: 116 },
+      { x: 100, y: 110, ar: 24, fo: -40, arI: 24, foI: -40 },
+    ], objetos: [{ t: 'cable', desde: [190, 22], en: 'mano' }, { t: 'cable', desde: [10, 22], en: 'mano2' }, { t: 'agarre', en: 'mano' }, { t: 'agarre', en: 'mano2' }] },
+
+    caida: { periodo: 3.2, fijos: [{ t: 'rect', x: 16, y: 142, w: 54, h: 46 }], poses: [
+      { ...PIE, x: 50, y: 142, ar: 176, fo: 174 },
+      { ...PIE, x: 104, sh: 22, th: -50, to: 34, ar: 150, fo: 120 },
+      { ...PIE, x: 104, sh: 22, th: -50, to: 34, ar: 150, fo: 120 },
+    ] },
+
+    drop_alto: { periodo: 3.4, fijos: [{ t: 'rect', x: 16, y: 128, w: 54, h: 60 }], poses: [
+      { ...PIE, x: 50, y: 128, sh: 14, th: -30, to: 20, ar: 176, fo: 174 },
+      { ...AGACHADO, x: 104 },
+      { ...PIE, x: 112, y: 146, ar: 8, fo: 4, pie: 45 },
+    ] },
+
+    drop_una: { periodo: 3.4, fijos: [{ t: 'rect', x: 16, y: 154, w: 54, h: 34 }], poses: [
+      { ...PIE, x: 50, y: 154, ar: 176, fo: 174, atras: [60, 128], rodilla2: 'adelante', pie2: 20 },
+      { ...PIE, x: 104, sh: 24, th: -54, to: 36, ar: 150, fo: 130, atras: [100, 156], rodilla2: 'adelante', pie2: 20 },
+      { ...PIE, x: 112, y: 146, ar: 8, fo: 4, pie: 45, atras: [120, 108], rodilla2: 'adelante', pie2: 30 },
+    ] },
+
+    salto_una: { periodo: 2.2, fijos: [{ t: 'rect', x: 116, y: 8, w: 40, h: 5 }], poses: [
+      { ...AGACHADO, atras: [98, SUELO], rodilla2: 'adelante', pie2: 0 },
+      { ...PIE, x: 104, y: 142, sh: -4, th: 4, to: -3, ar: 6, fo: 0, ar2: 26, fo2: 30, pie: 45, atras: [126, 100], rodilla2: 'adelante', pie2: 40 },
+    ] },
+
+    valla_lateral: { vista: 'frente', periodo: 1.5, fijos: [{ t: 'rect', x: 97, y: 166, w: 6, h: 22 }], poses: [
+      { x: 68, y: 110, ar: 24, fo: 30, arI: 24, foI: 30 },
+      { x: 100, y: 88, ar: 40, fo: 46, arI: 40, foI: 46 },
+      { x: 132, y: 110, ar: 24, fo: 30, arI: 24, foI: 30 },
+      { x: 100, y: 88, ar: 40, fo: 46, arI: 40, foI: 46 },
+    ] },
+
+    vallas: { periodo: 2.6, fijos: [...VALLA(76, 30), ...VALLA(140, 30)], poses: [
+      { ...AGACHADO, x: 36, sh: 20, th: -46, to: 30 },
+      AIRE(70, 140),
+      { ...AGACHADO, x: 104, sh: 20, th: -46, to: 30 },
+      AIRE(134, 140),
+      { ...AGACHADO, x: 170, sh: 20, th: -46, to: 30 },
+    ] },
+
+    valla_salto: { periodo: 3, fijos: [...VALLA(66, 30), { t: 'rect', x: 120, y: 8, w: 40, h: 5 }], poses: [
+      { ...AGACHADO, x: 26, sh: 20, th: -46, to: 30 },
+      AIRE(60, 140),
+      { ...AGACHADO, x: 112 },
+      { ...PIE, x: 118, y: 142, sh: -4, th: 4, to: -3, ar: 6, fo: 0, ar2: 26, fo2: 30, pie: 45 },
+    ] },
+  });
+
   // ---------- Guías por ejercicio ----------
   const G = (fig, trabaja, pasos, evita) => ({ fig, trabaja, pasos, evita });
   const LATERAL = G('lateral', 'Deltoides lateral (el costado del hombro).', [
@@ -302,6 +437,277 @@
     ], 'Despegar la cadera del asiento.'),
   };
 
+  // Reemplazos: trabajan la misma parte del músculo que el original.
+  Object.assign(GUIAS, {
+    alt_pase_pecho_pared: G('pase_pecho', 'Potencia de pecho, hombros y tríceps.', [
+      'De frente a la pared, a un par de metros, balón en el pecho.',
+      'Lánzalo fuerte y recto contra la pared estirando los brazos de golpe.',
+      'Recíbelo con los brazos flexionados y lanza otra vez sin pausa.',
+    ], 'Lanzar suave o arquear la espalda para ayudarte.'),
+    alt_banca_smith: G('banca_smith', 'Pecho, tríceps y la parte delantera del hombro.', [
+      'Banco centrado: la barra baja a la parte baja del pecho.',
+      'Desengancha, baja controlado con los codos a unos 45°.',
+      'Empuja hasta estirar y engancha girando las muñecas.',
+    ], 'Poner el banco de modo que la barra caiga en el cuello o en el abdomen.'),
+    alt_banca_mancuerna: G('banca_mancuerna', 'Pecho, tríceps y la parte delantera del hombro.', [
+      'Siéntate con las mancuernas en los muslos y recuéstate llevándolas al pecho.',
+      'Empuja hacia arriba acercándolas un poco al final.',
+      'Baja lento hasta sentir que el pecho se estira, codos a unos 45°.',
+    ], 'Dejar caer las mancuernas al final: bájalas al pecho antes de soltarlas.'),
+    alt_press_pecho_maquina: G('press_maquina', 'Pecho, tríceps y la parte delantera del hombro.', [
+      'Ajusta el asiento para que los agarres queden a la altura del pecho.',
+      'Empuja hasta estirar los brazos sin despegar la espalda del respaldo.',
+      'Vuelve lento hasta sentir que el pecho se estira.',
+    ], 'Despegar los hombros del respaldo o rebotar al final.'),
+    alt_jalon_ancho: G('jalon', 'Dorsales y bíceps.', [
+      'Agarre algo más ancho que los hombros y piernas fijas bajo el rodillo.',
+      'Saca el pecho y tira de la barra hasta la parte alta del pecho.',
+      'Sube controlado hasta estirar los brazos del todo.',
+    ], 'Echarte muy atrás o tirar con impulso.'),
+    alt_jalon_neutro: G('jalon', 'Dorsales y bíceps, con los codos más cerrados.', [
+      'Engancha el triángulo (o un agarre de palmas enfrentadas) y siéntate firme.',
+      'Lleva los codos hacia abajo y pegados al cuerpo hasta tocar el pecho.',
+      'Sube lento hasta estirar los brazos.',
+    ], 'Tirar solo con los brazos: piensa en llevar los codos al bolsillo.'),
+    alt_inclinado_barra: G('inclinado_barra', 'Pecho superior, hombro delantero y tríceps.', [
+      'Banco a 30–45°, agarre algo más ancho que los hombros.',
+      'Baja la barra a la parte alta del pecho, codos a unos 45°.',
+      'Empuja hasta estirar los brazos.',
+    ], 'Bajar la barra hacia el cuello o despegar los glúteos.'),
+    alt_inclinado_smith: G('inclinado_smith', 'Pecho superior, hombro delantero y tríceps.', [
+      'Banco a 30–45° colocado para que la barra caiga en la parte alta del pecho.',
+      'Desengancha y baja controlado.',
+      'Empuja hasta estirar y engancha al terminar.',
+    ], 'Poner el banco demasiado vertical: se vuelve un press de hombro.'),
+    alt_remo_mancuerna: G('remo_mancuerna', 'Dorsal, espalda media y bíceps.', [
+      'Una mano y una rodilla en el banco, espalda recta y paralela al suelo.',
+      'Tira de la mancuerna hacia la cadera llevando el codo atrás.',
+      'Baja hasta estirar el brazo sin girar el torso.',
+    ], 'Girar el torso para subir más peso.'),
+    alt_remo_polea: G('remo_cable', 'Espalda media, dorsales y bíceps.', [
+      'Siéntate con la espalda recta y las rodillas un poco flexionadas.',
+      'Tira del agarre hacia el abdomen juntando las escápulas.',
+      'Estira los brazos controlado, sin redondear la espalda.',
+    ], 'Balancear el torso adelante y atrás.'),
+    alt_curl_mancuerna: G('curl_mancuerna', 'Bíceps y braquial.', [
+      'De pie, codos pegados al cuerpo y palmas mirando al frente.',
+      'Sube las mancuernas doblando solo los codos.',
+      'Baja en 2–3 segundos hasta estirar.',
+    ], 'Balancear el torso o adelantar los codos.'),
+    alt_curl_polea: G('curl_polea', 'Bíceps y braquial, con tensión todo el recorrido.', [
+      'Barra recta o EZ en la polea baja, un paso atrás de la máquina.',
+      'Sube doblando solo los codos, pegados al cuerpo.',
+      'Baja lento hasta estirar los brazos.',
+    ], 'Inclinarte atrás para ayudarte.'),
+    alt_frances_mancuerna: G('frances_mancuerna', 'Tríceps, sobre todo la cabeza larga.', [
+      'Acostado, una mancuerna en cada mano, brazos estirados sobre los hombros.',
+      'Dobla solo los codos y baja las mancuernas a los lados de la cabeza.',
+      'Estira los brazos sin mover los codos.',
+    ], 'Abrir los codos hacia los lados.'),
+    alt_triceps_polea: G('jalon_triceps', 'Tríceps.', [
+      'Cuerda en la polea alta, codos pegados al cuerpo.',
+      'Estira los brazos hacia abajo y separa un poco la cuerda al final.',
+      'Sube lento hasta que los antebrazos pasen la horizontal.',
+    ], 'Despegar los codos del cuerpo o inclinarte encima del peso.'),
+    alt_lateral_mancuerna: G('lateral_mancuerna', 'Deltoides lateral (el costado del hombro).', [
+      'De pie, mancuerna al costado y el codo apenas flexionado.',
+      'Sube el brazo hacia el costado hasta la altura del hombro.',
+      'Baja lento, sin dejar caer el peso.',
+    ], 'Encoger el hombro o impulsarte con el cuerpo.'),
+    alt_lateral_maquina: G('lateral', 'Deltoides lateral (el costado del hombro).', [
+      'Ajusta el asiento para que el hombro quede alineado con el eje de la máquina.',
+      'Sube los brazos hacia los costados hasta la altura del hombro.',
+      'Baja lento sin soltar la tensión.',
+    ], 'Encoger los hombros hacia las orejas.'),
+    alt_sentadilla_smith: G('sentadilla_smith', 'Cuádriceps y glúteos.', [
+      'Barra sobre los trapecios y pies un poco por delante de la barra.',
+      'Baja hasta que el muslo quede paralelo al suelo, pecho alto.',
+      'Sube empujando el suelo con todo el pie.',
+    ], 'Que las rodillas se vayan hacia adentro.'),
+    alt_sentadilla_hex: G('hex_peso', 'Cuádriceps, glúteos y espalda.', [
+      'Dentro de la barra hexagonal, pies al ancho de cadera.',
+      'Baja la cadera hasta tomar las asas con la espalda recta y el pecho alto.',
+      'Empuja el suelo con las piernas hasta quedar de pie.',
+    ], 'Hacerlo como un peso muerto con la cadera alta: aquí bajan las rodillas.'),
+    alt_prensa: G('prensa', 'Cuádriceps y glúteos.', [
+      'Espalda y cadera pegadas al respaldo, pies al ancho de hombros.',
+      'Baja la plataforma hasta que las rodillas lleguen cerca del pecho.',
+      'Empuja sin bloquear del todo las rodillas arriba.',
+    ], 'Despegar la cadera del asiento al bajar.'),
+    alt_rumano_hex: G('rumano', 'Isquiotibiales y glúteos.', [
+      'Dentro de la barra hexagonal, rodillas apenas flexionadas.',
+      'Lleva la cadera atrás y baja las asas, espalda recta.',
+      'Sube empujando la cadera adelante.',
+    ], 'Redondear la espalda o doblar mucho las rodillas.'),
+    alt_rumano_mancuerna: G('rumano_mancuerna', 'Isquiotibiales y glúteos.', [
+      'Mancuernas delante de los muslos, rodillas apenas flexionadas.',
+      'Lleva la cadera atrás bajando las mancuernas pegadas a las piernas.',
+      'Cuando sientas el tirón atrás del muslo, sube empujando la cadera.',
+    ], 'Redondear la espalda o separar las mancuernas de las piernas.'),
+    alt_bulgara_smith: G('bulgara_smith', 'Cuádriceps, glúteo y equilibrio.', [
+      'Barra de la Smith en los trapecios y el pie de atrás en el banco.',
+      'Baja recto hasta que la rodilla de atrás casi toque el suelo.',
+      'Sube empujando con el talón delantero.',
+    ], 'Que la rodilla delantera se vaya hacia adentro.'),
+    alt_zancada_atras: G('zancada', 'Cuádriceps, glúteo y equilibrio.', [
+      'De pie con las mancuernas a los costados.',
+      'Da un paso largo atrás y baja hasta que la rodilla de atrás casi toque el suelo.',
+      'Vuelve empujando con el pie de adelante.',
+    ], 'Que el torso se vaya muy adelante o la rodilla hacia adentro.'),
+    alt_gemelos_maquina: G('gemelos', 'Gemelos y sóleo.', [
+      'Hombros bajo las almohadillas y las puntas en el borde.',
+      'Baja el talón hasta estirar y aguanta 1 segundo.',
+      'Sube lo más alto que puedas.',
+    ], 'Rebotar abajo o doblar las rodillas.'),
+    alt_gemelos_prensa: G('gemelos_prensa', 'Gemelos.', [
+      'En la prensa, solo la punta de los pies en el borde de la plataforma.',
+      'Piernas estiradas (sin bloquear): deja que la plataforma lleve tus tobillos atrás.',
+      'Empuja con la punta de los pies lo más lejos que puedas.',
+    ], 'Doblar las rodillas o quitar el seguro con los pies en la punta: hazlo con las piernas ya estiradas.'),
+    alt_pallof_banda: G('pallof', 'Abdomen y oblicuos: aguantar sin girar.', [
+      'Banda atada a la altura del pecho, de costado, manos juntas en el esternón.',
+      'Estira los brazos al frente sin dejar que la banda te gire.',
+      'Aguanta 2 segundos y vuelve al pecho.',
+    ], 'Girar el torso hacia la banda.'),
+    alt_militar_mancuerna: G('militar_mancuerna', 'Hombros, tríceps y abdomen.', [
+      'Mancuernas a la altura de los hombros, abdomen apretado.',
+      'Empuja hacia arriba hasta estirar los brazos.',
+      'Baja controlado hasta los hombros.',
+    ], 'Arquear la zona lumbar.'),
+    alt_militar_smith: G('militar_smith', 'Hombros y tríceps.', [
+      'Banco con respaldo vertical debajo de la barra.',
+      'Baja la barra hasta la altura del mentón.',
+      'Empuja hasta estirar los brazos.',
+    ], 'Bajar la barra detrás de la nuca.'),
+    alt_dominada: G('dominada', 'Dorsales, bíceps y agarre.', [
+      'Cuélgate con un agarre algo más ancho que los hombros.',
+      'Lleva los codos abajo y atrás hasta pasar el mentón sobre la barra.',
+      'Baja controlado hasta estirar los brazos.',
+    ], 'Balancearte o hacer medio recorrido.'),
+    alt_banca_cerrada: G('banca', 'Tríceps y pecho bajo.', [
+      'Agarre al ancho de los hombros, codos pegados al cuerpo.',
+      'Baja la barra a la parte baja del pecho.',
+      'Empuja hasta estirar los brazos.',
+    ], 'Agarrar demasiado cerrado: fuerza las muñecas.'),
+    alt_fondos_maquina: G('fondos', 'Pecho bajo, tríceps y hombro delantero.', [
+      'Ajusta el asiento para que las manijas queden a la altura de las costillas.',
+      'Empuja hacia abajo hasta estirar los brazos.',
+      'Sube lento hasta que el brazo quede paralelo al suelo.',
+    ], 'Encoger los hombros.'),
+    alt_remo_maquina: G('remo_cable', 'Espalda media, dorsales y bíceps.', [
+      'Pecho apoyado en el respaldo, brazos estirados.',
+      'Tira llevando los codos atrás y juntando las escápulas.',
+      'Estira los brazos controlado.',
+    ], 'Despegar el pecho del apoyo.'),
+    alt_cruce_poleas: G('cruce', 'Pecho.', [
+      'Poleas altas, un paso adelante, codos un poco flexionados.',
+      'Junta las manos delante del cuerpo, un poco hacia abajo.',
+      'Abre lento hasta sentir que el pecho se estira.',
+    ], 'Doblar los codos y convertirlo en un press.'),
+    alt_aperturas_mancuerna: G('aperturas', 'Pecho.', [
+      'Acostado, mancuernas arriba, codos un poco flexionados.',
+      'Ábrelas hacia los lados en arco hasta sentir que el pecho se estira.',
+      'Júntalas de nuevo arriba por el mismo arco.',
+    ], 'Bajar demasiado o estirar del todo los codos.'),
+    alt_pajaros_mancuerna: G('vuelos', 'Deltoides posterior y espalda alta.', [
+      'Inclina el torso casi paralelo al suelo (o apoya el pecho en un banco).',
+      'Abre los brazos hacia los lados con los codos casi estirados.',
+      'Baja lento.',
+    ], 'Juntar las escápulas y tirar con la espalda.'),
+    alt_vuelos_maquina: G('vuelos', 'Deltoides posterior y espalda alta.', [
+      'Siéntate mirando al respaldo, agarres a la altura de los hombros.',
+      'Lleva los brazos atrás con los codos casi estirados.',
+      'Vuelve lento.',
+    ], 'Encoger los hombros.'),
+    alt_martillo_mancuerna: G('curl_mancuerna', 'Braquial, antebrazo y bíceps.', [
+      'De pie, mancuernas a los costados con las palmas mirándose.',
+      'Sube doblando los codos, pegados al cuerpo.',
+      'Baja lento hasta estirar.',
+    ], 'Balancearte o adelantar los codos.'),
+    alt_triceps_mancuerna_alto: G('triceps_mancuerna', 'Tríceps, sobre todo la cabeza larga.', [
+      'Sujeta una mancuerna con las dos manos sobre la cabeza.',
+      'Bájala detrás de la cabeza doblando los codos.',
+      'Estira los brazos sin abrir los codos.',
+    ], 'Arquear la espalda: aprieta el abdomen.'),
+    alt_frances_barra: G('frances', 'Tríceps, sobre todo la cabeza larga.', [
+      'Acostado, brazos estirados sobre la cara.',
+      'Dobla solo los codos y baja la barra hacia la frente.',
+      'Estira los brazos sin mover los codos.',
+    ], 'Abrir los codos hacia los lados.'),
+    alt_cargada_colgante: G('cargada', 'Potencia de cadera, piernas y espalda.', [
+      'De pie con la barra; bájala hasta justo encima de las rodillas, espalda recta.',
+      'Extiende la cadera con fuerza y sube la barra pegada al cuerpo.',
+      'Mete los codos rápido y recibe la barra en los hombros.',
+    ], 'Tirar con los brazos antes de extender la cadera.'),
+    alt_high_pull: G('high_pull', 'Potencia de cadera y espalda alta.', [
+      'Barra encima de las rodillas, espalda recta.',
+      'Extiende la cadera con fuerza y sube a la punta de los pies.',
+      'Deja que la barra siga subiendo hasta el pecho con los codos altos y abiertos.',
+    ], 'Hacerlo lento: es un tirón explosivo.'),
+    alt_salto_mancuernas: G('salto_mancuernas', 'Potencia de piernas.', [
+      'Mancuernas ligeras colgando a los costados.',
+      'Baja rápido un cuarto de sentadilla y salta lo más alto que puedas.',
+      'Aterriza suave y reacomódate antes de la siguiente.',
+    ], 'Usar mancuernas pesadas: si casi no despegas, es mucho.'),
+    alt_cajon_barra: G('cajon_barra', 'Cuádriceps, glúteo y potencia.', [
+      'Barra en los trapecios y el pie completo sobre el cajón.',
+      'Sube rápido empujando con la pierna de arriba.',
+      'Baja controlado con la misma pierna.',
+    ], 'Impulsarte con la pierna de abajo.'),
+    alt_femoral_acostado: G('femoral_acostado', 'Isquiotibiales (atrás del muslo).', [
+      'Boca abajo, rodillas justo fuera del banco y el rodillo sobre los tobillos.',
+      'Lleva los talones hacia los glúteos.',
+      'Baja lento hasta estirar.',
+    ], 'Levantar la cadera del banco.'),
+
+    // Niveles de salto (el nivel 2 es lo del plan).
+    plio1_pogo: G('pogo', 'Tobillos y tendón de Aquiles: aprender el rebote.', [
+      'De pie, rodillas casi estiradas y tobillos firmes.',
+      'Rebota bajito sobre la punta de los pies, cómodo.',
+      'Busca un ritmo parejo antes que velocidad.',
+    ], 'Apoyar los talones o hacer ruido al caer.'),
+    plio1_caida: G('caida', 'Aterrizaje: frenar bien antes de rebotar.', [
+      'Párate al borde del cajón de 30 cm.',
+      'Déjate caer (no saltes) y aterriza con los dos pies a la vez.',
+      'Frena en seco: rodillas alineadas con los pies y aguanta 2 segundos.',
+    ], 'Que las rodillas se vayan hacia adentro o caer con los talones.'),
+    plio1_vertical: G('salto_carrera', 'Salto vertical y coordinación.', [
+      'De pie, pies al ancho de cadera.',
+      'Baja rápido flexionando rodillas y cadera, brazos atrás.',
+      'Salta lanzando los brazos arriba y toca lo más alto que puedas.',
+    ], 'Bajar lento o hacer una pausa abajo.'),
+    plio3_lateral: G('valla_lateral', 'Tobillos, cadera y cambios de dirección.', [
+      'De costado a una valla baja, pies juntos.',
+      'Salta por encima de lado a lado rebotando rápido.',
+      'Toca el suelo lo mínimo, como un pogo hacia los costados.',
+    ], 'Caer con las rodillas hacia adentro o detenerte entre saltos.'),
+    plio3_drop_alto: G('drop_alto', 'Reactividad y potencia de piernas.', [
+      'Párate al borde de un cajón de 40–45 cm.',
+      'Déjate caer y aterriza con los dos pies.',
+      'Rebota hacia arriba al instante, lo más rápido y alto que puedas.',
+    ], 'Hundirte al caer: si el contacto se alarga, vuelve al cajón de 30 cm.'),
+    plio3_una_pierna: G('salto_una', 'Salto a una pierna, como en una bandeja.', [
+      'Toma 2 o 3 pasos de carrera.',
+      'Despega con un pie y sube la otra rodilla con fuerza.',
+      'Estírate hacia arriba y toca lo más alto posible. Alterna de pierna por serie.',
+    ], 'Hacer la carrera larga: con 2–3 pasos basta.'),
+    plio4_vallas: G('vallas', 'Reactividad y potencia de piernas.', [
+      'Pon 4 o 5 vallas medianas en fila, a un paso largo entre ellas.',
+      'Salta una tras otra con los dos pies, subiendo las rodillas.',
+      'Rebota apenas tocas el suelo, sin pausas entre vallas.',
+    ], 'Detenerte entre vallas: si lo necesitas, usa vallas más bajas.'),
+    plio4_drop_una: G('drop_una', 'Reactividad a una pierna.', [
+      'Párate en un cajón bajo (20–30 cm) sobre un pie.',
+      'Déjate caer y aterriza con el mismo pie.',
+      'Rebota hacia arriba al instante. Haz todas las reps con una pierna y cambia.',
+    ], 'Cajón alto o rodilla hacia adentro al caer.'),
+    plio4_valla_salto: G('valla_salto', 'Rebote y salto máximo.', [
+      'Párate frente a una valla mediana.',
+      'Sáltala con los dos pies y, apenas caigas, rebota directo hacia arriba.',
+      'Toca lo más alto que puedas.',
+    ], 'Pausar entre la valla y el salto: el chiste es el rebote.'),
+  });
+
   // ---------- Geometría ----------
   const dir = (a, l) => [Math.sin(a * R) * l, -Math.cos(a * R) * l];
   const suma = (p, q) => [p[0] + q[0], p[1] + q[1]];
@@ -335,7 +741,7 @@
       const a2 = p.pie2 || 0; pts.T2 = suma(p.atras, [Math.cos(a2 * R) * L.pie, Math.sin(a2 * R) * L.pie]);
     }
     pts.nuca = suma(pts.S, suma(dir(p.to - 90, 9), dir(p.to, -4)));
-    pts.mano = pts.W; pts.cadera = pts.H; pts.tobillo = pts.A;
+    pts.mano = pts.W; pts.cadera = pts.H; pts.tobillo = pts.A; pts.punta = pts.T;
     return pts;
   }
 
@@ -399,6 +805,7 @@
       else if (o.t === 'mancuerna') e = el(svg, 'rect', { width: 16, height: 9, rx: 3, class: 'f-disco' });
       else if (o.t === 'barra') e = el(svg, 'rect', { width: 34, height: 5, rx: 2.5, class: 'f-disco' });
       else if (o.t === 'rodillo') e = el(svg, 'circle', { r: 7, class: 'f-disco' });
+      else if (o.t === 'placa') e = el(svg, 'line', { class: 'f-barra-fija', 'stroke-width': 6 });
       else if (o.t === 'lastre') { e = el(svg, 'circle', { r: 9, class: 'f-disco' }); o.cadena = el(svg, 'line', { class: 'f-cable' }); }
       else e = el(svg, 'circle', { r: 4.5, class: 'f-agarre' });
       return { o, e };
@@ -462,7 +869,11 @@
         o.cadena.setAttribute('x1', pos[0]); o.cadena.setAttribute('y1', pos[1]); o.cadena.setAttribute('x2', c[0]); o.cadena.setAttribute('y2', c[1]);
         pos = c;
       }
-      if (e.tagName === 'rect') {
+      if (o.mas) pos = [pos[0] + o.mas[0], pos[1] + o.mas[1]];
+      if (e.tagName === 'line') {
+        e.setAttribute('x1', (pos[0] - o.d[0]).toFixed(1)); e.setAttribute('y1', (pos[1] - o.d[1]).toFixed(1));
+        e.setAttribute('x2', (pos[0] + o.d[0]).toFixed(1)); e.setAttribute('y2', (pos[1] + o.d[1]).toFixed(1));
+      } else if (e.tagName === 'rect') {
         e.setAttribute('x', (pos[0] - Number(e.getAttribute('width')) / 2).toFixed(1));
         e.setAttribute('y', (pos[1] - Number(e.getAttribute('height')) / 2).toFixed(1));
       } else { e.setAttribute('cx', pos[0].toFixed(1)); e.setAttribute('cy', pos[1].toFixed(1)); }

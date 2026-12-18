@@ -74,3 +74,7 @@ No pasa por Astro: son archivos estáticos (sin estilos ni scripts en línea, po
 Al publicar cambios en la app, sube `VERSION` en `public/entreno/sw.js` y `APP_VERSION` en `app.js` (con sus `NOVEDADES`): el celular baja la versión nueva, muestra el aviso «Hay una versión nueva» y luego las novedades.
 
 La semana no depende de la fecha: cada semana son 4 sesiones en orden y se pasa a la siguiente al completarlas (o saltarlas).
+
+Reemplazos: `plan.json` → `reemplazos` lista, por ejercicio, los que trabajan la misma zona. Cada uno trae un `factor` (o `ref` a otro ejercicio del plan, para usar tu propia fuerza) que convierte el peso; lo anotado con un reemplazo se convierte al original y cuenta para su progresión. Se puede usar solo en una sesión o dejar fijo.
+
+Pliometría por niveles: `plan.json` → `pliometria` define 4 niveles para los 3 saltos de «Potencia y salto» (el 2 es el plan tal cual). Se desbloquea el siguiente con 2 sesiones seguidas con todas las series explosivas (se perdona 1). Cada reemplazo y variante de salto tiene su guía en `guias.js`.
