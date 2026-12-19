@@ -129,15 +129,15 @@ small { display: block; font-weight: 400; }
 .tablero { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; min-height: calc(100dvh - var(--barra) - 1px); }
 .cuad { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 /* Las notas se achican por pasos para que la Matrix entera quepa en la pantalla (ajustar() en app.js). */
-.tablero[data-ajuste='1'] { --nota: 19px; --tit: 22px; --aire: 6px; --borde: 18px; --eje: 30px; --boton: 34px; --campo: 42px; --es: 12.5px; }
-.tablero[data-ajuste='2'] { --nota: 18px; --tit: 20px; --aire: 3px; --borde: 13px; --eje: 22px; --boton: 30px; --campo: 38px; --es: 12px; }
-.tablero[data-ajuste='3'] { --nota: 16px; --tit: 18px; --aire: 2px; --borde: 10px; --eje: 20px; --boton: 28px; --campo: 36px; --es: 11.5px; }
+.tablero[data-ajuste='1'] { --aro: 198px; --nota: 19px; --tit: 22px; --aire: 6px; --borde: 18px; --eje: 30px; --boton: 34px; --campo: 42px; --es: 12.5px; }
+.tablero[data-ajuste='2'] { --aro: 172px; --nota: 18px; --tit: 20px; --aire: 3px; --borde: 13px; --eje: 22px; --boton: 30px; --campo: 38px; --es: 12px; }
+.tablero[data-ajuste='3'] { --aro: 148px; --nota: 16px; --tit: 18px; --aire: 2px; --borde: 10px; --eje: 20px; --boton: 28px; --campo: 36px; --es: 11.5px; }
 .cuad--acciones { grid-area: 1 / 1; background: var(--izq-1); padding: var(--borde, 28px) 90px var(--eje, 40px) 44px; }
 .cuad--hacia { grid-area: 1 / 2; background: var(--der-1); padding: var(--borde, 28px) 44px var(--eje, 40px) 90px; }
 .cuad--obstaculos { grid-area: 2 / 1; background: var(--izq-2); padding: calc(var(--eje, 40px) + 4px) 90px var(--borde, 28px) 44px; }
 .cuad--importante { grid-area: 2 / 2; background: var(--der-2); padding: calc(var(--eje, 40px) + 4px) 44px var(--borde, 28px) 90px; }
 /* El aro del loop ocupa la esquina junto al eje: solo se aparta lo que queda a su altura. */
-.con-loop .cuad--obstaculos:not(.cuad--cerrado) > .cuad__titulo, .con-loop .cuad--obstaculos > .cuad__sub { margin-right: 198px; }
+.con-loop .cuad--obstaculos:not(.cuad--cerrado) > .cuad__titulo, .con-loop .cuad--obstaculos > .cuad__sub { margin-right: calc(var(--aro, 212px) - 14px); }
 .cuad__titulo { font: 600 var(--tit, 25px)/1.2 var(--titulo); color: var(--navy); text-wrap: balance; }
 .cuad__sub { font-size: var(--es, 13px); color: var(--marron); }
 .cuad--hacia .cuad__sub, .cuad--importante .cuad__sub { color: var(--azul); }
@@ -205,7 +205,7 @@ input::placeholder { color: #64768f; opacity: 1; }
 .yo-centro path { fill: var(--amarillo); stroke: var(--amarillo); stroke-width: 18; stroke-linejoin: round; }
 .yo-centro b { position: relative; font: 600 25px/1 var(--titulo); color: var(--navy); }
 
-.loop { position: relative; grid-area: 2 / 1; justify-self: end; align-self: start; z-index: 5; width: 212px; height: 212px; margin: -106px 62px 0 0; }
+.loop { position: relative; grid-area: 2 / 1; justify-self: end; align-self: start; z-index: 5; width: var(--aro, 212px); height: var(--aro, 212px); margin: calc(var(--aro, 212px) / -2) 62px 0 0; }
 @keyframes aparece { from { opacity: 0; transform: scale(.6) rotate(-60deg); } }
 .loop__aro { animation: aparece .6s var(--ease); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center; }
 .loop__aro:focus-visible { border-radius: 50%; }
@@ -217,6 +217,12 @@ input::placeholder { color: #64768f; opacity: 1; }
 .loop__nombre { position: relative; max-width: 138px; font: 600 23px/1.12 var(--titulo); color: var(--navy); }
 .loop__nombre[data-largo='2'] { font-size: 19px; }
 .loop__nombre[data-largo='3'] { font-size: 15px; }
+.tablero[data-ajuste='2'] .loop__nombre { max-width: 112px; font-size: 19px; }
+.tablero[data-ajuste='2'] .loop__nombre[data-largo='2'] { font-size: 16px; }
+.tablero[data-ajuste='2'] .loop__nombre[data-largo='3'] { font-size: 13px; }
+.tablero[data-ajuste='3'] .loop__nombre { max-width: 98px; font-size: 16px; }
+.tablero[data-ajuste='3'] .loop__nombre[data-largo='2'] { font-size: 14px; }
+.tablero[data-ajuste='3'] .loop__nombre[data-largo='3'] { font-size: 12px; }
 .loop__nombre--vacio { font: 600 17px/1.2 var(--texto); color: var(--azul); text-decoration: underline; text-underline-offset: 4px; }
 .loop__es { position: relative; max-width: 120px; font-size: 12px; line-height: 1.3; color: var(--apagado); overflow-wrap: anywhere; }
 .loop__panel { position: absolute; left: calc(100% + 130px); top: 50%; transform: translateY(-50%); width: 400px; max-width: calc(50vw - 110px); padding: 20px; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(0, 54, 95, .28); }
