@@ -4,9 +4,12 @@
 //   · ITACA_CLAVE: la de los alumnos. Abre todo /itaca menos la zona docente.
 //   · ITACA_CLAVE_DOCENTE: la de Leo. Abre la zona docente (/itaca/docente) y también todo lo de los alumnos.
 // Detalles: docs/itaca/TAREAS.md → "Cómo funciona la clave".
+// También cuida la Matrix de sesión (/matrix-leo), con su propio código: MATRIX_CLAVE. Ver README.
+
+import { COOKIE_MATRIX, firmaMatrix, iguales, normalizarMatrix, tieneAcceso } from './lib/clave-matrix.js';
 
 export const config = {
-  matcher: ['/itaca', '/itaca/:path*'],
+  matcher: ['/itaca', '/itaca/:path*', '/matrix-leo', '/matrix-leo.html', '/matrix-leo/entrar', '/matrix-leo/salir'],
 };
 
 const COOKIE = 'itaca_acceso';
@@ -29,13 +32,6 @@ async function firma(clave, contexto = 'itaca-acceso-v1') {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 const firmaDocente = (clave) => firma(clave, 'itaca-docente-v1');
-
-function iguales(a, b) {
-  if (a.length !== b.length) return false;
-  let dif = 0;
-  for (let i = 0; i < a.length; i++) dif |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return dif === 0;
-}
 
 function leerCookie(request, nombre) {
   const cabecera = request.headers.get('cookie') || '';
@@ -69,10 +65,37 @@ function cerrado(texto) {
   });
 }
 
+// ---------- Matrix de sesión ----------
+const MATRIX = '/matrix-leo';
+
+async function puertaMatrix(request, ruta, seguro) {
+  const clave = process.env.MATRIX_CLAVE;
+  if (!clave) return cerrado('La Matrix todavía no está configurada.');
+  // La cookie vale en todo el sitio porque el traductor vive en /api.
+  const galleta = (valor, duracion) => `${COOKIE_MATRIX}=${valor}; Path=/; Max-Age=${duracion}; HttpOnly; SameSite=Lax${seguro ? '; Secure' : ''}`;
+
+  if (ruta === `${MATRIX}/salir`) return redirigir(`${MATRIX}/acceso`, [galleta('', 0)]);
+
+  if (ruta === `${MATRIX}/entrar`) {
+    if (request.method !== 'POST') return redirigir(`${MATRIX}/acceso`);
+    const datos = await request.formData().catch(() => null);
+    const escrita = normalizarMatrix(datos?.get('clave'));
+    if (escrita && iguales(await firmaMatrix(escrita), await firmaMatrix(clave))) {
+      return redirigir(MATRIX, [galleta(await firmaMatrix(clave), DURACION)]);
+    }
+    await new Promise((r) => setTimeout(r, 600));
+    return redirigir(`${MATRIX}/acceso?error=1`);
+  }
+
+  if (await tieneAcceso(request)) return;
+  return redirigir(`${MATRIX}/acceso`);
+}
+
 export default async function middleware(request) {
   const url = new URL(request.url);
   const ruta = url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   const seguro = url.protocol === 'https:';
+  if (ruta === MATRIX || ruta.startsWith(MATRIX + '/')) return puertaMatrix(request, ruta, seguro);
   const clave = process.env.ITACA_CLAVE;
   const claveDocente = process.env.ITACA_CLAVE_DOCENTE;
 

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Matrix · Leo Eyzaguirre</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fonts/cocogoose-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/matrix-leo/app.css">
+</head>
+<body>
+<header class="barra">
+  <img class="barra__logo" src="/matrix-leo/logo.png" alt="Leo Eyzaguirre, psicoterapeuta" width="1282" height="533">
+  <nav class="barra__nav" aria-label="Partes de la sesión">
+    <button type="button" data-ir="intro" lang="en">Intro</button>
+    <button type="button" data-ir="matrix" lang="en">Matrix</button>
+    <button type="button" data-ir="tiempo" lang="en">Side A / Side B</button>
+    <button type="button" data-ir="brujulas" lang="en">Compasses</button>
+  </nav>
+  <div class="barra__acc">
+    <label class="interruptor"><input type="checkbox" id="ver-es" checked><span aria-hidden="true"></span>Español</label>
+    <button type="button" class="btn btn--linea" id="nueva">Nueva</button>
+    <button type="button" class="btn btn--amarillo" id="descargar">Descargar PNG</button>
+  </div>
+</header>
+
+<!-- ============ 1 · Introducción ============ -->
+<main class="vista intro" data-vista="intro" hidden>
+  <div class="intro__escena">
+    <svg id="escena" viewBox="0 0 1200 560" role="img" aria-label="The Matrix, drawn step by step">
+      <defs><clipPath id="puerta-casa"><path d="M113 300v-62a47 47 0 0 1 94 0v62Z"/></clipPath></defs>
+
+      <g class="portada" data-en="0"><image href="/matrix-leo/logo.png" x="380" y="56" width="440" height="183" /><text class="portada__t" x="600" y="380">The Matrix</text><path d="M470 440h260" /></g>
+
+      <g class="mitad mitad--arriba" data-en="5 7"><rect x="-400" y="-200" width="2000" height="500" /></g>
+      <g class="mitad mitad--abajo" data-en="6 7"><rect x="-400" y="300" width="2000" height="460" /></g>
+
+      <g class="linea linea--h" data-en="1 2 3 4 5 6 7"><path pathLength="1" d="M600 300H34" /><path pathLength="1" d="M600 300H1166" /><path class="punta" d="m52 280-20 20 20 20M1148 280l20 20-20 20" /></g>
+      <g class="linea linea--v" data-en="5 6 7"><path pathLength="1" d="M600 300V30" /><path pathLength="1" d="M600 300V532" /><path class="punta" d="m580 46 20-20 20 20M580 516l20 20 20-20" /></g>
+
+      <!-- La casita donde se esconde -->
+      <g class="casa" data-en="2 3">
+        <path d="M66 196h188v104H66Z" fill="#0d53a0" />
+        <path d="M113 300v-62a47 47 0 0 1 94 0v62Z" fill="#00223d" />
+        <g class="asoma" data-en="2" clip-path="url(#puerta-casa)"><g class="tiembla">
+          <path d="M128 246c-16 6-20 34-12 50 14-2 20-24 22-40ZM192 246c16 6 20 34 12 50-14-2-20-24-22-40Z" fill="#8a4a1c" />
+          <circle cx="160" cy="268" r="32" fill="#e8963f" />
+          <ellipse cx="160" cy="284" rx="17" ry="13" fill="#f8d3a5" />
+          <ellipse cx="160" cy="277" rx="7" ry="5" fill="#00223d" />
+          <circle cx="147" cy="262" r="8" fill="#fff" /><circle cx="173" cy="262" r="8" fill="#fff" />
+          <circle cx="149" cy="262" r="4" fill="#00223d" /><circle cx="175" cy="262" r="4" fill="#00223d" />
+          <path d="m139 250 10-4M181 250l-10-4" stroke="#00223d" stroke-width="3" stroke-linecap="round" />
+        </g></g>
+        <path d="M160 116 268 200H52Z" fill="#f07d22" stroke="#f07d22" stroke-width="14" stroke-linejoin="round" />
+      </g>
+
+      <!-- Cohetes -->
+      <g class="cohetes" data-en="2"><g class="cohete" id="cohete-1"></g><g class="cohete cohete--2" id="cohete-2"></g><g class="cohete cohete--3" id="cohete-3"></g></g>
+
+      <!-- Comida y cariño -->
+      <g class="comida" data-en="3">
+        <path d="M1010 246c-9-12-27-2-21 11-13 6-4 25 9 20l52-18c12 9 25-7 15-17 8-12-11-25-20-12Z" fill="#fff" stroke="#cfddee" stroke-width="4" stroke-linejoin="round" />
+        <path d="M970 262h130l-14 36H984Z" fill="#0d53a0" stroke="#0d53a0" stroke-width="8" stroke-linejoin="round" />
+        <path class="corazon" d="M930 96c-14-24-50-12-44 16 4 20 28 32 44 46 16-14 40-26 44-46 6-28-30-40-44-16Z" fill="#f07d22" />
+        <path class="corazon corazon--2" d="M1010 150c-8-14-29-7-26 10 2 12 16 18 26 27 10-9 24-15 26-27 3-17-18-24-26-10Z" fill="#fcbf14" />
+      </g>
+
+      <!-- El perrito -->
+      <g class="perro" data-en="1 2 3"><g class="perro__giro"><g class="perro__paso">
+        <path class="cola" d="M44 94C20 86 12 64 20 46" fill="none" stroke="#e8963f" stroke-width="14" stroke-linecap="round" />
+        <g class="pata pata--b" fill="#c9772e"><rect x="70" y="108" width="19" height="52" rx="9.5" /><rect x="146" y="108" width="19" height="52" rx="9.5" /></g>
+        <path d="M134 96 150 48l40 14-18 46Z" fill="#e8963f" stroke="#e8963f" stroke-width="10" stroke-linejoin="round" />
+        <rect x="34" y="72" width="142" height="62" rx="31" fill="#e8963f" />
+        <g class="pata" fill="#e8963f"><rect x="48" y="108" width="19" height="52" rx="9.5" /><rect x="124" y="108" width="19" height="52" rx="9.5" /></g>
+        <path d="M146 78c14 10 24 12 32 11" fill="none" stroke="#0d53a0" stroke-width="11" stroke-linecap="round" /><circle cx="170" cy="100" r="7" fill="#fcbf14" />
+        <circle cx="174" cy="46" r="31" fill="#e8963f" />
+        <rect x="178" y="44" width="50" height="28" rx="14" fill="#f8d3a5" />
+        <ellipse cx="222" cy="50" rx="9" ry="7" fill="#00223d" /><path d="M212 66c-6 6-14 6-20 2" fill="none" stroke="#00223d" stroke-width="3" stroke-linecap="round" />
+        <circle cx="186" cy="36" r="5" fill="#00223d" />
+        <path class="oreja" d="M156 20c-22 4-28 40-16 58 16-2 26-26 28-46Z" fill="#8a4a1c" stroke="#8a4a1c" stroke-width="6" stroke-linejoin="round" />
+      </g></g></g>
+
+      <!-- Dos personas que se ven -->
+      <g class="gente" data-en="5">
+        <g fill="#0d53a0"><circle cx="330" cy="88" r="34" /><path d="M268 190c0-74 124-74 124 0Z" /></g>
+        <g fill="#f07d22"><circle cx="870" cy="88" r="34" /><path d="M808 190c0-74 124-74 124 0Z" /></g>
+        <path class="mirada" d="M410 76h160M630 76h160" /><path class="mirada mirada--v" d="M790 108H630M570 108H410" />
+      </g>
+      <!-- Lo de adentro -->
+      <g class="nubes" data-en="6" fill="#fff" stroke="#178dd0" stroke-width="5">
+        <path d="M250 470c-34 0-44-42-12-52 0-34 46-42 62-18 26-18 62 2 54 32 26 10 18 46-12 46-18 18-76 14-92-8Z" /><circle cx="400" cy="460" r="11" /><circle cx="432" cy="444" r="7" />
+        <path d="M950 470c34 0 44-42 12-52 0-34-46-42-62-18-26-18-62 2-54 32-26 10-18 46 12 46 18 18 76 14 92-8Z" /><circle cx="800" cy="460" r="11" /><circle cx="768" cy="444" r="7" />
+        <text x="300" y="447">What if…?</text><text x="900" y="447">I miss you</text>
+      </g>
+      <g id="fichas"></g>
+
+      <g class="yo" data-en="7"><path class="yo__onda" d="M600 236l56 32v64l-56 32-56-32v-64Z" /><path d="M600 252l42 24v48l-42 24-42-24v-48Z" fill="#fcbf14" stroke="#fcbf14" stroke-width="20" stroke-linejoin="round" /><text x="600" y="312">YOU</text></g>
+    </svg>
+  </div>
+  <div class="intro__pie">
+    <button type="button" class="paso" id="atras" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <div class="intro__texto" aria-live="polite"><h1 id="intro-en" lang="en"></h1><p id="intro-sub" lang="en"></p><p id="intro-es" class="es"></p></div>
+    <button type="button" class="paso paso--sig" id="adelante" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+  </div>
+  <div class="intro__puntos" id="puntos"></div>
+</main>
+
+<!-- ============ 2 · Matrix ============ -->
+<main class="vista tablero" data-vista="matrix" hidden>
+  <section class="cuad cuad--acciones" data-cuad="acciones"></section>
+  <section class="cuad cuad--hacia" data-cuad="hacia"></section>
+  <section class="cuad cuad--obstaculos" data-cuad="obstaculos"></section>
+  <section class="cuad cuad--importante" data-cuad="importante"></section>
+  <div class="eje eje--h" aria-hidden="true"><i></i><i></i></div>
+  <div class="eje eje--v" aria-hidden="true"><i></i><i></i></div>
+  <span class="polo polo--izq" lang="en">Away</span><span class="polo polo--der" lang="en">Toward</span>
+  <div class="loop" id="loop" hidden>
+    <button type="button" class="loop__aro" id="loop-aro" aria-expanded="false" aria-controls="loop-panel">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" /><g class="loop__gira"><path d="M28 78A76 76 0 0 1 160 54M172 122A76 76 0 0 1 40 146" /><path d="m136 60 26-3 1-27M64 140l-26 3-1 27" /></g></svg>
+      <span class="loop__nombre" id="loop-nombre" lang="en"></span><span class="loop__es es" id="loop-es"></span>
+    </button>
+    <div class="loop__panel" id="loop-panel" hidden>
+      <p class="loop__titulo">Ponle nombre al loop</p>
+      <p class="loop__ayuda">Escribe un nombre y lo convierto en verbo en inglés.</p>
+      <form id="loop-form"><input id="loop-input" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: fuxiar, tortuga, avestruz" aria-label="Nombre del loop en español"><button class="btn btn--azul" type="submit">Crear verbo</button></form>
+      <div class="loop__opciones" id="loop-opciones"></div>
+      <div class="loop__pie"><button type="button" class="enlace" id="loop-quitar">Quitar el loop</button><button type="button" class="enlace" id="loop-cerrar">Cerrar</button></div>
+    </div>
+  </div>
+  <div class="yo-centro" aria-hidden="true"><svg viewBox="0 0 96 104"><path d="M48 12 84 32v40L48 92 12 72V32Z" /></svg><b lang="en">ME</b></div>
+</main>
+
+<!-- ============ 3 · Lado A / lado B ============ -->
+<main class="vista tiempo" data-vista="tiempo" hidden>
+  <div class="cabecera"><h1 lang="en">How much of my time goes to each side?</h1><p class="es">¿Cuánto de mi tiempo está en cada lado?</p></div>
+  <div class="lados">
+    <div class="lado lado--a"><b lang="en">Side A</b><span lang="en" id="lado-a-en"></span><small class="es">Alejarme y quedarme en el loop</small></div>
+    <div class="lado lado--b"><b lang="en">Side B</b><span lang="en">Moving toward what matters</span><small class="es">Acercarme a lo importante</small></div>
+  </div>
+  <div class="periodos" id="periodos"></div>
+</main>
+
+<!-- ============ 4 · Brújulas ============ -->
+<main class="vista brujulas" data-vista="brujulas" hidden>
+  <div class="cabecera"><h1 lang="en">Setting my north</h1><p lang="en">Three values to follow, and two small actions for each one.</p><p class="es">Tres valores que seguir y dos acciones pequeñas para cada uno.</p></div>
+  <div class="brujulas__fila" id="brujulas"></div>
+</main>
+
+<!-- ============ Descarga ============ -->
+<dialog class="dialogo" id="dlg-png" aria-labelledby="dlg-png-t">
+  <div class="dialogo__cab"><h2 id="dlg-png-t">Descargar para enviar</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+  <div class="dialogo__cuerpo">
+    <div class="vistaprevia" id="previa-png"></div>
+    <form class="opciones" id="form-png">
+      <fieldset><legend>Qué incluir</legend>
+        <label><input type="radio" name="tipo" value="matrix"> Matrix</label>
+        <label><input type="radio" name="tipo" value="tiempo"> Lado A / lado B</label>
+        <label><input type="radio" name="tipo" value="brujulas"> Brújulas</label>
+        <label><input type="radio" name="tipo" value="todo"> Todo en una sola imagen</label>
+      </fieldset>
+      <label class="campo-n">Nombre o iniciales (opcional)<input type="text" id="png-nombre" maxlength="40" autocomplete="off"></label>
+      <label><input type="checkbox" id="png-es"> Incluir también el español</label>
+      <p class="aviso" id="png-aviso" role="status"></p>
+      <button class="btn btn--amarillo" type="submit">Descargar PNG</button>
+      <button class="btn btn--linea" type="button" id="png-copiar">Copiar imagen</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="dialogo dialogo--chico" id="dlg-nueva" aria-labelledby="dlg-nueva-t">
+  <h2 id="dlg-nueva-t">¿Empezar una sesión nueva?</h2>
+  <p>Se borra todo lo escrito en este navegador. Si quieres conservarlo, descarga antes el PNG.</p>
+  <div class="dialogo__pie"><button type="button" class="btn btn--linea" data-cerrar>Cancelar</button><button type="button" class="btn btn--azul" id="nueva-si">Borrar y empezar</button></div>
+</dialog>
+
+<div class="tostada" id="tostada" role="status" hidden></div>
+<script src="/matrix-leo/imagen.js" defer></script>
+<script src="/matrix-leo/app.js" defer></script>
+</body>
+</html>

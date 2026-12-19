@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:matrix(matrix|matrixleo|matrix_leo)",
+      "destination": "/matrix-leo",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
