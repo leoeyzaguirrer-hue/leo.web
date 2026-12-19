@@ -192,6 +192,7 @@
     for (const v of $$('[data-vista]')) v.hidden = v.dataset.vista !== E.vista;
     for (const b of $$('[data-ir]')) { if (b.dataset.ir === E.vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
     if (E.vista === 'tiempo') pintarLados();
+    if (E.vista === 'matrix') ajustar();
     scrollTo(0, 0);
     guardar();
   }
@@ -284,7 +285,6 @@
     const lista = $('.notas', caja);
     if (!lista) return;
     const notas = E.cuad[id];
-    caja.dataset.densidad = notas.length > 7 ? 3 : notas.length > 4 ? 2 : 1;
     lista.replaceChildren(...notas.map((nota) => {
       const n = nodoNota('li', nota, id, (h) => pintarNotas(id, h), () => {
         const i = notas.indexOf(nota);
@@ -297,7 +297,18 @@
       return n;
     }));
     if (id === 'acciones') pintarAyuda();
+    ajustar();
   }
+  // Achica las notas por pasos hasta que la Matrix entera quepa en la pantalla, sin bajar.
+  function ajustar() {
+    const t = $('.tablero');
+    if (t.hidden) return;
+    for (let n = 0; n <= 3; n++) {
+      t.dataset.ajuste = n;
+      if (document.documentElement.scrollHeight <= innerHeight + 1) return;
+    }
+  }
+  addEventListener('resize', ajustar);
 
   // Preguntas de utilidad: a corto y a largo plazo.
   function pintarAyuda() {
@@ -326,6 +337,7 @@
       fila('largo', 'Does it help in the long term?', '¿Te ayuda a largo plazo?'));
     if (cierre) caja.append(crear('p', { clase: 'ayuda__cierre', lang: 'en' }, cierre[0], crear('small', { clase: 'es', lang: 'es', textContent: cierre[1] })));
     if (!E.loop.visible) caja.append(crear('button', { type: 'button', clase: 'enlace', textContent: 'Dibujar el loop', alClick: () => mostrarLoop() }));
+    ajustar();
   }
   function responder(plazo, valor) {
     E.ayuda[plazo] = E.ayuda[plazo] === valor ? null : valor;
@@ -351,6 +363,7 @@
     const { visible, en, es, opciones } = E.loop;
     $('#loop').hidden = !visible;
     $('.tablero').classList.toggle('con-loop', visible);
+    ajustar();
     const nombre = $('#loop-nombre');
     nombre.textContent = en || 'Name it';
     nombre.classList.toggle('loop__nombre--vacio', !en);
@@ -523,7 +536,7 @@
     panelLoop(false);
     todo();
   });
-  const idioma = () => { document.body.classList.toggle('sin-es', !E.verEs); $('#ver-es').checked = E.verEs; };
+  const idioma = () => { document.body.classList.toggle('sin-es', !E.verEs); $('#ver-es').checked = E.verEs; ajustar(); };
   $('#ver-es').addEventListener('change', (e) => { E.verEs = e.target.checked; guardar(); idioma(); });
 
   function todo() {

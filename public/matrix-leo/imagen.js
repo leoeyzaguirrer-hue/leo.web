@@ -122,29 +122,30 @@ window.MatrixImagen = (function () {
       const px = x + Math.cos(hasta) * r, py = y + Math.sin(hasta) * r, a = hasta + Math.PI / 2 - 0.12;
       trazo(ctx, [[px - Math.cos(a - 0.75) * 32, py - Math.sin(a - 0.75) * 32], [px, py], [px - Math.cos(a + 0.75) * 32, py - Math.sin(a + 0.75) * 32]], C.naranja, 14);
     }
-    const nombre = E.loop.en || 'The loop';
+    // Una palabra por renglón; las compuestas se parten en el guion.
+    const partes = (E.loop.en || 'The loop').split(/\s+|(?<=-)/).filter(Boolean);
     let px = 27;
     ctx.font = T(px);
-    while (px > 14 && Math.max(...nombre.split(/\s+/).map((p) => ctx.measureText(p).width)) > 138) ctx.font = T(--px);
+    while (px > 14 && Math.max(...partes.map((p) => ctx.measureText(p).width)) > 140) ctx.font = T(--px);
     const alto = px * 1.16;
-    const n = lineas(ctx, nombre, 140).length;
     const conEs = o.es && E.loop.es;
-    let yy = y - (n * alto + (conEs ? 22 : 0)) / 2;
-    yy = parrafo(ctx, nombre, x, yy, { fuente: T(px), color: C.navy, ancho: 140, alto, alinear: 'center' });
+    let yy = y - (partes.length * alto + (conEs ? 22 : 0)) / 2;
+    for (const p of partes) yy = parrafo(ctx, p, x, yy, { fuente: T(px), color: C.navy, ancho: 400, alto, alinear: 'center' });
     if (conEs) parrafo(ctx, E.loop.es, x, yy + 2, { fuente: P(15), color: C.apagado, ancho: 130, alto: 20, alinear: 'center' });
   }
   function matrix(ctx, y0, E, o) {
     const medio = ANCHO / 2;
     const X = { acciones: 56, obstaculos: 56, hacia: medio + 92, importante: medio + 92 };
-    const W = (id) => (X[id] === 56 ? medio - 56 - (E.loop.visible ? 306 : 92) : medio - 92 - 56);
+    const W = (id) => (X[id] === 56 ? medio - 56 - 72 : medio - 92 - 56);
+    const aire = E.loop.visible ? 128 : 66; // con loop, el texto se aparta del aro
     const mide = document.createElement('canvas').getContext('2d');
     const alto = (id) => cuadrante(mide, id, E, o, 0, 0, W(id));
-    const h1 = Math.max(430, Math.max(alto('acciones'), alto('hacia')) + 50 + 66);
-    const h2 = Math.max(430, Math.max(alto('obstaculos'), alto('importante')) + 66 + 50);
+    const h1 = Math.max(430, Math.max(alto('acciones'), alto('hacia')) + 50 + aire);
+    const h2 = Math.max(430, Math.max(alto('obstaculos'), alto('importante')) + aire + 50);
     const eje = y0 + h1;
     const fin = eje + h2;
     [[0, y0, h1, C.izq1], [medio, y0, h1, C.der1], [0, eje, h2, C.izq2], [medio, eje, h2, C.der2]].forEach(([x, y, h, c]) => { ctx.fillStyle = c; ctx.fillRect(x, y, medio, h); });
-    for (const id of Object.keys(X)) cuadrante(ctx, id, E, o, X[id], id === 'acciones' || id === 'hacia' ? y0 + 50 : eje + 66, W(id));
+    for (const id of Object.keys(X)) cuadrante(ctx, id, E, o, X[id], id === 'acciones' || id === 'hacia' ? y0 + 50 : eje + aire, W(id));
     // Ejes con punta
     const g = 7;
     trazo(ctx, [[22, eje], [ANCHO - 22, eje]], C.navy, g);
