@@ -4,7 +4,7 @@
 (() => {
   const CLAVE = 'entreno.v1';
   // Versión de la app: súbela (y VERSION en sw.js) cada vez que publiques cambios, y anota las novedades.
-  const APP_VERSION = 4;
+  const APP_VERSION = 5;
   const NOVEDADES = {
     2: [
       'Sin días fijos: cada semana son 4 sesiones en orden y avanzas al completarlas. Entrena el día que puedas.',
@@ -21,6 +21,11 @@
       'Reemplazos: si una máquina está ocupada o malograda, toca «Cambiar ejercicio» y elige otro que trabaja lo mismo, con su peso equivalente.',
       'Puedes usar el reemplazo solo esa sesión o dejarlo fijo; cuenta para tu progreso igual que el original.',
       'Niveles de salto (1 a 4): empiezas en el 2. Cuando tus saltos salgan explosivos 2 sesiones seguidas, se desbloquea el siguiente.',
+    ],
+    5: [
+      'Reloj de la sesión: arranca al abrir la 1.ª serie y lo ves arriba mientras entrenas. Al terminar, el resumen muestra a qué hora empezaste, a qué hora acabaste y cuánto duró.',
+      'Máquinas de «peso aproximado»: la 1.ª vez que usas una, la app calibra su peso con lo que marcaste. Si no llegabas al peso, la próxima te receta el que sí puedes.',
+      'Si la 1.ª serie te sale muy fácil, el peso sube solo si con él te siguen saliendo las reps.',
     ],
   };
   const CONSEJOS = [
@@ -79,6 +84,10 @@
     return t.includes('min') ? n * 60 : n;
   };
   const reloj = (s) => `${Math.floor(s / 60)}:${z(Math.max(0, s) % 60)}`;
+  // Reloj de la sesión: 42:10, y desde la hora 1:05:22.
+  const cronoTxt = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(t / 3600); return h ? `${h}:${z(Math.floor(t / 60) % 60)}:${z(t % 60)}` : reloj(t); };
+  const horaTxt = (t) => { const d = new Date(t); const h = d.getHours(); return `${h % 12 || 12}:${z(d.getMinutes())} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
+  const durTxt = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${z(m % 60)} min`; };
 
   const ICO = {
     cambiar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13"/><path d="M14 4l4 4-4 4"/><path d="M20 16H7"/><path d="M10 12l-4 4 4 4"/></svg>',
@@ -96,6 +105,7 @@
     rayo: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>',
     play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>',
     copiar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    crono: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg>',
     alerta: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>',
   };
 
@@ -110,13 +120,13 @@
       v: 1,
       ajustes: { inicio: null, semanaInicio: 2, peso: PLAN.atleta.peso_corporal_kg, modo: 'moderado', avisos: true, escalones: {} },
       registros: [], banderas: {}, cerradas: {}, descanso: null, ajustePendiente: null, creado: new Date().toISOString(),
-      versionVista: APP_VERSION, reemplazos: { fijo: {}, ses: {} }, plio: null,
+      versionVista: APP_VERSION, reemplazos: { fijo: {}, ses: {} }, plio: null, inicios: {},
     };
   }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(CLAVE)); } catch { S = null; }
     if (!S || !S.ajustes) S = nuevoEstado();
-    S.registros ||= []; S.banderas ||= {}; S.cerradas ||= {}; S.ajustes.escalones ||= {};
+    S.registros ||= []; S.banderas ||= {}; S.cerradas ||= {}; S.ajustes.escalones ||= {}; S.inicios ||= {};
     S.reemplazos ||= {}; S.reemplazos.fijo ||= {}; S.reemplazos.ses ||= {};
     if (!S.plio) { const n = PLIO?.nivel_inicial || 2; S.plio = { nivel: n, max: n, pospuesto: null, historial: [] }; }
     if (S.versionVista == null) S.versionVista = S.ajustes.inicio ? 1 : APP_VERSION;
@@ -172,13 +182,15 @@
     if (!excluir && cache.has(k0)) return cache.get(k0);
     const { ej } = EJ[id]; const plan = ej.semanas;
     if (!esRIR(ej)) {
-      const out = { fija: true, semanas: [null, ...plan.map((p) => ({ ...p, ajustado: false }))] };
+      const out = { fija: true, cal: {}, semanas: [null, ...plan.map((p) => ({ ...p, ajustado: false }))] };
       if (!excluir) cache.set(k0, out);
       return out;
     }
     const bw = corporal(ej); const paso = escalon(ej); const [rmin, rmax] = ej.rango_reps;
     // Una serie hecha con un reemplazo se convierte a su equivalente del original para estimar tu fuerza.
-    const total = (x) => { const a = x.alt && altDe(id, x.alt); return a ? (Number(x.kg) + (a.peso_corporal ? pesoC() : 0)) / factorAlt(ej, a) : Number(x.kg) + bw; };
+    // Los reemplazos de «peso aproximado» (cada máquina pesa distinto) se calibran con la 1.ª sesión en que los usas.
+    const cal = {};
+    const total = (x) => { const a = x.alt && altDe(id, x.alt); return a ? (Number(x.kg) + (a.peso_corporal ? pesoC() : 0)) / (factorAlt(ej, a) * (cal[a.id] || 1)) : Number(x.kg) + bw; };
     const tope = S.ajustes.modo === 'conservador' ? 1 : 2;
     const inicial = ej['1rm_estimado_inicial_kg'] + bw;
     let est = inicial; let estSem = 1; let malos = 0; let n = 0; let desviado = false; let ult = null;
@@ -190,6 +202,13 @@
       const conRir = r.series.filter((x) => x.rir_real != null && x.reps > 0);
       let nuevo = exp; let retener = false; let bajo = false;
       if (conRir.length) {
+        // 1.ª vez con una máquina de peso aproximado: lo que hiciste dice cuánto pesa esa máquina, no cuánta fuerza tienes.
+        for (const aId of new Set(conRir.map((x) => x.alt).filter(Boolean))) {
+          const a = altDe(id, aId);
+          if (!a?.calibrar || cal[aId] != null) continue;
+          const o = mediana(conRir.filter((x) => x.alt === aId).map((x) => e1rm(total(x), Number(x.reps), Number(x.rir_real))));
+          cal[aId] = Math.min(1.6, Math.max(0.5, o / exp));
+        }
         const obs = mediana(conRir.map((x) => e1rm(total(x), Number(x.reps), Number(x.rir_real))));
         const alfa = n < 3 ? 0.35 : 0.5; n++;
         if (obs > exp * 1.03) { nuevo = exp + alfa * (obs - exp); malos = 0; desviado = true; }
@@ -271,7 +290,7 @@
         out.push({ ...p, carga: kg, reps, rir, ajustado, cargaPlan: p.carga, repsPlan: p.reps });
       }
     }
-    const res = { semanas: out, est, estSem, hist, inicial, bw, ultSem, desviado };
+    const res = { semanas: out, est, estSem, hist, inicial, bw, ultSem, desviado, cal };
     if (!excluir) cache.set(k0, res);
     return res;
   }
@@ -291,12 +310,20 @@
     return a.factor || 1;
   }
   // Lo que toca con el reemplazo: mismo esfuerzo, peso convertido y reps ajustadas al redondeo.
-  function convertir(ej, a, p) {
+  // Factor de un reemplazo, ya calibrado con tus datos si es una máquina de peso aproximado.
+  // k: el cálculo del ejercicio a usar (por defecto, el actual).
+  function factorEf(ej, a, k) {
+    const f = factorAlt(ej, a);
+    if (!a.calibrar || !esRIR(ej) || !EJ[ej.id]) return f;
+    return f * ((k || calcular(ej.id)).cal?.[a.id] || 1);
+  }
+  const calibrado = (id, a) => !!a?.calibrar && calcular(id).cal?.[a.id] != null;
+  function convertir(ej, a, p, k) {
     if (!a) return p;
     const una = (carga, reps) => {
       if (typeof carga !== 'number') return { carga: a.carga ?? carga, reps: a.reps ?? reps };
       if (a.carga != null && a.factor == null && !a.ref) return { carga: a.carga, reps };
-      const f = factorAlt(ej, a); const bwO = corporal(ej); const bwA = a.peso_corporal ? pesoC() : 0;
+      const f = factorEf(ej, a, k); const bwO = corporal(ej); const bwA = a.peso_corporal ? pesoC() : 0;
       const paso = a.escalon_kg || 2.5;
       const meta = ((carga + bwO) * f - bwA) / paso;
       if (!esRIR(ej)) return { carga: Math.max(0, red(Math.round(meta) * paso)), reps };
@@ -419,6 +446,16 @@
     return 'curso';
   }
   const cerrada = (e) => e === 'hecha' || e === 'saltada';
+  // Cuándo empezaste (al abrir la 1.ª serie) y cuándo terminaste (la última serie anotada).
+  function tiempoSes(w, diaId) {
+    const horas = S.registros.filter((r) => r.semana === w && r.dia_id === diaId).flatMap((r) => r.series.map((x) => x.hora)).filter(Boolean);
+    const marca = S.inicios[claveSes(w, diaId)];
+    const ini = Math.min(marca ?? Infinity, horas.length ? Math.min(...horas) : Infinity);
+    if (!Number.isFinite(ini)) return null;
+    const fin = horas.length ? Math.max(...horas) : null;
+    return { ini, fin: fin && fin > ini ? fin : null };
+  }
+  const crono = (t) => `<span class="crono" role="timer" aria-label="Tiempo de la sesión">${ICO.crono}<span data-desde="${t.ini}">${cronoTxt(Date.now() - t.ini)}</span></span>`;
   const semanaCompleta = (w) => sesiones().every((d) => cerrada(estadoSesion(w, d)));
   // La semana en curso: la primera (desde la de inicio) que aún tiene sesiones sin hacer. 13 = plan terminado.
   function semanaActual() {
@@ -605,7 +642,7 @@
           ${g ? `<svg class="figura ficha" data-figura="${esc(g.fig)}" data-quieto="1" aria-hidden="true"></svg>` : ''}
           <span class="pila"><b>${esc(e.nombre)}</b>
             <span class="nota">${esc(a ? a.equipo : 'Lo del plan')} · Semana ${w}: ${esc(dosis(e, pa))}</span>
-            <span class="fila envuelve">${marcas.map((m) => `<span class="tag${m === 'Fijo' ? ' fijo' : ''}">${m}</span>`).join('')}${a?.calibrar ? '<span class="tag gris">Peso aproximado</span>' : ''}</span></span>
+            <span class="fila envuelve">${marcas.map((m) => `<span class="tag${m === 'Fijo' ? ' fijo' : ''}">${m}</span>`).join('')}${a?.calibrar && !calibrado(id, a) ? '<span class="tag gris">Peso aproximado</span>' : ''}</span></span>
           <span class="radio" aria-hidden="true"></span></button>`;
     }).join('');
     let botones = '';
@@ -794,7 +831,11 @@
     const saltos = PLIO && c.dia.ejercicios.some((e) => esSlotPlio(e.id)) && !cerrada(estado) ? tarjetaSaltos(true) : '';
     return `${cab}
       ${avisos}
-      <div class="pila"><span class="etiqueta">${etiqueta}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1></div>
+      <div class="pila"><span class="etiqueta">${etiqueta}</span><h1 class="titulo">${esc(c.dia.nombre)}</h1>${(() => {
+        const t = tiempoSes(c.semana, c.dia.id); if (!t) return '';
+        if (estado === 'curso') return `<span class="nota">Empezaste ${horaTxt(t.ini)} · llevas ${crono(t)}</span>`;
+        return t.fin ? `<span class="nota">${ICO.crono} De ${horaTxt(t.ini)} a ${horaTxt(t.fin)} · ${durTxt(t.fin - t.ini)}</span>` : '';
+      })()}</div>
       ${semanaCtl}${basquet}${saltos}${avance}
       <div class="lista">${items}</div>
       <div class="empuje"></div>${cta}${extra}`;
@@ -835,6 +876,9 @@
     if (EJ[id].dia.id !== c.dia.id) ui.diaId = EJ[id].dia.id;
     const c2 = ctx(); const v = ver(id, c2.semana, c2.dia.id); const ej = v.ej; const p = v.p;
     n = Math.max(1, Math.min(p.series, Number(n) || 1));
+    const kS = claveSes(c2.semana, c2.dia.id); const enMarcha = !cerrada(estadoSesion(c2.semana, c2.dia));
+    if (enMarcha && !S.inicios[kS]) { S.inicios[kS] = Date.now(); guardar(); }
+    const tS = enMarcha ? tiempoSes(c2.semana, c2.dia.id) : null;
     const b = borrador(id, n, c2);
     const r = registroDe(id, c2);
     const hs = huecos(c2); const h = hs.find((x) => x.id === id && x.n === n);
@@ -876,13 +920,13 @@
     const listo = b.sens != null;
     const deshacer = r?.series.length ? `<button class="boton blanco" data-a="deshacer" data-id="${esc(id)}">Borrar la última serie anotada</button>` : '';
     return `
-      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
+      <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a>${tS ? crono(tS) : ''}<div class="series-puntos" aria-label="Serie ${n} de ${p.series}">${puntos}</div></div>
       <div class="pila"><span class="etiqueta">Serie ${n} de ${p.series}${ej.superserie ? ` · Superserie ${esc(ej.superserie)}` : ''}${p.fase !== 'Carga' ? ` · ${esc(p.fase)}` : ''}</span>
         <h1 class="titulo titulo-ej">${esc(ej.nombre)}</h1><span class="sub">Plan: ${esc(dosis(ej, p))} · descanso ${esc(minus(ej.descanso))}</span></div>
       <div class="fila envuelve">${window.ENTRENO_GUIAS?.guia(ej.guia) ? `<a class="como" href="#/guia/${encodeURIComponent(ej.guia)}">${ICO.play}<span>Cómo se hace</span></a>` : ''}
         ${v.nivel ? `<a class="como cambia" href="#/niveles">${ICO.nivel}<span>Nivel ${v.nivel} · cambiar</span></a>` : alternativas(id).length ? `<a class="como cambia" href="#/cambiar/${encodeURIComponent(id)}/${n}">${ICO.cambiar}<span>${v.alt ? 'Cambiar o volver' : 'Cambiar ejercicio'}</span></a>` : ''}</div>
       ${v.alt ? `<p class="nota">En lugar de <b>${esc(EJ[id].ej.nombre)}</b>. Trabaja lo mismo y cuenta igual para tu progreso.</p>` : ''}
-      ${v.alt?.calibrar && !S.registros.some((x) => x.series.some((s) => s.alt === v.alt.id)) ? `<div class="aviso">${ICO.info}<span><b>Peso aproximado:</b> cada máquina pesa distinto. Haz la 1.ª serie, marca cómo te sentiste y ajusta con − y +. Desde ahí la app lo calcula con tus datos.</span></div>` : ''}
+      ${v.alt?.calibrar && !calibrado(id, v.alt) ? `<div class="aviso">${ICO.info}<span><b>Peso aproximado:</b> cada máquina pesa distinto. Haz la 1.ª serie, marca cómo te sentiste y ajusta con − y +. Desde ahí la app lo calcula con tus datos.</span></div>` : ''}
       ${ej.nota ? `<div class="aviso">${esExplosivo(ej) ? ICO.rayo : ICO.info}<span>${esc(ej.nota)}</span></div>` : ''}
       <div class="medidas">${medidas}</div>
       ${pregunta}
@@ -925,28 +969,32 @@
   // ---------- Aviso: el plan se ajustó ----------
   function calcularAjuste(id, r, c) {
     const { ej } = EJ[id];
-    const alt = altDe(id, S.reemplazos.fijo[id]);
+    // Se muestra en el ejercicio que harás: el reemplazo de esta sesión o el fijo.
+    const alt = altDe(id, r.series.find((s) => s.alt)?.alt) || altDe(id, S.reemplazos.fijo[id]);
     const ve = alt ? efectivoAlt(ej, alt) : ej;
-    const cd = (x) => cortaDosis(ve, convertir(ej, alt, x));
     const antes = calcular(id, r); const ahora = calcular(id);
+    const cA = (x) => convertir(ej, alt, x, antes); const cD = (x) => convertir(ej, alt, x, ahora);
+    const distinto = (a, d) => Math.abs(Number(a.carga) - Number(d.carga)) > 0.01 || a.reps !== d.reps;
+    const calibro = !!alt?.calibrar && ahora.cal?.[alt.id] != null && antes.cal?.[alt.id] == null;
     const filas = [];
     for (let w = c.semana + 1; w <= 12 && filas.length < 3; w++) {
-      const a = antes.semanas[w]; const d = ahora.semanas[w];
-      if (d.fase !== 'Carga') continue;
-      if (Math.abs(a.carga - d.carga) > 0.01 || a.reps !== d.reps) filas.push({ semana: w, antes: cd(a), ahora: cd(d) });
+      const a = cA(antes.semanas[w]); const d = cD(ahora.semanas[w]);
+      if (ahora.semanas[w].fase !== 'Carga') continue;
+      if (distinto(a, d)) filas.push({ semana: w, antes: cortaDosis(ve, a), ahora: cortaDosis(ve, d) });
     }
     const wm = semanaMeta(ej);
-    const ma = antes.semanas[wm]; const md = ahora.semanas[wm];
-    const metaCambia = Math.abs(ma.carga - md.carga) > 0.01 || ma.reps !== md.reps;
+    const ma = cA(antes.semanas[wm]); const md = cD(ahora.semanas[wm]);
+    const metaCambia = distinto(ma, md);
     if (!filas.length && !metaCambia) return null;
     const estAntes = avanzar(antes.est, antes.estSem, c.semana); const estAhora = ahora.est;
-    const sube = md.carga > ma.carga || (md.carga === ma.carga && md.reps > ma.reps) || (!metaCambia && estAhora >= estAntes);
+    const sube = calibro ? Number(cD(ahora.semanas[c.semana + 1] || ahora.semanas[12]).carga) > Number(cA(antes.semanas[c.semana + 1] || antes.semanas[12]).carga)
+      : md.carga > ma.carga || (md.carga === ma.carga && md.reps > ma.reps) || (!metaCambia && estAhora >= estAntes);
     const sens = r.series.map((s) => s.sensacion).filter(Boolean);
     const comun = sens.length ? moda(sens) : null;
     return {
       id, fecha: r.fecha, sube, filas, comun, veces: sens.filter((s) => s === comun).length, total: r.series.length,
       estAntes: estAntes - antes.bw, estAhora: estAhora - ahora.bw, bw: !!ej.peso_corporal,
-      metaSemana: wm, metaAntes: cd(ma), metaAhora: cd(md), metaCambia, nombre: ve.nombre,
+      metaSemana: wm, metaAntes: cortaDosis(ve, ma), metaAhora: cortaDosis(ve, md), metaCambia, nombre: ve.nombre, calibro,
     };
   }
 
@@ -959,10 +1007,11 @@
     return `
       <div class="fila"><span class="icono-grande${a.sube ? '' : ' baja'}">${a.sube ? ICO.arriba : ICO.abajo}</span><span class="etiqueta">Plan ajustado automáticamente</span></div>
       <div class="pila g8"><h1 class="titulo">${a.sube ? `Tu ${esc(minus(corto(a.nombre || ej.nombre)))} subió` : `Ajustamos tu ${esc(minus(corto(a.nombre || ej.nombre)))}`}</h1>
-        <p class="sub">${a.comun ? `Marcaste <b>${esc(a.comun)}</b> en ${a.veces} de ${a.total} series. ` : ''}Tu fuerza estimada pasó de ${fuerza(a.estAntes)} a <b>${fuerza(a.estAhora)}</b>, así que las semanas que faltan ya están recalculadas.</p></div>
+        <p class="sub">${a.calibro ? `Era tu primera vez con esta máquina y cada máquina pesa distinto. Con lo que marcaste, la app <b>calibró su peso</b>: tu fuerza estimada no cambia, solo el peso que te toca en ella.`
+          : `${a.comun ? `Marcaste <b>${esc(a.comun)}</b> en ${a.veces} de ${a.total} series. ` : ''}Tu fuerza estimada pasó de ${fuerza(a.estAntes)} a <b>${fuerza(a.estAhora)}</b>, así que las semanas que faltan ya están recalculadas.`}</p></div>
       <div class="tarjeta cambios"><span class="nota"><b>Lo que cambia</b></span>${filas || '<span class="nota">Las próximas semanas quedan igual; cambia la meta.</span>'}
         <div class="meta"><span class="m-txt">Meta de la semana ${a.metaSemana}</span>${a.metaCambia ? `<span class="m-antes">${esc(a.metaAntes)}</span>` : ''}<span class="m-ahora">${esc(a.metaAhora)}</span></div></div>
-      <div class="aviso">${ICO.info}<span><b>Modo ${S.ajustes.modo}.</b> Sube como máximo ${S.ajustes.modo === 'conservador' ? '1 escalón' : '2 escalones'} por semana. Un mal día mantiene el peso; dos seguidos lo bajan.</span></div>
+      <div class="aviso${a.calibro ? ' oculto' : ''}">${ICO.info}<span><b>Modo ${S.ajustes.modo}.</b> Sube como máximo ${S.ajustes.modo === 'conservador' ? '1 escalón' : '2 escalones'} por semana. Un mal día mantiene el peso; dos seguidos lo bajan.</span></div>
       <div class="empuje"></div>
       <button class="boton" data-a="ajusteOk">¡Vamos!</button>
       <button class="boton borde" data-a="ajusteNo">Prefiero mantener el plan anterior</button>`;
@@ -982,6 +1031,7 @@
       <div class="barra"><a class="volver" href="#/hoy">${ICO.atras} Sesión</a><span class="etiqueta">${esc(corto(EJ[d.de] ? ver(d.de, c.semana, c.dia.id).ej.nombre : ''))} · descanso ${reloj(d.total)}</span></div>
       <div class="reloj"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="120" fill="none" stroke="#232842" stroke-width="18"/><circle id="aro" cx="140" cy="140" r="120" fill="none" stroke="#FF6B2C" stroke-width="18" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="0"/></svg>
         <div class="reloj-texto"><span class="reloj-num" id="relojNum" role="timer">${reloj(restante())}</span><span class="reloj-sub" id="relojSub">de ${reloj(d.total)}</span></div></div>
+      ${(() => { const t = tiempoSes(c.semana, c.dia.id); return t ? `<p class="nota centro">Llevas entrenando ${crono(t)} · empezaste ${horaTxt(t.ini)}</p>` : ''; })()}
       <div class="botones3"><button class="chico" data-a="tiempo" data-d="-15">−15 s</button><button class="chico" data-a="pausa" id="pausaBtn">${d.pausa != null ? 'Seguir' : 'Pausa'}</button><button class="chico" data-a="tiempo" data-d="30">+30 s</button></div>
       <div class="empuje"></div>
       ${ej ? (() => {
@@ -1045,8 +1095,8 @@
     if (!c.dia) { ir('#/hoy'); return ''; }
     const regs = S.registros.filter((r) => r.semana === c.semana && r.dia_id === c.dia.id);
     const series = regs.flatMap((r) => r.series);
-    const horas = series.map((s) => s.hora).filter(Boolean);
-    const minutos = horas.length > 1 ? Math.max(1, Math.round((Math.max(...horas) - Math.min(...horas)) / 60000)) : 0;
+    const tS = tiempoSes(c.semana, c.dia.id);
+    const minutos = tS?.fin ? Math.max(1, Math.round((tS.fin - tS.ini) / 60000)) : 0;
     const total = new Set(S.registros.map((r) => claveSes(r.semana, r.dia_id))).size;
     const completa = semanaCompleta(c.semana);
     const sigSem = c.semana + 1;
@@ -1060,13 +1110,14 @@
       if (!r) return `<div class="cambio"><span class="flecha">–</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">No se hizo</span></div>`;
       if (!esRIR(ej)) return `<div class="cambio"><span class="flecha">✓</span><span class="c-nombre">${esc(corto(ej.nombre))}</span><span class="c-nota">Anotado</span></div>`;
       const antes = calcular(ej0.id, r); const ahora = calcular(ej0.id);
-      const conv = (x) => (ej.alt ? convertir(ej0, ej.alt, x) : x);
-      const difiere = (w) => Math.abs(antes.semanas[w].carga - ahora.semanas[w].carga) > 0.01 || antes.semanas[w].reps !== ahora.semanas[w].reps;
+      const altR = altDe(ej0.id, r.series.find((s) => s.alt)?.alt) || ej.alt;
+      const cA = (x) => (altR ? convertir(ej0, altR, x, antes) : x); const cD = (x) => (altR ? convertir(ej0, altR, x, ahora) : x);
+      const difiere = (w) => { const a = cA(antes.semanas[w]); const d = cD(ahora.semanas[w]); return Math.abs(Number(a.carga) - Number(d.carga)) > 0.01 || a.reps !== d.reps; };
       let w = c.semana + 1; while (w <= 12 && !(ahora.semanas[w].fase === 'Carga' && difiere(w))) w++;
       const wm = semanaMeta(ej);
       if (w > 12 && difiere(wm)) w = wm;
       const cambio = w <= 12;
-      const a = cambio ? conv(antes.semanas[w]) : null; const d = cambio ? conv(ahora.semanas[w]) : null;
+      const a = cambio ? cA(antes.semanas[w]) : null; const d = cambio ? cD(ahora.semanas[w]) : null;
       const sube = cambio && (d.carga > a.carga || (d.carga === a.carga && d.reps > a.reps));
       const ign = r.ignorar_ajuste;
       const txt = ign ? 'Plan anterior' : !cambio ? 'Sigue igual' : `${w === wm && ahora.semanas[w].fase !== 'Carga' ? 'Meta' : 'S' + w}: ${esc(cortaDosis(ej, d))}`;
@@ -1077,6 +1128,7 @@
     return `
       <div class="tarjeta azul pila g8"><span class="nota">Sesión ${nSesion(c.dia)} de 4 · ${esc(c.dia.nombre)} · Semana ${c.semana}</span>
         <h1 class="titulo">${series.length ? '¡Sesión terminada!' : 'Aún no hay series hoy'}</h1>
+        ${tS?.fin ? `<span class="nota">De ${horaTxt(tS.ini)} a ${horaTxt(tS.fin)} · ${durTxt(tS.fin - tS.ini)}</span>` : ''}
         <div class="cifras"><div class="cifra"><b>${series.length}</b><span>series</span></div><div class="cifra"><b>${minutos || '–'}</b><span>minutos</span></div><div class="cifra"><b>${total}</b><span>${total === 1 ? 'sesión en total' : 'sesiones en total'}</span></div></div></div>
       ${completa && series.length ? `<div class="tarjeta durazno pila"><b class="h2">¡Semana ${c.semana} completa!</b><span class="nota">${sigSem <= 12 ? `Tu próxima sesión ya es de la semana ${sigSem}${faseSig ? ` (${esc(minus(faseSig))})` : ''}.` : 'Terminaste las 12 semanas. ¡Enorme!'}</span></div>` : ''}
       ${totalS ? `<div class="tarjeta pila g8"><b>Cómo te sentiste en ${totalS} series</b>
@@ -1153,6 +1205,14 @@
     }
     const fijos = Object.entries(S.reemplazos.fijo).filter(([id, a]) => EJ[id] && ALT[a]);
     if (fijos.length) { L.push(''); L.push('Reemplazos fijos (el peso se convierte al ejercicio original): ' + fijos.map(([id, a]) => `${EJ[id].ej.nombre} → ${ALT[a].nombre}`).join('; ')); }
+    const cals = Object.values(EJ).flatMap(({ ej }) => Object.keys(calcular(ej.id).cal || {}).map((aId) => ({ ej, a: altDe(ej.id, aId) }))).filter((x) => x.a);
+    if (cals.length) {
+      L.push(''); L.push('Máquinas calibradas con mi 1.ª sesión en ellas (se corrigió el peso de la máquina; mi fuerza estimada no cambió):');
+      for (const { ej, a } of cals) {
+        const k = calcular(ej.id); let w = Math.min(12, Math.max(1, c.semanaActual || 1, k.ultSem + 1)); while (w < 12 && k.semanas[w].fase !== 'Carga') w++;
+        L.push(`- ${a.nombre} (por ${ej.nombre}): S${w} ${cortaDosis(efectivoAlt(ej, a), convertir(ej, a, k.semanas[w]))}`);
+      }
+    }
     if (PLIO) { const e = estadoPlio(); L.push(`Pliometría: nivel ${e.nivel} de ${e.tope} (${nivelDe(e.nivel)?.nombre}); desbloqueado hasta el ${e.max}.`); }
     const ajustados = Object.values(EJ).filter(({ ej }) => esRIR(ej) && calcular(ej.id).desviado);
     if (ajustados.length) {
@@ -1176,6 +1236,11 @@
       return `${fechaCorta(k)}: piernas ${v.piernas.toLowerCase()} tras el básquet`;
     });
     if (ban.length) { L.push(''); L.push('Notas: ' + ban.join('; ')); }
+    const dur = [...new Set(S.registros.map((r) => claveSes(r.semana, r.dia_id)))].map((k) => {
+      const [w, d] = k.split('|'); const t = tiempoSes(Number(w), d);
+      return t?.fin ? { t: t.ini, txt: `${fechaCorta(iso(new Date(t.ini)))} S${w} ${PLAN.dias.find((x) => x.id === d)?.nombre || d}: ${horaTxt(t.ini)}–${horaTxt(t.fin)} (${durTxt(t.fin - t.ini)})` } : null;
+    }).filter(Boolean).sort((a, b) => b.t - a.t).slice(0, 12);
+    if (dur.length) { L.push(''); L.push('Duración de las sesiones (desde que abrí la 1.ª serie hasta la última anotada):'); dur.forEach((x) => L.push(`- ${x.txt}`)); }
     const salt = Object.entries(S.cerradas).filter(([, v]) => v === 'saltada').map(([k]) => { const [w, d] = k.split('|'); return `S${w} ${PLAN.dias.find((x) => x.id === d)?.nombre || d}`; });
     if (salt.length) L.push('Sesiones saltadas: ' + salt.join('; '));
     return L.join('\n');
@@ -1249,6 +1314,7 @@
           S.cerradas = d.cerradas || S.cerradas;
           if (d.reemplazos) S.reemplazos = { fijo: d.reemplazos.fijo || {}, ses: d.reemplazos.ses || {} };
           if (d.plio) S.plio = { ...S.plio, ...d.plio };
+          if (d.inicios) S.inicios = d.inicios;
         }
         guardar(); toast('Datos importados.'); render();
       } catch { toast('No pude leer ese archivo. Usa uno exportado desde esta app.'); }
@@ -1256,7 +1322,7 @@
     fr.readAsText(archivo);
   }
   function exportarJSON() {
-    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, cerradas: S.cerradas, reemplazos: S.reemplazos, plio: S.plio, registros: S.registros }, null, 2);
+    return JSON.stringify({ app: 'entreno', formato: 1, exportado: new Date().toISOString(), plan_version: PLAN.version, ajustes: S.ajustes, banderas: S.banderas, cerradas: S.cerradas, reemplazos: S.reemplazos, plio: S.plio, inicios: S.inicios, registros: S.registros }, null, 2);
   }
   function vistaDatos() {
     const a = S.ajustes;
@@ -1318,6 +1384,9 @@
     $app.querySelectorAll('.avance[data-cols]').forEach((el) => { el.style.gridTemplateColumns = `repeat(${el.dataset.cols}, minmax(0, 1fr))`; });
     clearInterval(ui.reloj); ui.reloj = null;
     if (r.nombre === 'descanso') { tic(); ui.reloj = setInterval(tic, 250); }
+    clearInterval(ui.crono); ui.crono = null;
+    const $cr = $app.querySelectorAll('[data-desde]');
+    if ($cr.length) ui.crono = setInterval(() => { $cr.forEach((el) => { el.textContent = cronoTxt(Date.now() - Number(el.dataset.desde)); }); }, 1000);
     pantallaEncendida(r.nombre === 'serie' || r.nombre === 'descanso');
     if (render.ultima !== location.hash) { window.scrollTo(0, 0); render.ultima = location.hash; }
   }
@@ -1473,5 +1542,5 @@
   arrancar();
 
   // Solo para pruebas automáticas: expone el motor de cálculo sin tocar la interfaz.
-  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN, semanaActual: () => semanaActual(), avisoVersion, ver: (id, w, d) => ver(id, w, d), estadoPlio: () => estadoPlio() };
+  window.__entreno = { calcular: (id) => calcular(id), estado: () => S, plan: () => PLAN, semanaActual: () => semanaActual(), avisoVersion, ver: (id, w, d) => ver(id, w, d), estadoPlio: () => estadoPlio(), textoClaude: () => textoClaude() };
 })();

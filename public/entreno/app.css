@@ -370,3 +370,11 @@ a.tag.enlace { min-height: 32px; font-weight: 600; }
 .naranja-t .chico.claro { background: rgba(255, 255, 255, 0.55); color: var(--tinta); }
 .nota-t svg.ico { width: 16px; height: 16px; vertical-align: -3px; }
 .nota-t.enlace { text-decoration: underline; font-weight: 600; }
+
+/* v4.2: reloj de la sesión */
+.crono { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tinta, inherit); }
+.crono .ico { width: 16px; height: 16px; }
+.barra .crono { padding: 4px 10px; border-radius: 999px; background: var(--lavanda, #E8E6FF); color: var(--azul); font-size: 14px; }
+.oscuro .crono { color: #fff; }
+.nota .ico { width: 14px; height: 14px; vertical-align: -2px; }
+.oculto { display: none !important; }
