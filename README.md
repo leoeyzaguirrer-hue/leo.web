@@ -95,5 +95,7 @@ No pasa por Astro: son archivos estáticos (sin estilos ni scripts en línea, po
 
 - El código de entrada es la variable de entorno `MATRIX_CLAVE` de Vercel (no distingue mayúsculas ni espacios). Cambiarla y volver a desplegar cierra todos los accesos anteriores.
 - El traductor usa Vercel AI Gateway con la identidad del proyecto: no hay claves que guardar. Solo acepta proveedores que no guardan los textos o no entrenan con ellos. Si falla, la página usa el traductor del propio navegador (Chrome o Edge).
-- Lo escrito en la sesión queda solo en el navegador (`localStorage`) hasta presionar «Nueva». El servidor no guarda nada.
+- Lo escrito en la sesión queda solo en el navegador (`localStorage`) hasta elegir «Sesión → Empezar una nueva». El servidor no guarda nada.
+- «Sesión → Guardar en un archivo» baja un `.json` que se vuelve a abrir otro día; `limpiar()` en `app.js` revisa todo lo que entra. Si los porcentajes son de otro día, se pueden responder de nuevo y comparar.
+- En «Solo español» nada se manda al traductor.
 - Para probar en local: `npm run build && npm run seguro` (código `prueba-matrix`). Sin `AI_GATEWAY_API_KEY`, la traducción es de mentira: antepone `[EN]`.
