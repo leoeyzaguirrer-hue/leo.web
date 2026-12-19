@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Matrix · Leo Eyzaguirre</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/matrix-leo/app.css">
+</head>
+<body class="puerta">
+<form class="puerta__caja" method="post" action="/matrix-leo/entrar">
+  <img src="/matrix-leo/logo.png" alt="Leo Eyzaguirre, psicoterapeuta" width="1282" height="533">
+  <h1>The Matrix</h1>
+  <label for="clave">Código de acceso</label>
+  <input id="clave" name="clave" type="password" autocomplete="current-password" required autofocus>
+  <p class="puerta__error" role="alert" hidden>Ese código no es correcto. Inténtalo de nuevo.</p>
+  <button class="btn btn--amarillo" type="submit">Entrar</button>
+</form>
+<script src="/matrix-leo/acceso.js" defer></script>
+</body>
+</html>

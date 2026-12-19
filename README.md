@@ -52,7 +52,7 @@ conéctalo en Vercel y actualiza esa variable.
 
 ## Seguridad
 
-- Sitio 100 % estático: sin base de datos, sin login, sin formularios.
+- Sitio estático, sin base de datos. Excepciones: las puertas con clave de `/itaca` y `/matrix-leo`, y el traductor de la Matrix.
 - Política CSP estricta (`vercel.json`): solo se cargan scripts, estilos, fuentes e imágenes del propio sitio.
   Por eso no hay estilos ni scripts en línea; si agregas un servicio externo (analítica, mapas, videos),
   hay que autorizarlo en la CSP.
@@ -78,3 +78,22 @@ La semana no depende de la fecha: cada semana son 4 sesiones en orden y se pasa 
 Reemplazos: `plan.json` → `reemplazos` lista, por ejercicio, los que trabajan la misma zona. Cada uno trae un `factor` (o `ref` a otro ejercicio del plan, para usar tu propia fuerza) que convierte el peso; lo anotado con un reemplazo se convierte al original y cuenta para su progresión. Se puede usar solo en una sesión o dejar fijo.
 
 Pliometría por niveles: `plan.json` → `pliometria` define 4 niveles para los 3 saltos de «Potencia y salto» (el 2 es el plan tal cual). Se desbloquea el siguiente con 2 sesiones seguidas con todas las series explosivas (se perdona 1). Cada reemplazo y variante de salto tiene su guía en `guias.js`.
+
+## Matrix de sesión (`/matrix-leo`)
+
+Herramienta para hacer la Matrix (ACT) en vivo: Leo escribe en español y el consultante lee en inglés. También abre en `/matrix`.
+No pasa por Astro: son archivos estáticos (sin estilos ni scripts en línea, por la CSP).
+
+| Qué | Archivo |
+|---|---|
+| Página y dibujos de la introducción | `public/matrix-leo.html` |
+| Textos (introducción, preguntas, periodos) y lógica | `public/matrix-leo/app.js` |
+| Imagen PNG que se descarga | `public/matrix-leo/imagen.js` |
+| Estilos | `public/matrix-leo/app.css` |
+| Traductor (instrucciones y modelos) | `api/matrix-traducir.js` |
+| Puerta con código | `middleware.js` y `lib/clave-matrix.js` |
+
+- El código de entrada es la variable de entorno `MATRIX_CLAVE` de Vercel (no distingue mayúsculas ni espacios). Cambiarla y volver a desplegar cierra todos los accesos anteriores.
+- El traductor usa Vercel AI Gateway con la identidad del proyecto: no hay claves que guardar. Solo acepta proveedores que no guardan los textos o no entrenan con ellos. Si falla, la página usa el traductor del propio navegador (Chrome o Edge).
+- Lo escrito en la sesión queda solo en el navegador (`localStorage`) hasta presionar «Nueva». El servidor no guarda nada.
+- Para probar en local: `npm run build && npm run seguro` (código `prueba-matrix`). Sin `AI_GATEWAY_API_KEY`, la traducción es de mentira: antepone `[EN]`.

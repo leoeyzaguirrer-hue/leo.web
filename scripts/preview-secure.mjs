@@ -6,10 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import middleware, { config as middlewareConfig } from '../middleware.js';
+import { POST as traducir } from '../api/matrix-traducir.js';
 
 // La puerta del espacio ITACA (middleware.js) también corre aquí, como en Vercel.
 process.env.ITACA_CLAVE ||= 'prueba-local';
 process.env.ITACA_CLAVE_DOCENTE ||= 'prueba-docente';
+process.env.MATRIX_CLAVE ||= 'prueba-matrix';
 const protegido = (url) => middlewareConfig.matcher.some((m) => url === m || (m.endsWith('/:path*') && url.startsWith(m.slice(0, -7) + '/')));
 
 const root = path.resolve('dist');
@@ -28,6 +30,19 @@ const types = {
 http
   .createServer(async (req, res) => {
     const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    // Traductor de la Matrix: con AI_GATEWAY_API_KEY traduce de verdad; sin ella, responde un texto de prueba.
+    if (url === '/api/matrix-traducir') {
+      const peticion = new Request(new URL(req.url, `http://localhost:${port}`), { method: req.method, headers: req.headers, body: Readable.toWeb(req), duplex: 'half' });
+      const copia = peticion.clone();
+      let respuesta = await traducir(peticion);
+      if (respuesta.status === 503) {
+        const { texto, campo } = await copia.json();
+        respuesta = Response.json(campo === 'loop' ? { es: texto, opciones: [`${texto}-ing`, 'Turtling', 'Rabbit-holing'] } : { es: texto, en: `[EN] ${texto}` });
+      }
+      res.writeHead(respuesta.status, Object.fromEntries(respuesta.headers));
+      res.end(Buffer.from(await respuesta.arrayBuffer()));
+      return;
+    }
     if (protegido(url)) {
       const body = req.method === 'POST' ? Readable.toWeb(req) : undefined;
       const peticion = new Request(new URL(req.url, `http://localhost:${port}`), { method: req.method, headers: req.headers, body, duplex: 'half' });
