@@ -359,7 +359,7 @@
       crear('h2', { clase: 'cuad__titulo', lang: lengua(), textContent: L(c.en, c.es) }),
       crear('p', { clase: 'cuad__sub es', textContent: c.es }),
       crear('ul', { clase: 'notas' }), form, previa);
-    if (id === 'acciones') caja.append(crear('div', { clase: 'ayuda', id: 'ayuda', hidden: true }));
+    if (id === 'acciones') caja.append(crear('button', { type: 'button', clase: 'abre-ayuda', id: 'abre-ayuda', hidden: true, lang: lengua(), textContent: L('Does it help?', '¿Me ayuda?'), title: 'Preguntar si ayuda a corto y a largo plazo', alClick: abrirAyuda }));
     pintarNotas(id);
   }
   function pintarNotas(id, recien) {
@@ -378,7 +378,7 @@
       if (recien === nota) n.classList.add('nota--llega');
       return n;
     }));
-    if (id === 'acciones') { pintarAyuda(); if ($('#dlg-fino').open) pintarFino(); }
+    if (id === 'acciones') $('#abre-ayuda').hidden = notas.length === 0;
     ajustar();
   }
   // Achica las notas por pasos hasta que la Matrix entera quepa en la pantalla, sin bajar.
@@ -392,11 +392,21 @@
   }
   addEventListener('resize', ajustar);
 
-  // Preguntas de utilidad: a corto y a largo plazo.
+  // Preguntas de utilidad: un botoncito abre la ventanita, y adentro se puede ver acción por acción.
+  function abrirAyuda() {
+    pintarAyuda();
+    verFino(E.cuad.acciones.some((n) => typeof n.corto === 'boolean' || typeof n.largo === 'boolean'));
+    $('#dlg-fino').showModal();
+  }
+  function verFino(abrir) {
+    if (abrir) pintarFino();
+    $('#fino').hidden = !abrir;
+    $('#ver-fino').setAttribute('aria-expanded', String(abrir));
+    $('#ver-fino').textContent = abrir ? 'Ocultar acción por acción' : 'Ver acción por acción';
+  }
+  $('#ver-fino').addEventListener('click', () => verFino($('#fino').hidden));
   function pintarAyuda() {
     const caja = $('#ayuda');
-    if (!caja) return;
-    caja.hidden = E.cuad.acciones.length === 0;
     const fila = (plazo, en, es) => {
       const botones = siNo(E.ayuda[plazo], (v) => responder(plazo, v));
       const f = crear('div', { clase: 'ayuda__fila', 'aria-label': es }, crear('span', {}, crear('b', { lang: lengua(), textContent: L(en, es) }), crear('small', { clase: 'es', textContent: es })), ...botones);
@@ -414,10 +424,11 @@
       fila('corto', 'Does it help in the short term?', '¿Te ayuda a corto plazo?'),
       fila('largo', 'Does it help in the long term?', '¿Te ayuda a largo plazo?'));
     if (cierre) caja.append(crear('p', { clase: 'ayuda__cierre', lang: lengua() }, L(...cierre), crear('small', { clase: 'es', lang: 'es', textContent: cierre[1] })));
-    const pie = crear('div', { clase: 'ayuda__pie' }, crear('button', { type: 'button', clase: 'enlace', textContent: 'Ver acción por acción', alClick: () => { pintarFino(); $('#dlg-fino').showModal(); } }));
-    if (!E.loop.visible) pie.append(crear('button', { type: 'button', clase: 'enlace', textContent: 'Dibujar el loop', alClick: () => mostrarLoop() }));
-    caja.append(pie);
-    ajustar();
+    if (!E.loop.visible || !nombreLoop()) caja.append(crear('button', { type: 'button', clase: 'btn btn--azul', textContent: E.loop.visible ? 'Ponerle nombre al loop' : 'Dibujar el loop', alClick: () => {
+      $('#dlg-fino').close();
+      if (!E.loop.visible) mostrarLoop();
+      else panelLoop(true);
+    } }));
   }
   // Par de botones Sí / No; volver a tocar el elegido lo borra.
   const siNo = (actual, alElegir) => [[true, L('Yes', 'Sí')], [false, 'No']].map(([v, t]) => {
@@ -445,8 +456,10 @@
   function responder(plazo, valor) {
     E.ayuda[plazo] = E.ayuda[plazo] === valor ? null : valor;
     guardar();
+    // Si a largo plazo no ayuda, el loop se dibuja detrás; el nombre se pone al cerrar la ventanita.
+    if (E.ayuda.largo === false && E.ayuda.corto !== null && !E.loop.visible) { E.loop.visible = true; guardar(); pintarLoop(); }
     pintarAyuda();
-    if (E.ayuda.largo === false && E.ayuda.corto !== null && !E.loop.visible) mostrarLoop();
+    $$('button', $$('#ayuda .ayuda__fila')[plazo === 'largo' ? 1 : 0])[valor ? 0 : 1].focus();
   }
 
   // ---------- El loop ----------
@@ -459,7 +472,6 @@
     E.loop.visible = true;
     guardar();
     pintarLoop();
-    pintarAyuda();
     panelLoop(true);
   }
   function pintarLoop() {
@@ -488,7 +500,7 @@
   }
   $('#loop-aro').addEventListener('click', () => panelLoop($('#loop-panel').hidden));
   $('#loop-cerrar').addEventListener('click', () => panelLoop(false));
-  $('#loop-quitar').addEventListener('click', () => { E.loop = vacio().loop; panelLoop(false); guardar(); pintarLoop(); pintarAyuda(); });
+  $('#loop-quitar').addEventListener('click', () => { E.loop = vacio().loop; panelLoop(false); guardar(); pintarLoop(); });
   $('#loop-panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') { panelLoop(false); $('#loop-aro').focus(); } });
   $('#loop-form').addEventListener('submit', async (e) => {
     e.preventDefault();
