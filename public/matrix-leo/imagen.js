@@ -74,7 +74,7 @@ window.MatrixImagen = (function () {
     ctx.fillText(texto, x, y + 1);
     return w;
   }
-  const ingles = (n) => n.en || n.es;
+  const principal = (n, o) => o.L(n.en || n.es, n.es || n.en);
 
   // ---------- Encabezado ----------
   function encabezado(ctx, y, o, titulo) {
@@ -83,7 +83,7 @@ window.MatrixImagen = (function () {
     ctx.fillRect(0, y, ANCHO, alto);
     if (logo) ctx.drawImage(logo, 48, y + 24, 68 * (logo.width / logo.height), 68);
     parrafo(ctx, titulo, ANCHO - 48, y + 24, { fuente: T(34), color: C.navy, ancho: 800, alto: 42, alinear: 'right' });
-    const fecha = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const fecha = new Date().toLocaleDateString(o.L('en-US', 'es'), { year: 'numeric', month: 'long', day: 'numeric' });
     parrafo(ctx, o.nombre ? `${o.nombre} · ${fecha}` : fecha, ANCHO - 48, y + 68, { fuente: P(18), color: C.apagado, ancho: 800, alto: 26, alinear: 'right' });
     return alto;
   }
@@ -92,20 +92,23 @@ window.MatrixImagen = (function () {
   function cuadrante(ctx, id, E, o, x, y, ancho) {
     const izquierda = id === 'acciones' || id === 'obstaculos';
     const q = o.cuadrantes[id];
-    y = parrafo(ctx, q.en, x, y, { fuente: T(29), color: C.navy, ancho, alto: 37 });
+    y = parrafo(ctx, o.L(q.en, q.es), x, y, { fuente: T(29), color: C.navy, ancho, alto: 37 });
     if (o.es) y = parrafo(ctx, q.es, x, y + 4, { fuente: P(16), color: izquierda ? C.marron : C.azul, ancho, alto: 23 });
     y += 18;
     for (const n of E.cuad[id]) {
       hexagono(ctx, x + 7, y + 17, 7.5, izquierda ? C.naranja : C.celeste);
-      y = parrafo(ctx, ingles(n), x + 26, y, { fuente: P(24, 500), color: C.navy, ancho: ancho - 26, alto: 33 });
+      y = parrafo(ctx, principal(n, o), x + 26, y, { fuente: P(24, 500), color: C.navy, ancho: ancho - 26, alto: 33 });
       if (o.es && n.en) y = parrafo(ctx, n.es, x + 26, y, { fuente: P(16), color: C.apagado, ancho: ancho - 26, alto: 23 });
+      // Lo respondido acción por acción, si Leo abrió esa ventanita.
+      const fino = [['corto', o.L('Short term', 'Corto plazo')], ['largo', o.L('Long term', 'Largo plazo')]].filter(([p]) => id === 'acciones' && typeof n[p] === 'boolean').map(([p, t]) => `${t}: ${n[p] ? o.L('yes', 'sí') : 'no'}`).join('  ·  ');
+      if (fino) y = parrafo(ctx, fino, x + 26, y + 1, { fuente: P(17, 600), color: C.marron, ancho: ancho - 26, alto: 25 });
       y += 13;
     }
     if (id === 'acciones' && E.cuad.acciones.length) {
-      for (const [plazo, texto] of [['corto', 'Does it help in the short term?'], ['largo', 'Does it help in the long term?']]) {
+      for (const [plazo, texto] of [['corto', o.L('Does it help in the short term?', '¿Te ayuda a corto plazo?')], ['largo', o.L('Does it help in the long term?', '¿Te ayuda a largo plazo?')]]) {
         if (E.ayuda[plazo] === null) continue;
         parrafo(ctx, texto, x, y + 4, { fuente: P(19), color: C.tinta, ancho: 340, alto: 36 });
-        pastilla(ctx, E.ayuda[plazo] ? 'Yes' : 'No', x + 366, y + 22, C.navy, '#fff', 16);
+        pastilla(ctx, E.ayuda[plazo] ? o.L('Yes', 'Sí') : 'No', x + 366, y + 22, C.navy, '#fff', 16);
         y += 42;
       }
     }
@@ -123,12 +126,12 @@ window.MatrixImagen = (function () {
       trazo(ctx, [[px - Math.cos(a - 0.75) * 32, py - Math.sin(a - 0.75) * 32], [px, py], [px - Math.cos(a + 0.75) * 32, py - Math.sin(a + 0.75) * 32]], C.naranja, 14);
     }
     // Una palabra por renglón; las compuestas se parten en el guion.
-    const partes = (E.loop.en || 'The loop').split(/\s+|(?<=-)/).filter(Boolean);
+    const partes = (o.loop || o.L('The loop', 'El loop')).split(/\s+|(?<=-)/).filter(Boolean);
     let px = 27;
     ctx.font = T(px);
     while (px > 14 && Math.max(...partes.map((p) => ctx.measureText(p).width)) > 140) ctx.font = T(--px);
     const alto = px * 1.16;
-    const conEs = o.es && E.loop.es;
+    const conEs = o.es && E.loop.en && E.loop.es;
     let yy = y - (partes.length * alto + (conEs ? 22 : 0)) / 2;
     for (const p of partes) yy = parrafo(ctx, p, x, yy, { fuente: T(px), color: C.navy, ancho: 400, alto, alinear: 'center' });
     if (conEs) parrafo(ctx, E.loop.es, x, yy + 2, { fuente: P(15), color: C.apagado, ancho: 130, alto: 20, alinear: 'center' });
@@ -154,11 +157,11 @@ window.MatrixImagen = (function () {
     trazo(ctx, [[ANCHO - 38, eje - 16], [ANCHO - 22, eje], [ANCHO - 38, eje + 16]], C.navy, g);
     trazo(ctx, [[medio - 16, y0 + 38], [medio, y0 + 22], [medio + 16, y0 + 38]], C.navy, g);
     trazo(ctx, [[medio - 16, fin - 38], [medio, fin - 22], [medio + 16, fin - 38]], C.navy, g);
-    pastilla(ctx, 'Away', 108, eje);
-    pastilla(ctx, 'Toward', ANCHO - 116, eje);
+    pastilla(ctx, o.L('Away', 'Me alejo'), o.L(108, 124), eje);
+    pastilla(ctx, o.L('Toward', 'Me acerco'), ANCHO - o.L(116, 130), eje);
     if (E.loop.visible) loop(ctx, medio - 186, eje, E, o);
     hexagono(ctx, medio, eje, 44, C.amarillo, 20);
-    parrafo(ctx, 'ME', medio, eje - 17, { fuente: T(32), color: C.navy, ancho: 100, alto: 36, alinear: 'center' });
+    parrafo(ctx, o.L('ME', 'YO'), medio, eje - 17, { fuente: T(32), color: C.navy, ancho: 100, alto: 36, alinear: 'center' });
     return h1 + h2;
   }
 
@@ -171,21 +174,21 @@ window.MatrixImagen = (function () {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, y0, ANCHO, alto);
     let y = y0 + 34;
-    y = parrafo(ctx, 'How much of my time goes to each side?', ANCHO / 2, y, { fuente: T(32), color: C.navy, ancho: 1200, alto: 42, alinear: 'center' });
+    y = parrafo(ctx, o.L('How much of my time goes to each side?', '¿Cuánto de mi tiempo está en cada lado?'), ANCHO / 2, y, { fuente: T(32), color: C.navy, ancho: 1200, alto: 42, alinear: 'center' });
     if (o.es) parrafo(ctx, '¿Cuánto de mi tiempo está en cada lado?', ANCHO / 2, y, { fuente: P(17), color: C.apagado, ancho: 1200, alto: 26, alinear: 'center' });
     y = y0 + 118;
     caja(ctx, M, y, ANCHO / 2 - M, 88, [20, 0, 0, 20], C.izq2);
     caja(ctx, ANCHO / 2, y, ANCHO / 2 - M, 88, [0, 20, 20, 0], C.der2);
-    parrafo(ctx, 'Side A', M + 28, y + 13, { fuente: T(24), color: C.navy, ancho: 300, alto: 32 });
-    parrafo(ctx, E.loop.en ? `Moving away and ${E.loop.en.toLowerCase()}` : 'Moving away, stuck in the loop', M + 28, y + 46, { fuente: P(19, 500), color: C.tinta, ancho: 600, alto: 28 });
-    parrafo(ctx, 'Side B', ANCHO - M - 28, y + 13, { fuente: T(24), color: C.navy, ancho: 300, alto: 32, alinear: 'right' });
-    parrafo(ctx, 'Moving toward what matters', ANCHO - M - 28, y + 46, { fuente: P(19, 500), color: C.tinta, ancho: 600, alto: 28, alinear: 'right' });
+    parrafo(ctx, o.L('Side A', 'Lado A'), M + 28, y + 13, { fuente: T(24), color: C.navy, ancho: 300, alto: 32 });
+    parrafo(ctx, o.ladoA, M + 28, y + 46, { fuente: P(19, 500), color: C.tinta, ancho: 600, alto: 28 });
+    parrafo(ctx, o.L('Side B', 'Lado B'), ANCHO - M - 28, y + 13, { fuente: T(24), color: C.navy, ancho: 300, alto: 32, alinear: 'right' });
+    parrafo(ctx, o.L('Moving toward what matters', 'Acercarme a lo importante'), ANCHO - M - 28, y + 46, { fuente: P(19, 500), color: C.tinta, ancho: 600, alto: 28, alinear: 'right' });
     y += 108;
     const bx = 444, bw = ANCHO - M - 110 - bx;
     for (const [id, en, es] of filas) {
       const v = E.tiempo[id];
       const hay = typeof v === 'number';
-      parrafo(ctx, en, M, y + (o.es ? 14 : 26), { fuente: P(21, 600), color: C.tinta, ancho: 270, alto: 32 });
+      parrafo(ctx, o.L(en, es), M, y + (o.es ? 14 : 26), { fuente: P(21, 600), color: C.tinta, ancho: 270, alto: 32 });
       if (o.es) parrafo(ctx, es, M, y + 46, { fuente: P(16), color: C.apagado, ancho: 270, alto: 22 });
       ctx.save();
       ctx.beginPath(); ctx.roundRect(bx, y + 25, bw, 34, 17); ctx.clip();
@@ -195,6 +198,13 @@ window.MatrixImagen = (function () {
         if (v > 0 && v < 100) { ctx.fillStyle = '#fff'; ctx.fillRect(bx + (bw * v) / 100 - 2.5, y + 25, 5, 34); }
       }
       ctx.restore();
+      const previo = E.antes?.tiempo[id];
+      if (typeof previo === 'number') {
+        const px = bx + (bw * previo) / 100;
+        trazo(ctx, [[px, y + 19], [px, y + 63]], C.navy, 10);
+        trazo(ctx, [[px, y + 19], [px, y + 63]], C.amarillo, 5);
+        parrafo(ctx, `${o.diaCorto(E.antes.fecha)}: ${previo}%`, Math.max(bx + 50, Math.min(bx + bw - 50, px)), y + 67, { fuente: P(15, 500), color: C.apagado, ancho: 160, alto: 19, alinear: 'center' });
+      }
       parrafo(ctx, hay ? `${v}%` : '–', bx - 18, y + 22, { fuente: P(28, 600), color: '#b04e08', ancho: 120, alto: 40, alinear: 'right' });
       parrafo(ctx, hay ? `${100 - v}%` : '–', bx + bw + 18, y + 22, { fuente: P(28, 600), color: C.azul, ancho: 120, alto: 40 });
       y += 86;
@@ -203,19 +213,20 @@ window.MatrixImagen = (function () {
   }
 
   // ---------- Brújulas ----------
-  function dibujoBrujula(ctx, x, y) {
-    ctx.beginPath(); ctx.arc(x, y, 58, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-    ctx.strokeStyle = C.navy; ctx.lineWidth = 9; ctx.stroke();
-    for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; trazo(ctx, [[x + Math.cos(a) * 50, y + Math.sin(a) * 50], [x + Math.cos(a) * 42, y + Math.sin(a) * 42]], C.navy, 4); }
-    ctx.save();
-    ctx.translate(x, y); ctx.rotate(0.42);
-    for (const [s, c] of [[-1, C.naranja], [1, C.linea]]) { ctx.beginPath(); ctx.moveTo(0, 40 * s); ctx.lineTo(13, 0); ctx.lineTo(-13, 0); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fillStyle = C.navy; ctx.fill();
+  function dibujoBrujula(ctx, x, y, marca, o) {
+    ctx.beginPath(); ctx.arc(x, y, 108, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.strokeStyle = C.navy; ctx.lineWidth = 11; ctx.stroke();
+    for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; const d = i % 2 ? 93 : 90; trazo(ctx, [[x + Math.cos(a) * 99, y + Math.sin(a) * 99], [x + Math.cos(a) * d, y + Math.sin(a) * d]], C.navy, 4); }
+    for (const [s, c] of [[-1, C.amarillo], [1, C.linea]]) { ctx.beginPath(); ctx.moveTo(x, y + 58 * s); ctx.lineTo(x + 13, y); ctx.lineTo(x - 13, y); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+    for (const [dx, dy, t] of [[0, -74, 'N'], [0, 74, 'S'], [76, 0, 'E'], [-76, 0, o.L('W', 'O')]]) parrafo(ctx, t, x + dx, y + dy - 12, { fuente: P(20, 600), color: C.navy, ancho: 40, alto: 24, alinear: 'center' });
+    if (marca) {
+      const mx = x + marca.x * 108, my = y - marca.y * 108;
+      for (const [c, g] of [['#fff', 17], [C.naranja, 9]]) for (const s of [1, -1]) trazo(ctx, [[mx - 13, my - 13 * s], [mx + 13, my + 13 * s]], c, g);
+    }
   }
   function bloque(ctx, n, x, y, ancho, color, px, peso, o) {
     const texto = (c, yy) => {
-      yy = parrafo(c, n ? ingles(n) : ' ', x + 20, yy, { fuente: P(px, peso), color: C.navy, ancho: ancho - 40, alto: px * 1.4 });
+      yy = parrafo(c, n ? principal(n, o) : ' ', x + 20, yy, { fuente: P(px, peso), color: C.navy, ancho: ancho - 40, alto: px * 1.4 });
       return o.es && n?.en ? parrafo(c, n.es, x + 20, yy + 2, { fuente: P(16), color: C.apagado, ancho: ancho - 40, alto: 23 }) : yy;
     };
     const mide = document.createElement('canvas').getContext('2d');
@@ -225,21 +236,31 @@ window.MatrixImagen = (function () {
     return Math.max(y + 60, fin);
   }
   function tarjeta(ctx, b, i, x, y, w, o) {
-    y = parrafo(ctx, `Value ${i + 1}`, x + w / 2, y + 76, { fuente: T(25), color: C.navy, ancho: w, alto: 34, alinear: 'center' });
+    y = parrafo(ctx, o.L(`Value ${i + 1}`, `Valor ${i + 1}`), x + w / 2, y + 26, { fuente: T(25), color: C.navy, ancho: w, alto: 34, alinear: 'center' });
     y = bloque(ctx, b.valor, x + 24, y + 12, w - 48, '#fff1c9', 25, 600, o);
-    y = parrafo(ctx, 'Two actions that take me there', x + 24, y + 22, { fuente: P(18, 600), color: C.tinta, ancho: w - 48, alto: 26 });
-    if (o.es) y = parrafo(ctx, 'Dos acciones que me llevan ahí', x + 24, y, { fuente: P(15), color: C.apagado, ancho: w - 48, alto: 22 });
+    if (b.marca) {
+      const guia = (en, es, yy) => {
+        yy = parrafo(ctx, o.L(en, es), x + w / 2, yy, { fuente: P(16, 500), color: C.tinta, ancho: w - 40, alto: 24, alinear: 'center' });
+        return o.es ? parrafo(ctx, es, x + w / 2, yy, { fuente: P(14), color: C.apagado, ancho: w - 40, alto: 20, alinear: 'center' }) : yy;
+      };
+      y = parrafo(ctx, o.L('Where am I today?', '¿Dónde estoy hoy?'), x + w / 2, y + 20, { fuente: P(18, 600), color: C.tinta, ancho: w - 48, alto: 28, alinear: 'center' });
+      y = guia('North: I’m living this value', 'Norte: estoy viviendo este valor', y + 4) + 12;
+      dibujoBrujula(ctx, x + w / 2, y + 114, b.marca, o);
+      y = guia('South: I’m far from it', 'Sur: estoy lejos de él', y + 238);
+    }
+    y = parrafo(ctx, o.L('Two actions that take me north', 'Dos acciones que me llevan al norte'), x + 24, y + 22, { fuente: P(18, 600), color: C.tinta, ancho: w - 48, alto: 26 });
+    if (o.es) y = parrafo(ctx, 'Dos acciones que me llevan al norte', x + 24, y, { fuente: P(15), color: C.apagado, ancho: w - 48, alto: 22 });
     for (const a of b.acciones) y = bloque(ctx, a, x + 24, y + 12, w - 48, C.der1, 21, 500, o);
     return y + 28;
   }
   function brujulas(ctx, y0, E, o) {
-    const llenas = E.brujulas.map((b, i) => [b, i]).filter(([b]) => b.valor || b.acciones.some(Boolean));
+    const llenas = E.brujulas.map((b, i) => [b, i]).filter(([b]) => b.valor || b.marca || b.acciones.some(Boolean));
     const lista = llenas.length ? llenas : E.brujulas.map((b, i) => [b, i]);
     const sep = 28;
     const w = (ANCHO - 112 - sep * 2) / 3;
     const x0 = (ANCHO - lista.length * w - (lista.length - 1) * sep) / 2;
     const mide = document.createElement('canvas').getContext('2d');
-    const cabeza = o.es ? 232 : 206;
+    const cabeza = o.es ? 170 : 144;
     const altoT = Math.max(...lista.map(([b, i]) => tarjeta(mide, b, i, 0, 0, w, o)));
     const alto = cabeza + altoT + 56;
     ctx.save();
@@ -247,13 +268,12 @@ window.MatrixImagen = (function () {
     ctx.fillStyle = C.fondo; ctx.fillRect(0, y0, ANCHO, alto);
     for (let fila = 0; fila * 80 < alto + 160; fila++) for (let x = (fila % 2) * 70; x < ANCHO + 140; x += 140) if (fila % 2 === 0) hexagono(ctx, x + 70, y0 + fila * 80 + 80, 58, C.hex, 8);
     ctx.restore();
-    let y = parrafo(ctx, 'Setting my north', ANCHO / 2, y0 + 36, { fuente: T(36), color: '#fff', ancho: 1200, alto: 46, alinear: 'center' });
-    y = parrafo(ctx, 'Three values to follow, and two small actions for each one.', ANCHO / 2, y, { fuente: P(20), color: '#fff', ancho: 1200, alto: 30, alinear: 'center' });
+    let y = parrafo(ctx, o.L('Setting my north', 'Marcar mi norte'), ANCHO / 2, y0 + 36, { fuente: T(36), color: '#fff', ancho: 1200, alto: 46, alinear: 'center' });
+    y = parrafo(ctx, o.L('Three values to follow, and two small actions for each one.', 'Tres valores que seguir y dos acciones pequeñas para cada uno.'), ANCHO / 2, y, { fuente: P(20), color: '#fff', ancho: 1200, alto: 30, alinear: 'center' });
     if (o.es) parrafo(ctx, 'Tres valores que seguir y dos acciones pequeñas para cada uno.', ANCHO / 2, y, { fuente: P(16), color: '#d5e6f8', ancho: 1200, alto: 26, alinear: 'center' });
     lista.forEach(([b, i], k) => {
       const x = x0 + k * (w + sep);
       caja(ctx, x, y0 + cabeza, w, altoT, 28, '#fff');
-      dibujoBrujula(ctx, x + w / 2, y0 + cabeza);
       tarjeta(ctx, b, i, x, y0 + cabeza, w, o);
     });
     return alto;
@@ -267,9 +287,9 @@ window.MatrixImagen = (function () {
     if (tipo === 'todo') {
       partes = ['matrix'];
       if (Object.keys(E.tiempo).length) partes.push('tiempo');
-      if (E.brujulas.some((b) => b.valor || b.acciones.some(Boolean))) partes.push('brujulas');
+      if (E.brujulas.some((b) => b.valor || b.marca || b.acciones.some(Boolean))) partes.push('brujulas');
     }
-    const titulo = { matrix: 'My Matrix', tiempo: 'Side A / Side B', brujulas: 'My compasses', todo: 'My Matrix' }[tipo];
+    const titulo = { matrix: o.L('My Matrix', 'Mi Matrix'), tiempo: o.L('Side A / Side B', 'Lado A / Lado B'), brujulas: o.L('My compasses', 'Mis brújulas'), todo: o.L('My Matrix', 'Mi Matrix') }[tipo];
     const pintar = (ctx) => {
       let y = encabezado(ctx, 0, o, titulo);
       for (const p of partes) y += PARTES[p](ctx, y, E, o);

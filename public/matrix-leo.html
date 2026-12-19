@@ -13,14 +13,26 @@
 <header class="barra">
   <img class="barra__logo" src="/matrix-leo/logo.png" alt="Leo Eyzaguirre, psicoterapeuta" width="1282" height="533">
   <nav class="barra__nav" aria-label="Partes de la sesión">
-    <button type="button" data-ir="intro" lang="en">Intro</button>
+    <button type="button" data-ir="intro" lang="en" data-esp="Introducción">Intro</button>
     <button type="button" data-ir="matrix" lang="en">Matrix</button>
-    <button type="button" data-ir="tiempo" lang="en">Side A / Side B</button>
-    <button type="button" data-ir="brujulas" lang="en">Compasses</button>
+    <button type="button" data-ir="tiempo" lang="en" data-esp="Lado A / Lado B">Side A / Side B</button>
+    <button type="button" data-ir="brujulas" lang="en" data-esp="Brújulas">Compasses</button>
   </nav>
   <div class="barra__acc">
-    <label class="interruptor"><input type="checkbox" id="ver-es" checked><span aria-hidden="true"></span>Español</label>
-    <button type="button" class="btn btn--linea" id="nueva">Nueva</button>
+    <select class="btn btn--linea idioma" id="idioma" aria-label="Idioma de la sesión">
+      <option value="ambos">Inglés y español</option>
+      <option value="en">Solo inglés</option>
+      <option value="es">Solo español</option>
+    </select>
+    <details class="menu" id="menu">
+      <summary class="btn btn--linea">Sesión</summary>
+      <div class="menu__lista">
+        <button type="button" id="guardar">Guardar en un archivo</button>
+        <button type="button" id="abrir">Abrir una guardada</button>
+        <button type="button" id="nueva">Empezar una nueva</button>
+      </div>
+    </details>
+    <input type="file" id="archivo" accept=".json,application/json" aria-label="Archivo de la sesión" hidden>
     <button type="button" class="btn btn--amarillo" id="descargar">Descargar PNG</button>
   </div>
 </header>
@@ -31,7 +43,7 @@
     <svg id="escena" viewBox="0 0 1200 560" role="img" aria-label="The Matrix, drawn step by step">
       <defs><clipPath id="puerta-casa"><path d="M113 300v-62a47 47 0 0 1 94 0v62Z"/></clipPath></defs>
 
-      <g class="portada" data-en="0"><image href="/matrix-leo/logo.png" x="380" y="56" width="440" height="183" /><text class="portada__t" x="600" y="380">The Matrix</text><path d="M470 440h260" /></g>
+      <g class="portada" data-en="0"><image href="/matrix-leo/logo.png" x="380" y="56" width="440" height="183" /><text class="portada__t" x="600" y="380" data-esp="La Matrix">The Matrix</text><path d="M470 440h260" /></g>
 
       <g class="mitad mitad--arriba" data-en="5 7"><rect x="-400" y="-200" width="2000" height="500" /></g>
       <g class="mitad mitad--abajo" data-en="6 7"><rect x="-400" y="300" width="2000" height="460" /></g>
@@ -91,11 +103,11 @@
       <g class="nubes" data-en="6" fill="#fff" stroke="#178dd0" stroke-width="5">
         <path d="M250 470c-34 0-44-42-12-52 0-34 46-42 62-18 26-18 62 2 54 32 26 10 18 46-12 46-18 18-76 14-92-8Z" /><circle cx="400" cy="460" r="11" /><circle cx="432" cy="444" r="7" />
         <path d="M950 470c34 0 44-42 12-52 0-34-46-42-62-18-26-18-62 2-54 32-26 10-18 46 12 46 18 18 76 14 92-8Z" /><circle cx="800" cy="460" r="11" /><circle cx="768" cy="444" r="7" />
-        <text x="300" y="447">What if…?</text><text x="900" y="447">I miss you</text>
+        <text x="300" y="447" data-esp="¿Y si…?">What if…?</text><text x="900" y="447" data-esp="Te extraño">I miss you</text>
       </g>
       <g id="fichas"></g>
 
-      <g class="yo" data-en="7"><path class="yo__onda" d="M600 236l56 32v64l-56 32-56-32v-64Z" /><path d="M600 252l42 24v48l-42 24-42-24v-48Z" fill="#fcbf14" stroke="#fcbf14" stroke-width="20" stroke-linejoin="round" /><text x="600" y="312">YOU</text></g>
+      <g class="yo" data-en="7"><path class="yo__onda" d="M600 236l56 32v64l-56 32-56-32v-64Z" /><path d="M600 252l42 24v48l-42 24-42-24v-48Z" fill="#fcbf14" stroke="#fcbf14" stroke-width="20" stroke-linejoin="round" /><text x="600" y="312" data-esp="TÚ">YOU</text></g>
     </svg>
   </div>
   <div class="intro__pie">
@@ -114,7 +126,7 @@
   <section class="cuad cuad--importante" data-cuad="importante"></section>
   <div class="eje eje--h" aria-hidden="true"><i></i><i></i></div>
   <div class="eje eje--v" aria-hidden="true"><i></i><i></i></div>
-  <span class="polo polo--izq" lang="en">Away</span><span class="polo polo--der" lang="en">Toward</span>
+  <span class="polo polo--izq" lang="en" data-esp="Me alejo">Away</span><span class="polo polo--der" lang="en" data-esp="Me acerco">Toward</span>
   <div class="loop" id="loop" hidden>
     <button type="button" class="loop__aro" id="loop-aro" aria-expanded="false" aria-controls="loop-panel">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" /><g class="loop__gira"><path d="M28 78A76 76 0 0 1 160 54M172 122A76 76 0 0 1 40 146" /><path d="m136 60 26-3 1-27M64 140l-26 3-1 27" /></g></svg>
@@ -122,28 +134,29 @@
     </button>
     <div class="loop__panel" id="loop-panel" hidden>
       <p class="loop__titulo">Ponle nombre al loop</p>
-      <p class="loop__ayuda">Escribe un nombre y lo convierto en verbo en inglés.</p>
+      <p class="loop__ayuda" id="loop-ayuda">Escribe un nombre y lo convierto en verbo en inglés.</p>
       <form id="loop-form"><input id="loop-input" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: fuxiar, tortuga, avestruz" aria-label="Nombre del loop en español"><button class="btn btn--azul" type="submit">Crear verbo</button></form>
       <div class="loop__opciones" id="loop-opciones"></div>
       <div class="loop__pie"><button type="button" class="enlace" id="loop-quitar">Quitar el loop</button><button type="button" class="enlace" id="loop-cerrar">Cerrar</button></div>
     </div>
   </div>
-  <div class="yo-centro" aria-hidden="true"><svg viewBox="0 0 96 104"><path d="M48 12 84 32v40L48 92 12 72V32Z" /></svg><b lang="en">ME</b></div>
+  <button type="button" class="yo-centro" id="yo" aria-label="Preguntas para mirar el mapa con distancia" title="Preguntas para mirar el mapa con distancia"><svg viewBox="0 0 96 104" aria-hidden="true"><path d="M48 12 84 32v40L48 92 12 72V32Z" /></svg><b lang="en" data-esp="YO">ME</b></button>
 </main>
 
 <!-- ============ 3 · Lado A / lado B ============ -->
 <main class="vista tiempo" data-vista="tiempo" hidden>
-  <div class="cabecera"><h1 lang="en">How much of my time goes to each side?</h1><p class="es">¿Cuánto de mi tiempo está en cada lado?</p></div>
+  <div class="cabecera"><h1 lang="en" data-esp="¿Cuánto de mi tiempo está en cada lado?">How much of my time goes to each side?</h1><p class="es">¿Cuánto de mi tiempo está en cada lado?</p></div>
   <div class="lados">
-    <div class="lado lado--a"><b lang="en">Side A</b><span lang="en" id="lado-a-en"></span><small class="es">Alejarme y quedarme en el loop</small></div>
-    <div class="lado lado--b"><b lang="en">Side B</b><span lang="en">Moving toward what matters</span><small class="es">Acercarme a lo importante</small></div>
+    <div class="lado lado--a"><b lang="en" data-esp="Lado A">Side A</b><span lang="en" id="lado-a-en"></span><small class="es">Alejarme y quedarme en el loop</small></div>
+    <div class="lado lado--b"><b lang="en" data-esp="Lado B">Side B</b><span lang="en" data-esp="Acercarme a lo importante">Moving toward what matters</span><small class="es">Acercarme a lo importante</small></div>
   </div>
   <div class="periodos" id="periodos"></div>
+  <div class="comparar" id="comparar"></div>
 </main>
 
 <!-- ============ 4 · Brújulas ============ -->
 <main class="vista brujulas" data-vista="brujulas" hidden>
-  <div class="cabecera"><h1 lang="en">Setting my north</h1><p lang="en">Three values to follow, and two small actions for each one.</p><p class="es">Tres valores que seguir y dos acciones pequeñas para cada uno.</p></div>
+  <div class="cabecera"><h1 lang="en" data-esp="Marcar mi norte">Setting my north</h1><p lang="en" data-esp="Tres valores que seguir y dos acciones pequeñas para cada uno.">Three values to follow, and two small actions for each one.</p><p class="es">Tres valores que seguir y dos acciones pequeñas para cada uno.</p></div>
   <div class="brujulas__fila" id="brujulas"></div>
 </main>
 
@@ -160,7 +173,7 @@
         <label><input type="radio" name="tipo" value="todo"> Todo en una sola imagen</label>
       </fieldset>
       <label class="campo-n">Nombre o iniciales (opcional)<input type="text" id="png-nombre" maxlength="40" autocomplete="off"></label>
-      <label><input type="checkbox" id="png-es"> Incluir también el español</label>
+      <label id="png-es-l"><input type="checkbox" id="png-es"> Incluir también el español</label>
       <p class="aviso" id="png-aviso" role="status"></p>
       <button class="btn btn--amarillo" type="submit">Descargar PNG</button>
       <button class="btn btn--linea" type="button" id="png-copiar">Copiar imagen</button>
@@ -170,8 +183,24 @@
 
 <dialog class="dialogo dialogo--chico" id="dlg-nueva" aria-labelledby="dlg-nueva-t">
   <h2 id="dlg-nueva-t">¿Empezar una sesión nueva?</h2>
-  <p>Se borra todo lo escrito en este navegador. Si quieres conservarlo, descarga antes el PNG.</p>
-  <div class="dialogo__pie"><button type="button" class="btn btn--linea" data-cerrar>Cancelar</button><button type="button" class="btn btn--azul" id="nueva-si">Borrar y empezar</button></div>
+  <p>Se borra todo lo escrito en este navegador. Si la guardas en un archivo, puedes volver a abrirla otro día.</p>
+  <div class="dialogo__pie"><button type="button" class="btn btn--linea" data-cerrar>Cancelar</button><button type="button" class="btn btn--linea" id="nueva-si">Borrar</button><button type="button" class="btn btn--azul" id="nueva-guardar">Guardar y empezar</button></div>
+</dialog>
+
+<dialog class="dialogo dialogo--fino" id="dlg-fino" aria-labelledby="dlg-fino-t">
+  <div class="dialogo__cab"><div><h2 id="dlg-fino-t" lang="en" data-esp="Acción por acción">One action at a time</h2><p class="es">Acción por acción</p></div><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+  <div id="fino"></div>
+</dialog>
+
+<dialog class="dialogo dialogo--yo" id="dlg-yo" aria-labelledby="yo-en">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  <svg class="yo-grande" viewBox="0 0 96 104" aria-hidden="true"><path d="M48 12 84 32v40L48 92 12 72V32Z" /><text x="48" y="61" data-esp="YO">ME</text></svg>
+  <div class="yo-texto" aria-live="polite"><h2 id="yo-en"></h2><p id="yo-es" class="es" lang="es"></p></div>
+  <div class="yo-pie">
+    <button type="button" class="paso" id="yo-atras" aria-label="Pregunta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <span id="yo-cuenta"></span>
+    <button type="button" class="paso paso--sig" id="yo-sig" aria-label="Pregunta siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+  </div>
 </dialog>
 
 <div class="tostada" id="tostada" role="status" hidden></div>
